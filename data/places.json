@@ -5,7 +5,7 @@
     "address": "Mihajla Pupina 18",
     "url": "https://restoranizvor.com/restoran-izvor-meni.pdf",
     "reader": "price_at_end",
-    "food_starts_at": "hleb",
+    "food_starts_at": ["hleb"],
     "sections": {
       "rakije aperitifs quantity price": "Rakije i aperitivi",
       "viski i burboni whiskey and burbon quantity price": "Viski i burboni",
@@ -42,7 +42,7 @@
     "address": "Kopitareva 7",
     "url": "https://pleasure.rs/menu/",
     "reader": "price_below",
-    "drinks_start_at": "pice"
+    "drinks_start_at": ["pice"]
   },
   {
     "slug": "portirnica",
@@ -50,7 +50,7 @@
     "address": "Kraljevića Marka 23",
     "url": "https://portirnica.com/",
     "reader": "after_dash",
-    "food_starts_at": "kobasice"
+    "food_starts_at": ["kobasice"]
   },
   {
     "slug": "stambolijski",
@@ -58,7 +58,7 @@
     "address": "Nikole Pašića 36",
     "url": "https://restoranstambolijski.rs/jelovnik",
     "reader": "price_below",
-    "drinks_start_at": "aperitiv",
+    "drinks_start_at": ["aperitiv"],
     "sections": {
       "dorucak": "Doručak",
       "izdvojeno iz karte pica": "Izdvojeno iz karte pića",

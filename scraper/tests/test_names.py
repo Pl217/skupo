@@ -26,6 +26,8 @@ def test_key_ignores_spelling_differences(name: str, expected: str) -> None:
         ("Pivo 33cl", "330 ml"),
         ("Кобасице 310 г", "310 g"),  # noqa: RUF001 - Cyrillic on purpose
         ("Supa 300 ml, hleb 50 g", "300 ml"),
+        ("Vinjak 0,03", "30 ml"),
+        ("Pivo 0,5 %", None),
         ("Pizza 32 cm", None),
         ("5 gurmana", None),
     ],
@@ -41,6 +43,10 @@ def test_size_in(text: str, expected: str | None) -> None:
         ("Pohovani sir / Fried cheese", "Pohovani sir"),
         ("Karađorđeva (300g)", "Karađorđeva"),
         ("Merlo - alk. 14% vol", "Merlo"),
+        ("3. Vinjak \N{EN DASH} 0,03", "Vinjak"),
+        ("Burrata (circa 150gr)", "Burrata"),
+        ("Dert (Kabernet...", "Dert"),
+        ("Srpska Ø32cm", "Srpska"),
         ("Розе - алк. 12,5% вол", "Розе"),
         ("Maj Vej alk 16% vol", "Maj Vej"),
         ("Alkoholni koktel", "Alkoholni koktel"),
@@ -57,6 +63,8 @@ def test_clean(name: str, expected: str) -> None:
         ("DŽIN,TEKILA / GIN,TEQUILA", "Džin, tekila"),
         ("Supe i čorbe", "Supe i čorbe"),
         ("Vina 0,75 l", "Vina"),
+        ("APERITIFS (0,03)", "Aperitifs"),
+        ("RAKIJE \N{EN DASH} 0,03", "Rakije"),
     ],
 )
 def test_section_name(heading: str, expected: str) -> None:

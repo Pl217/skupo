@@ -34,6 +34,7 @@ def _add(
         place.reader,
         drinks_start_at=place.drinks_start_at,
         food_starts_at=place.food_starts_at,
+        ends_at=place.ends_at,
         sections=place.sections,
     )
     menu = load_menu(data, place.slug)

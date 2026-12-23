@@ -29,6 +29,8 @@ _SIZE = re.compile(
     re.IGNORECASE,
 )
 
+_LITRES = re.compile(r"(?<![\d.,])0[.,]\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
+
 
 def key(name: str) -> str:
     """Spell a name so that small differences between copies do not matter.
@@ -49,7 +51,8 @@ def size_in(text: str) -> str | None:
     """
     hit = _SIZE.search(text)
     if hit is None:
-        return None
+        litres = _LITRES.search(text)
+        return litres and f"{float(litres[0].replace(',', '.')) * 1000:g} ml"
     unit, factor = _UNITS[hit[2].lower()]
     return f"{float(hit[1].replace(',', '.')) * factor:g} {unit}"
 
@@ -60,17 +63,19 @@ def section_name(heading: str) -> str:
     Returns:
         The first language only, without capitals throughout: "Bela vina".
     """
-    text = _SIZE.sub(" ", heading.split("/", maxsplit=1)[0]).replace(",", ", ")
-    text = " ".join(text.split())
+    text = _LITRES.sub(" ", _SIZE.sub(" ", heading.split("/", maxsplit=1)[0]))
+    text = " ".join(re.sub(r"\(\s*\)", " ", text).replace(",", ", ").split()).strip(" -\u2013*")
     return text.capitalize() if text.isupper() else text
 
 
 def clean(name: str) -> str:
-    """Drop the translation, portion size, alcohol content and leftover dots from a name.
+    """Drop the number, translation, portion size, alcohol content and leftover dots.
 
     Returns:
         The name to show to visitors.
     """
     text = re.sub(r"\s*(?:\.{2,}|(?:- )?\b(?:alk|алк)\b).*$", "", name)
-    text = _SIZE.sub(" ", text.split(" / ", maxsplit=1)[0])
-    return " ".join(re.sub(r"\(\s*\)", " ", text).split()).strip(" .,")
+    text = re.sub(r"^\d+\.\s+(?=\D)|Ø\s*\d+\s*cm", "", text)
+    text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
+    text = _LITRES.sub(" ", _SIZE.sub(" ", text.split(" / ", maxsplit=1)[0]))
+    return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

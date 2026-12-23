@@ -1,17 +1,42 @@
 """Turn a saved web page or PDF into the lines a visitor would see."""
 
+import re
 import subprocess
 import zlib
 from html.parser import HTMLParser
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from skupo.model import Line
 
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+# Codes of a WordPress menu plugin, which a site shows as they are when the plugin is off.
+_CODE = re.compile(r"\[(vc_custom_heading|woodmart_menu_price)\s([^\]]*)\]")
+_CODE_VALUE = re.compile(r"(\w+)=[“”″\"]([^“”″\"]*)[“”″\"]")
 _HIDDEN = frozenset({"script", "style", "noscript", "svg", "template"})
 _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
 _MAX_BYTES = 20_000_000
 _PDFTOTEXT = "/usr/bin/pdftotext"
+
+
+def _codes(line: Line) -> Iterator[Line]:
+    """Turn menu plugin codes into the lines the plugin would have shown.
+
+    Yields:
+        The section headings, dishes, prices and descriptions; other lines as they are.
+    """
+    codes = _CODE.findall(line.text)
+    if not codes:
+        yield line
+    for code, values in codes:
+        value = dict(_CODE_VALUE.findall(values))
+        if code == "vc_custom_heading":
+            yield Line(text=value.get("text", ""), heading=True)
+        else:
+            for name in ("title", "price", "description"):
+                yield Line(text=value.get(name, ""))
 
 
 class _Page(HTMLParser):
@@ -66,7 +91,7 @@ def html_lines(body: bytes) -> list[Line]:
     page.feed(body.decode("utf-8", "replace"))
     page.close()
     page.flush()
-    return page.lines
+    return [line for shown in page.lines for line in _codes(shown) if line.text]
 
 
 def pdf_lines(body: bytes) -> list[Line]:

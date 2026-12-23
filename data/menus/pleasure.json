@@ -329,7 +329,7 @@
 {"id": "tamburasa", "name": "8 Tamburaša", "kind": "drink", "section": "Vino čaša", "history": [{"date": "2024-05-18", "price": 370, "size": "150 ml"}, {"date": "2025-07-20", "price": 450, "size": "150 ml"}, {"date": "2026-03-13", "price": 470, "size": "150 ml"}]},
 {"id": "tamjanika", "name": "Tamjanika", "kind": "drink", "section": "Vino čaša", "history": [{"date": "2026-12-23", "price": 480, "size": "150 ml"}]},
 {"id": "prosecco", "name": "Prosecco", "kind": "drink", "section": "Vino čaša", "history": [{"date": "2024-05-18", "price": 450, "size": "150 ml"}, {"date": "2025-07-20", "price": 550, "size": "150 ml"}, {"date": "2026-03-13", "price": 600, "size": "150 ml"}]},
-{"id": "kuvano vino", "name": "Kuvano vino", "kind": "drink", "section": "Vino čaša", "history": [{"date": "2024-05-18", "price": 320}, {"date": "2025-07-20", "price": 400}, {"date": "2026-03-13", "price": 450}]},
+{"id": "kuvano vino", "name": "Kuvano vino", "kind": "drink", "section": "Vino čaša", "history": [{"date": "2024-05-18", "price": 320, "size": "200 ml"}, {"date": "2025-07-20", "price": 400, "size": "200 ml"}, {"date": "2026-03-13", "price": 450, "size": "200 ml"}]},
 {"id": "vino boca", "name": "Vino boca", "kind": "drink", "section": "Vino boca", "history": [{"date": "2024-05-18", "price": 420, "size": "187 ml"}, {"date": "2025-07-20", "price": 450, "size": "187 ml"}]},
 {"id": "g h mumm", "name": "G.H. Mumm", "kind": "drink", "section": "Šampanjac", "history": [{"date": "2024-05-18", "price": 15000, "size": "750 ml"}]},
 {"id": "mo t chandon", "name": "Moët & Chandon", "kind": "drink", "section": "Šampanjac", "history": [{"date": "2024-05-18", "price": 19000, "size": "750 ml"}]},

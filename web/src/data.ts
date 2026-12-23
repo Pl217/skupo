@@ -46,8 +46,9 @@ const Place = z.strictObject({
   address: z.string(),
   url: z.url({ protocol: /^https$/u }),
   reader: z.string(),
-  drinks_start_at: z.string().optional(),
-  food_starts_at: z.string().optional(),
+  drinks_start_at: z.array(z.string()).optional(),
+  food_starts_at: z.array(z.string()).optional(),
+  ends_at: z.string().optional(),
   sections: z.record(z.string(), z.string()).optional(),
 });
 export type Place = z.infer<typeof Place>;

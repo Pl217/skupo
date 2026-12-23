@@ -38,6 +38,18 @@ def test_a_compressed_page_is_unpacked() -> None:
     assert menu_lines(gzip.compress(_PAGE.encode())) == _LINES
 
 
+def test_codes_of_a_menu_plugin_that_is_off_are_read_as_its_lines() -> None:
+    page = """<p>[vc_custom_heading text=“Paste“ font=“x″][woodmart_menu_price
+        description=“paradajz″ price=“620″ title=“Penne“][/vc_column] [woodmart_menu_price]</p>"""
+
+    assert menu_lines(page.encode()) == [
+        Line(text="Paste", heading=True),
+        Line(text="Penne"),
+        Line(text="620"),
+        Line(text="paradajz"),
+    ]
+
+
 def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
     text = b"BT /F 10 Tf 20 150 Td (Gulas) Tj 200 0 Td (650,00) Tj -200 -40 Td (Sarma) Tj ET"
 

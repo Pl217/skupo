@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from skupo.model import Copy, Item, Kind, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
     from pathlib import Path
 
 
@@ -20,8 +20,9 @@ class Place:
     address: str
     url: str
     reader: str
-    drinks_start_at: str | None = None
-    food_starts_at: str | None = None
+    drinks_start_at: Sequence[str] = ()
+    food_starts_at: Sequence[str] = ()
+    ends_at: str | None = None
     sections: Mapping[str, str] | None = None
 
 
@@ -45,6 +46,13 @@ def _text(row: dict[object, object], field: str) -> str:
 
 def _optional(row: dict[object, object], field: str) -> str | None:
     return _text(row, field) if field in row else None
+
+
+def _texts(row: dict[object, object], field: str) -> tuple[str, ...]:
+    values = row.get(field, [])
+    if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+        raise TypeError(f"{field} must be a list of texts in {row}")
+    return tuple(str(value) for value in values)
 
 
 def _whole(row: dict[object, object], field: str) -> int:
@@ -75,8 +83,9 @@ def load_places(data: Path) -> dict[str, Place]:
             address=_text(row, "address"),
             url=_text(row, "url"),
             reader=_text(row, "reader"),
-            drinks_start_at=_optional(row, "drinks_start_at"),
-            food_starts_at=_optional(row, "food_starts_at"),
+            drinks_start_at=_texts(row, "drinks_start_at"),
+            food_starts_at=_texts(row, "food_starts_at"),
+            ends_at=_optional(row, "ends_at"),
             sections=_sections(row),
         )
         for row in rows

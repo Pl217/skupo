@@ -18,8 +18,9 @@ def test_load_places(tmp_path: Path) -> None:
         {
             **_PLACE,
             "slug": "b",
-            "drinks_start_at": "pice",
-            "food_starts_at": "hleb",
+            "drinks_start_at": ["pice"],
+            "food_starts_at": ["hleb", "dezerti"],
+            "ends_at": "kontakt",
             "sections": {"hleb": "Hleb"},
         },
     ]
@@ -33,8 +34,9 @@ def test_load_places(tmp_path: Path) -> None:
             address="Ulica 1",
             url="https://a.rs",
             reader="r",
-            drinks_start_at="pice",
-            food_starts_at="hleb",
+            drinks_start_at=("pice",),
+            food_starts_at=("hleb", "dezerti"),
+            ends_at="kontakt",
             sections={"hleb": "Hleb"},
         ),
     }
@@ -46,6 +48,8 @@ def test_load_places(tmp_path: Path) -> None:
         ({}, "expected a list"),
         (["a"], "expected an object"),
         ([{**_PLACE, "name": 5}], "name must be text"),
+        ([{**_PLACE, "food_starts_at": "hleb"}], "food_starts_at must be a list"),
+        ([{**_PLACE, "food_starts_at": [5]}], "food_starts_at must be a list"),
     ],
 )
 def test_a_mistake_in_the_places_is_an_error(tmp_path: Path, content: object, message: str) -> None:
