@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "izvor",
+    "name": "Izvor",
+    "address": "Mihajla Pupina 18",
+    "url": "https://restoranizvor.com/restoran-izvor-meni.pdf",
+    "reader": "price_at_end",
+    "food": "hleb"
+  },
+  {
+    "slug": "pleasure",
+    "name": "Pleasure",
+    "address": "9. brigade 27",
+    "url": "https://pleasure.rs/menu",
+    "reader": "price_below",
+    "drinks": "pice"
+  },
+  {
+    "slug": "portirnica",
+    "name": "Portirnica",
+    "address": "Kraljevića Marka 23",
+    "url": "https://portirnica.com/",
+    "reader": "after_dash",
+    "food": "kobasice"
+  },
+  {
+    "slug": "stambolijski",
+    "name": "Stambolijski",
+    "address": "Nikole Pašića 36",
+    "url": "https://restoranstambolijski.rs/jelovnik",
+    "reader": "price_below",
+    "drinks": "aperitiv"
+  },
+  {
+    "slug": "verde-rosso",
+    "name": "Verde Rosso",
+    "address": "Voždova 80",
+    "url": "https://verderosso.rs/meni/",
+    "reader": "slash_sizes"
+  }
+]

@@ -1,0 +1,118 @@
+import io
+import urllib.request
+from email.message import Message
+from http import HTTPStatus
+from http.client import HTTPMessage
+from typing import TYPE_CHECKING
+from urllib.error import HTTPError
+
+import pytest
+
+from skupo import fetch as module
+from skupo.fetch import AGENT, FetchError, fetch
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+_MENU = "https://a.rs/meni"
+_ROBOTS = "https://a.rs/robots.txt"
+
+
+class _Web:
+    """Stands in for the internet: a body, or the status of an error, by address."""
+
+    def __init__(self, pages: dict[str, bytes | HTTPStatus]) -> None:
+        self.pages = pages
+        self.agents: set[str | None] = set()
+
+    def open(self, request: urllib.request.Request, *, timeout: int) -> io.BytesIO:
+        assert timeout > 0
+        self.agents.add(request.get_header("User-agent"))
+        page = self.pages[request.full_url]
+        if isinstance(page, HTTPStatus):
+            raise HTTPError(request.full_url, page, page.phrase, Message(), None)
+        return io.BytesIO(page)
+
+
+type _Serve = Callable[[dict[str, bytes | HTTPStatus]], _Web]
+
+
+@pytest.fixture
+def serve(monkeypatch: pytest.MonkeyPatch) -> _Serve:
+    def start(pages: dict[str, bytes | HTTPStatus]) -> _Web:
+        web = _Web(pages)
+        monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+        return web
+
+    return start
+
+
+@pytest.mark.parametrize("robots", [b"User-agent: *\nDisallow: /admin", HTTPStatus.NOT_FOUND])
+def test_an_allowed_menu_is_downloaded_under_our_own_name(
+    serve: _Serve, robots: bytes | HTTPStatus
+) -> None:
+    web = serve({_ROBOTS: robots, _MENU: b"menu"})
+
+    assert fetch(_MENU) == b"menu"
+    assert web.agents == {AGENT}
+
+
+def test_robots_txt_is_obeyed(serve: _Serve) -> None:
+    serve({_ROBOTS: b"User-agent: *\nDisallow: /", _MENU: b"menu"})
+
+    with pytest.raises(FetchError, match=r"robots\.txt does not allow"):
+        fetch(_MENU)
+
+
+@pytest.mark.parametrize(
+    "pages",
+    [
+        {_ROBOTS: HTTPStatus.SERVICE_UNAVAILABLE, _MENU: b"menu"},
+        {_ROBOTS: b"", _MENU: HTTPStatus.NOT_FOUND},
+    ],
+)
+def test_a_failing_site_is_reported(serve: _Serve, pages: dict[str, bytes | HTTPStatus]) -> None:
+    serve(pages)
+
+    with pytest.raises(FetchError, match="HTTP Error"):
+        fetch(_MENU)
+
+
+def test_a_huge_file_is_refused(serve: _Serve, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(module, "_MAX_BYTES", 10)
+    serve({_ROBOTS: b"", _MENU: b"x" * 11})
+
+    with pytest.raises(FetchError, match="too large"):
+        fetch(_MENU)
+
+
+def test_a_reply_that_is_not_bytes_is_an_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Opener:
+        def open(self, _request: object, *, timeout: int) -> io.StringIO:
+            return io.StringIO("x" * timeout)
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: Opener())
+
+    with pytest.raises(TypeError, match="sent no bytes"):
+        fetch(_MENU)
+
+
+def test_only_https_is_opened() -> None:
+    with pytest.raises(FetchError, match="not an https address"):
+        module._get("file:///etc/passwd")
+
+
+def _redirect(target: str) -> urllib.request.Request | None:
+    request = urllib.request.Request(_MENU)
+    return module._SameSite().redirect_request(
+        request, io.BytesIO(), HTTPStatus.FOUND, "Found", HTTPMessage(), target
+    )
+
+
+def test_redirects_stay_on_the_same_site() -> None:
+    moved = _redirect("https://www.a.rs/jelovnik")
+
+    assert moved is not None
+    assert moved.full_url == "https://www.a.rs/jelovnik"
+    with pytest.raises(FetchError, match="now leads to another site"):
+        _redirect("https://casino.example/")

@@ -7,6 +7,8 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_PYTHON_DOWNLOADS=never \
     UV_NO_CACHE=1 \
     PATH="/opt/venv/bin:$PATH"
+# Reads the text of PDF menus. Alpine drops old builds: raise the version when this fails.
+RUN apk add --no-cache poppler-utils=25.12.0-r0
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-install-project

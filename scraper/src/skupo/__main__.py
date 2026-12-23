@@ -1,0 +1,95 @@
+"""The command line: check menus for new prices, or add a saved copy."""
+
+import argparse
+import datetime
+import subprocess
+import sys
+from pathlib import Path
+from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
+
+from skupo.fetch import FetchError, fetch
+from skupo.history import add_copy, identify, problems
+from skupo.model import Origin
+from skupo.readers import read_dishes
+from skupo.store import load_menu, load_places, save_menu
+from skupo.text import menu_lines
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from skupo.store import Place
+
+
+def _add(
+    data: Path, place: Place, body: bytes, *, date: str, origin: Origin, trust: bool
+) -> list[str]:
+    """Read one copy and save it, unless it looks wrong.
+
+    Returns:
+        What looks wrong; empty when the copy was saved.
+    """
+    dishes = read_dishes(menu_lines(body), place.reader, drinks=place.drinks, food=place.food)
+    menu = load_menu(data, place.slug)
+    found = identify(dishes)
+    wrong = problems(menu, found)
+    if wrong and not (trust and found):
+        return wrong
+    save_menu(data, place.slug, add_copy(menu, found, date=date, origin=origin))
+    print(f"{place.slug}: {len(found)} items on {date}")
+    return []
+
+
+def _check(data: Path, places: Sequence[Place], *, trust: bool) -> int:
+    date = datetime.datetime.now(ZoneInfo("Europe/Belgrade")).date().isoformat()
+    held = 0
+    for place in places:
+        try:
+            body = fetch(place.url)
+            wrong = _add(data, place, body, date=date, origin=Origin.SITE, trust=trust)
+        except (FetchError, subprocess.SubprocessError) as error:
+            wrong = [str(error)]
+        if wrong:
+            held += 1
+            print(f"{place.slug}: NOT SAVED, please look: " + "; ".join(wrong), file=sys.stderr)
+    return 1 if held else 0
+
+
+def main(arguments: Sequence[str] | None = None) -> int:
+    """Run the command line.
+
+    Returns:
+        0 when every menu was saved, 1 when at least one needs a person to look at it.
+    """
+    parser = argparse.ArgumentParser(prog="skupo", description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("../data"), help="the data folder")
+    parser.add_argument("--trust", action="store_true", help="save even if the menu looks wrong")
+    commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("check", help="download menus and note new prices")
+    check.add_argument("slug", nargs="*", help="places to check; all when left out")
+    saved = commands.add_parser("import", help="add a saved copy; oldest copies first")
+    saved.add_argument("slug")
+    saved.add_argument("date", type=lambda text: datetime.date.fromisoformat(text).isoformat())
+    saved.add_argument("file", type=Path)
+    saved.add_argument("--origin", type=Origin, choices=list(Origin), default=Origin.ARCHIVE)
+    options = parser.parse_args(arguments)
+
+    places = load_places(options.data)
+    if options.command == "check":
+        chosen = [places[slug] for slug in options.slug or places]
+        return _check(options.data, chosen, trust=options.trust)
+    wrong = _add(
+        options.data,
+        places[options.slug],
+        options.file.read_bytes(),
+        date=options.date,
+        origin=options.origin,
+        trust=options.trust,
+    )
+    if wrong:
+        print(f"{options.slug} {options.date}: NOT SAVED: " + "; ".join(wrong), file=sys.stderr)
+    return 1 if wrong else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

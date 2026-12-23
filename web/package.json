@@ -4,6 +4,8 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
     "check": "sh standards/check.sh && pnpm run lint && pnpm run typecheck && pnpm run test",
     "lint": "biome check --error-on-warnings . && node standards/ts/scripts/check-ts-directives.ts",
     "lint:fix": "biome check --write .",
@@ -17,6 +19,10 @@
     "@vitest/coverage-v8": "5.1.2",
     "playwright": "1.65.2",
     "typescript": "7.0.2",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
   }
 }

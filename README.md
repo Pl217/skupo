@@ -1,0 +1,27 @@
+# Skupo
+
+Prices in restaurants and kafanas in Niš, now and in the past, read from the menus on their own
+websites. The site shows how much each dish and the typical dish went up.
+
+- `data/`: the places (`places.json`) and one file per menu with its price history.
+- `scraper/`: Python program that downloads the menus and notes new prices. No AI: each kind of
+  menu layout has its own reading rule.
+- `web/`: the website, a static site in TypeScript (for the latest stable Chrome, Firefox and
+  Safari).
+
+## Commands
+
+Everything runs in Docker. After cloning, turn on the pre-commit hook with
+`git config core.hooksPath .githooks`.
+
+| Task | Command |
+| --- | --- |
+| Check all menus for new prices | `docker compose run --rm tools-py python -m skupo check` |
+| Check one menu | `docker compose run --rm tools-py python -m skupo check izvor` |
+| Add a saved older copy (oldest first) | `docker compose run --rm tools-py python -m skupo import izvor 2024-04-05 file.pdf` |
+| Build the website into `web/dist` | `docker compose run --rm tools-ts pnpm run build` |
+| Check the scraper | `docker compose run --rm tools-py sh ../standards/python/check.sh` |
+| Check the website | `docker compose run --rm tools-ts pnpm run check` |
+
+A menu that looks wrong (many dishes missing, prices that jumped) is not saved; the command says
+why. After looking at the menu, save it with `python -m skupo --trust check <place>`.

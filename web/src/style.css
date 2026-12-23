@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#ffffff, #191919);
+  --ink: light-dark(#191919, #efefef);
+  --muted: light-dark(#666666, #9c9c9c);
+  --rule: light-dark(#e7e7e7, #303030);
+  --dots: light-dark(#a0a0a0, #666666);
+  --series: light-dark(#257de0, #338ced);
+  --link: light-dark(#1a5fb0, #7db8f5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--surface);
+  color: var(--ink);
+  font:
+    1rem / 1.5 system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 2px solid var(--series);
+  outline-offset: 2px;
+}
+
+.lead {
+  max-width: 38rem;
+}
+
+.muted,
+.about,
+footer {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.search {
+  flex: 1 1 16rem;
+}
+
+input[type="search"],
+select {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--dots);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+input[type="search"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.switch input {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.cards,
+.dishes,
+.dish ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.card h2,
+.card p {
+  margin: 0;
+}
+
+.change b {
+  font-size: 1.35rem;
+}
+
+.dish {
+  padding: 0.5rem 0;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.name small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dots {
+  flex: 1 0 1.5rem;
+  border-bottom: 2px dotted var(--dots);
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.about {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.dish summary {
+  list-style: none;
+}
+
+.dish summary::-webkit-details-marker {
+  display: none;
+}
+
+.dish summary .about span:last-child::after {
+  content: " ▾";
+}
+
+.dish [open] summary .about span:last-child::after {
+  content: " ▴";
+}
+
+.dish ol {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+figure {
+  max-width: 32rem;
+  margin: 1.5rem 0;
+}
+
+.trend {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.trend text {
+  fill: var(--ink);
+  font-size: 11px;
+}
+
+.trend .tick {
+  fill: var(--muted);
+}
+
+.trend .grid {
+  stroke: var(--rule);
+}
+
+.trend .line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.trend .dot {
+  fill: var(--series);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.trend .target {
+  fill: transparent;
+}
+
+.point {
+  outline: none;
+}
+
+.point:focus-visible .dot {
+  stroke: var(--ink);
+}
+
+.point text {
+  visibility: hidden;
+}
+
+.point:last-child text,
+.point:is(:hover, :focus) text {
+  visibility: visible;
+}
+
+.trend:has(.point:is(:hover, :focus)) .point:not(:hover, :focus) text {
+  visibility: hidden;
+}
+
+table {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: left;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+}

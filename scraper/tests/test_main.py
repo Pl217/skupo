@@ -1,0 +1,96 @@
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+
+from skupo import __main__ as program
+from skupo.fetch import FetchError
+from skupo.model import Origin
+from skupo.store import load_menu
+
+_ROW = {"address": "Ulica 1", "reader": "price_below"}
+
+
+@pytest.fixture
+def data(tmp_path: Path) -> Path:
+    (tmp_path / "menus").mkdir()
+    places = [
+        {**_ROW, "slug": slug, "name": slug.upper(), "url": f"https://{slug}.rs/"} for slug in "ab"
+    ]
+    (tmp_path / "places.json").write_text(json.dumps(places), "utf-8")
+    return tmp_path
+
+
+@pytest.fixture
+def web(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
+    pages: dict[str, bytes] = {}
+
+    def fake_fetch(url: str) -> bytes:
+        if url not in pages:
+            raise FetchError(f"{url}: gone")
+        return pages[url]
+
+    monkeypatch.setattr(program, "fetch", fake_fetch)
+    return pages
+
+
+def _run(data: Path, *arguments: str) -> int:
+    return program.main(["--data", str(data), *arguments])
+
+
+def test_check_saves_what_it_can_and_reports_the_rest(
+    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str]
+) -> None:
+    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
+
+    assert _run(data, "check") == 1
+
+    assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
+    assert load_menu(data, "a").copies[0].origin is Origin.SITE
+    assert not (data / "menus" / "b.json").exists()
+    assert "b: NOT SAVED, please look: https://b.rs/: gone" in capsys.readouterr().err
+
+
+def test_check_only_the_named_place(data: Path, web: dict[str, bytes]) -> None:
+    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
+
+    assert _run(data, "check", "a") == 0
+
+
+def test_a_suspicious_copy_is_saved_only_when_trusted(
+    data: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    file = tmp_path / "copy"
+    file.write_text("<p>Gulaš</p><p>500 rsd</p>", "utf-8")
+    assert _run(data, "import", "a", "2024-01-01", str(file)) == 0
+    file.write_text("<p>Gulaš</p><p>1500 rsd</p>", "utf-8")
+
+    assert _run(data, "import", "a", "2025-01-01", str(file)) == 1
+    assert "a 2025-01-01: NOT SAVED: typical price changed +200%" in capsys.readouterr().err
+    assert len(load_menu(data, "a").copies) == 1
+
+    assert _run(data, "--trust", "import", "a", "2025-01-01", str(file)) == 0
+    assert [point.price for point in load_menu(data, "a").items[0].history] == [500, 1500]
+
+
+def test_a_copy_without_prices_is_never_saved(data: Path, tmp_path: Path) -> None:
+    file = tmp_path / "copy"
+    file.write_text("<p>Zatvoreno</p>", "utf-8")
+
+    assert _run(data, "--trust", "import", "a", "2024-01-01", str(file)) == 1
+
+
+def test_running_the_program_exits_with_its_result(
+    data: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    file = tmp_path / "copy"
+    file.write_text("<p>Gulaš</p><p>500 rsd</p>", "utf-8")
+    arguments = ["skupo", "--data", str(data), "import", "a", "2024-01-01", str(file)]
+    monkeypatch.setattr(sys, "argv", arguments)
+
+    with pytest.raises(SystemExit) as end:
+        runpy.run_path(str(Path(program.__file__)), run_name="__main__")
+
+    assert end.value.code == 0

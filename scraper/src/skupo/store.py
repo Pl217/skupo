@@ -1,0 +1,132 @@
+"""Read and write the project's own data files."""
+
+import json
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+from skupo.model import Copy, Item, Kind, Menu, Origin, PricePoint
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Place:
+    """A restaurant and how to read its menu."""
+
+    slug: str
+    name: str
+    address: str
+    url: str
+    reader: str
+    drinks: str | None = None
+    food: str | None = None
+
+
+def _rows(value: object) -> list[dict[object, object]]:
+    if not isinstance(value, list):
+        raise TypeError(f"expected a list, not {value!r}")
+    rows: list[dict[object, object]] = []
+    for row in value:
+        if not isinstance(row, dict):
+            raise TypeError(f"expected an object, not {row!r}")
+        rows.append(dict(row))
+    return rows
+
+
+def _text(row: dict[object, object], field: str) -> str:
+    value = row.get(field)
+    if not isinstance(value, str):
+        raise TypeError(f"{field} must be text in {row}")
+    return value
+
+
+def _optional(row: dict[object, object], field: str) -> str | None:
+    return _text(row, field) if field in row else None
+
+
+def _whole(row: dict[object, object], field: str) -> int:
+    value = row.get(field)
+    if not isinstance(value, int):
+        raise TypeError(f"{field} must be a whole number in {row}")
+    return value
+
+
+def load_places(data: Path) -> dict[str, Place]:
+    """Read the list of restaurants.
+
+    Returns:
+        The places by slug.
+    """
+    rows = _rows(json.loads((data / "places.json").read_text("utf-8")))
+    places = [
+        Place(
+            slug=_text(row, "slug"),
+            name=_text(row, "name"),
+            address=_text(row, "address"),
+            url=_text(row, "url"),
+            reader=_text(row, "reader"),
+            drinks=_optional(row, "drinks"),
+            food=_optional(row, "food"),
+        )
+        for row in rows
+    ]
+    return {place.slug: place for place in places}
+
+
+def _menu_file(data: Path, slug: str) -> Path:
+    return data / "menus" / f"{slug}.json"
+
+
+def load_menu(data: Path, slug: str) -> Menu:
+    """Read what is known about one menu.
+
+    Returns:
+        The menu, empty for a place that has none yet.
+    """
+    file = _menu_file(data, slug)
+    if not file.exists():
+        return Menu()
+    raw = _rows([json.loads(file.read_text("utf-8"))])[0]
+    return Menu(
+        copies=tuple(
+            Copy(date=_text(row, "date"), origin=Origin(_text(row, "origin")))
+            for row in _rows(raw.get("copies"))
+        ),
+        items=tuple(
+            Item(
+                id=_text(row, "id"),
+                name=_text(row, "name"),
+                kind=Kind(_text(row, "kind")),
+                gone=_optional(row, "gone"),
+                history=tuple(
+                    PricePoint(
+                        date=_text(point, "date"),
+                        price=_whole(point, "price"),
+                        size=_optional(point, "size"),
+                    )
+                    for point in _rows(row.get("history"))
+                ),
+            )
+            for row in _rows(raw.get("items"))
+        ),
+    )
+
+
+def _point(point: PricePoint) -> dict[str, object]:
+    size = {} if point.size is None else {"size": point.size}
+    return {"date": point.date, "price": point.price, **size}
+
+
+def _item(item: Item) -> dict[str, object]:
+    gone = {} if item.gone is None else {"gone": item.gone}
+    history = [_point(point) for point in item.history]
+    return {"id": item.id, "name": item.name, "kind": item.kind, **gone, "history": history}
+
+
+def save_menu(data: Path, slug: str, menu: Menu) -> None:
+    """Write a menu with one item per line, so that a price change is a one-line diff."""
+    copies = [{"date": copy.date, "origin": copy.origin} for copy in menu.copies]
+    items = [json.dumps(_item(item), ensure_ascii=False) for item in menu.items]
+    text = f'{{"copies": {json.dumps(copies)},\n"items": [\n' + ",\n".join(items) + "\n]}\n"
+    _menu_file(data, slug).write_text(text, "utf-8")

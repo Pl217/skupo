@@ -1,0 +1,65 @@
+"""Dish names and portion sizes: cleaning them up and matching them over time."""
+
+import re
+
+_SPELLING = str.maketrans(
+    {
+        **dict(
+            zip("абвгдежзијклмнопрстћуфхцчш", "abvgdezzijklmnoprstcufhccs", strict=True),
+        ),
+        **dict(zip("čćšžéèíâ", "ccszeeia", strict=True)),
+        "ђ": "dj",
+        "đ": "dj",
+        "љ": "lj",
+        "њ": "nj",
+        "џ": "dz",
+    }
+)
+_UNITS = {
+    **dict.fromkeys(("g", "gr", "г", "гр"), ("g", 1)),  # noqa: RUF001 - Cyrillic on purpose
+    **dict.fromkeys(("kg", "кг"), ("g", 1000)),
+    **dict.fromkeys(("ml", "мл"), ("ml", 1)),
+    "cl": ("ml", 10),
+    **dict.fromkeys(("l", "л"), ("ml", 1000)),
+}
+_SIZE = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*"
+    r"(gr|g|гр|г|kg|кг|ml|мл|cl|l|л)"  # noqa: RUF001 - Cyrillic on purpose
+    r"(?![^\W\d_])",
+    re.IGNORECASE,
+)
+
+
+def key(name: str) -> str:
+    """Spell a name so that small differences between copies do not matter.
+
+    Returns:
+        Lowercase Latin words without accents, sizes or a translation after " / ".
+    """
+    text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
+    text = _SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
+    return " ".join(word[0] for word in re.finditer(r"[a-z]+|\d+(?=\)? kom)", text))
+
+
+def size_in(text: str) -> str | None:
+    """Find the first portion size in a text.
+
+    Returns:
+        The size in grams or millilitres, such as "250 g", or None.
+    """
+    hit = _SIZE.search(text)
+    if hit is None:
+        return None
+    unit, factor = _UNITS[hit[2].lower()]
+    return f"{float(hit[1].replace(',', '.')) * factor:g} {unit}"
+
+
+def clean(name: str) -> str:
+    """Drop the translation, portion size, alcohol content and leftover dots from a name.
+
+    Returns:
+        The name to show to visitors.
+    """
+    text = re.sub(r"\s*(?:\.{2,}|(?:- )?\b(?:alk|алк)\b).*$", "", name)
+    text = _SIZE.sub(" ", text.split(" / ", maxsplit=1)[0])
+    return " ".join(re.sub(r"\(\s*\)", " ", text).split()).strip(" .,")

@@ -1,0 +1,194 @@
+import { afterEach, expect, test } from 'vitest';
+import type { ReadJson } from '../../src/data.ts';
+import { renderPage } from '../../src/page.ts';
+
+const place = (slug: string, name: string) => ({
+  slug,
+  name,
+  address: 'Ulica 1',
+  url: `https://${slug}.example/meni`,
+  reader: 'price_below',
+});
+
+const start = '2020-01-01';
+const end = '2024-01-01';
+const izvor = {
+  copies: [
+    { date: start, origin: 'archive' },
+    { date: end, origin: 'site' },
+  ],
+  items: [
+    {
+      id: 'loza',
+      name: 'Loza',
+      kind: 'drink',
+      history: [
+        { date: start, price: 100, size: '30 ml' },
+        { date: end, price: 150, size: '30 ml' },
+      ],
+    },
+    { id: 'gulas', name: 'Gulaš', kind: 'food', history: [{ date: start, price: 500 }] },
+    {
+      id: 'cevapi',
+      name: 'Ćevapi <b>10</b>',
+      kind: 'food',
+      history: [
+        { date: start, price: 400 },
+        { date: end, price: 800 },
+      ],
+    },
+    {
+      id: 'sok',
+      name: 'Sok',
+      kind: 'food',
+      history: [
+        { date: start, price: 100, size: '200 g' },
+        { date: end, price: 120, size: '200 ml' },
+      ],
+    },
+    {
+      id: 'riba',
+      name: 'Riba',
+      kind: 'food',
+      gone: end,
+      history: [{ date: start, price: 900 }],
+    },
+  ],
+};
+const pivnica = {
+  copies: [{ date: end, origin: 'site' }],
+  items: [...Array(120).keys()].map((at) => ({
+    id: `pivo ${at}`,
+    name: `Пиво ${at}`,
+    kind: 'drink',
+    history: [{ date: end, price: 300 }],
+  })),
+};
+
+const files: Record<string, unknown> = {
+  'places.json': [place('izvor', 'Izvor'), place('pivnica', 'Pivnica')],
+  'menus/izvor.json': izvor,
+  'menus/pivnica.json': pivnica,
+};
+const read: ReadJson = (path) => Promise.resolve(files[path]);
+
+const open = async (address = '', reader = read): Promise<HTMLElement> => {
+  const root = document.createElement('main');
+  document.body.replaceChildren(root);
+  const url = new URL(address, 'https://skupo.example/');
+  await renderPage(root, { url, read: reader, storage: localStorage });
+  return root;
+};
+
+const all = (root: Element, selector: string): string[] =>
+  [...root.querySelectorAll(selector)].map((element) => `${element.textContent}`);
+
+const get = <E extends Element>(root: Element, selector: string, type: new () => E): E => {
+  const found = root.querySelector(selector);
+  if (!(found instanceof type)) {
+    throw new TypeError(`no ${selector}`);
+  }
+  return found;
+};
+
+const search = (root: Element, words: string): void => {
+  const box = get(root, 'input[type=search]', HTMLInputElement);
+  box.value = words;
+  box.dispatchEvent(new Event('input'));
+};
+
+afterEach(() => {
+  localStorage.clear();
+});
+
+test('the first page lists places with their typical change', async () => {
+  const root = await open();
+
+  expect(all(root, '.card h2')).toEqual(['Izvor', 'Pivnica']);
+  expect(all(root, '.card .change')).toEqual([
+    '+50% od januara 2020., prosečno +11% godišnje',
+    'Cene se prate od 1. januara 2024.',
+  ]);
+  expect(get(root, '.card a', HTMLAnchorElement).getAttribute('href')).toBe('?m=izvor');
+});
+
+test('a search ignores accents and script, and names the place', async () => {
+  const root = await open();
+
+  search(root, 'cevapi');
+  expect(all(root, '.dish .line')).toEqual(['Ćevapi <b>10</b> 800 din.']);
+  expect(all(root, '.dish .about')).toEqual(['Izvor+100% od januara 2020.']);
+
+  search(root, 'pivo');
+  expect(all(root, '.dish')).toHaveLength(100);
+  expect(all(root, '[aria-live] > .muted')).toEqual(['Prvih 100 od 120 rezultata']);
+
+  search(root, 'riba');
+  expect(all(root, '[aria-live]')).toEqual(['Nema takvog jela.']);
+
+  search(root, 'x');
+  expect(all(root, '.card')).toHaveLength(2);
+});
+
+test('hiding drinks applies at once and is remembered', async () => {
+  const root = await open('?m=izvor');
+  expect(all(root, 'h2')).toEqual(['Hrana', 'Piće', 'Više nije na jelovniku']);
+
+  get(root, 'input[type=checkbox]', HTMLInputElement).click();
+  expect(all(root, 'h2')).toEqual(['Hrana', 'Više nije na jelovniku']);
+
+  const again = await open('?m=izvor');
+  expect(all(again, 'h2')).toEqual(['Hrana', 'Više nije na jelovniku']);
+
+  get(again, 'input[type=checkbox]', HTMLInputElement).click();
+  expect(all(again, 'h2')).toContain('Piće');
+});
+
+test('a place shows its menu, history and what is gone', async () => {
+  const root = await open('?m=izvor');
+
+  expect(all(root, 'h1')).toEqual(['Izvor']);
+  expect(all(root, 'main > .muted')).toEqual([
+    'Ulica 1 · jelovnik na sajtu restorana · provereno 1. januara 2024.',
+  ]);
+  expect(all(root, '.dish .about')).toEqual([
+    'ista cena od januara 2020.',
+    '+100% od januara 2020.',
+    'ista cena od januara 2024.',
+    '+50% od januara 2020.',
+    'ista cena od januara 2020., skinuto do januara 2024.',
+  ]);
+  expect(all(root, '.dish ol')[2]).toBe(
+    '1. januara 2020. 100 din. 30 ml1. januara 2024. 150 din. 30 ml',
+  );
+  expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%5', '1. januara 2024.+50%3']);
+});
+
+test('a menu can be sorted by the biggest rise', async () => {
+  const root = await open('?m=izvor');
+  const order = get(root, 'select', HTMLSelectElement);
+
+  order.value = 'change';
+  order.dispatchEvent(new Event('change'));
+
+  expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Gulaš ', 'Sok 200 ml']);
+});
+
+test('a place with one copy of its menu has no chart', async () => {
+  const root = await open('?m=pivnica');
+
+  expect(all(root, 'svg')).toEqual([]);
+  expect(all(root, '.change')).toEqual(['Cene se prate od 1. januara 2024.']);
+});
+
+test('an unknown place leads back to the list', async () => {
+  const root = await open('?m=nema');
+
+  expect(root.textContent).toBe('Nema tog mesta← Sva mesta');
+});
+
+test('a failed download is told to the visitor and reported', async () => {
+  await expect(open('', () => Promise.reject(new Error('offline')))).rejects.toThrow('offline');
+
+  expect(document.body.textContent).toBe('Podaci trenutno ne mogu da se učitaju.');
+});

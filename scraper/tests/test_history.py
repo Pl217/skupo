@@ -1,0 +1,126 @@
+import pytest
+
+from skupo.history import add_copy, identify, problems
+from skupo.model import Copy, Dish, Item, Kind, Menu, Origin, PricePoint
+
+
+def _menu(**prices: int) -> Menu:
+    found = {name: Dish(name=name, price=price) for name, price in prices.items()}
+    return add_copy(Menu(), found, date="2024-01-01", origin=Origin.ARCHIVE)
+
+
+def test_identify_follows_portions_and_drops_what_it_cannot_tell_apart() -> None:
+    soup = Dish(name="Čorba", price=250)
+    small, large = (Dish(name="Riba", price=p, size=s) for p, s in ((700, "200 g"), (900, "1 kg")))
+    dishes = [
+        soup,
+        Dish(name="corba", price=250),
+        small,
+        large,
+        Dish(name="Tonno", price=800),
+        Dish(name="Tonno", price=1200),
+        Dish(name="***", price=100),
+    ]
+
+    assert identify(dishes) == {"corba": soup, "riba 200 g": small, "riba 1 kg": large}
+
+
+def test_a_first_copy_and_a_normal_one_have_no_problems() -> None:
+    assert problems(Menu(), {"a": Dish(name="a", price=100)}) == []
+    assert problems(_menu(a=100), {"a": Dish(name="a", price=120)}) == []
+
+
+def test_problems_of_a_misread_copy() -> None:
+    menu = _menu(a=100, b=100, c=100)
+
+    assert problems(menu, {}) == ["no prices found"]
+    assert problems(menu, {"x": Dish(name="x", price=100)}) == ["only 0 of 3 known dishes found"]
+    assert problems(menu, {name: Dish(name=name, price=1000) for name in "abc"}) == [
+        "typical price changed +900%",
+        "a: 100 -> 1000",
+        "b: 100 -> 1000",
+        "c: 100 -> 1000",
+    ]
+
+
+def test_add_copy_notes_changes_new_dishes_and_missing_ones() -> None:
+    first = {
+        "gulas": Dish(name="Gulas", price=500, size="300 g"),
+        "sarma": Dish(name="Sarma", price=400),
+        "riba": Dish(name="Riba", price=900),
+        "sir": Dish(name="Sir", price=760, size="200 g"),
+        "merlo": Dish(name="Merlo", price=350),
+    }
+    second = {
+        "gulas": Dish(name="Gulaš", price=650),
+        "sarma": Dish(name="Sarma", price=400),
+        "sir": Dish(name="Sir", price=240, size="50 g"),
+        "merlo": Dish(name="Merlo", price=2100, size="750 ml"),
+        "loza": Dish(name="Loza", price=200, kind=Kind.DRINK),
+    }
+    menu = add_copy(Menu(), first, date="2024-01-01", origin=Origin.ARCHIVE)
+    menu = add_copy(menu, second, date="2025-01-01", origin=Origin.ARCHIVE)
+    menu = add_copy(menu, second, date="2025-02-02", origin=Origin.SITE)
+
+    assert menu.copies == (
+        Copy(date="2024-01-01", origin=Origin.ARCHIVE),
+        Copy(date="2025-01-01", origin=Origin.ARCHIVE),
+        Copy(date="2025-02-02", origin=Origin.SITE),
+    )
+    old, new = "2024-01-01", "2025-01-01"
+    assert menu.items == (
+        Item(
+            id="gulas",
+            name="Gulaš",
+            kind=Kind.FOOD,
+            history=(
+                PricePoint(date=old, price=500, size="300 g"),
+                PricePoint(date=new, price=650, size="300 g"),
+            ),
+        ),
+        Item(
+            id="sarma",
+            name="Sarma",
+            kind=Kind.FOOD,
+            history=(PricePoint(date=old, price=400),),
+        ),
+        Item(
+            id="sir",
+            name="Sir",
+            kind=Kind.FOOD,
+            history=(PricePoint(date=new, price=240, size="50 g"),),
+        ),
+        Item(
+            id="merlo",
+            name="Merlo",
+            kind=Kind.FOOD,
+            history=(PricePoint(date=new, price=2100, size="750 ml"),),
+        ),
+        Item(
+            id="loza",
+            name="Loza",
+            kind=Kind.DRINK,
+            history=(PricePoint(date=new, price=200),),
+        ),
+        Item(
+            id="riba",
+            name="Riba",
+            kind=Kind.FOOD,
+            gone=new,
+            history=(PricePoint(date=old, price=900),),
+        ),
+    )
+
+
+def test_a_second_copy_on_the_same_day_replaces_the_first() -> None:
+    found = {"a": Dish(name="a", price=110)}
+
+    menu = add_copy(_menu(a=100), found, date="2024-01-01", origin=Origin.SITE)
+
+    assert menu.copies == (Copy(date="2024-01-01", origin=Origin.SITE),)
+    assert menu.items[0].history == (PricePoint(date="2024-01-01", price=110),)
+
+
+def test_older_copies_are_refused() -> None:
+    with pytest.raises(ValueError, match="2023-01-01 is older than the last copy, 2024-01-01"):
+        add_copy(_menu(a=100), {}, date="2023-01-01", origin=Origin.ARCHIVE)

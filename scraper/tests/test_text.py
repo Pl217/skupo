@@ -1,0 +1,52 @@
+import gzip
+import subprocess
+
+import pytest
+
+from skupo.model import Line
+from skupo.text import menu_lines
+
+_PAGE = """<html><head><style>p { color: red }</style></head><body>
+<h2>Roštilj</h2><p>Ćevapi
+  <b>10 kom</b></p></script><script>steal("cookies")</script><p> </p>450 rsd</body>"""
+_LINES = [Line(text="Roštilj", heading=True), Line(text="Ćevapi 10 kom"), Line(text="450 rsd")]
+
+
+def _pdf(content: bytes) -> bytes:
+    return b"\n".join(
+        [
+            b"%PDF-1.4",
+            b"1 0 obj <</Type /Catalog /Pages 2 0 R>> endobj",
+            b"2 0 obj <</Type /Pages /Kids [3 0 R] /Count 1>> endobj",
+            b"3 0 obj <</Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Contents 4 0 R",
+            b"/Resources <</Font <</F <</Type /Font /Subtype /Type1 /BaseFont /Courier>>>>>>>>",
+            b"endobj",
+            b"4 0 obj <</Length %d>> stream" % len(content),
+            content,
+            b"endstream endobj",
+            b"trailer <</Root 1 0 R>>",
+            b"%%EOF",
+        ]
+    )
+
+
+def test_a_page_gives_visible_lines_and_no_scripts() -> None:
+    assert menu_lines(_PAGE.encode()) == _LINES
+
+
+def test_a_compressed_page_is_unpacked() -> None:
+    assert menu_lines(gzip.compress(_PAGE.encode())) == _LINES
+
+
+def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
+    text = b"BT /F 10 Tf 20 150 Td (Gulas) Tj 200 0 Td (650,00) Tj -200 -40 Td (Sarma) Tj ET"
+
+    dish, second = menu_lines(_pdf(text))
+
+    assert dish.text.split() == ["Gulas", "650,00"]
+    assert second.text == "Sarma"
+
+
+def test_a_broken_pdf_is_an_error() -> None:
+    with pytest.raises(subprocess.CalledProcessError):
+        menu_lines(b"%PDF-1.4 nothing here")
