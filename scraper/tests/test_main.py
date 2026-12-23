@@ -75,6 +75,28 @@ def test_a_suspicious_copy_is_saved_only_when_trusted(
     assert [point.price for point in load_menu(data, "a").items[0].history] == [500, 1500]
 
 
+def test_a_renamed_dish_is_reported_and_joined_once_it_is_confirmed(
+    data: Path, web: dict[str, bytes], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    file = tmp_path / "copy"
+    file.write_text("<p>Pasta con funghi</p><p>500 rsd</p>", "utf-8")
+    _run(data, "import", "a", "2024-01-01", str(file))
+    web["https://a.rs/"] = b"<p>Con funghi</p><p>600 rsd</p>"
+
+    assert _run(data, "--trust", "check", "a") == 0
+    assert 'a: maybe renamed: "pasta con funghi": "con funghi"' in capsys.readouterr().out
+    assert [item.id for item in load_menu(data, "a").items] == ["con funghi", "pasta con funghi"]
+
+    places = json.loads((data / "places.json").read_text("utf-8"))
+    places[0]["renamed"] = {"pasta con funghi": "con funghi"}
+    (data / "places.json").write_text(json.dumps(places), "utf-8")
+
+    assert _run(data, "check", "a") == 0
+    assert "maybe renamed" not in capsys.readouterr().out
+    (item,) = load_menu(data, "a").items
+    assert [point.price for point in item.history] == [500, 600]
+
+
 def test_a_copy_without_prices_is_never_saved(data: Path, tmp_path: Path) -> None:
     file = tmp_path / "copy"
     file.write_text("<p>Zatvoreno</p>", "utf-8")

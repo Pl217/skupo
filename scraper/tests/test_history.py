@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.history import add_copy, identify, problems
+from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
 from skupo.model import Copy, Dish, Item, Kind, Menu, Origin, PricePoint
 
 
@@ -143,6 +143,100 @@ def test_a_second_copy_on_the_same_day_replaces_the_first() -> None:
 
     assert menu.copies == (Copy(date="2024-01-01", origin=Origin.SITE),)
     assert menu.items[0].history == (PricePoint(date="2024-01-01", price=110),)
+
+
+def test_older_names_lead_to_the_new_one_unless_a_copy_has_both() -> None:
+    old, new, other = (Dish(name=name, price=100) for name in ("Pica", "Bela pica", "Supa"))
+    renamed = {"pica": "bela pica", "bela pizza": "bela pica"}
+
+    assert use_new_names({"pica": old, "supa": other}, renamed) == {"bela pica": old, "supa": other}
+    assert use_new_names({"pica": old, "bela pica": new}, renamed) == {
+        "pica": old,
+        "bela pica": new,
+    }
+    assert use_new_names({"pica": old, "bela pizza": new}, renamed) == {
+        "bela pica": old,
+        "bela pizza": new,
+    }
+
+
+def _copies(*copies: dict[str, int]) -> Menu:
+    menu = Menu()
+    for month, prices in enumerate(copies, start=1):
+        found = {name: Dish(name=name.title(), price=price) for name, price in prices.items()}
+        menu = add_copy(menu, found, date=f"2024-0{month}-01", origin=Origin.SITE)
+    return menu
+
+
+def test_connect_joins_the_histories_of_a_renamed_dish() -> None:
+    menu = _copies({"pavlaka": 200, "supa": 90}, {"kisela pavlaka": 200}, {"kisela pavlaka": 250})
+
+    joined = connect(menu, {"pavlaka": "kisela pavlaka", "never seen": "supa"})
+
+    assert {item.id: item for item in joined.items} == {
+        "supa": menu.items[-1],
+        "kisela pavlaka": Item(
+            id="kisela pavlaka",
+            name="Kisela Pavlaka",
+            kind=Kind.FOOD,
+            history=(
+                PricePoint(date="2024-01-01", price=200),
+                PricePoint(date="2024-03-01", price=250),
+            ),
+        ),
+    }
+
+
+def test_connect_keeps_that_the_renamed_dish_is_gone_too() -> None:
+    menu = _copies({"a": 200}, {"b": 210}, {"c": 100})
+
+    assert {item.id: item.gone for item in connect(menu, {"a": "b"}).items} == {
+        "b": "2024-03-01",
+        "c": None,
+    }
+
+
+def test_connect_renames_a_dish_that_was_not_seen_under_its_new_name_yet() -> None:
+    menu = connect(_copies({"a": 200}), {"a": "b"})
+
+    assert [item.id for item in menu.items] == ["b"]
+    assert problems(menu, {"b": Dish(name="B", price=210)}) == []
+
+
+@pytest.mark.parametrize(
+    "copies",
+    [
+        ({"a": 200, "b": 300},),
+        ({"a": 200, "b": 300}, {"b": 300}),
+    ],
+)
+def test_connect_leaves_dishes_apart_that_were_on_the_menu_together(
+    copies: tuple[dict[str, int], ...],
+) -> None:
+    menu = _copies(*copies)
+
+    assert connect(menu, {"a": "b"}) == menu
+
+
+def test_similar_names_that_replace_each_other_are_reported() -> None:
+    before = {"pasta con funghi": 100, "bologneze": 100, "sarma": 100, "biftek bordo": 100}
+    after = {"con funghi": 100, "bolognese": 100, "biftek u bordo sosu": 100, "riba": 100}
+
+    assert maybe_renamed(_copies(before)) == []
+    assert maybe_renamed(_copies(before, after)) == [
+        ("pasta con funghi", "con funghi"),
+        ("bologneze", "bolognese"),
+        ("biftek bordo", "biftek u bordo sosu"),
+    ]
+    assert maybe_renamed(_copies(before, after, after)) == []
+
+
+def test_similar_names_in_different_sections_are_not_reported() -> None:
+    old = {"biftek": Dish(name="Biftek", price=100, section="Biftek")}
+    new = {"biftek salata": Dish(name="Biftek salata", price=100, section="Salate")}
+    menu = add_copy(Menu(), old, date="2024-01-01", origin=Origin.SITE)
+
+    assert maybe_renamed(add_copy(menu, new, date="2024-02-01", origin=Origin.SITE)) == []
 
 
 def test_older_copies_are_refused() -> None:

@@ -3,21 +3,23 @@
 import statistics
 from collections import defaultdict
 from dataclasses import replace
+from difflib import SequenceMatcher
 from typing import TYPE_CHECKING
 
-from skupo.model import Copy, Item, Menu, PricePoint
+from skupo.model import Copy, Dish, Item, Menu, PricePoint
 from skupo.names import key
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping
 
-    from skupo.model import Dish, Origin
+    from skupo.model import Origin
 
 _FEWEST_LEFT = 0.7  # share of the last copy's dishes that must still be there
 _FEWEST_SECTIONS_LEFT = 0.5
 _BIGGEST_TYPICAL_CHANGE = 0.35
 _BIGGEST_SINGLE_CHANGE = 2.5  # times dearer or cheaper
 _SAME_DISH = (0.5, 4)  # times the last price
+_SIMILAR_NAMES = 0.8
 
 
 def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
@@ -52,6 +54,19 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
                 for dish in same
             }
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
+
+
+def use_new_names(found: dict[str, Dish], renamed: Mapping[str, str]) -> dict[str, Dish]:
+    """Give dishes that an older copy lists under an older name the id they have now.
+
+    Returns:
+        The dishes by id. When a copy has both names, they are two dishes and stay apart.
+    """
+    result: dict[str, Dish] = {}
+    for id_, dish in found.items():
+        new = renamed.get(id_, id_)
+        result[id_ if new in found or new in result else new] = dish
+    return result
 
 
 def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
@@ -99,6 +114,65 @@ def _seen(item: Item, dish: Dish, date: str) -> Item:
     changed = (point.price, point.size) != (last.price, last.size)
     history = (*earlier, point) if changed else earlier
     return replace(item, history=history)
+
+
+def connect(menu: Menu, renamed: Mapping[str, str]) -> Menu:
+    """Join the histories of saved items that turned out to be one dish under two names.
+
+    Returns:
+        The menu with each such dish once, under its new id.
+    """
+    items = {item.id: item for item in menu.items}
+    for old, new in renamed.items():
+        before, after = items.get(old), items.get(new)
+        if before is None:
+            continue
+        if after is None:
+            items[new] = replace(before, id=new)
+        elif before.gone and before.gone <= after.history[0].date:
+            joined = replace(before, id=new)
+            for point in after.history:
+                dish = Dish(
+                    name=after.name,
+                    price=point.price,
+                    size=point.size,
+                    kind=after.kind,
+                    section=after.section,
+                )
+                joined = _seen(joined, dish, point.date)
+            items[new] = replace(joined, gone=after.gone)
+        else:
+            continue
+        del items[old]
+    return replace(menu, items=tuple(items.values()))
+
+
+def _alike(old: Item, new: Item) -> bool:
+    words = set(old.id.split()), set(new.id.split())
+    return (old.kind, old.section) == (new.kind, new.section) and (
+        words[0] <= words[1]
+        or words[1] <= words[0]
+        or SequenceMatcher(None, old.id, new.id).ratio() >= _SIMILAR_NAMES
+    )
+
+
+def maybe_renamed(menu: Menu) -> list[tuple[str, str]]:
+    """Find dishes that the last copy may only have renamed, for a person to decide.
+
+    Similar names are no proof: "Omlet sa sirom" and "Omlet sa sunkom" are two dishes.
+
+    Returns:
+        Pairs of the old and the new id.
+    """
+    date = menu.copies[-1].date
+    new = [item for item in menu.items if item.history[0].date == date]
+    return [
+        (item.id, other.id)
+        for item in menu.items
+        if item.gone == date
+        for other in new
+        if _alike(item, other)
+    ]
 
 
 def add_copy(menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin) -> Menu:

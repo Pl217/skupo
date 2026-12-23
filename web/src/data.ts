@@ -52,6 +52,7 @@ const Place = z.strictObject({
   ends_at: z.string().optional(),
   plain_titles: z.literal(true).optional(),
   sections: z.record(z.string(), z.string()).optional(),
+  renamed: z.record(z.string(), z.string()).optional(),
 });
 export type Place = z.infer<typeof Place>;
 

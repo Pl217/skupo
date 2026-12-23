@@ -23,6 +23,7 @@ def test_load_places(tmp_path: Path) -> None:
             "ends_at": "kontakt",
             "sections": {"hleb": "Hleb"},
             "plain_titles": True,
+            "renamed": {"pica": "bela pica"},
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
@@ -42,6 +43,7 @@ def test_load_places(tmp_path: Path) -> None:
                 sections={"hleb": "Hleb"},
                 plain_titles=True,
             ),
+            renamed={"pica": "bela pica"},
         ),
     }
 

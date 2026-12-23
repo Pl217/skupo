@@ -26,6 +26,9 @@ Everything runs in Docker. After cloning, turn on the pre-commit hook with
 A menu that looks wrong (many dishes missing, prices that jumped) is not saved; the command says
 why. After looking at the menu, save it with `python -m skupo --trust check <place>`.
 
+When a dish disappears and one with a similar name appears, the command prints `maybe renamed`. If
+it is the same dish, add the pair to `renamed` (below); the next check joins the two histories.
+
 ## Adding a place
 
 One entry in `data/places.json`:
@@ -38,6 +41,7 @@ One entry in `data/places.json`:
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |
 | `plain_titles` | `true` when the titles in `sections` are ordinary lines on the page, not headings |
+| `renamed` | Dishes the restaurant renamed: the `id` of the old name and of the new one (from `data/menus/`), so that the price history continues. After a second renaming, both old names lead to the newest |
 
 Lines are written the way the scraper compares them: lowercase, Latin, without accents and without
 a translation after " / ". "HLEB / BREAD" is `hleb`.

@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
 from skupo.fetch import FetchError, fetch
-from skupo.history import add_copy, identify, problems
+from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
 from skupo.model import Origin
 from skupo.readers import read_dishes
 from skupo.store import load_menu, load_places, save_menu
@@ -30,13 +30,16 @@ def _add(
         What looks wrong; empty when the copy was saved.
     """
     dishes = read_dishes(menu_lines(body), place.layout)
-    menu = load_menu(data, place.slug)
-    found = identify(dishes)
+    menu = connect(load_menu(data, place.slug), place.renamed)
+    found = use_new_names(identify(dishes), place.renamed)
     wrong = problems(menu, found)
     if wrong and not (trust and found):
         return wrong
-    save_menu(data, place.slug, add_copy(menu, found, date=date, origin=origin))
+    menu = add_copy(menu, found, date=date, origin=origin)
+    save_menu(data, place.slug, menu)
     print(f"{place.slug}: {len(found)} items on {date}")
+    for old, new in maybe_renamed(menu):
+        print(f'{place.slug}: maybe renamed: "{old}": "{new}"')
     return []
 
 

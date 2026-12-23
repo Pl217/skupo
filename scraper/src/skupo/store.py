@@ -2,23 +2,29 @@
 
 import json
 from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from typing import TYPE_CHECKING
 
 from skupo.model import Copy, Item, Kind, Layout, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Place:
-    """A restaurant and how to read its menu."""
+    """A restaurant and how to read its menu.
+
+    `renamed` leads from ids that dishes had under an older name to the ids they have now.
+    """
 
     slug: str
     name: str
     address: str
     url: str
     layout: Layout
+    renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
 
 def _rows(value: object) -> list[dict[object, object]]:
@@ -57,11 +63,11 @@ def _whole(row: dict[object, object], field: str) -> int:
     return value
 
 
-def _sections(row: dict[object, object]) -> dict[str, str] | None:
-    if "sections" not in row:
+def _names(row: dict[object, object], field: str) -> dict[str, str] | None:
+    if field not in row:
         return None
-    names = _rows([row["sections"]])[0]
-    return {str(line): _text(names, str(line)) for line in names}
+    names = _rows([row[field]])[0]
+    return {str(name): _text(names, str(name)) for name in names}
 
 
 def load_places(data: Path) -> dict[str, Place]:
@@ -82,9 +88,10 @@ def load_places(data: Path) -> dict[str, Place]:
                 drinks_start_at=_texts(row, "drinks_start_at"),
                 food_starts_at=_texts(row, "food_starts_at"),
                 ends_at=_optional(row, "ends_at"),
-                sections=_sections(row),
+                sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
             ),
+            renamed=_names(row, "renamed") or {},
         )
         for row in rows
     ]
