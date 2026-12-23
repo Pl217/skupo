@@ -1,0 +1,29 @@
+schema = 1
+bundle = "0.2.0"
+
+[[component]]
+id = "py"
+path = "scraper"
+pack = "python"
+tests = "add"
+
+[[component]]
+id = "ts"
+path = "web"
+pack = "ts"
+variant = "browser"
+tests = "add"
+
+[shared]
+docker = "add"
+ci = "add"
+checks = ["actions", "dockerfile", "shell"]
+
+[exclude]
+paths = []
+
+[decisions]
+
+[waivers]
+
+[deferred-rules]
