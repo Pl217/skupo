@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { latin } from './script.ts';
 
 // Zod's faster mode compiles code at run time, which the page's security policy forbids.
 z.config({ jitless: true });
@@ -26,9 +27,9 @@ export type History = z.infer<typeof History>;
 
 const Item = z.strictObject({
   id: z.string(),
-  name: z.string(),
+  name: z.string().transform(latin),
   kind: z.enum(['food', 'drink']),
-  section: z.string().optional(),
+  section: z.string().transform(latin).optional(),
   gone: z.iso.date().optional(),
   history: History,
 });

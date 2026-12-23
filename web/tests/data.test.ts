@@ -59,3 +59,17 @@ test("reads the project's own files", async () => {
   expect(places.length).toBeGreaterThan(0);
   expect(menus.every((menu) => menu.items.length > 0)).toBe(true);
 });
+
+test('shows a Cyrillic menu in Latin', async () => {
+  const history = [{ date: '2024-01-01', price: 700 }];
+  const read = files({
+    'menus/izvor.json': {
+      copies: [{ date: '2024-01-01', origin: 'site' }],
+      items: [{ id: 'cevapi', name: 'Ћевапи', kind: 'food', section: 'Роштиљ', history }],
+    },
+  });
+
+  const menu = await loadMenu(read, 'izvor');
+
+  expect(menu.items[0]).toMatchObject({ id: 'cevapi', name: 'Ćevapi', section: 'Roštilj' });
+});
