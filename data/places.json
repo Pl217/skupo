@@ -6,7 +6,27 @@
     "url": "https://boutiquerestoran.com/boutique-nis",
     "reader": "one_line",
     "drinks_start_at": ["bezalkoholna pica"],
-    "food_starts_at": ["dezerti"]
+    "food_starts_at": ["dezerti"],
+    "renamed": {
+      "brauni": "brownie",
+      "devil s iced tea": "devil s ice tea",
+      "flavor mojito": "mojito flavour",
+      "long island iced tea": "long island",
+      "mocha karamel": "mocha karamela",
+      "pita breskva posno": "pita sa breskvom",
+      "pita jabuka": "apple pie",
+      "prosecco": "prosecco (penusava vina na casu)",
+      "prossecco": "prosecco (sampanjci i penusava vina)",
+      "schweppes tonic": "schweppes tonic water",
+      "srbija za dvoje": "srbija",
+      "srpska trojka dunjevaca": "dunjevaca srpska trojka",
+      "srpska trojka kajsijevaca": "kajsijevaca srpska trojka",
+      "srpska trojka malina": "malina srpska trojka",
+      "srpska trojka medovaca": "medovaca srpska trojka",
+      "srpska trojka sljiva": "sljiva srpska trojka",
+      "srpska trojka viljamovka": "viljamovka srpska trojka",
+      "vegeteriana": "vegetariana"
+    }
   },
   {
     "slug": "crazy-horse",
@@ -65,6 +85,44 @@
       "skotch whisky": "Viski",
       "premium nocciola gelato": "Sladoled",
       "crna ovca gelato": "Sladoled"
+    },
+    "renamed": {
+      "baileys dodatak": "bailey s dodatak",
+      "borovnica": "next borovnica",
+      "breskva": "next breskva",
+      "budweiser tamno 330 ml": "budweiser tamno",
+      "budwieser 300 ml": "budweiser 300 ml",
+      "budwieser 330 ml": "budweiser 330 ml",
+      "budwieser 500 ml": "budweiser 500 ml",
+      "budwieser tamno 300 ml": "budweiser tamno 300 ml",
+      "budwieser tamno 330 ml": "budweiser tamno",
+      "budwieser tamno 500 ml": "budweiser tamno 500 ml",
+      "calsberg 330 ml (toceno pivo)": "carlsberg 300 ml",
+      "calsberg 500 ml (toceno pivo)": "carlsberg 500 ml",
+      "cuvee no": "cuvee no flasa",
+      "erdinger 330 ml": "erdinger 300 ml",
+      "fanta orange": "fanta",
+      "guinnes 250 ml": "guinness 250 ml",
+      "guinnes 500 ml": "guinness 500 ml",
+      "ice caffe": "ice coffee",
+      "irish caffe": "irish coffee",
+      "jabuka": "next jabuka",
+      "jagoda": "next jagoda",
+      "jagoda 200 ml": "next jagoda",
+      "kronenbourg 330 ml": "kronenbourg 300 ml",
+      "narandza": "next narandza",
+      "pelinkovac gorki list": "gorki list",
+      "pinot blanc": "pinot blanc flasa",
+      "pinot grigio": "pinot grigio casa",
+      "pinot grigio 750 ml": "pinot grigio flasa",
+      "prokupac": "prokupac casa",
+      "sokolova kruska": "stara sokolova kruska",
+      "tuborg 330 ml (pivo u flasi)": "tuborg 330 ml",
+      "tuborg 330 ml (toceno pivo)": "tuborg 300 ml",
+      "tuborg 500 ml (toceno pivo)": "tuborg 500 ml",
+      "varijanta bela vlasa": "varijanta bela flasa",
+      "zero coca cola": "coca cola zero",
+      "zivot tece": "zivot tece flasa"
     }
   },
   {
@@ -72,7 +130,28 @@
     "name": "Devet Jugovića",
     "address": "Sinđelićeva 10, Niška Banja",
     "url": "https://restorandevetjugovica.rs/menu",
-    "reader": "one_line"
+    "reader": "one_line",
+    "renamed": {
+      "bela pizza": "bela pica",
+      "biftek pecurke": "biftek sa pecurkama",
+      "capricciosa": "kapricoza",
+      "cezar piletina": "cezar salata sa piletinom",
+      "chicago style": "cikago stil",
+      "daska jugovica": "daska devet jugovica",
+      "focaccia j": "fokaca devet jugovica",
+      "j pizza": "devet jugovica pica",
+      "jaje na oko sa slaninom": "jaja na oko sa slaninom",
+      "kiseli kupus": "kiseo kupus",
+      "omlet sa sirem": "omlet sa sirom",
+      "palacinke med orasi": "palacinke sa medom i orasima",
+      "palacinke sa kremom i dzemom": "palacinke sa dzemom i kremom",
+      "papricica u ulju kom": "papricica u ulju",
+      "paprika u ulju kom": "paprika u ulju",
+      "piletina jugovica": "piletina devet jugovica",
+      "poh paprika sir i jaja": "pohovana paprika sa sirom i jajima",
+      "rizoto biftek": "rizoto sa biftekom",
+      "rizoto piletina": "rizoto sa piletinom"
+    }
   },
   {
     "slug": "izvor",
@@ -109,6 +188,26 @@
       "corbe supe stew soup quantity price": "Čorbe i supe",
       "ribe i posna jela": "Ribe i posna jela",
       "desert": "Deserti"
+    },
+    "renamed": {
+      "biftek bordo": "biftek u bordo sosu",
+      "cevapi": "cevapi 10 komada",
+      "cevapi na kajmaku kebab on homemade cream": "cevapi na kajmaku 10 komada kebab on homemade cream",
+      "grilovano povrce": "grilovano povrce 300 g",
+      "gurmanska pljeskavica": "gurmanska pljeskavica 400 g",
+      "gurmanska sa kajmakom i pekarskim krompirom": "gurmanska pljeskavica na krompiru i kajmaku 1000 g",
+      "izvorska tajna": "izvorska tajna pekarski krompir",
+      "izvorski komplet": "izvorski komplet za osobe",
+      "pasulj tavce sa prsutom": "pasulj tavce sa prsutom ili kobasicon",
+      "pljeskavica": "pljeskavica juneca mesana ovcija burger 400 g",
+      "pljeskavica na kajmaku burger on homemade cream": "pljeskavica na kajmaku juneca mesana ovcija burger 400 g",
+      "pljeskavica u skrami": "pljeskavica u skrami juneca mesana ovcija burger 400 g",
+      "podgoricki popek": "podgoricki popek pekarski krompir",
+      "pomfrit": "pomfrit 300 g",
+      "punjeni batak": "punjeni pileci batak",
+      "rizoto": "rizota",
+      "stara sokolova travarica travarica old sokolov s": "stara sokolova travarica",
+      "ustipci sa kajmakom": "ustipci na kajmaku 4 komada ustipci with homemade cream"
     }
   },
   {
@@ -159,7 +258,24 @@
       "mineralne vode": "Vode i topli napici",
       "topli napici": "Vode i topli napici"
     },
-    "plain_titles": true
+    "plain_titles": true,
+    "renamed": {
+      "crna tamjanika (vinska karta)": "crna tamjanika",
+      "dunja domaca": "dunja",
+      "grilovana orada": "orada",
+      "hajneken": "heineken",
+      "koka kola bez zero": "koka kola zero",
+      "lutka": "lutka bela tamjanika (vinska karta)",
+      "papricica u ulju": "papricica u ulju 1 kom",
+      "paradajz sa sirom i bosiljkom": "paradajz sa feta sirom i bosiljkom",
+      "pasulj prebranac": "pasulj prebranac posni",
+      "prolog": "prolog merlo",
+      "sarmice u vinovom listu sa kiselim mlekom": "sarmice u vinovom listu sa kiselim mleko posne",
+      "smederevka (vina u casi)": "smederevka",
+      "tanjir svrljiskih sireva": "daska svrljiskih sireva",
+      "traminac (vinska karta)": "traminac",
+      "vranac (vinska karta)": "vranac"
+    }
   },
   {
     "slug": "ministarstvo",
@@ -179,6 +295,20 @@
       "hrana": "Hrana",
       "prilozi": "Prilozi",
       "grickalice": "Grickalice"
+    },
+    "renamed": {
+      "bayreuther hell": "bayreuther hell 500 ml (flasirana piva)",
+      "gin tonic": "gin tonic on tap",
+      "hacker pschorr kellerbier anna": "hacker pschorr kellerbier",
+      "juice ipa 300 ml": "juice 300 ml",
+      "juice ipa 500 ml": "juice 500 ml",
+      "paranoia": "delirium paranoia",
+      "primator hefeweizen 300 ml": "primator weizen 300 ml",
+      "primator hefeweizen 500 ml": "primator weizen 500 ml",
+      "salto stout": "salto stout 330 ml",
+      "schneider aventinus weizen eisbock": "schneider aventinus w eisbock",
+      "somersby": "somersby cider",
+      "thornbridge jaipur ddh": "thornbridge ddh jaipur"
     }
   },
   {
@@ -187,7 +317,15 @@
     "address": "Kopitareva 7",
     "url": "https://pleasure.rs/menu/",
     "reader": "price_below",
-    "drinks_start_at": ["pice"]
+    "drinks_start_at": ["pice"],
+    "renamed": {
+      "bruskete nasa stvar": "nasa stvar",
+      "bruskete sa dimljenim lososom": "dimljeni losos",
+      "hendrik s": "hendrick s",
+      "jameson blackbarel": "jameson black barel",
+      "knjaz remix orange peach lemon": "knjaz remix orange peach",
+      "kroasan twins": "kroasani twins"
+    }
   },
   {
     "slug": "portirnica",
@@ -231,6 +369,65 @@
       "sladoled": "Sladoled",
       "kolaci": "Kolači",
       "desert": "Desert"
+    },
+    "renamed": {
+      "besame muco": "besame mucho",
+      "biftek montecarlo": "monte carlo",
+      "biftek sa pecurkama": "pecurke (biftek)",
+      "biftek u gorgonzola sosu": "gorgonzola (biftek)",
+      "biftek u slatkom sosu": "slatko ljuti sos (biftek)",
+      "bologneze": "bolognese",
+      "capreze": "carpese",
+      "chocoorange cheesecake": "chocoorange",
+      "coko karamel posno": "coko karamel",
+      "curetina u gorgonzola sosu": "gorgonzola (curetina)",
+      "curetina u slatkom sosu": "slatko ljuti sos (curetina)",
+      "ferero": "ferrero",
+      "francuska salata": "fracuska salata",
+      "juneci medaljon a lla riva": "medaljoni",
+      "losos filet": "losos",
+      "mala pizza po izboru": "mala",
+      "masline": "selekcija maslina",
+      "meksicka kajgana": "meksicki omlet",
+      "mesnata salata sa curetinom": "curetina salata",
+      "napolitana pasta": "napoletana",
+      "omlet sa divljim pecurkama": "omlet sa pecurkama",
+      "oreo": "oreo cheesecake",
+      "palacinke bolonjeze": "bolonjeze palacinka",
+      "panina salsa con verduro prosciutto (curetina)": "verduro prosciutto (curetina)",
+      "panina salsa con verduro prosciutto (piletina)": "verduro prosciutto (piletina)",
+      "pasta con funghi": "con funghi",
+      "pavlaka": "kisela pavlaka",
+      "peper biftek": "peper",
+      "piletina u gorgonzola sosu": "gorgonzola (piletina)",
+      "piletina u kari sosu a lla riva": "kari",
+      "piletina u slatkom sosu": "slatko ljuti sos (piletina)",
+      "pistachio cake": "pistachio",
+      "pizza familly": "family",
+      "pizza pepperoni a lla riva": "pizza pepperoni",
+      "prsuta smoked dry meat": "selekcija prsuta",
+      "quatro formaggio": "quatro formaggi",
+      "rafaelo": "raffaello",
+      "risotto sa biftekom": "biftek",
+      "risotto sa dimljenim vratom": "dimljeni vrat",
+      "risotto sa gamborima": "gambori",
+      "risotto sa pecurkama": "pecurke (rizoto)",
+      "risotto sa piletinom": "piletina",
+      "risotto sa plodovima mora": "plodovi mora",
+      "risotto sa povrcem": "povrce",
+      "risotto sa safranom": "milanese",
+      "riva": "riva salata",
+      "salsa con fungi (curetina)": "funghi",
+      "salsa con fungi (piletina)": "fungi",
+      "salsa di formaggio (curetina)": "formaggio (curetina)",
+      "salsa di formaggio (piletina)": "formaggio (piletina)",
+      "salsa di pomodoro con zucchina (curetina)": "pomodoro con zucchina (curetina)",
+      "salsa di pomodoro con zucchina (piletina)": "pomodoro con zucchina (piletina)",
+      "sirevi cheese": "selekcija sireva",
+      "sladoled frikom": "frikom",
+      "sote riva": "sote",
+      "sweet break": "sweetbreak",
+      "verduro pasta": "verduro"
     }
   },
   {
@@ -254,6 +451,15 @@
       "pice": "Pice",
       "deciji meni": "Dečiji meni",
       "slatkisi": "Slatkiši"
+    },
+    "renamed": {
+      "alpski omlet": "frittata alpina",
+      "burrata 125 g": "burrata 150 g",
+      "gnocchi della nonna alla sorrentina": "gnocchi della nonna alla sorentina",
+      "omlet cotto": "frittata cotto",
+      "omlet sa pecurkama": "frittata con funghi",
+      "omlet sa povrcem": "frittata con verdure",
+      "omlet sa sirom": "frittata con formaggio"
     }
   },
   {
@@ -283,6 +489,39 @@
       "jela sa rostilja": "Jela sa roštilja",
       "jela po porudzbini": "Jela po porudžbini",
       "riblji specijaliteti": "Riblji specijaliteti"
+    },
+    "renamed": {
+      "aleksandrija": "aleksandrija tikves",
+      "ananas fl": "ananas flasica",
+      "aurelijus kov": "aurelijus kovacevic",
+      "badvajzer": "badvajzer svetli tamni",
+      "becarac albanska": "becarac",
+      "biter": "sveps biter",
+      "borovnica fl": "borovnica flasica",
+      "bovin sardone": "sardone bovin",
+      "breskva fl": "breskva flasica",
+      "djus fl": "djus flasica",
+      "harizma": "aleksandrovic harizma",
+      "hrast sljiva": "stari hrast sljiva",
+      "jabuka fl": "jabuka flasica",
+      "jagoda fl": "jagoda flasica",
+      "kaberne bovin": "kabernet sovinjon bovin",
+      "kaberne radovanovic": "kabernet sov radovanovic",
+      "piletina amfora s": "piletina amfora",
+      "pljeskavica u lep": "pljeskavica u lepinji",
+      "prirodni sok casa": "prirodni sok",
+      "roze barbara al": "barbara aleksic",
+      "sokolova dunja": "stara sokolova dunja",
+      "sokolova kajsija": "stara sokolova kajsija",
+      "sokolova kleka": "stara sokolova kleka",
+      "sokolova travka": "stara sokolova travarica",
+      "sokolova viljamovka": "stara sokolova viljamovka",
+      "toceno 300 ml": "toceno tuborg badvajzer 330 ml",
+      "toceno 500 ml": "toceno tuborg badvajzer 500 ml",
+      "tonik": "sveps tonik",
+      "trijumf": "trijumf aleksandrovic",
+      "varijanta": "varijanta aleksandrovic",
+      "zuti cvet": "zuti cvet aleksic"
     }
   },
   {
@@ -344,6 +583,35 @@
       "belo vino": "Belo vino",
       "roze vino": "Roze vino",
       "crveno vino": "Crveno vino"
+    },
+    "renamed": {
+      "aperol spric aperol proseko soda voda kolut narandze": "aperol spric",
+      "caj set ronfeld": "caj set ronenfeld",
+      "daska balkanskih sireva": "selekcija balkanskih sireva",
+      "doja crveno": "doja crveno 750 ml",
+      "domaca pasta sa dimljenim vratom i cvarcima": "testenina sa dimljenim vratom i cvarcima",
+      "enerdzajzer narandza sok limun limeta vanila sirup grenadin": "enerdzajzer",
+      "file lososa sa ili bez hrskave korice od korijandera i bibera sa pireom od graska": "file lososa sa ili bez hrskave korice",
+      "file lososa sa ili bez hrskave korice od korijandera i bibera sa rizotom": "file lososa sa ili bez hrskave korice",
+      "file orade sa povrcem na puteru ili rizotom od graska": "file orade sa grilovanim povrcem ili dalmatinskom garniturom",
+      "for rouzes": "four roses",
+      "humus avokado 120 g (hladno predjelo)": "humus avokado",
+      "imuno miks narandza sargarepa ananas djumbir": "imuno miks",
+      "kosmopolitan vodka kointre cedjena limeta brusnica sok oranz pil": "kosmopolitan",
+      "kurvazije iks o": "kurvazije x o",
+      "mai tai beli rum crni rum kointre amareto cedjena limeta narandza sok ananas sok nana": "mai tai",
+      "margarita bela tekila tripl sek cedjena limeta so": "margarita",
+      "martini dzin martini masline opciono draj ili vit tvist": "martini",
+      "merlo stambolijski 125 ml": "merlot stambolijski",
+      "merlo stambolijski 750 ml": "merlo stambolijski",
+      "mohito beli rum soda voda zuti secer limeta nana": "mohito",
+      "polje jagoda pire od jagoda vodka secerni sirup cedjena limeta nana jagoda proseko": "polje jagoda",
+      "seks on d bic vodka arcers narandza sok brusnica sok": "seks on d bic",
+      "trijumf 750 ml (belo vino)": "trijumf",
+      "trijumf 750 ml (penusavo vino i sampanjac)": "aleksandrovic trijumf",
+      "vinjak iks o": "vinjak x o",
+      "virdzin mohito oda voda limeta nana secer vocni pire": "virdzin mohito",
+      "vitamin c limun narandza grejpfrut med": "vitamin c"
     }
   },
   {
@@ -360,6 +628,15 @@
       "mafin": "Mafin",
       "palacinke": "Palačinke",
       "pomfrit": "Pomfrit"
+    },
+    "renamed": {
+      "kackavalj kulen": "sendvic kulen",
+      "kackavalj pecenica": "sendvic pecenica",
+      "kajmak njeguska pecenica": "sendvic njeguska pecenica",
+      "panino montagna": "sendvic montagna",
+      "vegeteriana mala": "vegeteriana posna mala",
+      "vegeteriana srednja": "vegeteriana posna srednja",
+      "vegeteriana velika": "vegeteriana posna velika"
     }
   },
   {
@@ -384,6 +661,13 @@
       "extras": "Extras",
       "desert": "Desert",
       "napici": "Napici"
+    },
+    "renamed": {
+      "boosterxo": "booster xo",
+      "ili napravi sam pizzu l": "custom pizza l",
+      "ili napravi sam pizzu m": "custom pizza m",
+      "ili napravi sam pizzu xl": "custom pizza xl",
+      "x sendvic": "xo sendvic"
     }
   }
 ]
