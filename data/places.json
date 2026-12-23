@@ -112,6 +112,76 @@
     }
   },
   {
+    "slug": "kluzzo",
+    "name": "Kluzzo",
+    "address": "Nikole Pašića bb",
+    "url": "https://www.kluzzo.com/ponuda",
+    "reader": "under_heading",
+    "drinks_start_at": ["pica"],
+    "food_starts_at": ["slatke palacinke"],
+    "sections": {
+      "tostevi i sendvici": "Tostevi i sendviči",
+      "dodaci": "Dodaci",
+      "pica": "Pića",
+      "slatke palacinke": "Slatke palačinke",
+      "slane palacinke": "Slane palačinke",
+      "salate": "Salate"
+    },
+    "plain_titles": true
+  },
+  {
+    "slug": "malca",
+    "name": "Vinarija Malča",
+    "address": "Malča bb, Malča",
+    "url": "https://podrummalca.com/jelovnik",
+    "reader": "last_number",
+    "drinks_start_at": ["vinska karta"],
+    "sections": {
+      "hladna predjela": "Hladna predjela",
+      "letnje salate": "Letnje salate",
+      "zimske salate": "Zimske salate",
+      "supe corbe": "Supe i čorbe",
+      "topla predjela": "Topla predjela",
+      "brusketi i obrok salate": "Brusketi i obrok salate",
+      "jela po porudzbini": "Jela po porudžbini",
+      "gotova jela": "Gotova jela",
+      "jela sa rostilja": "Jela sa roštilja",
+      "specijaliteti kuce": "Specijaliteti kuće",
+      "ribe i morski plodovi": "Ribe i morski plodovi",
+      "sosevi": "Sosevi",
+      "prilozi": "Prilozi",
+      "poslastice": "Poslastice",
+      "vinska karta": "Vinska karta",
+      "vina u casi": "Vina u čaši",
+      "zestoka pica": "Žestoka pića",
+      "pivo": "Pivo",
+      "bezalkoholna pica": "Bezalkoholna pića",
+      "mineralne vode": "Vode i topli napici",
+      "topli napici": "Vode i topli napici"
+    },
+    "plain_titles": true
+  },
+  {
+    "slug": "ministarstvo",
+    "name": "Ministarstvo",
+    "address": "Vojvode Vuka 12",
+    "url": "https://ministarstvobeerbar.com/",
+    "reader": "under_heading",
+    "drinks_start_at": ["tocena piva"],
+    "food_starts_at": ["hrana"],
+    "sections": {
+      "tocena piva": "Točena piva",
+      "flasirana piva": "Flaširana piva",
+      "vina": "Vino i sajder",
+      "vino": "Vino i sajder",
+      "zestoka pica": "Žestoka pića",
+      "bezalkoholna pica": "Bezalkoholna pića",
+      "hrana": "Hrana",
+      "prilozi": "Prilozi",
+      "grickalice": "Grickalice"
+    }
+  },
+  {
     "slug": "pleasure",
     "name": "Pleasure",
     "address": "Kopitareva 7",
@@ -126,6 +196,42 @@
     "url": "https://portirnica.com/",
     "reader": "after_dash",
     "food_starts_at": ["kobasice"]
+  },
+  {
+    "slug": "riva",
+    "name": "Riva",
+    "address": "Kej 29. decembar 18B",
+    "url": "https://riva.rs/meni",
+    "reader": "one_line",
+    "drinks_start_at": ["frappe"],
+    "food_starts_at": ["sladoled", "kolaci"],
+    "sections": {
+      "pizza": "Pizza",
+      "dodaci": "Dodaci",
+      "mlecni dodatak": "Dodaci",
+      "riva dorucak": "Doručak",
+      "predjela": "Predjela",
+      "couver": "Kuver",
+      "piletina": "Piletina",
+      "extra sosovi bistecca di pollo": "Piletina",
+      "curetina": "Ćuretina",
+      "extra sosovi bistecca di tocchino": "Ćuretina",
+      "biftek": "Biftek",
+      "paste": "Paste",
+      "ravioli tortelini i njoke": "Ravioli, tortelini i njoke",
+      "extra s": "Extra's",
+      "rizoto": "Rižoto",
+      "risotto": "Rižoto",
+      "slane palacinke": "Slane palačinke",
+      "plodovi mora": "Riba i plodovi mora",
+      "riba lignje": "Riba i plodovi mora",
+      "salate": "Salate",
+      "desert palacinke": "Desert palačinke",
+      "frappe": "Frappe",
+      "sladoled": "Sladoled",
+      "kolaci": "Kolači",
+      "desert": "Desert"
+    }
   },
   {
     "slug": "roberto",
@@ -254,6 +360,30 @@
       "mafin": "Mafin",
       "palacinke": "Palačinke",
       "pomfrit": "Pomfrit"
+    }
+  },
+  {
+    "slug": "xo-pizza",
+    "name": "XO Pizza",
+    "address": "Karadžićeva 12/1",
+    "url": "https://xopizza.rs/sr/meni",
+    "reader": "letter_sizes",
+    "drinks_start_at": ["napici"],
+    "ends_at": "pizze sa menija",
+    "sections": {
+      "pizze sa menija": "Pizze",
+      "pizza menu": "Pizze",
+      "napravi svoju pizzu": "Pizze",
+      "dorucak": "Doručak",
+      "dorucak do h": "Doručak",
+      "pizzanino sendvici": "Pizzanino sendviči",
+      "sosevi": "Sosevi",
+      "ciabatta sendvici": "Ciabatta sendviči",
+      "xo sendvic": "XO sendvič",
+      "obrok salate": "Obrok salate",
+      "extras": "Extras",
+      "desert": "Desert",
+      "napici": "Napici"
     }
   }
 ]
