@@ -1,0 +1,5 @@
+{
+  "extends": "./standards/ts/tsconfig.base.json",
+  "compilerOptions": { "lib": ["esnext", "dom", "dom.iterable"], "types": ["node"] },
+  "include": ["src", "tests", "vitest.config.ts", "standards/ts/scripts"]
+}

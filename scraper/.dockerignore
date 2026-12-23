@@ -1,0 +1,4 @@
+# Build context: only what the Dockerfiles here copy.
+*
+!pyproject.toml
+!uv.lock

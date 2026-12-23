@@ -1,0 +1,22 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "check": "sh standards/check.sh && pnpm run lint && pnpm run typecheck && pnpm run test",
+    "lint": "biome check --error-on-warnings . && node standards/ts/scripts/check-ts-directives.ts",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project node --project 'chromium*' && vitest run --project 'firefox-webkit*' --coverage.enabled=false"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "1.65.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

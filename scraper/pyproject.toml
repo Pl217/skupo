@@ -1,0 +1,93 @@
+[project]
+name = "scraper"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+  # runtime packages, exact versions, e.g. "astral==3.2"
+]
+
+[dependency-groups]
+dev = [
+  "coverage==7.18.0",
+  "pytest==9.2.0",
+  "ruff==0.17.6",
+  "ty==1.2.0",
+]
+
+[tool.uv]
+# An application, not a library: nothing to build or publish.
+package = false
+# Same 7-day rule as npm's min-release-age: ignore releases younger than a week.
+exclude-newer = "7 days"
+
+[tool.ruff]
+extend = "../standards/python/ruff.base.toml"
+src = ["src", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests check with assert (S101), need no docstrings (D) and may touch or import private
+# members (SLF001, PLC2701).
+"tests/**" = ["S101", "D", "SLF001", "PLC2701"]
+# Printing is the output of a command-line program; everywhere else use logging.
+"**/__main__.py" = ["T201"]
+"**/cli.py" = ["T201"]
+# The copied standards are scripts, not a package.
+"standards/**" = ["INP001"]
+
+# ty (Astral's type checker): the strict set from its "coming from mypy or pyright" guide,
+# plus the ignore-comment rules and the rules that are off by default. Warnings also fail the
+# run, so everything here is an error.
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+unused-ignore-comment = "error"
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
+# An `Any` that flows into a typed variable, return value or yield hides a type error:
+unsound-return = "error"
+unsound-assignment = "error"
+unsound-yield = "error"
+# A method that overrides another needs @override, so a rename in the base class is caught:
+missing-override-decorator = "error"
+# Attribute that only some members of a union have:
+possibly-missing-attribute = "error"
+# A condition that is always true or false:
+redundant-condition-strict = "error"
+division-by-zero = "error"
+unsupported-dynamic-base = "error"
+invalid-legacy-positional-parameter = "error"
+# The name given to Enum(), namedtuple() or sentinel() must match the variable:
+mismatched-enum-name = "error"
+mismatched-namedtuple-name = "error"
+mismatched-sentinel-name = "error"
+
+# Stricter analysis: ignore only `# ty: ignore` comments (a bare `# type: ignore` is not honoured).
+[tool.ty.analysis]
+respect-type-ignore-comments = false
+
+[tool.pytest]
+# strict = unknown config keys, unregistered markers and passing xfails are errors.
+strict = true
+testpaths = ["tests"]
+# A warning is a bug: fix it or filter it here with a comment saying why.
+filterwarnings = ["error"]
+addopts = ["-ra", "-p", "no:cacheprovider", "--import-mode=importlib"]
+# Hang detector: dump the traceback of a test that runs longer than a minute.
+faulthandler_timeout = 60
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+# sys.monitoring: lower overhead, supports branch coverage on Python 3.14 and newer.
+core = "sysmon"
+source = ["src"]
+
+[tool.coverage.report]
+# 100% of lines and branches. The only exclusion is code that tests cannot reach, and
+# each use needs a comment saying why.
+fail_under = 100
+show_missing = true
+skip_covered = true
+exclude_also = [
+  "if TYPE_CHECKING:",
+]

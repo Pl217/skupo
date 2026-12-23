@@ -1,0 +1,55 @@
+# Tools services: every command runs here, never on the host.
+services:
+  zizmor:
+    image: ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516
+    entrypoint: []
+    profiles:
+      - checks
+    working_dir: /app
+    volumes:
+      - .:/app
+  hadolint:
+    image: hadolint/hadolint:v2.16.1-alpine@sha256:852e4609764fec1b365d00938c39b88e985ed0cee41232a0a7650806f785965c
+    entrypoint: []
+    profiles:
+      - checks
+    working_dir: /app
+    volumes:
+      - .:/app
+  tools-py:
+    build:
+      context: scraper
+      dockerfile: tools.Dockerfile
+    image: skupo-tools-py:local
+    init: true
+    working_dir: /app/scraper
+    environment:
+      PYTHONPATH: /app/scraper/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDEVMODE: "1"
+      RUFF_CACHE_DIR: /tmp/ruff-cache
+      COVERAGE_FILE: /tmp/.coverage
+      HOME: /tmp
+    volumes:
+      - .:/app
+  shellcheck:
+    image: koalaman/shellcheck-alpine:v0.12.0@sha256:6c27438a73fe4eefccc8ec6043f212f3fa13c29d7588abc24338ecd11c4245dd
+    entrypoint: []
+    profiles:
+      - checks
+    working_dir: /app
+    volumes:
+      - .:/app
+  tools-ts:
+    build:
+      context: web
+      dockerfile: tools.Dockerfile
+    image: skupo-tools-ts:local
+    init: true
+    working_dir: /app/web
+    environment:
+      HOME: /tmp
+    volumes:
+      - .:/app
+      - /app/web/node_modules

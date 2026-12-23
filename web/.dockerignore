@@ -1,0 +1,5 @@
+# Build context: only what the Dockerfiles here copy.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
