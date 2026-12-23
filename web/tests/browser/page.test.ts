@@ -24,7 +24,7 @@ const izvor = {
       kind: 'drink',
       history: [
         { date: start, price: 100, size: '30 ml' },
-        { date: end, price: 150, size: '30 ml' },
+        { date: end, price: 170, size: '30 ml' },
       ],
     },
     {
@@ -114,7 +114,7 @@ test('the first page lists places with their typical change', async () => {
 
   expect(all(root, '.card h2')).toEqual(['Izvor', 'Pivnica']);
   expect(all(root, '.card .change')).toEqual([
-    '+50% od januara 2020., prosečno +11% godišnje',
+    'Hrana +50% od januara 2020., prosečno +11% godišnje',
     'Cene se prate od 1. januara 2024.',
   ]);
   expect(get(root, '.card a', HTMLAnchorElement).getAttribute('href')).toBe('?m=izvor');
@@ -163,13 +163,13 @@ test('a place shows its menu, history and what is gone', async () => {
     'ista cena od januara 2020.',
     'ista cena od januara 2024.',
     '+100% od januara 2020.',
-    '+50% od januara 2020.',
+    '+70% od januara 2020.',
     'ista cena od januara 2020., skinuto do januara 2024.',
   ]);
   expect(all(root, '.dish ol')[2]).toBe(
-    '1. januara 2020. 100 din. 30 ml1. januara 2024. 150 din. 30 ml',
+    '1. januara 2020. 100 din. 30 ml1. januara 2024. 170 din. 30 ml',
   );
-  expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%5', '1. januara 2024.+50%3']);
+  expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%4', '1. januara 2024.+50%2']);
 });
 
 test('a menu can be sorted by the biggest rise', async () => {
@@ -179,9 +179,31 @@ test('a menu can be sorted by the biggest rise', async () => {
   order.value = 'change';
   order.dispatchEvent(new Event('change'));
 
-  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +50% od januara 2020.');
+  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +70% od januara 2020.');
   expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Loza 30 ml', 'Gulaš ']);
   expect(all(root, 'nav')).toEqual([]);
+});
+
+test('drinks have their own figure, gone when they are hidden', async () => {
+  const root = await open();
+  expect(all(root, '.card .muted')).toEqual(['Ulica 1', 'Pića +70%', 'Ulica 1']);
+
+  get(root, 'input[type=checkbox]', HTMLInputElement).click();
+
+  expect(all(root, '.card .muted')).toEqual(['Ulica 1', 'Ulica 1']);
+  expect(all(root, '.card .change')[0]).toContain('Hrana +50%');
+});
+
+test('a menu without drinks has no figure for them', async () => {
+  const items = izvor.items.filter((item) => item.kind === 'food');
+  const menus = { ...files, 'menus/izvor.json': { ...izvor, items } };
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(new Map(Object.entries(menus)).get(path)),
+  );
+
+  expect(all(root, '.change')).toHaveLength(1);
+  expect(root.textContent).not.toContain('Pića +');
 });
 
 test('the sections are linked at the top, food first', async () => {

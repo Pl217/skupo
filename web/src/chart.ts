@@ -85,7 +85,7 @@ export const trendChart = (points: readonly TrendPoint[]): SVGSVGElement => {
   return svg(
     'svg',
     { class: 'trend', viewBox: `0 0 ${WIDTH} ${HEIGHT}`, role: 'group' },
-    svg('title', {}, 'Tipična promena cena od prve kopije jelovnika'),
+    svg('title', {}, 'Tipična promena cene hrane od prvog sačuvanog jelovnika'),
     ...grid,
     ...axis,
     svg('polyline', {

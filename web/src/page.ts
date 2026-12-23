@@ -28,30 +28,41 @@ const drinksSwitch = (storage: Storage, onChange: () => void) => {
   return { box, label: el('label', { class: 'switch' }, box, 'Sakrij pića') };
 };
 
-/** "+81% od juna 2018., prosečno +7% godišnje" */
-const summary = (points: readonly TrendPoint[], copies: Menu['copies']): (Node | string)[] => {
-  const last = points.at(-1);
-  const start = copies[0].date;
-  if (last === undefined || last.date === start) {
-    return [`Cene se prate od ${dateText(start)}`];
+const trendOf = (menu: Menu, kind: Item['kind']): TrendPoint[] =>
+  trend(
+    menu.copies,
+    menu.items.filter((item) => item.kind === kind),
+  );
+
+/** "+106% od juna 2018., prosečno +9% godišnje" for food, and a smaller line for drinks. */
+const summary = (menu: Menu, hideDrinks: boolean): Node[] => {
+  const start = menu.copies[0].date;
+  const food = trendOf(menu, 'food').at(-1);
+  if (food === undefined || food.date === start) {
+    return [el('p', { class: 'change' }, `Cene se prate od ${dateText(start)}`)];
   }
-  const rate = percentText(perYear(last.change, start, last.date));
-  return [
-    el('b', {}, percentText(last.change)),
+  const rate = percentText(perYear(food.change, start, food.date));
+  const main = el(
+    'p',
+    { class: 'change' },
+    'Hrana ',
+    el('b', {}, percentText(food.change)),
     ` od ${monthText(start)}, prosečno ${rate} godišnje`,
-  ];
+  );
+  const drinks = trendOf(menu, 'drink').at(-1);
+  return hideDrinks || drinks === undefined
+    ? [main]
+    : [main, el('p', { class: 'muted' }, `Pića ${percentText(drinks.change)}`)];
 };
 
-const card = ({ place, menu }: Known, hideDrinks: boolean): HTMLLIElement => {
-  const items = shown(menu.items, hideDrinks);
-  return el(
+const card = ({ place, menu }: Known, hideDrinks: boolean): HTMLLIElement =>
+  el(
     'li',
     { class: 'card' },
     el('h2', {}, el('a', { href: `?m=${place.slug}` }, place.name)),
     el('p', { class: 'muted' }, place.address),
-    el('p', { class: 'change' }, ...summary(trend(menu.copies, items), menu.copies)),
+    ...summary(menu, hideDrinks),
   );
-};
 
 const results = (known: readonly Known[], words: string, hideDrinks: boolean): Node[] => {
   const found = known.flatMap(({ place, menu }) =>
@@ -93,7 +104,7 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
       'p',
       { class: 'lead' },
       'Cene iz jelovnika na sajtovima restorana, sada i ranije. ',
-      'Procenat je tipična promena cene stavki koje su sve vreme na jelovniku.',
+      'Procenat je tipična promena cene jela koja su sve vreme na jelovniku.',
     ),
     el(
       'div',
@@ -150,12 +161,12 @@ const trendSection = (points: readonly TrendPoint[]): Node[] => {
       el('td', {}, `${point.dishes}`),
     ),
   );
-  const head = ['Datum jelovnika', 'Tipična promena', 'Upoređeno stavki'];
+  const head = ['Datum jelovnika', 'Tipična promena', 'Upoređeno jela'];
   return [
     el(
       'figure',
       {},
-      el('figcaption', {}, 'Tipična promena cena od prvog sačuvanog jelovnika'),
+      el('figcaption', {}, 'Tipična promena cene hrane od prvog sačuvanog jelovnika'),
       trendChart(points),
       el(
         'details',
@@ -193,10 +204,9 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
         ? [byChange]
         : [...sectionsOf(current, 'food'), ...sectionsOf(current, 'drink')];
     const gone = items.filter((item) => item.gone !== undefined);
-    const points = trend(menu.copies, items);
     list.replaceChildren(
-      el('p', { class: 'change' }, ...summary(points, menu.copies)),
-      ...trendSection(points),
+      ...summary(menu, drinks.box.checked),
+      ...trendSection(trendOf(menu, 'food')),
       ...contents(sections),
       ...sectionList(sections, menu.copies),
       ...(gone.length === 0
