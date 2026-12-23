@@ -2,6 +2,10 @@
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
 
 
 class Kind(StrEnum):
@@ -24,6 +28,30 @@ class Line:
 
     text: str
     heading: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Layout:
+    """How to read one place's menu. Lines are spelled as `names.key` spells them.
+
+    Attributes:
+        reader: The name of the layout's rule in `readers.READERS`.
+        drinks_start_at: The lines that open a part with drinks.
+        food_starts_at: The lines that open a part with food. A menu starts with food, unless
+            only these are given.
+        ends_at: The line that ends the menu, when the page repeats it further down. It does
+            not count before the first dish.
+        sections: The lines that open a section, with the name to show. Left out when every
+            heading of the menu opens a section.
+        plain_titles: Whether the page shows titles of sections as ordinary lines.
+    """
+
+    reader: str
+    drinks_start_at: Sequence[str] = ()
+    food_starts_at: Sequence[str] = ()
+    ends_at: str | None = None
+    sections: Mapping[str, str] | None = None
+    plain_titles: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

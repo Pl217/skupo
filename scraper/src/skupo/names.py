@@ -31,6 +31,8 @@ _SIZE = re.compile(
 
 _LITRES = re.compile(r"(?<![\d.,])0[.,]\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 
+_PICTURES = re.compile(r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff]")  # emoji
+
 
 def key(name: str) -> str:
     """Spell a name so that small differences between copies do not matter.
@@ -75,7 +77,9 @@ def clean(name: str) -> str:
         The name to show to visitors.
     """
     text = re.sub(r"\s*(?:\.{2,}|(?:- )?\b(?:alk|алк)\b).*$", "", name)
+    text = _PICTURES.sub("", text)
     text = re.sub(r"^\d+\.\s+(?=\D)|Ø\s*\d+\s*cm", "", text)
     text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
     text = _LITRES.sub(" ", _SIZE.sub(" ", text.split(" / ", maxsplit=1)[0]))
+    text = re.sub(r"(?<=\()\s+|\s+(?=\))", "", text)
     return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

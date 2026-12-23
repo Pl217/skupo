@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from skupo.model import Copy, Item, Kind, Menu, Origin, PricePoint
+from skupo.model import Copy, Item, Kind, Layout, Menu, Origin, PricePoint
 from skupo.store import Place, load_menu, load_places, save_menu
 
 if TYPE_CHECKING:
@@ -22,22 +22,26 @@ def test_load_places(tmp_path: Path) -> None:
             "food_starts_at": ["hleb", "dezerti"],
             "ends_at": "kontakt",
             "sections": {"hleb": "Hleb"},
+            "plain_titles": True,
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
 
     assert load_places(tmp_path) == {
-        "a": Place(slug="a", name="A", address="Ulica 1", url="https://a.rs", reader="r"),
+        "a": Place(slug="a", name="A", address="Ulica 1", url="https://a.rs", layout=Layout("r")),
         "b": Place(
             slug="b",
             name="A",
             address="Ulica 1",
             url="https://a.rs",
-            reader="r",
-            drinks_start_at=("pice",),
-            food_starts_at=("hleb", "dezerti"),
-            ends_at="kontakt",
-            sections={"hleb": "Hleb"},
+            layout=Layout(
+                reader="r",
+                drinks_start_at=("pice",),
+                food_starts_at=("hleb", "dezerti"),
+                ends_at="kontakt",
+                sections={"hleb": "Hleb"},
+                plain_titles=True,
+            ),
         ),
     }
 

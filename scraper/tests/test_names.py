@@ -47,6 +47,8 @@ def test_size_in(text: str, expected: str | None) -> None:
         ("Burrata (circa 150gr)", "Burrata"),
         ("Dert (Kabernet...", "Dert"),
         ("Srpska Ø32cm", "Srpska"),
+        ("BLACK MAGIC☕🪄", "BLACK MAGIC"),
+        ("Pita ( sir, spanać )", "Pita (sir, spanać)"),
         ("Розе - алк. 12,5% вол", "Розе"),
         ("Maj Vej alk 16% vol", "Maj Vej"),
         ("Alkoholni koktel", "Alkoholni koktel"),

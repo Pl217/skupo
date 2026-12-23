@@ -33,10 +33,11 @@ One entry in `data/places.json`:
 | Field | Meaning |
 | --- | --- |
 | `slug`, `name`, `address`, `url` | The name in links and file names, what visitors see, and the menu's https address |
-| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`) or `one_line` (`Lepinja, 120 din`) |
+| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`), `one_line` (`Lepinja, 120 din`), `last_number` (`Lepinja 200g 120`), `under_heading` (dish as a heading, `0,3l 340,00` below) or `letter_sizes` (pizzas in M, L and XL) |
 | `food_starts_at`, `drinks_start_at` | Lists of the lines where the menu switches to food or to drinks. It starts with food, unless only `food_starts_at` is given |
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |
+| `plain_titles` | `true` when the titles in `sections` are ordinary lines on the page, not headings |
 
 Lines are written the way the scraper compares them: lowercase, Latin, without accents and without
 a translation after " / ". "HLEB / BREAD" is `hleb`.

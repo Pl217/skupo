@@ -50,6 +50,7 @@ const Place = z.strictObject({
   drinks_start_at: z.array(z.string()).optional(),
   food_starts_at: z.array(z.string()).optional(),
   ends_at: z.string().optional(),
+  plain_titles: z.literal(true).optional(),
   sections: z.record(z.string(), z.string()).optional(),
 });
 export type Place = z.infer<typeof Place>;

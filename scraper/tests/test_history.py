@@ -25,6 +25,20 @@ def test_identify_follows_portions_and_drops_what_it_cannot_tell_apart() -> None
     assert identify(dishes) == {"corba": soup, "riba 200 g": small, "riba 1 kg": large}
 
 
+def test_identify_tells_dishes_with_one_name_apart_by_section() -> None:
+    chicken, turkey, steak = (
+        Dish(name="Gorgonzola", price=1520, section="Piletina"),
+        Dish(name="Gorgonzola", price=1900, section="Ćuretina"),
+        Dish(name="Gorgonzola", price=3800, size="300 g"),
+    )
+
+    assert identify([chicken, turkey, steak]) == {
+        "gorgonzola (piletina)": chicken,
+        "gorgonzola (curetina)": turkey,
+        "gorgonzola 300 g ()": steak,
+    }
+
+
 def test_identify_keeps_the_order_of_the_menu() -> None:
     dishes = [
         Dish(name="Sir", price=300, size="100 g", section="Predjela"),

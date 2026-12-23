@@ -9,9 +9,9 @@ from skupo.model import Dish, Kind
 from skupo.names import clean, key, section_name, size_in
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Mapping, Sequence
+    from collections.abc import Callable, Iterator, Sequence
 
-    from skupo.model import Line
+    from skupo.model import Layout, Line
 
 type Reader = Callable[[Sequence[Line]], Iterator[Dish]]
 
@@ -21,8 +21,16 @@ _PRICE_LINE = re.compile(
 )
 _NUMBERED = re.compile(r"\d+\.\s+\D")
 _ONE_LINE = re.compile(
-    rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*)?", re.IGNORECASE
+    rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
 )
+_LAST_NUMBER = re.compile(rf"(\S.*?)[\s.]+{_NUMBER}\s*(?:rsd)?")
+_AMOUNT_PRICE = re.compile(
+    rf"(?:(\d\S*|kom)\s+)?{_NUMBER}(?:[.,]00|\s*din\.?)(?:\s\D*)?", re.IGNORECASE
+)
+_SIZE_ONLY = re.compile(r"\d[\d.,]*\s?\w{1,2}\.?")
+_LETTER_PRICE = re.compile(r"(XL|L|M)?(?:\d+×\d+ cm| - \d jaja)?(\d{2,5})din")  # noqa: RUF001 - as on the site
+_BOTTLE_PRICE = re.compile(r"(.+) (0\.\d+)(\d{3})din")
+_COMMAS_PRICES = re.compile(r"(.+?),{2,}\s*(\d+(?:/ ?\d+)*)(?:rsd)?")
 _SENTENCE = re.compile(r"\b(?:je|је)\b")  # noqa: RUF001 - Latin and Cyrillic
 _SIZE_FIRST = re.compile(r"\(?\d[\d.,]*\s?\w{1,2}\b")
 _SIZE_LAST = re.compile(r"[-\u2013]\s*(\d[\d.,]*\s?\w{1,2})$")
@@ -32,6 +40,7 @@ _DASH = re.compile(rf"(.+?) - {_NUMBER} ?дин[.,]?(?: / {_NUMBER}(?: ?дин\.
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
+_LETTERS = ("M", "L", "XL")
 _BEER_SIZES = ("300 ml", "500 ml")
 
 
@@ -128,8 +137,83 @@ def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
             continue
         below = following.text if following else ""
         amount = _SIZE_FIRST.match(below) or _SIZE_LAST.search(below)
-        size = size_in(hit[1]) or size_in(hit[3] or "") or size_in(amount[0] if amount else "")
+        note = "1 kg" if hit[3] == "/kg" else hit[3] or ""
+        size = size_in(hit[1]) or size_in(note) or size_in(amount[0] if amount else "")
         yield Dish(name=clean(hit[1]), price=_number(hit[2]), size=size)
+
+
+def last_number(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Dish 350gr 1800rsd" and "Dish 400gr 1450", where the currency is often missing.
+
+    Yields:
+        The dishes in menu order.
+    """
+    for line in lines:
+        hit = None if line.heading else _LAST_NUMBER.fullmatch(line.text)
+        if hit is not None and len(line.text) <= _LONGEST_NAME:
+            yield Dish(name=clean(hit[1]), price=_number(hit[2]), size=size_in(hit[1]))
+
+
+def under_heading(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading with "0,3l 340,00" or "240 din." below, one line per portion.
+
+    The portion can also stand alone above the heading. Dishes that are only numbered, such as
+    "3. Pancake", are named after what is in them.
+
+    Yields:
+        One dish per price.
+    """
+    name = before = ""
+    size: str | None = None
+    about: list[str] = []
+    for line in lines:
+        if line.heading:
+            name = line.text
+            size = size_in(before) if _SIZE_ONLY.fullmatch(before) else None
+            about = []
+        elif name and (hit := _AMOUNT_PRICE.fullmatch(line.text)):
+            full = ": ".join(
+                [name, *([", ".join(about).replace(", (", " (")] if _NUMBERED.match(name) else [])]
+            )
+            # "03,l" and "033l" are slips for "0,3l" and "0,33l".
+            amount = re.sub(r"^0[.,]?(\d+)[.,]?(?=l)", r"0,\1", hit[1] or "")
+            yield Dish(name=clean(full), price=_number(hit[2]), size=size_in(amount) or size)
+        else:
+            about.append(line.text)
+        before = line.text
+
+
+def letter_sizes(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read pizzas in M, L and XL: sizes, prices and the cart button without spaces.
+
+    The site's older layout has the prices in the heading: "Amigos,,,,,490/ 1050/ 1390".
+
+    Yields:
+        One dish per price, named after its size.
+    """
+    name = before = ""
+    for line in lines:
+        if hit := _COMMAS_PRICES.fullmatch(line.text):
+            prices = hit[2].split("/")
+            labels = _LETTERS if len(prices) > 1 else ("",)
+            for label, price in zip(labels, prices, strict=False):
+                yield Dish(name=f"{clean(hit[1])} {label}".strip(), price=int(price))
+        elif line.heading:
+            name = clean(line.text)
+        elif line.text.endswith("dinDodaj"):  # the "add to cart" button
+            text = line.text.removesuffix("Dodaj")
+            # The price of a drink with a picture is on the next line, after an "i" (info).
+            bottle = _BOTTLE_PRICE.fullmatch(text) or _BOTTLE_PRICE.fullmatch(
+                before + text.removeprefix("i")
+            )
+            if bottle:
+                yield Dish(name=bottle[1], price=int(bottle[3]), size=size_in(bottle[2]))
+                continue
+            weight = re.search(r"\d+\s?(?:gr?|ml)\.?$", before)
+            for label, price in _LETTER_PRICE.findall(text):
+                size = size_in(weight[0]) if weight and not label else None
+                yield Dish(name=f"{name} {label}".strip(), price=int(price), size=size)
+        before = line.text
 
 
 READERS: dict[str, Reader] = {
@@ -138,13 +222,17 @@ READERS: dict[str, Reader] = {
     "price_at_end": price_at_end,
     "after_dash": after_dash,
     "one_line": one_line,
+    "last_number": last_number,
+    "under_heading": under_heading,
+    "letter_sizes": letter_sizes,
 }
 
 
-def _starts(lines: Sequence[Line]) -> Iterator[str | None]:
+def _starts(lines: Sequence[Line], *, plain_titles: bool) -> Iterator[str | None]:
     """Tell which lines can start a part of the menu.
 
-    Those are the headings; in a PDF, which has none, every line without a price.
+    Those are the headings; in a PDF, which has none, every line without a price. With
+    `plain_titles` it is every line.
 
     Yields:
         For each line its `key`, or None when it is not such a line.
@@ -152,44 +240,28 @@ def _starts(lines: Sequence[Line]) -> Iterator[str | None]:
     marked = any(line.heading for line in lines)
     for line in lines:
         starts = line.heading if marked else not line.text[-1].isdigit()
+        starts = starts or plain_titles
         yield key(line.text) if starts else None
 
 
-def read_dishes(
-    lines: Sequence[Line],
-    reader: str,
-    *,
-    drinks_start_at: Sequence[str] = (),
-    food_starts_at: Sequence[str] = (),
-    ends_at: str | None = None,
-    sections: Mapping[str, str] | None = None,
-) -> list[Dish]:
+def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
     """Read a menu, with the section of each dish and whether it is food or a drink.
-
-    Args:
-        lines: The visible lines of the menu.
-        reader: The name of the layout's rule in `READERS`.
-        drinks_start_at: The lines that open a part with drinks, as `key` spells them.
-        food_starts_at: The lines that open a part with food. A menu starts with food,
-            unless only these are given.
-        ends_at: The line that ends the menu, when the page repeats it further down. It
-            does not count before the first dish.
-        sections: The lines that open a section, as `key` spells them, with the name to
-            show. Left out when every heading of the menu opens a section.
 
     Returns:
         The dishes in menu order.
     """
-    kind = Kind.DRINK if food_starts_at and not drinks_start_at else Kind.FOOD
+    reader = READERS[layout.reader]
+    sections = layout.sections
+    kind = Kind.DRINK if layout.food_starts_at and not layout.drinks_start_at else Kind.FOOD
     section: str | None = None
     parts: list[tuple[Kind, str | None, list[Line]]] = [(kind, section, [])]
-    for line, start in zip(lines, _starts(lines), strict=True):
+    for line, start in zip(lines, _starts(lines, plain_titles=layout.plain_titles), strict=True):
         if start is not None:
-            if start == ends_at and any(any(READERS[reader](part[2])) for part in parts):
+            if start == layout.ends_at and any(any(reader(part[2])) for part in parts):
                 break
-            if start in drinks_start_at:
+            if start in layout.drinks_start_at:
                 kind = Kind.DRINK
-            elif start in food_starts_at:
+            elif start in layout.food_starts_at:
                 kind = Kind.FOOD
             if sections is not None:
                 section = sections.get(start, section)
@@ -201,6 +273,6 @@ def read_dishes(
     return [
         replace(dish, kind=part_kind, section=part_section)
         for part_kind, part_section, part in parts
-        for dish in READERS[reader](part)
+        for dish in reader(part)
         if dish.price >= _LOWEST_PRICE
     ]

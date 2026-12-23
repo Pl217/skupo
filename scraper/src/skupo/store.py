@@ -4,10 +4,9 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from skupo.model import Copy, Item, Kind, Menu, Origin, PricePoint
+from skupo.model import Copy, Item, Kind, Layout, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
     from pathlib import Path
 
 
@@ -19,11 +18,7 @@ class Place:
     name: str
     address: str
     url: str
-    reader: str
-    drinks_start_at: Sequence[str] = ()
-    food_starts_at: Sequence[str] = ()
-    ends_at: str | None = None
-    sections: Mapping[str, str] | None = None
+    layout: Layout
 
 
 def _rows(value: object) -> list[dict[object, object]]:
@@ -82,11 +77,14 @@ def load_places(data: Path) -> dict[str, Place]:
             name=_text(row, "name"),
             address=_text(row, "address"),
             url=_text(row, "url"),
-            reader=_text(row, "reader"),
-            drinks_start_at=_texts(row, "drinks_start_at"),
-            food_starts_at=_texts(row, "food_starts_at"),
-            ends_at=_optional(row, "ends_at"),
-            sections=_sections(row),
+            layout=Layout(
+                reader=_text(row, "reader"),
+                drinks_start_at=_texts(row, "drinks_start_at"),
+                food_starts_at=_texts(row, "food_starts_at"),
+                ends_at=_optional(row, "ends_at"),
+                sections=_sections(row),
+                plain_titles=row.get("plain_titles") is True,
+            ),
         )
         for row in rows
     ]

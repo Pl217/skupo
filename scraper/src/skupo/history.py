@@ -23,9 +23,10 @@ _SAME_DISH = (0.5, 4)  # times the last price
 def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
     """Give each dish an id that stays the same from copy to copy.
 
-    A name with several portions gets one id per portion. A name whose prices cannot be told
-    apart (two different dishes both called "Tonno") is left out: following the wrong one
-    would invent a price change.
+    A name with several portions gets one id per portion, and one that several sections use for
+    different dishes ("Gorgonzola" with chicken and with steak) one per section. A name whose
+    prices cannot be told apart (two different dishes both called "Tonno") is left out:
+    following the wrong one would invent a price change.
 
     Returns:
         The dishes by id, in menu order.
@@ -43,6 +44,13 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
             found[name] = same[0]
         elif len({dish.size for dish in same}) == len(same):
             found |= {f"{name} {dish.size or ''}".strip(): dish for dish in same}
+        elif len({(dish.section, dish.size) for dish in same}) == len(same):
+            found |= {
+                " ".join(
+                    [name, *([dish.size] if dish.size else []), f"({key(dish.section or '')})"]
+                ): dish
+                for dish in same
+            }
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
 
 
