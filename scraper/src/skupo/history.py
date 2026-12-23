@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from skupo.model import Dish, Origin
 
 _FEWEST_LEFT = 0.7  # share of the last copy's dishes that must still be there
+_FEWEST_SECTIONS_LEFT = 0.5
 _BIGGEST_TYPICAL_CHANGE = 0.35
 _BIGGEST_SINGLE_CHANGE = 2.5  # times dearer or cheaper
 _SAME_DISH = (0.5, 4)  # times the last price
@@ -30,7 +31,9 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
         The dishes by id, in menu order.
     """
     groups: defaultdict[str, list[Dish]] = defaultdict(list)
-    for dish in dishes:
+    places: dict[Dish, int] = {}
+    for place, dish in enumerate(dishes):
+        places.setdefault(dish, place)
         name = key(dish.name)
         if name and all((dish.size, dish.price) != (d.size, d.price) for d in groups[name]):
             groups[name].append(dish)
@@ -40,7 +43,7 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
             found[name] = same[0]
         elif len({dish.size for dish in same}) == len(same):
             found |= {f"{name} {dish.size or ''}".strip(): dish for dish in same}
-    return found
+    return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
 
 
 def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
@@ -58,6 +61,10 @@ def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
     result: list[str] = []
     if len(ratios) < _FEWEST_LEFT * len(known):
         result.append(f"only {len(ratios)} of {len(known)} known dishes found")
+    sections = {item.section for item in menu.items if item.gone is None and item.section}
+    left = sections & {dish.section for dish in found.values()}
+    if len(left) < _FEWEST_SECTIONS_LEFT * len(sections):
+        result.append(f"only {len(left)} of {len(sections)} known sections found")
     if ratios and abs(statistics.median(ratios.values()) - 1) > _BIGGEST_TYPICAL_CHANGE:
         result.append(f"typical price changed {statistics.median(ratios.values()) - 1:+.0%}")
     result += [
@@ -69,6 +76,7 @@ def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
 
 
 def _seen(item: Item, dish: Dish, date: str) -> Item:
+    item = replace(item, name=dish.name, kind=dish.kind, section=dish.section, gone=None)
     earlier = tuple(point for point in item.history if point.date < date)
     last = earlier[-1] if earlier else None
     lowest, highest = _SAME_DISH
@@ -77,12 +85,12 @@ def _seen(item: Item, dish: Dish, date: str) -> Item:
         # else, such as a side dish, or a bottle instead of a glass. Following it would show
         # a change that never happened.
         start = PricePoint(date=date, price=dish.price, size=dish.size)
-        return replace(item, name=dish.name, kind=dish.kind, history=(start,), gone=None)
+        return replace(item, history=(start,))
     # A portion that one copy does not mention has not changed.
     point = PricePoint(date=date, price=dish.price, size=dish.size or last.size)
     changed = (point.price, point.size) != (last.price, last.size)
     history = (*earlier, point) if changed else earlier
-    return replace(item, name=dish.name, kind=dish.kind, history=history, gone=None)
+    return replace(item, history=history)
 
 
 def add_copy(menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin) -> Menu:
@@ -104,6 +112,7 @@ def add_copy(menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin) -
             id=id_,
             name=dish.name,
             kind=dish.kind,
+            section=dish.section,
             history=(PricePoint(date=date, price=dish.price, size=dish.size),),
         )
         for id_, dish in found.items()

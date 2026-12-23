@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from skupo.model import Copy, Item, Kind, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
 
 
@@ -19,8 +20,9 @@ class Place:
     address: str
     url: str
     reader: str
-    drinks: str | None = None
-    food: str | None = None
+    drinks_start_at: str | None = None
+    food_starts_at: str | None = None
+    sections: Mapping[str, str] | None = None
 
 
 def _rows(value: object) -> list[dict[object, object]]:
@@ -52,6 +54,13 @@ def _whole(row: dict[object, object], field: str) -> int:
     return value
 
 
+def _sections(row: dict[object, object]) -> dict[str, str] | None:
+    if "sections" not in row:
+        return None
+    names = _rows([row["sections"]])[0]
+    return {str(line): _text(names, str(line)) for line in names}
+
+
 def load_places(data: Path) -> dict[str, Place]:
     """Read the list of restaurants.
 
@@ -66,8 +75,9 @@ def load_places(data: Path) -> dict[str, Place]:
             address=_text(row, "address"),
             url=_text(row, "url"),
             reader=_text(row, "reader"),
-            drinks=_optional(row, "drinks"),
-            food=_optional(row, "food"),
+            drinks_start_at=_optional(row, "drinks_start_at"),
+            food_starts_at=_optional(row, "food_starts_at"),
+            sections=_sections(row),
         )
         for row in rows
     ]
@@ -98,6 +108,7 @@ def load_menu(data: Path, slug: str) -> Menu:
                 id=_text(row, "id"),
                 name=_text(row, "name"),
                 kind=Kind(_text(row, "kind")),
+                section=_optional(row, "section"),
                 gone=_optional(row, "gone"),
                 history=tuple(
                     PricePoint(
@@ -119,9 +130,17 @@ def _point(point: PricePoint) -> dict[str, object]:
 
 
 def _item(item: Item) -> dict[str, object]:
+    section = {} if item.section is None else {"section": item.section}
     gone = {} if item.gone is None else {"gone": item.gone}
     history = [_point(point) for point in item.history]
-    return {"id": item.id, "name": item.name, "kind": item.kind, **gone, "history": history}
+    return {
+        "id": item.id,
+        "name": item.name,
+        "kind": item.kind,
+        **section,
+        **gone,
+        "history": history,
+    }
 
 
 def save_menu(data: Path, slug: str, menu: Menu) -> None:

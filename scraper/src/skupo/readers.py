@@ -1,14 +1,15 @@
 """Rules that find dishes and prices in a menu's lines, one per kind of layout."""
 
 import re
+from dataclasses import replace
 from itertools import zip_longest
 from typing import TYPE_CHECKING
 
 from skupo.model import Dish, Kind
-from skupo.names import clean, key, size_in
+from skupo.names import clean, key, section_name, size_in
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Sequence
+    from collections.abc import Callable, Iterator, Mapping, Sequence
 
     from skupo.model import Line
 
@@ -113,31 +114,60 @@ READERS: dict[str, Reader] = {
 }
 
 
+def _starts(lines: Sequence[Line]) -> Iterator[str | None]:
+    """Tell which lines can start a part of the menu.
+
+    Those are the headings; in a PDF, which has none, every line without a price.
+
+    Yields:
+        For each line its `key`, or None when it is not such a line.
+    """
+    marked = any(line.heading for line in lines)
+    for line in lines:
+        starts = line.heading if marked else not line.text[-1].isdigit()
+        yield key(line.text) if starts else None
+
+
 def read_dishes(
-    lines: Sequence[Line], reader: str, *, drinks: str | None = None, food: str | None = None
+    lines: Sequence[Line],
+    reader: str,
+    *,
+    drinks_start_at: str | None = None,
+    food_starts_at: str | None = None,
+    sections: Mapping[str, str] | None = None,
 ) -> list[Dish]:
-    """Read a menu and mark its drinks.
+    """Read a menu, with the section of each dish and whether it is food or a drink.
 
     Args:
         lines: The visible lines of the menu.
         reader: The name of the layout's rule in `READERS`.
-        drinks: The line that opens the drinks, as `key` spells it.
-        food: The line that opens the food, when the drinks come first.
+        drinks_start_at: The line that opens the drinks, as `key` spells it.
+        food_starts_at: The line that opens the food, when the drinks come first.
+        sections: The lines that open a section, as `key` spells them, with the name to
+            show. Left out when every heading of the menu opens a section.
 
     Returns:
         The dishes in menu order.
     """
-    kind = Kind.DRINK if food is not None else Kind.FOOD
-    parts: list[tuple[Kind, list[Line]]] = [(kind, [])]
-    for line in lines:
-        if key(line.text) == drinks:
-            parts.append((Kind.DRINK, []))
-        elif key(line.text) == food:
-            parts.append((Kind.FOOD, []))
-        parts[-1][1].append(line)
+    kind = Kind.FOOD if food_starts_at is None else Kind.DRINK
+    section: str | None = None
+    parts: list[tuple[Kind, str | None, list[Line]]] = [(kind, section, [])]
+    for line, start in zip(lines, _starts(lines), strict=True):
+        if start is not None:
+            if start == drinks_start_at:
+                kind = Kind.DRINK
+            elif start == food_starts_at:
+                kind = Kind.FOOD
+            if sections is not None:
+                section = sections.get(start, section)
+            elif line.heading:
+                section = section_name(line.text)
+            if (kind, section) != parts[-1][:2]:
+                parts.append((kind, section, []))
+        parts[-1][2].append(line)
     return [
-        Dish(name=dish.name, price=dish.price, size=dish.size, kind=part_kind)
-        for part_kind, part in parts
+        replace(dish, kind=part_kind, section=part_section)
+        for part_kind, part_section, part in parts
         for dish in READERS[reader](part)
         if dish.price >= _LOWEST_PRICE
     ]

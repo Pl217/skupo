@@ -27,11 +27,18 @@ const izvor = {
         { date: end, price: 150, size: '30 ml' },
       ],
     },
-    { id: 'gulas', name: 'Gulaš', kind: 'food', history: [{ date: start, price: 500 }] },
+    {
+      id: 'gulas',
+      name: 'Gulaš',
+      kind: 'food',
+      section: 'Kuvana jela',
+      history: [{ date: start, price: 500 }],
+    },
     {
       id: 'cevapi',
       name: 'Ćevapi <b>10</b>',
       kind: 'food',
+      section: 'Roštilj',
       history: [
         { date: start, price: 400 },
         { date: end, price: 800 },
@@ -41,6 +48,7 @@ const izvor = {
       id: 'sok',
       name: 'Sok',
       kind: 'food',
+      section: 'Kuvana jela',
       history: [
         { date: start, price: 100, size: '200 g' },
         { date: end, price: 120, size: '200 ml' },
@@ -132,13 +140,13 @@ test('a search ignores accents and script, and names the place', async () => {
 
 test('hiding drinks applies at once and is remembered', async () => {
   const root = await open('?m=izvor');
-  expect(all(root, 'h2')).toEqual(['Hrana', 'Piće', 'Više nije na jelovniku']);
+  expect(all(root, 'h2')).toEqual(['Kuvana jela', 'Roštilj', 'Piće', 'Više nije na jelovniku']);
 
   get(root, 'input[type=checkbox]', HTMLInputElement).click();
-  expect(all(root, 'h2')).toEqual(['Hrana', 'Više nije na jelovniku']);
+  expect(all(root, 'h2')).toEqual(['Kuvana jela', 'Roštilj', 'Više nije na jelovniku']);
 
   const again = await open('?m=izvor');
-  expect(all(again, 'h2')).toEqual(['Hrana', 'Više nije na jelovniku']);
+  expect(all(again, 'h2')).toEqual(['Kuvana jela', 'Roštilj', 'Više nije na jelovniku']);
 
   get(again, 'input[type=checkbox]', HTMLInputElement).click();
   expect(all(again, 'h2')).toContain('Piće');
@@ -153,8 +161,8 @@ test('a place shows its menu, history and what is gone', async () => {
   ]);
   expect(all(root, '.dish .about')).toEqual([
     'ista cena od januara 2020.',
-    '+100% od januara 2020.',
     'ista cena od januara 2024.',
+    '+100% od januara 2020.',
     '+50% od januara 2020.',
     'ista cena od januara 2020., skinuto do januara 2024.',
   ]);
@@ -171,7 +179,19 @@ test('a menu can be sorted by the biggest rise', async () => {
   order.value = 'change';
   order.dispatchEvent(new Event('change'));
 
-  expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Gulaš ', 'Sok 200 ml']);
+  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +50% od januara 2020.');
+  expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Loza 30 ml', 'Gulaš ']);
+  expect(all(root, 'nav')).toEqual([]);
+});
+
+test('the sections are linked at the top, food first', async () => {
+  const root = await open('?m=izvor');
+
+  const links = [...root.querySelectorAll('nav a')];
+  expect(links.map((link) => link.textContent)).toEqual(['Kuvana jela', 'Roštilj', 'Piće']);
+  expect(links.map((link) => root.querySelector(`${link.getAttribute('href')}`))).toEqual([
+    ...root.querySelectorAll('h2[id]'),
+  ]);
 });
 
 test('a place with one copy of its menu has no chart', async () => {

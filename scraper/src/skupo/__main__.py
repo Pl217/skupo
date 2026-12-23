@@ -29,7 +29,13 @@ def _add(
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    dishes = read_dishes(menu_lines(body), place.reader, drinks=place.drinks, food=place.food)
+    dishes = read_dishes(
+        menu_lines(body),
+        place.reader,
+        drinks_start_at=place.drinks_start_at,
+        food_starts_at=place.food_starts_at,
+        sections=place.sections,
+    )
     menu = load_menu(data, place.slug)
     found = identify(dishes)
     wrong = problems(menu, found)

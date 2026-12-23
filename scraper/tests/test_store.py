@@ -13,7 +13,16 @@ _PLACE = {"slug": "a", "name": "A", "address": "Ulica 1", "url": "https://a.rs",
 
 
 def test_load_places(tmp_path: Path) -> None:
-    rows = [_PLACE, {**_PLACE, "slug": "b", "drinks": "pice", "food": "hleb"}]
+    rows = [
+        _PLACE,
+        {
+            **_PLACE,
+            "slug": "b",
+            "drinks_start_at": "pice",
+            "food_starts_at": "hleb",
+            "sections": {"hleb": "Hleb"},
+        },
+    ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
 
     assert load_places(tmp_path) == {
@@ -24,8 +33,9 @@ def test_load_places(tmp_path: Path) -> None:
             address="Ulica 1",
             url="https://a.rs",
             reader="r",
-            drinks="pice",
-            food="hleb",
+            drinks_start_at="pice",
+            food_starts_at="hleb",
+            sections={"hleb": "Hleb"},
         ),
     }
 
@@ -51,7 +61,7 @@ def test_a_menu_survives_saving_with_one_item_per_line(tmp_path: Path) -> None:
     menu = Menu(
         copies=(Copy(date="2024-01-01", origin=Origin.SITE),),
         items=(
-            Item(id="gulas", name="Gulaš", kind=Kind.FOOD, history=(point,)),
+            Item(id="gulas", name="Gulaš", kind=Kind.FOOD, section="Kuvana jela", history=(point,)),
             Item(
                 id="loza",
                 name="Loza",

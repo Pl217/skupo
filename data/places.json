@@ -5,7 +5,36 @@
     "address": "Mihajla Pupina 18",
     "url": "https://restoranizvor.com/restoran-izvor-meni.pdf",
     "reader": "price_at_end",
-    "food": "hleb"
+    "food_starts_at": "hleb",
+    "sections": {
+      "rakije aperitifs quantity price": "Rakije i aperitivi",
+      "viski i burboni whiskey and burbon quantity price": "Viski i burboni",
+      "pivo": "Pivo",
+      "vina": "Vina",
+      "cider": "Cider",
+      "sokovi": "Sokovi",
+      "energetska pica": "Energetska pića",
+      "cedjeno voce": "Ceđeno voće",
+      "mineralne vode": "Mineralne vode",
+      "kokteli": "Kokteli",
+      "topli i hladni napici": "Topli i hladni napici",
+      "hleb": "Hleb",
+      "salata": "Salate",
+      "zimske salate": "Zimske salate",
+      "obrok salate": "Obrok salate",
+      "obrok salate sa mikro biljem kolicina cena": "Obrok salate",
+      "hladna predjela": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "dorucak": "Doručak",
+      "jela po porudzbini": "Jela po porudžbini",
+      "stareno meso": "Stareno meso",
+      "biftek": "Biftek",
+      "rostilj": "Roštilj",
+      "prilozi": "Prilozi",
+      "corbe supe stew soup quantity price": "Čorbe i supe",
+      "ribe i posna jela": "Ribe i posna jela",
+      "desert": "Deserti"
+    }
   },
   {
     "slug": "pleasure",
@@ -13,7 +42,7 @@
     "address": "Kopitareva 7",
     "url": "https://pleasure.rs/menu/",
     "reader": "price_below",
-    "drinks": "pice"
+    "drinks_start_at": "pice"
   },
   {
     "slug": "portirnica",
@@ -21,7 +50,7 @@
     "address": "Kraljevića Marka 23",
     "url": "https://portirnica.com/",
     "reader": "after_dash",
-    "food": "kobasice"
+    "food_starts_at": "kobasice"
   },
   {
     "slug": "stambolijski",
@@ -29,13 +58,75 @@
     "address": "Nikole Pašića 36",
     "url": "https://restoranstambolijski.rs/jelovnik",
     "reader": "price_below",
-    "drinks": "aperitiv"
+    "drinks_start_at": "aperitiv",
+    "sections": {
+      "dorucak": "Doručak",
+      "izdvojeno iz karte pica": "Izdvojeno iz karte pića",
+      "hladno predjelo": "Hladno predjelo",
+      "toplo predjelo": "Toplo predjelo",
+      "supa i corba": "Supe i čorbe",
+      "supe i corba": "Supe i čorbe",
+      "domaca testenina": "Rižoto i testenina",
+      "rizoto i testenina": "Rižoto i testenina",
+      "riblji specijalitet": "Riblji specijaliteti i vegetarijanska jela",
+      "riblji specijaliteti": "Riblji specijaliteti i vegetarijanska jela",
+      "posna i vegeterijanska jela": "Riblji specijaliteti i vegetarijanska jela",
+      "riblji specijaliteti i vegeterijanska jela": "Riblji specijaliteti i vegetarijanska jela",
+      "preporuka sefa kuhinje": "Preporuka šefa kuhinje",
+      "jelo po porudzbini": "Jelo po porudžbini",
+      "specijalitet kuce": "Specijaliteti kuće",
+      "specijaliteti kuce": "Specijaliteti kuće",
+      "jelo sa rostilja": "Jelo sa roštilja",
+      "prilog": "Prilog",
+      "salata": "Salata",
+      "salata obrok": "Salata obrok",
+      "deciji meni": "Dečiji meni",
+      "hleb i pecivo": "Hleb i pecivo",
+      "nasa mala poslasticara": "Naša mala poslastičara",
+      "aperitiv": "Aperitiv",
+      "dzin": "Džin",
+      "viski": "Viski",
+      "singl malt": "Viski",
+      "burbon": "Viski",
+      "konjak": "Konjak i brendi",
+      "brendi": "Konjak i brendi",
+      "vodka": "Votka",
+      "votka": "Votka",
+      "tekila": "Tekila",
+      "rum": "Rum",
+      "rakija": "Rakija",
+      "pivo": "Pivo",
+      "likeri": "Likeri",
+      "gazirani sokovi": "Sokovi",
+      "negazirani sokovi": "Sokovi",
+      "sveze cedjeni sokovi": "Sveže ceđeni sokovi",
+      "mineralna voda": "Mineralna voda",
+      "energetski napici": "Energetski napici",
+      "bezalkoholni kokteli": "Bezalkoholni kokteli",
+      "kokteli": "Kokteli",
+      "kafe i topli napici": "Kafe i topli napici",
+      "vino na casu": "Vino na čašu",
+      "desertna vina": "Desertna vina",
+      "penusavo vino i sampanjac": "Penušavo vino i šampanjac",
+      "belo vino": "Belo vino",
+      "roze vino": "Roze vino",
+      "crveno vino": "Crveno vino"
+    }
   },
   {
     "slug": "verde-rosso",
     "name": "Verde Rosso",
     "address": "Voždova 80",
     "url": "https://verderosso.rs/meni/",
-    "reader": "slash_sizes"
+    "reader": "slash_sizes",
+    "sections": {
+      "pizza": "Pizza",
+      "pancerote": "Pancerote",
+      "kaneloni": "Kaneloni",
+      "sendvici": "Sendviči",
+      "mafin": "Mafin",
+      "palacinke": "Palačinke",
+      "pomfrit": "Pomfrit"
+    }
   }
 ]

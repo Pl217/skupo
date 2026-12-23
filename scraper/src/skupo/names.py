@@ -54,6 +54,17 @@ def size_in(text: str) -> str | None:
     return f"{float(hit[1].replace(',', '.')) * factor:g} {unit}"
 
 
+def section_name(heading: str) -> str:
+    """Turn a heading such as "BELA VINA / WHITE WINE" into the name of a section.
+
+    Returns:
+        The first language only, without capitals throughout: "Bela vina".
+    """
+    text = _SIZE.sub(" ", heading.split("/", maxsplit=1)[0]).replace(",", ", ")
+    text = " ".join(text.split())
+    return text.capitalize() if text.isupper() else text
+
+
 def clean(name: str) -> str:
     """Drop the translation, portion size, alcohol content and leftover dots from a name.
 

@@ -25,6 +25,16 @@ def test_identify_follows_portions_and_drops_what_it_cannot_tell_apart() -> None
     assert identify(dishes) == {"corba": soup, "riba 200 g": small, "riba 1 kg": large}
 
 
+def test_identify_keeps_the_order_of_the_menu() -> None:
+    dishes = [
+        Dish(name="Sir", price=300, size="100 g", section="Predjela"),
+        Dish(name="Supa", price=250, section="Supe"),
+        Dish(name="Sir", price=200, size="50 g", section="Prilozi"),
+    ]
+
+    assert list(identify(dishes)) == ["sir 100 g", "supa", "sir 50 g"]
+
+
 def test_a_first_copy_and_a_normal_one_have_no_problems() -> None:
     assert problems(Menu(), {"a": Dish(name="a", price=100)}) == []
     assert problems(_menu(a=100), {"a": Dish(name="a", price=120)}) == []
@@ -124,3 +134,15 @@ def test_a_second_copy_on_the_same_day_replaces_the_first() -> None:
 def test_older_copies_are_refused() -> None:
     with pytest.raises(ValueError, match="2023-01-01 is older than the last copy, 2024-01-01"):
         add_copy(_menu(a=100), {}, date="2023-01-01", origin=Origin.ARCHIVE)
+
+
+def test_sections_are_kept_and_a_copy_without_them_is_suspicious() -> None:
+    def dish(section: str | None) -> dict[str, Dish]:
+        return {"a": Dish(name="a", price=100, section=section)}
+
+    menu = add_copy(Menu(), dish("Supe"), date="2024-01-01", origin=Origin.SITE)
+    assert problems(menu, dish(None)) == ["only 0 of 1 known sections found"]
+
+    menu = add_copy(menu, dish("Predjela"), date="2025-01-01", origin=Origin.SITE)
+    assert menu.items[0].section == "Predjela"
+    assert menu.items[0].history == (PricePoint(date="2024-01-01", price=100),)

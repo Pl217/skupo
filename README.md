@@ -25,3 +25,17 @@ Everything runs in Docker. After cloning, turn on the pre-commit hook with
 
 A menu that looks wrong (many dishes missing, prices that jumped) is not saved; the command says
 why. After looking at the menu, save it with `python -m skupo --trust check <place>`.
+
+## Adding a place
+
+One entry in `data/places.json`:
+
+| Field | Meaning |
+| --- | --- |
+| `slug`, `name`, `address`, `url` | The name in links and file names, what visitors see, and the menu's https address |
+| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (`610 / 910 / 1500` for three sizes) or `after_dash` (`Lepinja - 120 din.`) |
+| `food_starts_at`, `drinks_start_at` | The line where the menu switches to food or to drinks; only one is needed |
+| `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |
+
+Lines are written the way the scraper compares them: lowercase, Latin, without accents and without
+a translation after " / ". "HLEB / BREAD" is `hleb`.

@@ -34,6 +34,7 @@ class Dish:
     price: int
     size: str | None = None
     kind: Kind = Kind.FOOD
+    section: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -53,6 +54,7 @@ class Item:
     name: str
     kind: Kind
     history: tuple[PricePoint, ...]
+    section: str | None = None
     gone: str | None = None
 
 

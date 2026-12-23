@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.names import clean, key, size_in
+from skupo.names import clean, key, section_name, size_in
 
 
 @pytest.mark.parametrize(
@@ -48,3 +48,16 @@ def test_size_in(text: str, expected: str | None) -> None:
 )
 def test_clean(name: str, expected: str) -> None:
     assert clean(name) == expected
+
+
+@pytest.mark.parametrize(
+    ("heading", "expected"),
+    [
+        ("BELA VINA / WHITE WINE", "Bela vina"),
+        ("DŽIN,TEKILA / GIN,TEQUILA", "Džin, tekila"),
+        ("Supe i čorbe", "Supe i čorbe"),
+        ("Vina 0,75 l", "Vina"),
+    ],
+)
+def test_section_name(heading: str, expected: str) -> None:
+    assert section_name(heading) == expected

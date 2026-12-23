@@ -36,12 +36,32 @@ h2 {
   font-size: 1.3rem;
 }
 
+h2 small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 p {
   margin: 0 0 0.75rem;
 }
 
 a {
   color: var(--link);
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.3rem 0;
 }
 
 :focus-visible {

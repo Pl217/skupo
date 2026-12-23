@@ -8,6 +8,8 @@ import { dateText, fold, monthText, percentText } from './text.ts';
 const HIDE_DRINKS = 'bez-pica';
 const SHORTEST_SEARCH = 2;
 const MOST_RESULTS = 100;
+const FEWEST_COMPARED = 3; // fewer dishes say little about a whole section
+const KIND_TITLES = { food: 'Hrana', drink: 'Piće' } as const;
 
 type Site = { url: URL; read: ReadJson; storage: Storage };
 type Known = { place: Place; menu: Menu };
@@ -103,10 +105,37 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
   ];
 };
 
-const section = (title: string, items: readonly Item[]): Node[] =>
-  items.length === 0
-    ? []
-    : [el('h2', {}, title), el('ul', { class: 'dishes' }, ...items.map((item) => dishRow(item)))];
+type Section = { title: string; items: readonly Item[] };
+
+/** The sections of one kind, named and ordered as in the restaurant's own menu. */
+const sectionsOf = (items: readonly Item[], kind: Item['kind']): Section[] =>
+  [
+    ...Map.groupBy(
+      items.filter((item) => item.kind === kind),
+      (item) => item.section ?? KIND_TITLES[kind],
+    ),
+  ].map(([title, dishes]) => ({ title, items: dishes }));
+
+const sectionList = (sections: readonly Section[], copies: Menu['copies']): Node[] =>
+  sections.flatMap(({ title, items }, at) => {
+    const last = trend(copies, items).at(-1);
+    const rise =
+      last === undefined || last.date === copies[0].date || last.dishes < FEWEST_COMPARED
+        ? ''
+        : ` ${percentText(last.change)} od ${monthText(copies[0].date)}`;
+    return [
+      el('h2', { id: `s${at}` }, title, el('small', {}, rise)),
+      el('ul', { class: 'dishes' }, ...items.map((item) => dishRow(item))),
+    ];
+  });
+
+const contents = (sections: readonly Section[]): Node[] => {
+  if (sections.length < 3) {
+    return [];
+  }
+  const links = sections.map(({ title }, at) => el('li', {}, el('a', { href: `#s${at}` }, title)));
+  return [el('nav', { 'aria-label': 'Delovi jelovnika' }, el('ul', {}, ...links))];
+};
 
 const trendSection = (points: readonly TrendPoint[]): Node[] => {
   if (points.length < 2) {
@@ -154,16 +183,28 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   );
   const draw = (): void => {
     const items = shown(menu.items, drinks.box.checked);
-    const sorted =
-      order.value === 'change' ? items.toSorted((a, b) => itemChange(b) - itemChange(a)) : items;
-    const groups = Object.groupBy(sorted, (item) => (item.gone === undefined ? item.kind : 'gone'));
+    const current = items.filter((item) => item.gone === undefined);
+    const byChange = {
+      title: 'Najviše poskupelo',
+      items: current.toSorted((a, b) => itemChange(b) - itemChange(a)),
+    };
+    const sections =
+      order.value === 'change'
+        ? [byChange]
+        : [...sectionsOf(current, 'food'), ...sectionsOf(current, 'drink')];
+    const gone = items.filter((item) => item.gone !== undefined);
     const points = trend(menu.copies, items);
     list.replaceChildren(
       el('p', { class: 'change' }, ...summary(points, menu.copies)),
       ...trendSection(points),
-      ...section('Hrana', groups.food ?? []),
-      ...section('Piće', groups.drink ?? []),
-      ...section('Više nije na jelovniku', groups.gone ?? []),
+      ...contents(sections),
+      ...sectionList(sections, menu.copies),
+      ...(gone.length === 0
+        ? []
+        : [
+            el('h2', {}, 'Više nije na jelovniku'),
+            el('ul', { class: 'dishes' }, ...gone.map((item) => dishRow(item))),
+          ]),
     );
   };
   const drinks = drinksSwitch(site.storage, draw);
