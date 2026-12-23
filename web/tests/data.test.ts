@@ -18,7 +18,10 @@ const files =
 test('reads a menu with its sizes', async () => {
   const read = files({
     'menus/izvor.json': {
-      copies: [{ date: '2024-01-01', origin: 'archive' }],
+      copies: [
+        { date: '2024-01-01', origin: 'archive' },
+        { date: '2025-01-01', origin: 'site' },
+      ],
       items: [
         {
           id: 'loza',
@@ -72,4 +75,63 @@ test('shows a Cyrillic menu in Latin', async () => {
   const menu = await loadMenu(read, 'izvor');
 
   expect(menu.items[0]).toMatchObject({ id: 'cevapi', name: 'Ćevapi', section: 'Roštilj' });
+});
+
+const datedMenu = (copies: unknown[], pointDate: string): ReadJson =>
+  files({
+    'menus/izvor.json': {
+      copies,
+      items: [
+        {
+          id: 'supa',
+          name: 'Supa',
+          kind: 'food',
+          gone: '2026-03-03',
+          history: [
+            { date: '2024-01-01', price: 200 },
+            { date: pointDate, price: 250 },
+          ],
+        },
+      ],
+    },
+  });
+
+test('dates a change by when the menu was edited, or else between two copies', async () => {
+  const copies = [
+    { date: '2024-01-01', origin: 'archive', edited: '2023-10-10' },
+    { date: '2025-02-02', origin: 'archive' },
+    { date: '2026-03-03', origin: 'site', edited: '2025-12-12' },
+  ];
+
+  const menu = await loadMenu(datedMenu(copies, '2025-02-02'), 'izvor');
+
+  expect(menu.checked).toBe('2026-03-03');
+  expect(menu.copies).toEqual([
+    { date: '2023-10-10' },
+    { date: '2025-02-02', after: '2024-01-01' },
+    { date: '2025-12-12' },
+    { date: '2026-03-03' },
+  ]);
+  expect(menu.items[0]).toMatchObject({
+    gone: '2025-12-12',
+    history: [
+      { date: '2023-10-10', price: 200 },
+      { date: '2025-02-02', after: '2024-01-01', price: 250 },
+    ],
+  });
+});
+
+test('rejects a date without a copy of the menu', async () => {
+  const copies = [{ date: '2024-01-01', origin: 'site' }];
+
+  await expect(loadMenu(datedMenu(copies, '2025-02-02'), 'izvor')).rejects.toThrow(
+    'no copy of the menu on 2026-03-03',
+  );
+});
+
+test('a menu edited on the day of the check has that day once', async () => {
+  const copies = [{ date: '2024-01-01', origin: 'site', edited: '2024-01-01' }];
+  const read = files({ 'menus/izvor.json': { copies, items: [] } });
+
+  expect((await loadMenu(read, 'izvor')).copies).toEqual([{ date: '2024-01-01' }]);
 });

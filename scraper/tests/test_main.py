@@ -97,6 +97,22 @@ def test_a_renamed_dish_is_reported_and_joined_once_it_is_confirmed(
     assert [point.price for point in item.history] == [500, 600]
 
 
+def test_the_day_of_editing_is_kept_only_for_places_that_tell_it_truthfully(
+    data: Path, web: dict[str, bytes]
+) -> None:
+    places = json.loads((data / "places.json").read_text("utf-8"))
+    places[0]["dated"] = True
+    (data / "places.json").write_text(json.dumps(places), "utf-8")
+    page = b"<p>Supa</p><p>200 rsd</p>"
+    page += b'<meta property="article:modified_time" content="2024-05-05T10:00:00+00:00" />'
+    web.update({"https://a.rs/": page, "https://b.rs/": page})
+
+    assert _run(data, "check") == 0
+
+    assert load_menu(data, "a").copies[0].edited == "2024-05-05"
+    assert load_menu(data, "b").copies[0].edited is None
+
+
 def test_a_copy_without_prices_is_never_saved(data: Path, tmp_path: Path) -> None:
     file = tmp_path / "copy"
     file.write_text("<p>Zatvoreno</p>", "utf-8")

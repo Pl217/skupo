@@ -220,10 +220,6 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   const drinks = drinksSwitch(site.storage, draw);
   order.addEventListener('change', draw);
   draw();
-  let checked = '';
-  for (const copy of menu.copies) {
-    checked = copy.date; // the copies are in date order
-  }
   return [
     el('p', {}, el('a', { href: './' }, '← Sva mesta')),
     el('h1', {}, place.name),
@@ -232,7 +228,7 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
       { class: 'muted' },
       `${place.address} · `,
       el('a', { href: place.url, rel: 'noreferrer' }, 'jelovnik na sajtu restorana'),
-      ` · provereno ${dateText(checked)}`,
+      ` · provereno ${dateText(menu.checked)}`,
     ),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),
     list,

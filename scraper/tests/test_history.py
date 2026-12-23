@@ -239,6 +239,32 @@ def test_similar_names_in_different_sections_are_not_reported() -> None:
     assert maybe_renamed(add_copy(menu, new, date="2024-02-01", origin=Origin.SITE)) == []
 
 
+@pytest.mark.parametrize(
+    ("edited", "kept"),
+    [
+        ("2024-06-05", "2024-06-05"),
+        ("2025-01-01", "2025-01-01"),
+        ("2024-01-01", None),  # the prices changed later than the menu says
+        ("2025-01-02", None),
+        (None, None),
+    ],
+)
+def test_the_day_of_editing_must_fall_between_the_copies(
+    edited: str | None, kept: str | None
+) -> None:
+    found = {"a": Dish(name="a", price=110)}
+
+    menu = add_copy(_menu(a=100), found, date="2025-01-01", origin=Origin.SITE, edited=edited)
+
+    assert menu.copies[-1].edited == kept
+
+
+def test_the_first_copy_can_be_older_than_the_day_it_was_saved() -> None:
+    menu = add_copy(Menu(), {}, date="2024-01-01", origin=Origin.SITE, edited="2022-05-05")
+
+    assert menu.copies[0].edited == "2022-05-05"
+
+
 def test_older_copies_are_refused() -> None:
     with pytest.raises(ValueError, match="2023-01-01 is older than the last copy, 2024-01-01"):
         add_copy(_menu(a=100), {}, date="2023-01-01", origin=Origin.ARCHIVE)

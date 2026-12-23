@@ -88,10 +88,15 @@ class Item:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Copy:
-    """One dated copy of a menu that was read."""
+    """One dated copy of a menu that was read.
+
+    `edited` is the day the menu was last changed, when the menu itself says so and that was after
+    the copy before this one: what is new in this copy then applied from that day at the latest.
+    """
 
     date: str
     origin: Origin
+    edited: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

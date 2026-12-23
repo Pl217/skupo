@@ -24,6 +24,7 @@ def test_load_places(tmp_path: Path) -> None:
             "sections": {"hleb": "Hleb"},
             "plain_titles": True,
             "renamed": {"pica": "bela pica"},
+            "dated": True,
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
@@ -44,6 +45,7 @@ def test_load_places(tmp_path: Path) -> None:
                 plain_titles=True,
             ),
             renamed={"pica": "bela pica"},
+            dated=True,
         ),
     }
 
@@ -69,7 +71,10 @@ def test_a_menu_survives_saving_with_one_item_per_line(tmp_path: Path) -> None:
     (tmp_path / "menus").mkdir()
     point = PricePoint(date="2024-01-01", price=500, size="300 g")
     menu = Menu(
-        copies=(Copy(date="2024-01-01", origin=Origin.SITE),),
+        copies=(
+            Copy(date="2024-01-01", origin=Origin.SITE),
+            Copy(date="2025-01-01", origin=Origin.SITE, edited="2024-12-01"),
+        ),
         items=(
             Item(id="gulas", name="Gulaš", kind=Kind.FOOD, section="Kuvana jela", history=(point,)),
             Item(

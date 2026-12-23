@@ -175,8 +175,13 @@ def maybe_renamed(menu: Menu) -> list[tuple[str, str]]:
     ]
 
 
-def add_copy(menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin) -> Menu:
+def add_copy(
+    menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin, edited: str | None = None
+) -> Menu:
     """Add one copy's dishes. Copies must be added oldest first.
+
+    `edited` is the day the menu says it was last changed. It is kept only when it can be the day
+    of the changes in this copy, so after the copy before and not in the future.
 
     Returns:
         The menu with new prices noted, new dishes added and missing ones marked as gone.
@@ -205,4 +210,8 @@ def add_copy(menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin) -
         if id_ not in found
     ]
     earlier = tuple(copy for copy in menu.copies if copy.date != date)
-    return Menu(copies=(*earlier, Copy(date=date, origin=origin)), items=tuple(items))
+    before = earlier[-1].date if earlier else ""
+    if edited and not before < edited <= date:
+        edited = None
+    copy = Copy(date=date, origin=origin, edited=edited)
+    return Menu(copies=(*earlier, copy), items=tuple(items))

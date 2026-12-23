@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-04-05", "origin": "archive"}, {"date": "2024-09-15", "origin": "archive"}, {"date": "2026-12-23", "origin": "site"}],
+{"copies": [{"date": "2024-04-05", "origin": "archive", "edited": "2023-08-02"}, {"date": "2024-09-15", "origin": "archive", "edited": "2024-05-17"}, {"date": "2026-12-23", "origin": "site", "edited": "2025-11-14"}],
 "items": [
 {"id": "dulanovic sljiva", "name": "Dulanović šljiva", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 200}, {"date": "2024-09-15", "price": 220}, {"date": "2026-12-23", "price": 240}]},
 {"id": "dulanovic viljamovka", "name": "Dulanović viljamovka", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 240}, {"date": "2024-09-15", "price": 250}, {"date": "2026-12-23", "price": 270}]},

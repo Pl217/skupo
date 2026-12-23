@@ -161,13 +161,13 @@ test('a place shows its menu, history and what is gone', async () => {
   ]);
   expect(all(root, '.dish .about')).toEqual([
     'ista cena od januara 2020.',
-    'ista cena od januara 2024.',
+    'ista cena bar od januara 2024.',
     '+100% od januara 2020.',
     '+70% od januara 2020.',
     'ista cena od januara 2020., skinuto do januara 2024.',
   ]);
   expect(all(root, '.dish ol')[2]).toBe(
-    '1. januara 2020. 100 din. 30 ml1. januara 2024. 170 din. 30 ml',
+    '1. januara 2020. 100 din. 30 mlizmeđu 1. januara 2020. i 1. januara 2024. 170 din. 30 ml',
   );
   expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%4', '1. januara 2024.+50%2']);
 });

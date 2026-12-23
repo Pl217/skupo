@@ -17,6 +17,7 @@ class Place:
     """A restaurant and how to read its menu.
 
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
+    `dated` tells that the menu says truthfully when it was last edited.
     """
 
     slug: str
@@ -24,6 +25,7 @@ class Place:
     address: str
     url: str
     layout: Layout
+    dated: bool = False
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
 
@@ -91,6 +93,7 @@ def load_places(data: Path) -> dict[str, Place]:
                 sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
             ),
+            dated=row.get("dated") is True,
             renamed=_names(row, "renamed") or {},
         )
         for row in rows
@@ -114,7 +117,11 @@ def load_menu(data: Path, slug: str) -> Menu:
     raw = _rows([json.loads(file.read_text("utf-8"))])[0]
     return Menu(
         copies=tuple(
-            Copy(date=_text(row, "date"), origin=Origin(_text(row, "origin")))
+            Copy(
+                date=_text(row, "date"),
+                origin=Origin(_text(row, "origin")),
+                edited=_optional(row, "edited"),
+            )
             for row in _rows(raw.get("copies"))
         ),
         items=tuple(
@@ -138,6 +145,11 @@ def load_menu(data: Path, slug: str) -> Menu:
     )
 
 
+def _copy(copy: Copy) -> dict[str, object]:
+    edited = {} if copy.edited is None else {"edited": copy.edited}
+    return {"date": copy.date, "origin": copy.origin, **edited}
+
+
 def _point(point: PricePoint) -> dict[str, object]:
     size = {} if point.size is None else {"size": point.size}
     return {"date": point.date, "price": point.price, **size}
@@ -159,7 +171,7 @@ def _item(item: Item) -> dict[str, object]:
 
 def save_menu(data: Path, slug: str, menu: Menu) -> None:
     """Write a menu with one item per line, so that a price change is a one-line diff."""
-    copies = [{"date": copy.date, "origin": copy.origin} for copy in menu.copies]
+    copies = [_copy(copy) for copy in menu.copies]
     items = [json.dumps(_item(item), ensure_ascii=False) for item in menu.items]
     text = f'{{"copies": {json.dumps(copies)},\n"items": [\n' + ",\n".join(items) + "\n]}\n"
     _menu_file(data, slug).write_text(text, "utf-8")

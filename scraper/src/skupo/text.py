@@ -1,10 +1,12 @@
 """Turn a saved web page or PDF into the lines a visitor would see."""
 
+import datetime
 import re
 import subprocess
 import zlib
 from html.parser import HTMLParser
 from typing import TYPE_CHECKING, override
+from zoneinfo import ZoneInfo
 
 from skupo.model import Line
 
@@ -19,6 +21,9 @@ _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
 _MAX_BYTES = 20_000_000
 _PDFTOTEXT = "/usr/bin/pdftotext"
+_PDFINFO = "/usr/bin/pdfinfo"
+_PAGE_EDITED = re.compile(r'<meta property="article:modified_time" content="([^"]+)"')
+_PDF_EDITED = re.compile(r"^ModDate:\s+(\S+)$", re.MULTILINE)
 
 
 def _codes(line: Line) -> Iterator[Line]:
@@ -79,16 +84,27 @@ class _Page(HTMLParser):
             self._parts.append(data)
 
 
+def _html(body: bytes) -> str:
+    if body.startswith(b"\x1f\x8b"):  # archive.org keeps some pages compressed
+        body = zlib.decompressobj(31).decompress(body, _MAX_BYTES)
+    return body.decode("utf-8", "replace")
+
+
+def _poppler(body: bytes, *command: str) -> str:
+    done = subprocess.run(  # noqa: S603 - fixed programs and arguments, the PDF goes in on stdin
+        command, input=body, capture_output=True, check=True, timeout=60
+    )
+    return done.stdout.decode("utf-8", "replace")
+
+
 def html_lines(body: bytes) -> list[Line]:
     """Read the visible lines of a web page.
 
     Returns:
         The lines in page order, with headings marked.
     """
-    if body.startswith(b"\x1f\x8b"):  # archive.org keeps some pages compressed
-        body = zlib.decompressobj(31).decompress(body, _MAX_BYTES)
     page = _Page()
-    page.feed(body.decode("utf-8", "replace"))
+    page.feed(_html(body))
     page.close()
     page.flush()
     return [line for shown in page.lines for line in _codes(shown) if line.text]
@@ -100,14 +116,8 @@ def pdf_lines(body: bytes) -> list[Line]:
     Returns:
         The lines in page order.
     """
-    done = subprocess.run(  # noqa: S603 - fixed program and arguments, the PDF goes in on stdin
-        [_PDFTOTEXT, "-layout", "-enc", "UTF-8", "-", "-"],
-        input=body,
-        capture_output=True,
-        check=True,
-        timeout=60,
-    )
-    lines = done.stdout.decode("utf-8", "replace").replace("\f", "\n").splitlines()
+    text = _poppler(body, _PDFTOTEXT, "-layout", "-enc", "UTF-8", "-", "-")
+    lines = text.replace("\f", "\n").splitlines()
     return [Line(text=line.strip()) for line in lines if line.strip()]
 
 
@@ -118,3 +128,19 @@ def menu_lines(body: bytes) -> list[Line]:
         The lines in page order.
     """
     return pdf_lines(body) if body.startswith(b"%PDF-") else html_lines(body)
+
+
+def edited_on(body: bytes) -> str | None:
+    """Find the day a menu says it was last edited.
+
+    Returns:
+        The day in Serbia, or None when the page or PDF does not tell.
+    """
+    if body.startswith(b"%PDF-"):
+        hit = _PDF_EDITED.search(_poppler(body, _PDFINFO, "-isodates", "-"))
+    else:
+        hit = _PAGE_EDITED.search(_html(body))
+    if hit is None:
+        return None
+    moment = datetime.datetime.fromisoformat(hit[1])
+    return moment.astimezone(ZoneInfo("Europe/Belgrade")).date().isoformat()

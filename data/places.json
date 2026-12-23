@@ -131,6 +131,7 @@
     "address": "Sinđelićeva 10, Niška Banja",
     "url": "https://restorandevetjugovica.rs/menu",
     "reader": "one_line",
+    "dated": true,
     "renamed": {
       "bela pizza": "bela pica",
       "biftek pecurke": "biftek sa pecurkama",
@@ -159,6 +160,7 @@
     "address": "Mihajla Pupina 18",
     "url": "https://restoranizvor.com/restoran-izvor-meni.pdf",
     "reader": "price_at_end",
+    "dated": true,
     "food_starts_at": ["hleb"],
     "sections": {
       "rakije aperitifs quantity price": "Rakije i aperitivi",
@@ -234,6 +236,7 @@
     "address": "Malča bb, Malča",
     "url": "https://podrummalca.com/jelovnik",
     "reader": "last_number",
+    "dated": true,
     "drinks_start_at": ["vinska karta"],
     "sections": {
       "hladna predjela": "Hladna predjela",
@@ -317,6 +320,7 @@
     "address": "Kopitareva 7",
     "url": "https://pleasure.rs/menu/",
     "reader": "price_below",
+    "dated": true,
     "drinks_start_at": ["pice"],
     "renamed": {
       "bruskete nasa stvar": "nasa stvar",
@@ -341,6 +345,7 @@
     "address": "Kej 29. decembar 18B",
     "url": "https://riva.rs/meni",
     "reader": "one_line",
+    "dated": true,
     "drinks_start_at": ["frappe"],
     "food_starts_at": ["sladoled", "kolaci"],
     "sections": {
@@ -436,6 +441,7 @@
     "address": "Cara Dušana 134",
     "url": "https://trattoriadaroberto.rs/menu/",
     "reader": "slash_sizes",
+    "dated": true,
     "sections": {
       "dorucak": "Doručak",
       "pane bruschette": "Hleb i brusketi",

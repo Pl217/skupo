@@ -13,7 +13,7 @@ from skupo.history import add_copy, connect, identify, maybe_renamed, problems, 
 from skupo.model import Origin
 from skupo.readers import read_dishes
 from skupo.store import load_menu, load_places, save_menu
-from skupo.text import menu_lines
+from skupo.text import edited_on, menu_lines
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -35,7 +35,8 @@ def _add(
     wrong = problems(menu, found)
     if wrong and not (trust and found):
         return wrong
-    menu = add_copy(menu, found, date=date, origin=origin)
+    edited = edited_on(body) if place.dated else None
+    menu = add_copy(menu, found, date=date, origin=origin, edited=edited)
     save_menu(data, place.slug, menu)
     print(f"{place.slug}: {len(found)} items on {date}")
     for old, new in maybe_renamed(menu):

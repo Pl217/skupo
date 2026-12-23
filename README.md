@@ -41,6 +41,7 @@ One entry in `data/places.json`:
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |
 | `plain_titles` | `true` when the titles in `sections` are ordinary lines on the page, not headings |
+| `dated` | `true` when the page or PDF says truthfully when it was last edited: price changes then get that date. Compare two saved copies first: on some sites prices change and the date does not |
 | `renamed` | Dishes the restaurant renamed: the `id` of the old name and of the new one (from `data/menus/`), so that the price history continues. After a second renaming, both old names lead to the newest |
 
 Lines are written the way the scraper compares them: lowercase, Latin, without accents and without

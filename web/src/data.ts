@@ -15,30 +15,87 @@ const Size = z
   }));
 export type Size = z.infer<typeof Size>;
 
-const PricePoint = z.strictObject({
+const SavedPoint = z.strictObject({
   date: z.iso.date(),
   price: z.int().positive(),
   size: Size.optional(),
 });
-export type PricePoint = z.infer<typeof PricePoint>;
 
-const History = z.tuple([PricePoint], PricePoint);
-export type History = z.infer<typeof History>;
+/**
+ * When something on a menu changed. With `after`, all that is known is that it was after that day,
+ * the last time the menu was still the old one, and at the latest on `date`.
+ */
+type When = { date: string; after?: string };
+export type PricePoint = z.infer<typeof SavedPoint> & When;
+export type History = readonly [PricePoint, ...PricePoint[]];
 
-const Item = z.strictObject({
+const SavedItem = z.strictObject({
   id: z.string(),
   name: z.string().transform(latin),
   kind: z.enum(['food', 'drink']),
   section: z.string().transform(latin).optional(),
   gone: z.iso.date().optional(),
-  history: History,
+  history: z.tuple([SavedPoint], SavedPoint),
 });
-export type Item = z.infer<typeof Item>;
+export type Item = Omit<z.infer<typeof SavedItem>, 'history'> & { history: History };
 
-const Copy = z.strictObject({ date: z.iso.date(), origin: z.enum(['site', 'archive']) });
-export type Copy = z.infer<typeof Copy>;
+const SavedCopy = z.strictObject({
+  date: z.iso.date(),
+  origin: z.enum(['site', 'archive']),
+  edited: z.iso.date().optional(),
+});
+type SavedCopy = z.infer<typeof SavedCopy>;
 
-const Menu = z.strictObject({ copies: z.tuple([Copy], Copy), items: z.array(Item) });
+/** A day with known prices: when a version of the menu came into use, or was last checked. */
+export type Copy = When;
+
+/** The saved files date a change by the copy that showed it; this finds when it happened. */
+const changeDates = (copies: readonly SavedCopy[]): ((copyDate: string) => When) => {
+  const dates = new Map<string, When>();
+  let before: string | undefined;
+  for (const { date, edited } of copies) {
+    dates.set(date, {
+      date: edited ?? date,
+      ...(edited === undefined && before !== undefined && { after: before }),
+    });
+    before = date;
+  }
+  return (copyDate) => {
+    const when = dates.get(copyDate);
+    if (when === undefined) {
+      throw new RangeError(`no copy of the menu on ${copyDate}`);
+    }
+    return when;
+  };
+};
+
+const Menu = z
+  .strictObject({ copies: z.tuple([SavedCopy], SavedCopy), items: z.array(SavedItem) })
+  .transform(({ copies: [first, ...rest], items }) => {
+    const when = changeDates([first, ...rest]);
+    const dated = (point: z.infer<typeof SavedPoint>): PricePoint => ({
+      ...point,
+      ...when(point.date),
+    });
+    const { date: checked, edited } = rest.at(-1) ?? first;
+    const copies: readonly [Copy, ...Copy[]] = [
+      when(first.date),
+      ...rest.map(({ date }) => when(date)),
+      // The newest prices still applied on the day of the check.
+      ...(edited === undefined || edited === checked ? [] : [{ date: checked }]),
+    ];
+    return {
+      checked,
+      copies,
+      items: items.map(
+        ({ history: [start, ...later], gone, ...item }): Item => ({
+          ...item,
+          ...(gone !== undefined && { gone: when(gone).date }),
+          history: [dated(start), ...later.map(dated)],
+        }),
+      ),
+    };
+  });
 export type Menu = z.infer<typeof Menu>;
 
 const Place = z.strictObject({
@@ -51,6 +108,7 @@ const Place = z.strictObject({
   food_starts_at: z.array(z.string()).optional(),
   ends_at: z.string().optional(),
   plain_titles: z.literal(true).optional(),
+  dated: z.literal(true).optional(),
   sections: z.record(z.string(), z.string()).optional(),
   renamed: z.record(z.string(), z.string()).optional(),
 });

@@ -9,9 +9,9 @@ const at = (price: number, size?: Size): PricePoint => ({
   ...(size && { size }),
 });
 const copies: [Copy, ...Copy[]] = [
-  { date: '2020-01-01', origin: 'archive' },
-  { date: '2022-01-01', origin: 'archive' },
-  { date: '2024-01-01', origin: 'site' },
+  { date: '2020-01-01' },
+  { date: '2022-01-01' },
+  { date: '2024-01-01' },
 ];
 const item = (prices: [number, number?, number?], extra: Partial<Item> = {}): Item => ({
   id: 'a',

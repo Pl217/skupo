@@ -4,7 +4,7 @@ import subprocess
 import pytest
 
 from skupo.model import Line
-from skupo.text import menu_lines
+from skupo.text import edited_on, menu_lines
 
 _PAGE = """<html><head><style>p { color: red }</style></head><body>
 <h2>Roštilj</h2><p>Ćevapi
@@ -12,7 +12,7 @@ _PAGE = """<html><head><style>p { color: red }</style></head><body>
 _LINES = [Line(text="Roštilj", heading=True), Line(text="Ćevapi 10 kom"), Line(text="450 rsd")]
 
 
-def _pdf(content: bytes) -> bytes:
+def _pdf(content: bytes, trailer: bytes = b"") -> bytes:
     return b"\n".join(
         [
             b"%PDF-1.4",
@@ -24,7 +24,7 @@ def _pdf(content: bytes) -> bytes:
             b"4 0 obj <</Length %d>> stream" % len(content),
             content,
             b"endstream endobj",
-            b"trailer <</Root 1 0 R>>",
+            b"trailer <</Root 1 0 R %s>>" % trailer,
             b"%%EOF",
         ]
     )
@@ -62,3 +62,16 @@ def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
 def test_a_broken_pdf_is_an_error() -> None:
     with pytest.raises(subprocess.CalledProcessError):
         menu_lines(b"%PDF-1.4 nothing here")
+
+
+def test_a_page_tells_the_day_it_was_edited_in_serbia() -> None:
+    page = b'<meta property="article:modified_time" content="2026-12-14T23:30:00+00:00" />'
+
+    assert edited_on(page) == "2026-12-15"
+    assert edited_on(gzip.compress(page)) == "2026-12-15"
+    assert edited_on(_PAGE.encode()) is None
+
+
+def test_a_pdf_tells_the_day_it_was_edited() -> None:
+    assert edited_on(_pdf(b"", b"/Info <</ModDate (D:20251114125408+01'00')>>")) == "2025-11-14"
+    assert edited_on(_pdf(b"")) is None

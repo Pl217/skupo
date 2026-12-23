@@ -1,4 +1,4 @@
-{"copies": [{"date": "2022-12-05", "origin": "archive"}, {"date": "2024-10-06", "origin": "archive"}, {"date": "2026-01-13", "origin": "archive"}, {"date": "2026-12-23", "origin": "site"}, {"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2022-12-05", "origin": "archive", "edited": "2022-09-28"}, {"date": "2024-10-06", "origin": "archive", "edited": "2024-02-01"}, {"date": "2026-01-13", "origin": "archive", "edited": "2025-08-09"}, {"date": "2026-12-23", "origin": "site", "edited": "2026-12-15"}, {"date": "2026-12-24", "origin": "site"}],
 "items": [
 {"id": "mala", "name": "Mala", "kind": "food", "section": "Pizza", "history": [{"date": "2022-12-05", "price": 1140}, {"date": "2024-10-06", "price": 1380}, {"date": "2026-01-13", "price": 1490}, {"date": "2026-12-23", "price": 1600}]},
 {"id": "family", "name": "Family", "kind": "food", "section": "Pizza", "history": [{"date": "2022-12-05", "price": 2700}, {"date": "2024-10-06", "price": 3150}, {"date": "2026-01-13", "price": 3260}, {"date": "2026-12-23", "price": 3490}]},
