@@ -1,0 +1,13 @@
+`new $ctor($...)` where {
+  $ctor <: or {
+    `String`,
+    `Number`,
+    `Boolean`,
+    `Object`,
+    `Array`,
+    `Function`,
+    `Symbol`,
+    `BigInt`
+  },
+  register_diagnostic(span=$ctor, message="no-wrapper-constructors: Don't use uppercase built-in constructors with new; use literals ('', 0, false, {}, [], arrow functions).")
+}

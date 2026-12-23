@@ -1,0 +1,3 @@
+`JSON.parse(JSON.stringify($value))` where {
+  register_diagnostic(span=$value, message="prefer-structured-clone: Use structuredClone(value) to deep-clone instead of JSON.parse(JSON.stringify(value)).")
+}

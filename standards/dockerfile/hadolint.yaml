@@ -1,0 +1,5 @@
+# hadolint settings of the coding standards, passed with --config by check.sh.
+# Every rule is on, and every finding fails, style included. A rule a project cannot follow
+# is ignored inline, with the reason next to it:
+#   # hadolint ignore=DL3008 -- <why>
+failure-threshold: style

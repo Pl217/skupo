@@ -1,0 +1,16 @@
+// "Change Array by copy" (ES2023): the methods that change an array in place have copying
+// versions. `with()` has no pattern: `items[index] = value` can't be told apart from writing to
+// an object.
+`$array.$method($...)` where {
+  $method <: or {
+    `sort` where {
+      register_diagnostic(span=$method, message="prefer-change-array-by-copy: Use toSorted() instead of sort(), which changes the array in place.")
+    },
+    `reverse` where {
+      register_diagnostic(span=$method, message="prefer-change-array-by-copy: Use toReversed() instead of reverse(), which changes the array in place.")
+    },
+    `splice` where {
+      register_diagnostic(span=$method, message="prefer-change-array-by-copy: Use toSpliced() instead of splice(), which changes the array in place.")
+    }
+  }
+}

@@ -1,0 +1,7 @@
+// Biome's useAwait misses async arrow functions with an expression body, e.g.
+// `async () => 1`. Block bodies are left to useAwait so nothing is reported twice.
+`async ($...) => $body` where {
+  $body <: not JsFunctionBody(),
+  $body <: not contains `await $_`,
+  register_diagnostic(span=$body, message="no-async-arrow-without-await: This async arrow function has no await: remove async.")
+}

@@ -1,0 +1,8 @@
+# zizmor settings of the coding standards, passed with --config by check.sh (which also runs
+# zizmor with --offline, so results do not depend on the network).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Every action, GitHub's own included, is pinned to a full commit SHA.
+        "*": hash-pin

@@ -1,0 +1,18 @@
+// Heuristic: an `if` whose condition is a type check and whose block throws a plain Error.
+// Only braced blocks match (useBlockStatements requires braces anyway); `else` after a throw
+// is already reported by noUselessElse, the second form is a safety net.
+or {
+  `if ($cond) { $body }`,
+  `if ($cond) { $body } else { $alternative }`
+} where {
+  $cond <: contains or {
+    `typeof $_`,
+    `$_ instanceof $_`,
+    `Array.isArray($_)`,
+    `Number.isNaN($_)`,
+    `Number.isInteger($_)`,
+    `Number.isFinite($_)`
+  },
+  $body <: contains `throw new Error($...)` as $throw,
+  register_diagnostic(span=$throw, message="type-check-throws-type-error: This throws after a failed type check: use new TypeError() instead of new Error().")
+}

@@ -1,0 +1,8 @@
+`$obj.$method($...)` where {
+  $method <: or {
+    `then`,
+    `catch`,
+    `finally`
+  },
+  register_diagnostic(span=$method, message="no-promise-chains: Use async/await (with try/catch/finally) instead of .then(), .catch() or .finally().")
+}

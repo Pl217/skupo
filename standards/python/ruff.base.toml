@@ -1,0 +1,169 @@
+# Shared Ruff settings (format + lint). A project extends this file from its pyproject.toml:
+#
+#   [tool.ruff]
+#   extend = "standards/python/ruff.base.toml"
+#
+# target-version is not set here: Ruff reads it from the project's `requires-python`.
+# The rule list is explicit on purpose: `ALL` would switch on new rules at every Ruff upgrade.
+line-length = 100
+
+[format]
+docstring-code-format = true
+
+[lint]
+# Preview rules only when named in `select` (a prefix such as "RUF" does not pull them in).
+preview = true
+explicit-preview-rules = true
+select = [
+  "F",     # Pyflakes: unused imports and variables, undefined names
+  "E",     # pycodestyle errors
+  "W",     # pycodestyle warnings
+  "I",     # isort: import order
+  "N",     # pep8-naming
+  "UP",    # pyupgrade: use the newest syntax for the target Python version
+  "B",     # bugbear: likely bugs (mutable defaults, raise without from, ...)
+  "A",     # don't shadow builtins
+  "C4",    # comprehensions instead of list()/dict() calls and loops
+  "DTZ",   # timezone-aware datetimes only
+  "T20",   # no print()
+  "SIM",   # simplifications
+  "PTH",   # pathlib instead of os.path / open()
+  "PERF",  # performance anti-patterns
+  "RUF",   # Ruff's own rules
+  "ANN",   # every function fully annotated (ANN401: no Any)
+  "ASYNC", # async code that blocks
+  "S",     # bandit: security (also S101: no assert outside tests)
+  "TRY",   # exception handling (TRY004: TypeError after a failed type check)
+  "BLE",   # no blind `except Exception`
+  "PT",    # pytest style
+  "ARG",   # unused arguments
+  "ERA",   # commented-out code
+  "RET",   # return statements (RET505: no else after return)
+  "PLC",   # Pylint conventions
+  "PLE",   # Pylint errors
+  "PLW",   # Pylint warnings
+  "FURB",  # modern idioms
+  "TC",    # imports used only for types go under `if TYPE_CHECKING:`
+  "TID",   # tidy imports (TID251: banned APIs below)
+  "PGH",   # blanket `# type: ignore` and `# noqa`
+  "PIE",   # misc. cleanups
+  "G",     # logging: no f-strings in log calls
+  "LOG",   # logging misuse
+  "D",     # docstrings (Google style) on every public module, class and function
+  "FBT",   # no boolean positional parameters: use keyword-only flags
+  "C90",   # cyclomatic complexity (max-complexity below)
+  "PLR",   # Pylint refactor: too many branches, arguments, returns, statements
+  "SLF",   # no access to another object's private members
+  "ISC",   # implicit string concatenation
+  "INP",   # every source folder is a package
+  "EM",    # EM103 only: no .format() messages (EM101/EM102 are ignored below)
+  "PYI",   # typing idioms (also in .py files)
+  "RSE",   # no needless parentheses on raise
+  "SLOT",  # __slots__ on subclasses of immutable types
+  "TD",    # TODO comments need an author and a link
+  "FIX",   # no FIXME / TODO / HACK left in code
+  "EXE",   # executable bit and shebang agree
+  "FAST",  # FastAPI idioms (no effect without FastAPI)
+  "T10",   # no breakpoint() or debugger imports left in code
+  "FLY",   # f-string instead of joining a fixed list of strings
+  # Preview rules, named one by one:
+  "RUF029", # async function without await
+  "DOC201", # docstring lacks a Returns section
+  "DOC402", # docstring lacks a Yields section
+  "DOC501", # docstring lacks the exceptions the function raises
+  "DOC502", # docstring lists an exception the function never raises
+  "DOC102", # docstring lists a parameter the function does not have
+  "DOC202", # docstring has a Returns section but the function returns nothing
+  "DOC403", # docstring has a Yields section but the function does not yield
+  "PLR6201", # `in` against a list literal: use a set (O(1) lookup)
+  # Likely bugs
+  "B909",   # collection changed while looping over it
+  "RUF027", # string that looks like an f-string but is not one
+  "RUF039", # regex pattern that is not a raw string
+  "RUF045", # unannotated class attribute in a dataclass body (it is not a field)
+  "RUF052", # local variable named like a dummy (`_x`) but used
+  "RUF065", # str(), repr() or oct() inside a log call: let logging format the value
+  "RUF066", # @property that never returns a value
+  "RUF069", # float compared with == or !=
+  "RUF070", # variable assigned only to be yielded right after
+  "RUF072", # try/finally with an empty finally
+  "RUF073", # f-string used with the % operator
+  "RUF074", # decorators in the wrong order (@abstractmethod must be innermost)
+  "RUF075", # @contextmanager yield without try/finally: cleanup is skipped on an error
+  "RUF077", # self or cls with a default value
+  "PLE0211", # method without self or cls
+  "PLE1141", # unpacking a dict in a loop without calling .items()
+  "PLE4703", # set modified while iterating over it
+  "PLW0244", # slot redefined in a subclass
+  "PLW3201", # dunder method name that Python gives no meaning
+  "PT029",   # pytest.warns() without the expected warning
+  "ASYNC119", # yield inside a context manager in an async generator
+  "ASYNC401", # pytest.raises(ExceptionGroup): use pytest.RaisesGroup
+  # Redundant code
+  "RUF038", # Literal[True, False, ...] where Literal[...] | bool says the same
+  "RUF047", # empty else clause
+  "RUF050", # empty if statement
+  "PLR1712", # swap through a temporary variable
+  "PLR6104", # x = x + 1 instead of x += 1
+  "PLC2801", # calling a dunder method directly
+  "UP048",  # while 1 instead of while True
+  "UP051",  # abstractproperty and the like: use @property with @abstractmethod
+  "UP052",  # iterator used as a context manager: use the generator-based one
+  "TC008",  # quoted type alias
+  "B043",   # delattr() with a constant name
+  # Modern idioms
+  "FURB101", # read a whole file with Path.read_text()
+  "FURB103", # write a whole file with Path.write_text()
+  "FURB113", # repeated append: use extend
+  "FURB118", # lambda that reimplements an operator: use the operator module
+  "FURB131", # del x[:] instead of x.clear()
+  "FURB140", # itertools.starmap instead of a generator that unpacks
+  "FURB142", # loop that only adds to a set: use update
+  "FURB145", # x[:] instead of x.copy()
+  "FURB148", # enumerate() whose index or value is unused
+  "FURB152", # hand-written constant such as 3.14: use math.pi
+  "FURB154", # global or nonlocal repeated on several lines
+  "FURB156", # hard-coded character set: use the string module
+  "FURB180", # metaclass=ABCMeta instead of inheriting ABC
+  "FURB189", # subclass of dict, list or str: use the collections.User* class
+  # Size and scope
+  "PLR0904", # too many public methods
+  "PLR0914", # too many local variables
+  "PLR0916", # too many boolean expressions in one condition
+  "PLR1702", # too many nested blocks
+  "PLW0717", # too many statements in a try clause
+  "PLC2701", # importing a private name (leading underscore) from another module
+]
+ignore = [
+  "TRY003",  # long messages written inline in `raise` are fine here
+  "EM101",   # a literal message in `raise` is fine for the same reason
+  "EM102",   # f-string messages in `raise`, same
+  "ISC001",  # conflicts with the formatter
+  "TD003",   # no issue-link requirement: a TODO needs an owner, not a ticket
+  "FIX002",  # TODO comments are allowed; FIXME, HACK and XXX are not
+  "PLR2004", # magic numbers: too noisy to be worth a rule
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.pylint]
+max-args = 6
+max-returns = 4
+max-branches = 10
+
+[lint.flake8-annotations]
+mypy-init-return = true
+
+[lint.flake8-tidy-imports.banned-api]
+"typing.cast".msg = "No type assertions: narrow with isinstance() or a guard, or raise TypeError."
+"typing.Any".msg = "No Any: use object, a Protocol, a TypedDict or a generic."
+"typing_extensions.Any".msg = "No Any: use object, a Protocol, a TypedDict or a generic."
+"re.match".msg = "Use re.prefixmatch (Python 3.15): the name says that it only anchors at the start."
+"__future__.annotations".msg = "Annotations are evaluated lazily since Python 3.14: no future import."
+
+# No per-file-ignores here: paths in an extended file are resolved from this folder, so
+# "tests/**" would never match the project's tests. The project's pyproject.toml sets them.

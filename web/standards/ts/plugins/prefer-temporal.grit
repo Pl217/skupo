@@ -1,0 +1,3 @@
+`new Date($...)` as $date where {
+  register_diagnostic(span=$date, message="prefer-temporal: Use Temporal (Temporal.Now.instant(), Temporal.PlainDate, ...) instead of new Date(). Date.now() is allowed for plain timestamps.")
+}

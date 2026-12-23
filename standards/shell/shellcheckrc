@@ -1,0 +1,19 @@
+# ShellCheck settings of the coding standards, passed with --rcfile by check.sh.
+# Every default check stays on. These optional checks catch real mistakes as well:
+# a `case` without a fallback, `[ $x ]` tests, `set -e` silently off inside a function
+# called from a condition, an uppercase variable used but never set, `which`, and unquoted
+# variables ShellCheck would otherwise call safe.
+enable=add-default-case
+enable=avoid-nullary-conditions
+enable=check-set-e-suppressed
+enable=check-unassigned-uppercase
+enable=deprecate-which
+enable=quote-safe-variables
+# Left off: require-double-brackets and require-double-equals (bash only, and scripts are
+# POSIX sh where they can be), require-variable-braces, avoid-negated-conditions and
+# useless-use-of-cat (style only), check-extra-masked-returns (flags nearly every pipeline,
+# so real findings drown; `set -eu` and checked exit codes cover the mistakes it targets).
+
+# Follow `.` / `source` to files given by a path relative to the script.
+external-sources=true
+source-path=SCRIPTDIR

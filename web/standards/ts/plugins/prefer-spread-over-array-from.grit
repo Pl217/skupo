@@ -1,0 +1,6 @@
+// Only the one-argument form: Array.from(source, mapFn) and Array.from({ length }, fn)
+// have no spread equivalent.
+`Array.from($source)` as $call where {
+  $call <: not `Array.from($first, $second)`,
+  register_diagnostic(span=$source, message="prefer-spread-over-array-from: Prefer the spread operator [...value] over Array.from(value).")
+}
