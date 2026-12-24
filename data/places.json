@@ -92,6 +92,8 @@
       "aurelijus": "aurelius",
       "baileys dodatak": "bailey s dodatak",
       "balantine s": "ballantine s",
+      "balantine s 12 y o": "ballantine s 12 y o",
+      "balantine s 17 y o": "ballantine s 17 y o",
       "bela tamnjanika": "bela tamjanika",
       "bela tamnjanika 750 ml": "bela tamjanika 750 ml",
       "borovnica": "next borovnica",
@@ -711,6 +713,117 @@
       "ili napravi sam pizzu m": "custom pizza m",
       "ili napravi sam pizzu xl": "custom pizza xl",
       "x sendvic": "xo sendvic"
+    }
+  },
+  {
+    "slug": "bocconcino",
+    "name": "Bocconcino",
+    "address": "Blagoja Parovića 1",
+    "url": "https://bocconcino.rs/jelovnik/",
+    "reader": "under_heading",
+    "sections": {
+      "panini": "Panini",
+      "omleti od jaja": "Omleti",
+      "kroasani": "Kroasani",
+      "antipasti": "Predjela",
+      "insalate": "Salate",
+      "primi piatti": "Prva jela",
+      "risotto": "Rižoto",
+      "pasta fresca": "Paste",
+      "secondi piatti": "Glavna jela",
+      "pesce": "Riba",
+      "frutti di mare": "Plodovi mora",
+      "contorni": "Dodaci",
+      "la nostra pizza romana": "Pizza Romana",
+      "la nostra pizza classica": "Pizza Romana",
+      "la nostra pizza regionale": "Pizza Napoletana",
+      "la nostra pizza napoletana": "Pizza Napoletana",
+      "menu invernale": "Zimski meni",
+      "dolci": "Slatkiši",
+      "per bambini": "Za decu"
+    },
+    "renamed": {
+      "bruschetta con salmone affumicato avocado e pomodoro": "bruschetta con salmone affumicato e avocado",
+      "bucatini": "bucatini carbonara",
+      "campania pizza bianca": "bianca",
+      "friuli venezia giulia prosciutto": "prosciutto",
+      "puglia burrata": "burrata (pizza napoletana)",
+      "sicilia melanzana": "melanzana"
+    }
+  },
+  {
+    "slug": "atar",
+    "name": "Atar",
+    "address": "Aleksandra Medvedeva 2a",
+    "url": "https://www.atarcuisine.rs/jelovnik",
+    "reader": "name_then_price",
+    "drinks_start_at": ["mineralne vode"]
+  },
+  {
+    "slug": "orac",
+    "name": "Orač",
+    "address": "Knjaževačka 3",
+    "url": "https://restoranorac.rs/meni/",
+    "reader": "price_between"
+  },
+  {
+    "slug": "shanghai",
+    "name": "Shanghai",
+    "address": "Obrenovićeva 17",
+    "url": "https://restoranshanghai.com/meni",
+    "reader": "with_code",
+    "plain_titles": true,
+    "drinks_start_at": ["sokovi"],
+    "food_starts_at": ["supe"],
+    "ends_at": "adresa",
+    "sections": {
+      "supe": "Supe",
+      "hladna predjela": "Hladna predjela",
+      "pohovana jela": "Pohovana jela",
+      "piletina": "Piletina",
+      "svinjsko meso": "Svinjsko meso",
+      "teletina": "Teletina",
+      "morska hrana": "Morska hrana",
+      "domace nudle": "Domaće nudle",
+      "pirinac": "Pirinač",
+      "vegeterijanski meni": "Vegetarijanski meni",
+      "dezert": "Dezerti",
+      "sosevi": "Sosevi",
+      "dodaci": "Dodaci",
+      "sokovi": "Sokovi",
+      "cajevi i voda": "Čajevi i voda",
+      "pivo": "Pivo",
+      "vino": "Vino",
+      "rakija": "Rakija"
+    }
+  },
+  {
+    "slug": "the-hub",
+    "name": "The HUB",
+    "address": "Generala Tranijea 1",
+    "url": "https://thehub.rs/pdf/food-srb.pdf",
+    "reader": "weight_then_price",
+    "dated": true,
+    "sections": {
+      "hladna predjela daska": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "jela po porudzbini": "Jela po porudžbini",
+      "potaz": "Potaž",
+      "risotto": "Rižoto",
+      "pizza": "Pizza",
+      "burrito": "Burrito",
+      "pasta la molisana": "Pasta",
+      "ribe i morski plodovi": "Riba i morski plodovi",
+      "obrok salate": "Obrok salate",
+      "burgeri": "Burgeri",
+      "dodaci": "Dodaci",
+      "slana palacinka": "Slane palačinke",
+      "homemade sweets": "Deserti"
+    },
+    "renamed": {
+      "cheesecake homemade": "cheesecake homemade fruits mix or pistachio",
+      "choco orange pancakes": "choco orange pancake",
+      "mexicana 450 g": "mexicana"
     }
   }
 ]
