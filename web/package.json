@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "playwright": "1.65.2",
