@@ -1,4 +1,4 @@
-{"copies": [{"date": "2017-07-23", "origin": "archive", "last_seen": "2018-06-12"}, {"date": "2022-12-01", "origin": "archive", "last_seen": "2023-06-10"}, {"date": "2023-09-25", "origin": "archive"}, {"date": "2023-12-29", "origin": "archive", "last_seen": "2026-12-23"}],
+{"copies": [{"date": "2017-07-23", "origin": "archive", "last_seen": "2018-06-12"}, {"date": "2022-12-01", "origin": "archive", "last_seen": "2023-06-10"}, {"date": "2023-09-25", "origin": "archive"}, {"date": "2023-12-29", "origin": "archive", "last_seen": "2026-12-24"}],
 "items": [
 {"id": "stari hrast sljiva", "name": "Стари Храст Шљива", "kind": "drink", "section": "Aperitivi", "history": [{"date": "2017-07-23", "price": 110, "size": "30 ml"}, {"date": "2022-12-01", "price": 150, "size": "30 ml"}, {"date": "2023-09-25", "price": 180, "size": "30 ml"}, {"date": "2023-12-29", "price": 220, "size": "30 ml"}]},
 {"id": "stari hrast dunja", "name": "Стари Храст Дуња", "kind": "drink", "section": "Aperitivi", "history": [{"date": "2022-12-01", "price": 160, "size": "30 ml"}, {"date": "2023-09-25", "price": 190, "size": "30 ml"}, {"date": "2023-12-29", "price": 240, "size": "30 ml"}]},
