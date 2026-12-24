@@ -2,6 +2,7 @@
 # that look wrong are not saved: each gets an issue. The job that reads other websites cannot
 # write to the repo; the one that can only takes its menu files and the text of the issues.
 name: update
+run-name: Check ${{ inputs.place || 'all menus' }}
 
 on:
   schedule:
