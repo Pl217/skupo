@@ -135,6 +135,31 @@ def test_a_menu_can_have_several_pages(data: Path, web: dict[str, bytes], tmp_pa
     assert [len(item.history) for item in load_menu(data, "a").items] == [1, 2]
 
 
+def test_the_report_tells_which_issues_to_open_and_close(
+    data: Path, web: dict[str, bytes], tmp_path: Path
+) -> None:
+    file, report = tmp_path / "copy", tmp_path / "report.json"
+    file.write_text("<p>Pasta con funghi</p><p>500 rsd</p>", "utf-8")
+    _run(data, "import", "a", "2024-01-01", str(file))
+    web["https://a.rs/"] = b"<p>Con funghi</p><p>600 rsd</p>"
+
+    assert _run(data, "check", "--report", str(report)) == 1
+
+    held = json.loads(report.read_text("utf-8"))
+    assert held["close"] == []
+    assert [issue["title"] for issue in held["open"]] == ["Menu held back: A", "Menu held back: B"]
+    assert "    only 0 of 1 known dishes found\n" in held["open"][0]["body"]
+    assert "    https://b.rs/: gone\n" in held["open"][1]["body"]
+
+    assert _run(data, "--trust", "check", "a", "--report", str(report)) == 0
+
+    saved = json.loads(report.read_text("utf-8"))
+    assert saved["close"] == ["Menu held back: A"]
+    (issue,) = saved["open"]
+    assert issue["title"] == "Maybe renamed: A"
+    assert '    "pasta con funghi": "con funghi"\n' in issue["body"]
+
+
 def test_a_copy_without_prices_is_never_saved(data: Path, tmp_path: Path) -> None:
     file = tmp_path / "copy"
     file.write_text("<p>Zatvoreno</p>", "utf-8")

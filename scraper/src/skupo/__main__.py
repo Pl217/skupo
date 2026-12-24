@@ -12,6 +12,7 @@ from skupo.fetch import FetchError, fetch
 from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
 from skupo.model import Origin
 from skupo.readers import read_dishes
+from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
 from skupo.text import edited_on, menu_lines
 
@@ -21,8 +22,15 @@ if TYPE_CHECKING:
     from skupo.store import Place
 
 
-def _add(
-    data: Path, place: Place, pages: Sequence[bytes], *, date: str, origin: Origin, trust: bool
+def _add(  # noqa: PLR0913 - all but the first three are named
+    data: Path,
+    place: Place,
+    pages: Sequence[bytes],
+    *,
+    date: str,
+    origin: Origin,
+    trust: bool,
+    report: Report,
 ) -> list[str]:
     """Read one copy, which can have several pages, and save it, unless it looks wrong.
 
@@ -35,26 +43,32 @@ def _add(
     found = use_new_names(identify(dishes), place.renamed)
     wrong = problems(menu, found)
     if wrong and not (trust and found):
+        report.held(place, wrong)
         return wrong
     days = [day for page in pages if place.dated and (day := edited_on(page))]
     edited = max(days, default=None)
     menu = add_copy(menu, found, date=date, origin=origin, edited=edited)
     save_menu(data, place.slug, menu)
     print(f"{place.slug}: {len(found)} items on {date}")
-    for old, new in maybe_renamed(menu):
+    renamed = maybe_renamed(menu)
+    report.saved(place, renamed)
+    for old, new in renamed:
         print(f'{place.slug}: maybe renamed: "{old}": "{new}"')
     return []
 
 
-def _check(data: Path, places: Sequence[Place], *, trust: bool) -> int:
+def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) -> int:
     date = datetime.datetime.now(ZoneInfo("Europe/Belgrade")).date().isoformat()
     held = 0
     for place in places:
         try:
             pages = [fetch(place.url, place.link), *map(fetch, place.more_pages)]
-            wrong = _add(data, place, pages, date=date, origin=Origin.SITE, trust=trust)
+            wrong = _add(
+                data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
+            )
         except (FetchError, subprocess.SubprocessError) as error:
             wrong = [str(error)]
+            report.held(place, wrong)
         if wrong:
             held += 1
             print(f"{place.slug}: NOT SAVED, please look: " + "; ".join(wrong), file=sys.stderr)
@@ -73,6 +87,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="download menus and note new prices")
     check.add_argument("slug", nargs="*", help="places to check; all when left out")
+    check.add_argument("--report", type=Path, help="write the GitHub issues to open to this file")
     saved = commands.add_parser("import", help="add a saved copy; oldest copies first")
     saved.add_argument("slug")
     saved.add_argument("date", type=lambda text: datetime.date.fromisoformat(text).isoformat())
@@ -81,9 +96,13 @@ def main(arguments: Sequence[str] | None = None) -> int:
     options = parser.parse_args(arguments)
 
     places = load_places(options.data)
+    report = Report()
     if options.command == "check":
         chosen = [places[slug] for slug in options.slug or places]
-        return _check(options.data, chosen, trust=options.trust)
+        result = _check(options.data, chosen, trust=options.trust, report=report)
+        if options.report:
+            report.write(options.report)
+        return result
     wrong = _add(
         options.data,
         places[options.slug],
@@ -91,6 +110,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         date=options.date,
         origin=options.origin,
         trust=options.trust,
+        report=report,
     )
     if wrong:
         print(f"{options.slug} {options.date}: NOT SAVED: " + "; ".join(wrong), file=sys.stderr)
