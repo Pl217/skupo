@@ -32,8 +32,8 @@ test.each([
   expect(change(from, to)).toBeCloseTo(expected);
 });
 
-test('does not compare a weight with a volume', () => {
-  expect(change(at(100, grams(100)), at(100, { amount: 100, unit: 'ml' }))).toBeUndefined();
+test('compares a soup in millilitres with the same soup in grams', () => {
+  expect(change(at(100, { amount: 300, unit: 'ml' }), at(200, grams(300)))).toBeCloseTo(1);
 });
 
 test('the latest price is the last one noted', () => {

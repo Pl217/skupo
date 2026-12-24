@@ -12,18 +12,18 @@ const FEWEST_COMPARED = 3; // fewer dishes say little about a whole section
 const SHORTEST_TREND = 0.25; // years; a yearly rate from less than that would mislead
 const KIND_TITLES = { food: 'Hrana', drink: 'Piće' } as const;
 
-type Site = { url: URL; read: ReadJson; storage: Storage };
+type Site = { url: URL; read: ReadJson; storage: Storage | null };
 type Known = { place: Place; menu: Menu };
 
 const shown = (items: readonly Item[], hideDrinks: boolean): Item[] =>
   items.filter((item) => !(hideDrinks && item.kind === 'drink'));
 
-/** The switch that hides drinks; the choice is remembered in this browser. */
-const drinksSwitch = (storage: Storage, onChange: () => void) => {
+/** The switch that hides drinks; the choice is remembered in this browser, if it allows that. */
+const drinksSwitch = (storage: Storage | null, onChange: () => void) => {
   const box = el('input', { type: 'checkbox' });
-  box.checked = storage.getItem(HIDE_DRINKS) === 'da';
+  box.checked = storage?.getItem(HIDE_DRINKS) === 'da';
   box.addEventListener('change', () => {
-    storage.setItem(HIDE_DRINKS, box.checked ? 'da' : 'ne');
+    storage?.setItem(HIDE_DRINKS, box.checked ? 'da' : 'ne');
     onChange();
   });
   return { box, label: el('label', { class: 'switch' }, box, 'Sakrij pića') };

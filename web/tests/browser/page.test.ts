@@ -114,7 +114,7 @@ test('the first page lists places with their typical change', async () => {
 
   expect(all(root, '.card h2')).toEqual(['Izvor', 'Pivnica']);
   expect(all(root, '.card .change')).toEqual([
-    'Hrana +50% od januara 2020., prosečno +11% godišnje',
+    'Hrana +20% od januara 2020., prosečno +5% godišnje',
     'Cene se prate od 1. januara 2024.',
   ]);
   expect(get(root, '.card a', HTMLAnchorElement).getAttribute('href')).toBe('?m=izvor');
@@ -161,7 +161,7 @@ test('a place shows its menu, history and what is gone', async () => {
   ]);
   expect(all(root, '.dish .about')).toEqual([
     'ista cena od januara 2020.',
-    'ista cena bar od januara 2024.',
+    '+20% od januara 2020.',
     '+100% od januara 2020.',
     '+70% od januara 2020.',
     'ista cena od januara 2020., skinuto do januara 2024.',
@@ -169,7 +169,17 @@ test('a place shows its menu, history and what is gone', async () => {
   expect(all(root, '.dish ol')[2]).toBe(
     '1. januara 2020. 100 din. 30 mlizmeđu 1. januara 2020. i 1. januara 2024. 170 din. 30 ml',
   );
-  expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%4', '1. januara 2024.+50%2']);
+  expect(all(root, 'tbody tr')).toEqual(['1. januara 2020.0%4', '1. januara 2024.+20%3']);
+});
+
+test('a dish that came later may have had its price before that copy', async () => {
+  const items = [{ ...izvor.items[1], history: [{ date: end, price: 500 }] }];
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? files[path] : { ...izvor, items }),
+  );
+
+  expect(all(root, '.dish .about')).toEqual(['ista cena bar od januara 2024.']);
 });
 
 test('a menu can be sorted by the biggest rise', async () => {
@@ -179,8 +189,8 @@ test('a menu can be sorted by the biggest rise', async () => {
   order.value = 'change';
   order.dispatchEvent(new Event('change'));
 
-  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +70% od januara 2020.');
-  expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Loza 30 ml', 'Gulaš ']);
+  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +45% od januara 2020.');
+  expect(all(root, '.name').slice(0, 3)).toEqual(['Ćevapi <b>10</b> ', 'Loza 30 ml', 'Sok 200 ml']);
   expect(all(root, 'nav')).toEqual([]);
 });
 
@@ -191,7 +201,7 @@ test('drinks have their own figure, gone when they are hidden', async () => {
   get(root, 'input[type=checkbox]', HTMLInputElement).click();
 
   expect(all(root, '.card .muted')).toEqual(['Ulica 1', 'Ulica 1']);
-  expect(all(root, '.card .change')[0]).toContain('Hrana +50%');
+  expect(all(root, '.card .change')[0]).toContain('Hrana +20%');
 });
 
 test('a menu without drinks has no figure for them', async () => {
@@ -226,8 +236,8 @@ test('the chart goes on to the last check, but only changes are listed', async (
 
   expect(all(root, 'svg .point text')).toEqual([
     '0%, 1. januara 2020.',
-    '+50%, 1. januara 2024.',
-    '+50%, 1. jula 2024.',
+    '+20%, 1. januara 2024.',
+    '+20%, 1. jula 2024.',
   ]);
   expect(all(root, 'tbody tr')).toHaveLength(2);
   expect(root.textContent).toContain('provereno 1. jula 2024.');
@@ -261,4 +271,15 @@ test('a failed download is told to the visitor and reported', async () => {
   await expect(open('', () => Promise.reject(new Error('offline')))).rejects.toThrow('offline');
 
   expect(document.body.textContent).toBe('Podaci trenutno ne mogu da se učitaju.');
+});
+
+test('drinks can be hidden when the browser blocks storage', async () => {
+  const root = document.createElement('main');
+  document.body.replaceChildren(root);
+  await renderPage(root, { url: new URL('https://skupo.example/?m=pivnica'), read, storage: null });
+  expect(all(root, '.dish')).toHaveLength(120);
+
+  get(root, 'input[type=checkbox]', HTMLInputElement).click();
+
+  expect(all(root, '.dish')).toHaveLength(0);
 });

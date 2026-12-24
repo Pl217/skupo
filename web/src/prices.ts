@@ -15,14 +15,12 @@ export const latest = (history: History): PricePoint => pointOn(history, '9999-1
 
 /**
  * How much dearer `to` is than `from`: 0.5 is 50% more. Portions of different sizes are
- * compared per gram or millilitre; undefined when a weight meets a volume.
+ * compared per gram or millilitre, which weigh the same: menus list one soup now in grams,
+ * now in millilitres.
  */
-export const change = (from: PricePoint, to: PricePoint): number | undefined => {
+export const change = (from: PricePoint, to: PricePoint): number => {
   if (from.size === undefined || to.size === undefined) {
     return to.price / from.price - 1;
-  }
-  if (from.size.unit !== to.size.unit) {
-    return;
   }
   return to.price / to.size.amount / (from.price / from.size.amount) - 1;
 };
@@ -49,8 +47,7 @@ export const trend = (copies: readonly [Copy, ...Copy[]], items: readonly Item[]
   return copies.flatMap(({ date }) => {
     const changes = original
       .filter((item) => item.gone === undefined || item.gone > date)
-      .map((item) => change(item.history[0], pointOn(item.history, date)))
-      .filter((value) => value !== undefined);
+      .map((item) => change(item.history[0], pointOn(item.history, date)));
     const typical = median(changes);
     return typical === undefined ? [] : [{ date, change: typical, dishes: changes.length }];
   });
