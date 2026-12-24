@@ -7,8 +7,13 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_PYTHON_DOWNLOADS=never \
     UV_NO_CACHE=1 \
     PATH="/opt/venv/bin:$PATH"
-# Reads the text of PDF menus. Alpine drops old builds: raise the version when this fails.
-RUN apk add --no-cache poppler-utils=25.12.0-r0
+# Poppler reads PDF menus, Tesseract the ones that are pictures: "srp" is Serbian in Cyrillic, and
+# Croatian stands in for Serbian in Latin. Alpine drops old builds: raise a version when this fails.
+RUN apk add --no-cache \
+        poppler-utils=25.12.0-r0 \
+        tesseract-ocr=5.5.1-r0 \
+        tesseract-ocr-data-hrv=5.5.1-r0 \
+        tesseract-ocr-data-srp=5.5.1-r0
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-install-project
