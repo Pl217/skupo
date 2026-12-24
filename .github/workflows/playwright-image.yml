@@ -1,0 +1,47 @@
+# When Dependabot updates the playwright package, this adds the image of the same version to
+# its pull request: one without the other fails the checks. Dependabot cannot do it, since npm
+# and Docker updates come apart and it does not know when Microsoft released an image, so it
+# ignores the image (dependabot.yml). Afterwards, approve the pull request's checks.
+name: playwright-image
+
+on:
+  push:
+    branches: ["dependabot/npm_and_yarn/web/**"]
+
+permissions: {}
+
+concurrency:
+  group: playwright-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  match:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # pushes the commit to Dependabot's branch
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Match the image
+        run: .github/scripts/match-playwright-image.sh
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -F - web/tools.Dockerfile <<'EOF'
+          Use the Playwright image of the package's version
+
+          The package only runs the browsers of its own version. The
+          playwright-image workflow made this commit, and makes it again when
+          Dependabot rebases the branch.
+
+          [dependabot skip]
+          EOF
+          gh auth setup-git
+          git push -q origin "HEAD:$GITHUB_REF"

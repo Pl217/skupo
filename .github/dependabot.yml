@@ -23,6 +23,9 @@ updates:
     directory: /web
     schedule:
       interval: weekly
+    ignore:
+      # playwright-image.yml sets the image to the version of the npm package.
+      - dependency-name: playwright
   - package-ecosystem: docker-compose # zizmor: ignore[dependabot-cooldown] images: no age rule
     directory: /
     schedule:

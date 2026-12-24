@@ -51,6 +51,13 @@ To set it up once:
 3. Push `master` and wait for `publish`. Then run `update` by hand once, to see that every
    restaurant's website lets GitHub in.
 
+## Updating Playwright
+
+The npm package and the Docker image of Playwright must have the same version. Dependabot only
+updates the package; the `playwright-image` workflow then adds the image of that version to the pull
+request. Approve the checks there and merge it. To do it by hand after changing the version in
+`web/package.json`, run `.github/scripts/match-playwright-image.sh`.
+
 ## Adding a place
 
 One entry in `data/places.json`:

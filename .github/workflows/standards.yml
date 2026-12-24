@@ -5,11 +5,11 @@ name: standards
 
 on:
   push:
-  # The commits of reformat.yml start no push run. This run waits for an approval in the
-  # pull request (GitHub's rule for commits a workflow made).
+  # The commits of reformat.yml and playwright-image.yml start no push run. This run waits for
+  # an approval in the pull request (GitHub's rule for commits a workflow made).
   pull_request:
     types: [synchronize]
-    paths: [.git-blame-ignore-revs]
+    paths: [.git-blame-ignore-revs, web/tools.Dockerfile]
 
 permissions:
   contents: read
