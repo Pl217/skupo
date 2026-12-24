@@ -88,8 +88,7 @@ def test_add_copy_notes_changes_new_dishes_and_missing_ones() -> None:
 
     assert menu.copies == (
         Copy(date="2024-01-01", origin=Origin.ARCHIVE),
-        Copy(date="2025-01-01", origin=Origin.ARCHIVE),
-        Copy(date="2025-02-02", origin=Origin.SITE),
+        Copy(date="2025-01-01", origin=Origin.ARCHIVE, last_seen="2025-02-02"),
     )
     old, new = "2024-01-01", "2025-01-01"
     assert menu.items == (
@@ -263,6 +262,28 @@ def test_the_first_copy_can_be_older_than_the_day_it_was_saved() -> None:
     menu = add_copy(Menu(), {}, date="2024-01-01", origin=Origin.SITE, edited="2022-05-05")
 
     assert menu.copies[0].edited == "2022-05-05"
+
+
+def test_copies_without_a_change_only_move_the_day_the_menu_was_last_seen() -> None:
+    menu = _copies({"a": 100}, {"a": 100}, {"a": 100}, {"a": 120}, {"a": 120, "b": 50}, {"b": 50})
+
+    assert [(copy.date, copy.last_seen) for copy in menu.copies] == [
+        ("2024-01-01", "2024-03-01"),
+        ("2024-04-01", None),
+        ("2024-05-01", None),
+        ("2024-06-01", None),
+    ]
+
+
+def test_a_change_was_after_the_last_copy_that_did_not_show_it() -> None:
+    menu = _copies({"a": 100}, {"a": 100})
+    found = {"a": Dish(name="a", price=110)}
+
+    for edited, kept in (("2024-01-15", None), ("2024-02-15", "2024-02-15")):
+        later = add_copy(menu, found, date="2024-03-01", origin=Origin.SITE, edited=edited)
+        assert later.copies[-1].edited == kept
+    with pytest.raises(ValueError, match="2024-01-15 is older than the last copy, 2024-02-01"):
+        add_copy(menu, found, date="2024-01-15", origin=Origin.SITE)
 
 
 def test_older_copies_are_refused() -> None:

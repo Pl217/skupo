@@ -73,7 +73,9 @@ def test_a_menu_survives_saving_with_one_item_per_line(tmp_path: Path) -> None:
     menu = Menu(
         copies=(
             Copy(date="2024-01-01", origin=Origin.SITE),
-            Copy(date="2025-01-01", origin=Origin.SITE, edited="2024-12-01"),
+            Copy(
+                date="2025-01-01", origin=Origin.SITE, edited="2024-12-01", last_seen="2025-03-03"
+            ),
         ),
         items=(
             Item(id="gulas", name="Gulaš", kind=Kind.FOOD, section="Kuvana jela", history=(point,)),

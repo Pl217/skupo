@@ -99,18 +99,19 @@ const datedMenu = (copies: unknown[], pointDate: string): ReadJson =>
 test('dates a change by when the menu was edited, or else between two copies', async () => {
   const copies = [
     { date: '2024-01-01', origin: 'archive', edited: '2023-10-10' },
-    { date: '2025-02-02', origin: 'archive' },
-    { date: '2026-03-03', origin: 'site', edited: '2025-12-12' },
+    { date: '2025-02-02', origin: 'archive', last_seen: '2025-03-03' },
+    { date: '2025-04-04', origin: 'archive' },
+    { date: '2026-03-03', origin: 'site', edited: '2025-12-12', last_seen: '2026-04-04' },
   ];
 
   const menu = await loadMenu(datedMenu(copies, '2025-02-02'), 'izvor');
 
-  expect(menu.checked).toBe('2026-03-03');
+  expect(menu.checked).toBe('2026-04-04');
   expect(menu.copies).toEqual([
     { date: '2023-10-10' },
     { date: '2025-02-02', after: '2024-01-01' },
+    { date: '2025-04-04', after: '2025-03-03' },
     { date: '2025-12-12' },
-    { date: '2026-03-03' },
   ]);
   expect(menu.items[0]).toMatchObject({
     gone: '2025-12-12',
@@ -129,9 +130,15 @@ test('rejects a date without a copy of the menu', async () => {
   );
 });
 
-test('a menu edited on the day of the check has that day once', async () => {
-  const copies = [{ date: '2024-01-01', origin: 'site', edited: '2024-01-01' }];
+test('a change found on a day when the old menu was seen too has just that day', async () => {
+  const copies = [
+    { date: '2024-01-01', origin: 'site', last_seen: '2024-02-02' },
+    { date: '2024-02-02', origin: 'site' },
+  ];
   const read = files({ 'menus/izvor.json': { copies, items: [] } });
 
-  expect((await loadMenu(read, 'izvor')).copies).toEqual([{ date: '2024-01-01' }]);
+  expect((await loadMenu(read, 'izvor')).copies).toEqual([
+    { date: '2024-01-01' },
+    { date: '2024-02-02' },
+  ]);
 });

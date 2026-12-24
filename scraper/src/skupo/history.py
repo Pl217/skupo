@@ -164,6 +164,8 @@ def maybe_renamed(menu: Menu) -> list[tuple[str, str]]:
     Returns:
         Pairs of the old and the new id.
     """
+    if menu.copies[-1].last_seen:
+        return []  # the last copy changed nothing
     date = menu.copies[-1].date
     new = [item for item in menu.items if item.history[0].date == date]
     return [
@@ -175,6 +177,10 @@ def maybe_renamed(menu: Menu) -> list[tuple[str, str]]:
     ]
 
 
+def _last_day(copy: Copy) -> str:
+    return copy.last_seen or copy.date
+
+
 def add_copy(
     menu: Menu, found: dict[str, Dish], *, date: str, origin: Origin, edited: str | None = None
 ) -> Menu:
@@ -184,13 +190,14 @@ def add_copy(
     of the changes in this copy, so after the copy before and not in the future.
 
     Returns:
-        The menu with new prices noted, new dishes added and missing ones marked as gone.
+        The menu with new prices noted, new dishes added and missing ones marked as gone. When
+        nothing of that happened, only the last known copy's `last_seen` moves on.
 
     Raises:
         ValueError: If the copy is older than one that was already added.
     """
-    if menu.copies and date < menu.copies[-1].date:
-        raise ValueError(f"{date} is older than the last copy, {menu.copies[-1].date}")
+    if menu.copies and date < _last_day(menu.copies[-1]):
+        raise ValueError(f"{date} is older than the last copy, {_last_day(menu.copies[-1])}")
     known = {item.id: item for item in menu.items}
     items = [
         _seen(known[id_], dish, date)
@@ -210,7 +217,10 @@ def add_copy(
         if id_ not in found
     ]
     earlier = tuple(copy for copy in menu.copies if copy.date != date)
-    before = earlier[-1].date if earlier else ""
+    if earlier and all(date not in {item.gone, item.history[-1].date} for item in items):
+        same = replace(earlier[-1], last_seen=date)
+        return Menu(copies=(*earlier[:-1], same), items=tuple(items))
+    before = _last_day(earlier[-1]) if earlier else ""
     if edited and not before < edited <= date:
         edited = None
     copy = Copy(date=date, origin=origin, edited=edited)

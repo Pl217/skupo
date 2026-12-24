@@ -26,6 +26,9 @@ Everything runs in Docker. After cloning, turn on the pre-commit hook with
 A menu that looks wrong (many dishes missing, prices that jumped) is not saved; the command says
 why. After looking at the menu, save it with `python -m skupo --trust check <place>`.
 
+A menu file lists a copy only when something changed since the copy before: a price, a new dish or a
+missing one. `last_seen` is the last day that version was still found, so a change happened after it.
+
 When a dish disappears and one with a similar name appears, the command prints `maybe renamed`. If
 it is the same dish, add the pair to `renamed` (below); the next check joins the two histories.
 

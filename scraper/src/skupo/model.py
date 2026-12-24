@@ -88,8 +88,9 @@ class Item:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Copy:
-    """One dated copy of a menu that was read.
+    """The earliest copy of a menu that showed a change; later copies without one are left out.
 
+    `last_seen` is the date of the last copy that was still the same.
     `edited` is the day the menu was last changed, when the menu itself says so and that was after
     the copy before this one: what is new in this copy then applied from that day at the latest.
     """
@@ -97,6 +98,7 @@ class Copy:
     date: str
     origin: Origin
     edited: str | None = None
+    last_seen: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

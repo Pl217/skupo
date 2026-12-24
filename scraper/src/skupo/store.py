@@ -121,6 +121,7 @@ def load_menu(data: Path, slug: str) -> Menu:
                 date=_text(row, "date"),
                 origin=Origin(_text(row, "origin")),
                 edited=_optional(row, "edited"),
+                last_seen=_optional(row, "last_seen"),
             )
             for row in _rows(raw.get("copies"))
         ),
@@ -147,7 +148,8 @@ def load_menu(data: Path, slug: str) -> Menu:
 
 def _copy(copy: Copy) -> dict[str, object]:
     edited = {} if copy.edited is None else {"edited": copy.edited}
-    return {"date": copy.date, "origin": copy.origin, **edited}
+    last_seen = {} if copy.last_seen is None else {"last_seen": copy.last_seen}
+    return {"date": copy.date, "origin": copy.origin, **edited, **last_seen}
 
 
 def _point(point: PricePoint) -> dict[str, object]:

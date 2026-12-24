@@ -43,22 +43,23 @@ const SavedCopy = z.strictObject({
   date: z.iso.date(),
   origin: z.enum(['site', 'archive']),
   edited: z.iso.date().optional(),
+  last_seen: z.iso.date().optional(),
 });
 type SavedCopy = z.infer<typeof SavedCopy>;
 
-/** A day with known prices: when a version of the menu came into use, or was last checked. */
+/** When a version of the menu came into use. */
 export type Copy = When;
 
 /** The saved files date a change by the copy that showed it; this finds when it happened. */
 const changeDates = (copies: readonly SavedCopy[]): ((copyDate: string) => When) => {
   const dates = new Map<string, When>();
   let before: string | undefined;
-  for (const { date, edited } of copies) {
+  for (const { date, edited, last_seen: lastSeen } of copies) {
     dates.set(date, {
       date: edited ?? date,
-      ...(edited === undefined && before !== undefined && { after: before }),
+      ...(edited === undefined && before !== undefined && before < date && { after: before }),
     });
-    before = date;
+    before = lastSeen ?? date;
   }
   return (copyDate) => {
     const when = dates.get(copyDate);
@@ -77,15 +78,14 @@ const Menu = z
       ...point,
       ...when(point.date),
     });
-    const { date: checked, edited } = rest.at(-1) ?? first;
+    const last = rest.at(-1) ?? first;
     const copies: readonly [Copy, ...Copy[]] = [
       when(first.date),
       ...rest.map(({ date }) => when(date)),
-      // The newest prices still applied on the day of the check.
-      ...(edited === undefined || edited === checked ? [] : [{ date: checked }]),
     ];
     return {
-      checked,
+      /** The day the restaurant's menu was last looked at. */
+      checked: last.last_seen ?? last.date,
       copies,
       items: items.map(
         ({ history: [start, ...later], gone, ...item }): Item => ({

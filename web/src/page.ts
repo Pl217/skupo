@@ -28,9 +28,13 @@ const drinksSwitch = (storage: Storage, onChange: () => void) => {
   return { box, label: el('label', { class: 'switch' }, box, 'Sakrij pića') };
 };
 
+/** The days to show in a trend: each change, and the last check, when the prices still applied. */
+const trendDays = ({ copies, checked }: Menu): Menu['copies'] =>
+  copies.some(({ date }) => date === checked) ? copies : [...copies, { date: checked }];
+
 const trendOf = (menu: Menu, kind: Item['kind']): TrendPoint[] =>
   trend(
-    menu.copies,
+    trendDays(menu),
     menu.items.filter((item) => item.kind === kind),
   );
 
@@ -148,11 +152,13 @@ const contents = (sections: readonly Section[]): Node[] => {
   return [el('nav', { 'aria-label': 'Delovi jelovnika' }, el('ul', {}, ...links))];
 };
 
-const trendSection = (points: readonly TrendPoint[]): Node[] => {
-  if (points.length < 2) {
+const trendSection = (menu: Menu): Node[] => {
+  const points = trendOf(menu, 'food');
+  const changes = points.filter(({ date }) => menu.copies.some((copy) => copy.date === date));
+  if (changes.length < 2) {
     return [];
   }
-  const rows = points.map((point) =>
+  const rows = changes.map((point) =>
     el(
       'tr',
       {},
@@ -161,7 +167,7 @@ const trendSection = (points: readonly TrendPoint[]): Node[] => {
       el('td', {}, `${point.dishes}`),
     ),
   );
-  const head = ['Datum jelovnika', 'Tipična promena', 'Upoređeno jela'];
+  const head = ['Datum promene', 'Tipična promena', 'Upoređeno jela'];
   return [
     el(
       'figure',
@@ -206,7 +212,7 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
     const gone = items.filter((item) => item.gone !== undefined);
     list.replaceChildren(
       ...summary(menu, drinks.box.checked),
-      ...trendSection(trendOf(menu, 'food')),
+      ...trendSection(menu),
       ...contents(sections),
       ...sectionList(sections, menu.copies),
       ...(gone.length === 0

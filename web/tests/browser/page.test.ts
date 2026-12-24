@@ -216,6 +216,23 @@ test('the sections are linked at the top, food first', async () => {
   ]);
 });
 
+test('the chart goes on to the last check, but only changes are listed', async () => {
+  const [first, second] = izvor.copies;
+  const menu = { ...izvor, copies: [first, { ...second, last_seen: '2024-07-01' }] };
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? files[path] : menu),
+  );
+
+  expect(all(root, 'svg .point text')).toEqual([
+    '0%, 1. januara 2020.',
+    '+50%, 1. januara 2024.',
+    '+50%, 1. jula 2024.',
+  ]);
+  expect(all(root, 'tbody tr')).toHaveLength(2);
+  expect(root.textContent).toContain('provereno 1. jula 2024.');
+});
+
 test('a place with one copy of its menu has no chart', async () => {
   const root = await open('?m=pivnica');
 
