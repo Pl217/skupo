@@ -31,7 +31,9 @@ _SIZE = re.compile(
 
 _LITRES = re.compile(r"(?<![\d.,])0[.,]\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 
-_PICTURES = re.compile(r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff]")  # emoji
+_PICTURES = re.compile(
+    r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff\ue000-\uf8ff]"
+)  # emoji, bullets
 
 
 def key(name: str, *, numbers: bool = False) -> str:
@@ -39,11 +41,11 @@ def key(name: str, *, numbers: bool = False) -> str:
 
     Returns:
         Lowercase Latin words without accents, sizes or a translation after " / ". Numbers are
-        left out unless `numbers` is set or they count pieces or years.
+        left out unless `numbers` is set or they count pieces, years or guests.
     """
     text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
     text = _SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
-    word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o| años)"
+    word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o| años| osob)"
     return " ".join(hit[0] for hit in re.finditer(word, text))
 
 

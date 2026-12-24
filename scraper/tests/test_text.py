@@ -50,6 +50,26 @@ def test_codes_of_a_menu_plugin_that_is_off_are_read_as_its_lines() -> None:
     ]
 
 
+def test_the_title_of_a_tab_is_a_heading_above_what_it_holds() -> None:
+    page = """<a href="#t1"><b>01.</b>Doručak</a><a data-w-tab="Tab 2">PIĆE</a>
+        <a href="#t3">Mapa</a><a href="#t4"></a><div class="tab-content" id="t1">Omlet</div>
+        <div class="w-tab-pane" data-w-tab="Tab 2">Kafa</div><div id="t3">Niš</div>
+        <div class="tab" id="t4">Sok</div><div class="tab">Čaj</div>"""
+
+    lines = menu_lines(page.encode())
+
+    assert [line.text for line in lines if line.heading] == ["01.Doručak", "PIĆE"]
+    assert [line.text for line in lines][-7:] == [
+        "01.Doručak",
+        "Omlet",
+        "PIĆE",
+        "Kafa",
+        "Niš",
+        "Sok",
+        "Čaj",
+    ]
+
+
 def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
     text = b"BT /F 10 Tf 20 150 Td (Gulas) Tj 200 0 Td (650,00) Tj -200 -40 Td (Sarma) Tj ET"
 

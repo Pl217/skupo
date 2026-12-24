@@ -78,6 +78,31 @@ def test_a_failing_site_is_reported(serve: _Serve, pages: dict[str, bytes | HTTP
         fetch(_MENU)
 
 
+def test_a_menu_with_a_changing_address_is_found_by_its_link(serve: _Serve) -> None:
+    page = (
+        b'<a href="/o-nama">O nama</a><a class="b" href="files/meni-2026.pdf?a=1&amp;b=2">Meni</a>'
+    )
+    serve({_ROBOTS: b"", _MENU: page, "https://a.rs/files/meni-2026.pdf?a=1&b=2": b"menu"})
+
+    assert fetch(_MENU, "/meni-") == b"menu"
+
+
+@pytest.mark.parametrize(
+    ("page", "message"),
+    [
+        (b'<a href="/o-nama">O nama</a>', "has no link with 'meni-'"),
+        (b'<a href="https://casino.example/meni-1.pdf">Meni</a>', "on another site"),
+    ],
+)
+def test_a_link_to_the_menu_must_exist_on_the_same_site(
+    serve: _Serve, page: bytes, message: str
+) -> None:
+    serve({_ROBOTS: b"", _MENU: page})
+
+    with pytest.raises(FetchError, match=message):
+        fetch(_MENU, "meni-")
+
+
 def test_a_huge_file_is_refused(serve: _Serve, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(module, "_MAX_BYTES", 10)
     serve({_ROBOTS: b"", _MENU: b"x" * 11})

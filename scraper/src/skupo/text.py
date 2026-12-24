@@ -53,6 +53,8 @@ class _Page(HTMLParser):
         self._parts: list[str] = []
         self._hidden = 0
         self._heading = False
+        self._tabs: dict[str, str] = {}
+        self._tab: str | None = None
 
     def flush(self) -> None:
         """End the current line."""
@@ -69,9 +71,22 @@ class _Page(HTMLParser):
             self.flush()
         if tag in _HEADINGS:
             self._heading = True
+        self._note_tab(tag, dict(attrs))
+
+    def _note_tab(self, tag: str, attrs: dict[str, str | None]) -> None:
+        """Show the title of a tab above what the tab holds, as a heading."""
+        if tag == "a":
+            self._tab = attrs.get("data-w-tab") or (attrs.get("href") or "").removeprefix("#")
+            self._tabs[self._tab] = ""
+        elif "tab" in (attrs.get("class") or ""):
+            title = self._tabs.get(attrs.get("data-w-tab") or attrs.get("id") or "", "")
+            if title:
+                self.lines.append(Line(text=" ".join(title.split()), heading=True))
 
     @override
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._tab = None
         if tag in _HIDDEN and self._hidden:
             self._hidden -= 1
         if tag in _HEADINGS:
@@ -82,6 +97,8 @@ class _Page(HTMLParser):
     def handle_data(self, data: str) -> None:
         if not self._hidden:
             self._parts.append(data)
+            if self._tab is not None:
+                self._tabs[self._tab] += data
 
 
 def _html(body: bytes) -> str:

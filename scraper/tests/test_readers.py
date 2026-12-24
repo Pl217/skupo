@@ -368,3 +368,155 @@ def test_under_heading_with_the_weight_in_the_name() -> None:
     assert read_dishes(lines, Layout("under_heading", sections={})) == [
         Dish(name="Bistecca", price=8500, size="1000 g")
     ]
+
+
+def test_price_above() -> None:
+    lines = _lines(
+        "# Predjela",
+        "4.800 RSD",
+        "# Plata",
+        "za 2",
+        "Izbor sireva",
+        "580 RSD",
+        "# Urnebes",
+        "# Prilozi",
+        "440 RSD",
+        "# Pomfrit",
+    )
+
+    assert read_dishes(lines, Layout("price_above", sections={})) == [
+        Dish(name="Plata (za 2)", price=4800),
+        Dish(name="Urnebes", price=580),
+        Dish(name="Pomfrit", price=440),
+    ]
+
+
+def test_price_glued() -> None:
+    lines = _lines(
+        "Daska",
+        "Pršut, masline · 500 g1.600 RSD",
+        "Cezar920 RSD",
+        "# Rakije",
+        "Zarić — Kosjerić, Srbija",
+        "Šljiva",
+        "0,03 l320 RSD",
+        "Dunja",
+        "0,03 l330 RSD",
+        "Ostale rakije",
+        "Loza",
+        "0,03 l230 RSD",
+        "# Viski",
+        "Jameson",
+        "0,03 l299 RSD",
+    )
+
+    assert read_dishes(lines, Layout("price_glued", sections={})) == [
+        Dish(name="Daska", price=1600, size="500 g"),
+        Dish(name="Cezar", price=920),
+        Dish(name="Šljiva Zarić", price=320, size="30 ml"),
+        Dish(name="Dunja Zarić", price=330, size="30 ml"),
+        Dish(name="Loza", price=230, size="30 ml"),
+        Dish(name="Jameson", price=299, size="30 ml"),
+    ]
+
+
+def test_columns() -> None:
+    lines = _lines(
+        "BEZALKOHOLNA PIĆA",
+        "ROMERQUELLE        0.33 l   300rsd",
+        "LIMUNSKA TRAVA",
+        "KAFA                        180rsd",
+        "JELOVNIK",
+        "DORUČAK",
+        "PRŽENICE SA",
+        "ŠUNKOM             300 g    1.600rsd",
+        "ĆEVAPI             5 kom.   1000rsd",
+        "SUPA porcija     440rsd",
+    )
+    layout = Layout(
+        "columns", drinks_start_at=["bezalkoholna pica"], sections={"dorucak": "Doručak"}
+    )
+
+    assert read_dishes(lines, layout) == [
+        Dish(name="ROMERQUELLE LIMUNSKA TRAVA", price=300, size="330 ml", kind=Kind.DRINK),
+        Dish(name="KAFA", price=180, kind=Kind.DRINK),
+        Dish(
+            name="PRŽENICE SA ŠUNKOM", price=1600, size="300 g", kind=Kind.DRINK, section="Doručak"
+        ),
+        Dish(name="ĆEVAPI", price=1000, kind=Kind.DRINK, section="Doručak"),
+        Dish(name="SUPA", price=440, kind=Kind.DRINK, section="Doručak"),
+    ]
+
+
+def test_variants() -> None:
+    lines = _lines(
+        "580",
+        "# kai kata",
+        "# 580 DIN",
+        "(jaja i sos)",
+        "# pad thai",
+        "(rezanci)",
+        "Piletina",
+        "1100.00",
+        "škampi",
+        "1430.00",
+        "pogledaj cene",
+        "coca Cola",
+        "0,25",
+        "250",
+        "Espresso",
+        "7,2 GR",
+        "200",
+    )
+
+    assert read_dishes(lines, Layout("variants", sections={})) == [
+        Dish(name="Kai kata", price=580),
+        Dish(name="Pad thai (piletina)", price=1100),
+        Dish(name="Pad thai (škampi)", price=1430),
+        Dish(name="Coca Cola", price=250, size="250 ml"),
+        Dish(name="Espresso", price=200),
+    ]
+
+
+def test_portions_below() -> None:
+    lines = _lines(
+        "390",
+        "# 01.Ćevapi",
+        "550/950 - 640/1.040",
+        "Standard: 200gr/400gr",
+        "Sa kajmakom: 250gr/500gr",
+        "# 02.Pršuta",
+        "650",
+        "100gr - domaća",
+        "# 03.Pasulj",
+        "490/750",
+        "400gr + meso",
+        "# 04.Somun",
+        "90",
+    )
+
+    assert read_dishes(lines, Layout("portions_below", sections={})) == [
+        Dish(name="Ćevapi", price=550, size="200 g"),
+        Dish(name="Ćevapi", price=950, size="400 g"),
+        Dish(name="Ćevapi sa kajmakom", price=640, size="250 g"),
+        Dish(name="Ćevapi sa kajmakom", price=1040, size="500 g"),
+        Dish(name="Pršuta", price=650, size="100 g"),
+        Dish(name="Pasulj", price=490, size="400 g"),
+        Dish(name="Somun", price=90),
+    ]
+
+
+def test_portions_below_in_the_older_rows() -> None:
+    lines = _lines(
+        "|| Sir 200.gr \u2013 1.280,00",
+        "Uštipci 400gr. (aleva, šunka) \u2013 600,00",
+        "Pihtije porcija \u2013 200,00",
+        "Palačinke 2 kom. \u2013 210,00",
+    )
+
+    assert read_dishes(lines, Layout("portions_below")) == [
+        Dish(name="Sir", price=1280, size="200 g"),
+        Dish(name="Uštipci", price=600, size="400 g"),
+        Dish(name="Pihtije", price=200),
+        Dish(name="Palačinke", price=210),
+    ]

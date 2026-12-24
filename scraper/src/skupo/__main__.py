@@ -49,7 +49,7 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool) -> int:
     held = 0
     for place in places:
         try:
-            body = fetch(place.url)
+            body = fetch(place.url, place.link)
             wrong = _add(data, place, body, date=date, origin=Origin.SITE, trust=trust)
         except (FetchError, subprocess.SubprocessError) as error:
             wrong = [str(error)]

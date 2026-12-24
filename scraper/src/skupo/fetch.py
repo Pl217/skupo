@@ -1,10 +1,12 @@
 """Download a menu, politely and only from the address it is listed under."""
 
+import html
+import re
 import urllib.request
 from http import HTTPStatus
 from typing import TYPE_CHECKING, override
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
@@ -74,8 +76,21 @@ def _allowed(url: str) -> bool:
     return rules.can_fetch(AGENT, url)
 
 
-def fetch(url: str) -> bytes:
+def _linked(page: bytes, url: str, link: str) -> str:
+    for hit in re.finditer(r'href="([^"]+)"', page.decode("utf-8", "replace")):
+        target = urljoin(url, html.unescape(hit[1]))
+        if link in target:
+            if _host(target) != _host(url):
+                raise FetchError(f"{url} links to a menu on another site: {target}")
+            return target
+    raise FetchError(f"{url} has no link with {link!r}")
+
+
+def fetch(url: str, link: str | None = None) -> bytes:
     """Download one menu, if the site's robots.txt allows it.
+
+    With `link`, the menu is the first address on the page at `url` that contains it: some places
+    give their PDF a new name with every change.
 
     Returns:
         The page or PDF as it was sent.
@@ -86,6 +101,7 @@ def fetch(url: str) -> bytes:
     try:
         if not _allowed(url):
             raise FetchError(f"robots.txt does not allow {url}")
-        return _get(url)
+        page = _get(url)
+        return page if link is None else fetch(_linked(page, url, link))
     except OSError as error:
         raise FetchError(f"{url}: {error}") from error

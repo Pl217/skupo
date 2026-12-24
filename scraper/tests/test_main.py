@@ -27,7 +27,7 @@ def data(tmp_path: Path) -> Path:
 def web(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
     pages: dict[str, bytes] = {}
 
-    def fake_fetch(url: str) -> bytes:
+    def fake_fetch(url: str, _link: str | None) -> bytes:
         if url not in pages:
             raise FetchError(f"{url}: gone")
         return pages[url]

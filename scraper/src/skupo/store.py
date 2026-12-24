@@ -17,6 +17,7 @@ class Place:
     """A restaurant and how to read its menu.
 
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
+    `link` is part of the address of the menu, when `url` is only the page that links to it.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 
@@ -25,6 +26,7 @@ class Place:
     address: str
     url: str
     layout: Layout
+    link: str | None = None
     dated: bool = False
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
@@ -93,6 +95,7 @@ def load_places(data: Path) -> dict[str, Place]:
                 sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
             ),
+            link=_optional(row, "link"),
             dated=row.get("dated") is True,
             renamed=_names(row, "renamed") or {},
         )

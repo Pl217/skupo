@@ -5,13 +5,13 @@ from dataclasses import replace
 from itertools import zip_longest
 from typing import TYPE_CHECKING
 
-from skupo.model import Dish, Kind
+from skupo.model import Dish, Kind, Line
 from skupo.names import clean, key, section_name, size_in
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
 
-    from skupo.model import Layout, Line
+    from skupo.model import Layout
 
 type Reader = Callable[[Sequence[Line]], Iterator[Dish]]
 
@@ -43,6 +43,13 @@ _BARE_PRICES = re.compile(rf"{_NUMBER}(?:\s*/\s*{_NUMBER})?")
 _WITH_CODE = re.compile(rf"[A-Z]?\d*\.?\s+(\S.*?)\s*{_NUMBER}\s?RSD(.*)")
 _NAME_WEIGHT = re.compile(r"(?:(\S.*?)\s{3,})?((?:\d+ / )?\d+\s?g)")
 _PRICE_RIGHT = re.compile(rf"(.*?)\s*(/ )?{_NUMBER} rsd")
+_GLUED_PRICE = re.compile(rf"(.*?){_NUMBER} RSD")
+_COLUMNS = re.compile(rf"(\S.*?)(?:\s+(\d\S*\s?(?:l|k?g|kom\.)|kom\.|porcija))?\s+{_NUMBER}\s?rsd")
+_VARIANT_PRICE = re.compile(rf"{_NUMBER}(?:\.00| DIN)?")
+_MEASURE = re.compile(r"[\d,]+(?: GR)?")
+_PORTION_PRICES = re.compile(r"[\d.]{2,6}(?:/[\d.]{3,6})?(?: - [\d.]{3,6}/[\d.]{3,6})?")
+_ROW_WITH_DASH = re.compile(rf"(?:\|\| )?(\S.*?) \u2013 {_NUMBER},00")
+_NAME_END = re.compile(r"\s+(?:[\d.]+\s?)?(?:k?gr?|kom|porcija)\b|\s*\(")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -310,6 +317,123 @@ def weight_then_price(lines: Sequence[Line]) -> Iterator[Dish]:
             before = line.text
 
 
+def price_above(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "1.680 RSD" with the dish in a heading below, maybe followed by "za 2" (for two).
+
+    Yields:
+        The dishes in menu order.
+    """
+    price: int | None = None
+    for line, following in zip_longest(lines, lines[1:]):
+        if line.heading and price is not None:
+            name = line.text
+            if following and re.fullmatch(r"za \d+", following.text):
+                name = f"{name} ({following.text})"
+            yield Dish(name=clean(name), price=price)
+            price = None
+        elif not line.heading and (hit := _GLUED_PRICE.fullmatch(line.text)):
+            price = _number(hit[2])
+
+
+def price_glued(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish and "description · 500 g1.600 RSD" below, or both on one line: "Cezar920 RSD".
+
+    Brandies come after a line with their maker, "Zarić — Kosjerić, Srbija", which is added to
+    their names.
+
+    Yields:
+        The dishes in menu order.
+    """
+    block: list[str] = []
+    maker = ""
+    for line in lines:
+        if line.heading:
+            block = []
+            maker = ""
+        elif hit := _GLUED_PRICE.fullmatch(line.text):
+            if len(block) > 1:
+                maker = block[-2].partition(" — ")[0] if " — " in block[-2] else ""
+            name = f"{block[-1] if block else hit[1]} {maker}"
+            yield Dish(name=clean(name), price=_number(hit[2]), size=size_in(hit[1]))
+            block = []
+        else:
+            block.append(line.text)
+
+
+def columns(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF table: "DISH   400 g   590rsd", below the title of the section.
+
+    A long name takes two rows. The price is on the second one for food, on the first for drinks.
+
+    Yields:
+        The dishes in menu order.
+    """
+    dishes: list[Dish] = []
+    start = ""
+    for at, line in enumerate(lines):
+        if hit := _COLUMNS.fullmatch(line.text):
+            name = clean(f"{start} {hit[1]}")
+            dishes.append(Dish(name=name, price=_number(hit[3]), size=size_in(hit[2] or "")))
+            start = ""
+        elif dishes and (dishes[-1].size or "").endswith("ml"):
+            dishes[-1] = replace(dishes[-1], name=f"{dishes[-1].name} {line.text}")
+        elif at:
+            start = line.text
+    yield from dishes
+
+
+def variants(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, then "650 DIN" or one price for each kind of meat.
+
+    Drinks are a name, "0,25" and "250", each on its own line.
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    for at, line in enumerate(lines):
+        hit = _VARIANT_PRICE.fullmatch(line.text) if at else None
+        if hit is None:
+            name = line.text if line.heading else name
+            continue
+        above = lines[at - 1]
+        size: str | None = None
+        if above.heading:
+            dish = above.text
+        elif _MEASURE.fullmatch(above.text):
+            dish = lines[at - 2].text
+            size = None if above.text.endswith("GR") else size_in(above.text)
+        else:
+            dish = f"{name} ({above.text.lower()})"
+        yield Dish(name=clean(dish[:1].upper() + dish[1:]), price=_number(hit[1]), size=size)
+
+
+def portions_below(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, "550/950", and "200gr/400gr" below.
+
+    "550/950 - 640/1.040" has a second line of portions, "Sa kajmakom: 250gr/500gr". The site's
+    older layout has rows: "|| Čvarci 100gr. – 200,00".
+
+    Yields:
+        One dish per price.
+    """  # noqa: RUF002 - the dash as on the site
+    name = ""
+    for at, line in enumerate(lines):
+        if hit := _ROW_WITH_DASH.fullmatch(line.text):
+            row = re.sub(r"(?<=\d)\.(?=gr)", "", hit[1])  # "200.gr"
+            old_name = _NAME_END.split(row)[0]
+            yield Dish(name=clean(old_name), price=_number(hit[2]), size=size_in(row))
+        elif line.heading:
+            name = re.sub(r"^\d+\.", "", line.text)
+        elif name and _PORTION_PRICES.fullmatch(line.text):
+            rest = [*lines[at + 1 :], Line(text="")]
+            for prices, below in zip(line.text.split(" - "), rest, strict=False):
+                label, _, weights = below.text.rpartition(": ")
+                dish = name if label in {"", "Standard"} else f"{name} {label.lower()}"
+                for price, weight in zip(prices.split("/"), weights.split("/"), strict=False):
+                    yield Dish(name=clean(dish), price=_number(price), size=size_in(weight))
+
+
 READERS: dict[str, Reader] = {
     "price_below": price_below,
     "slash_sizes": slash_sizes,
@@ -323,6 +447,11 @@ READERS: dict[str, Reader] = {
     "name_then_price": name_then_price,
     "with_code": with_code,
     "weight_then_price": weight_then_price,
+    "price_above": price_above,
+    "price_glued": price_glued,
+    "columns": columns,
+    "variants": variants,
+    "portions_below": portions_below,
 }
 
 
