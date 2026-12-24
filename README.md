@@ -32,6 +32,25 @@ missing one. `last_seen` is the last day that version was still found, so a chan
 When a dish disappears and one with a similar name appears, the command prints `maybe renamed`. If
 it is the same dish, add the pair to `renamed` (below); the next check joins the two histories.
 
+## Publishing
+
+GitHub does two things by itself (`.github/workflows/`):
+
+- `publish` builds the website and puts it on GitHub Pages after every push to `master`.
+- `update` checks all menus every Monday morning, commits the new prices to `master` and publishes
+  them. A menu that looks wrong is not saved: it gets an issue, which closes by itself once the
+  menu is saved again. Dishes that may only have a new name get an issue too.
+
+To save a menu that was held back but is right, run `update` by hand (Actions, "Run workflow") with
+the place and "trust". After `update` ran, `git pull` before working on the project.
+
+To set it up once:
+
+1. Create an empty public repository with SHA-256 object names (it cannot be changed later).
+2. In its settings, under Pages, choose "GitHub Actions" as the source.
+3. Push `master` and wait for `publish`. Then run `update` by hand once, to see that every
+   restaurant's website lets GitHub in.
+
 ## Adding a place
 
 One entry in `data/places.json`:

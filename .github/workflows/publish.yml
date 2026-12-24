@@ -1,0 +1,51 @@
+# Builds the website and puts it on GitHub Pages: after every push to master, and after
+# update.yml saved new prices (a workflow's own push does not start this one).
+name: publish
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }} # the branch as it is now, with the prices just saved
+          persist-credentials: false
+      - name: Check the data
+        run: docker compose run --rm --build -T tools-ts pnpm exec vitest run --project node --coverage.enabled=false
+      - name: Build
+        run: docker compose run --rm -T tools-ts pnpm run build
+      - name: Pack the website
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      pages: write # puts the website online
+      id-token: write # proves to Pages which workflow it comes from
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
