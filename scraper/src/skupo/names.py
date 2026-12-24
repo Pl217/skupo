@@ -34,15 +34,17 @@ _LITRES = re.compile(r"(?<![\d.,])0[.,]\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 _PICTURES = re.compile(r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff]")  # emoji
 
 
-def key(name: str) -> str:
+def key(name: str, *, numbers: bool = False) -> str:
     """Spell a name so that small differences between copies do not matter.
 
     Returns:
-        Lowercase Latin words without accents, sizes or a translation after " / ".
+        Lowercase Latin words without accents, sizes or a translation after " / ". Numbers are
+        left out unless `numbers` is set or they count pieces or years.
     """
     text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
     text = _SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
-    return " ".join(word[0] for word in re.finditer(r"[a-z]+|\d+(?=\)? kom| y\.o| años)", text))
+    word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o| años)"
+    return " ".join(hit[0] for hit in re.finditer(word, text))
 
 
 def size_in(text: str) -> str | None:

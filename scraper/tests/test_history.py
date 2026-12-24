@@ -39,6 +39,25 @@ def test_identify_tells_dishes_with_one_name_apart_by_section() -> None:
     }
 
 
+def test_identify_tells_names_apart_by_their_number() -> None:
+    young, old, young_bottle, old_bottle = (
+        Dish(name=f"Kraljica {age} - šljiva", price=price, size=size)
+        for age, price, size in (
+            (7, 390, "30 ml"),
+            (14, 1150, "30 ml"),
+            (7, 8700, "700 ml"),
+            (14, 26000, "700 ml"),
+        )
+    )
+
+    assert identify([young, young_bottle, old, old_bottle]) == {
+        "kraljica 7 sljiva 30 ml": young,
+        "kraljica 7 sljiva 700 ml": young_bottle,
+        "kraljica 14 sljiva 30 ml": old,
+        "kraljica 14 sljiva 700 ml": old_bottle,
+    }
+
+
 def test_identify_keeps_the_order_of_the_menu() -> None:
     dishes = [
         Dish(name="Sir", price=300, size="100 g", section="Predjela"),
