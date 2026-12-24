@@ -1,5 +1,5 @@
 # Tools image: Python and uv, for format, lint, type checks and tests.
-FROM ghcr.io/astral-sh/uv:0.13.15-python3.15-alpine@sha256:e86c786ee5b4a5bd8ef9e1434a2b9557f339a18613c14f6a524eaa53357b40dc
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.15-alpine@sha256:a35be57a1de9f9da8e1bfa297c227b3a9b936d94325b1d865a95390b5c3c4dd1
 
 # The environment is outside /app because compose mounts the project over /app.
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
