@@ -254,6 +254,25 @@ def test_letter_sizes() -> None:
     ]
 
 
+def test_price_below_with_a_price_per_kilogram_glued_to_the_name() -> None:
+    lines = _lines("Лигње на жарукг", "5600 рсд", "Ражањ 1 кг", "2000 рсд")
+
+    assert read_dishes(lines, Layout("price_below")) == [
+        Dish(name="Лигње на жару (кг)", price=5600),
+        Dish(name="Ражањ", price=2000, size="1000 g"),
+    ]
+
+
+def test_letter_sizes_with_the_prices_above_the_name() -> None:
+    lines = _lines("# Menu", "# M-420, L-850, XL-1150", "# Amigos", "pelat, sir", "# Kraj")
+
+    assert read_dishes(lines, Layout("letter_sizes", sections={})) == [
+        Dish(name="Amigos M", price=420),
+        Dish(name="Amigos L", price=850),
+        Dish(name="Amigos XL", price=1150),
+    ]
+
+
 def test_letter_sizes_in_the_older_layout() -> None:
     lines = _lines("# Amigos,,,,,490/ 1050/ 1390", "# Tunna,,,, 640", "# El Tonno,,,330rsd")
 

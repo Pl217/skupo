@@ -30,7 +30,9 @@ _AMOUNT_PRICE = re.compile(
 _SIZE_ONLY = re.compile(r"\d[\d.,]*\s?\w{1,2}\.?")
 _LETTER_PRICE = re.compile(r"(XL|L|M)?(?:\d+×\d+ cm| - \d jaja)?(\d{2,5})din")  # noqa: RUF001 - as on the site
 _BOTTLE_PRICE = re.compile(r"(.+) (0\.\d+)(\d{3})din")
+_PER_KILO = re.compile(r"(?<=[^\W\d_])кг$")  # glued to the name: "Лигње на жарукг"
 _COMMAS_PRICES = re.compile(r"(.+?),{2,}\s*(\d+(?:/ ?\d+)*)(?:rsd)?")
+_LETTER_LIST = re.compile(r"M-(\d+), L-(\d+), XL-(\d+)")
 _SENTENCE = re.compile(r"\b(?:je|је)\b")  # noqa: RUF001 - Latin and Cyrillic
 _SIZE_FIRST = re.compile(r"\(?\d[\d.,]*\s?\w{1,2}\b")
 _SIZE_LAST = re.compile(r"[-\u2013]\s*(\d[\d.,]*\s?\w{1,2})$")
@@ -75,6 +77,8 @@ def _between_slashes(text: str | None) -> list[str]:
 def price_below(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish, its description, and a line with only the price.
 
+    A price per kilogram gets a name of its own, because the menu can also have a portion.
+
     Yields:
         The dishes in menu order.
     """
@@ -88,7 +92,8 @@ def price_below(lines: Sequence[Line]) -> Iterator[Dish]:
             names = [text for text in block if len(text) <= _LONGEST_NAME]
             if names:
                 size = size_in(" ".join([hit[2] or "", *block]))
-                yield Dish(name=clean(names[0]), price=_number(hit[1]), size=size)
+                name = _PER_KILO.sub(" (кг)", names[0])
+                yield Dish(name=clean(name), price=_number(hit[1]), size=size)
             block = []
 
 
@@ -214,20 +219,27 @@ def under_heading(lines: Sequence[Line]) -> Iterator[Dish]:
 def letter_sizes(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read pizzas in M, L and XL: sizes, prices and the cart button without spaces.
 
-    The site's older layout has the prices in the heading: "Amigos,,,,,490/ 1050/ 1390".
+    The site's older layouts have the prices in the heading, "Amigos,,,,,490/ 1050/ 1390", or in
+    one above it, "M-420, L-850, XL-1150".
 
     Yields:
         One dish per price, named after its size.
     """
     name = before = ""
+    above: Sequence[str] = ()
     for line in lines:
-        if hit := _COMMAS_PRICES.fullmatch(line.text):
+        if hit := _LETTER_LIST.fullmatch(line.text):
+            above = [str(price) for price in hit.groups()]
+        elif hit := _COMMAS_PRICES.fullmatch(line.text):
             prices = hit[2].split("/")
             labels = _LETTERS if len(prices) > 1 else ("",)
             for label, price in zip(labels, prices, strict=False):
                 yield Dish(name=f"{clean(hit[1])} {label}".strip(), price=int(price))
         elif line.heading:
             name = clean(line.text)
+            for label, price in zip(_LETTERS, above, strict=False):
+                yield Dish(name=f"{name} {label}", price=int(price))
+            above = ()
         elif line.text.endswith("dinDodaj"):  # the "add to cart" button
             text = line.text.removesuffix("Dodaj")
             # The price of a drink with a picture is on the next line, after an "i" (info).
