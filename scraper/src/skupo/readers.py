@@ -31,6 +31,9 @@ _SIZE_ONLY = re.compile(r"\d[\d.,]*\s?\w{1,2}\.?")
 _LETTER_PRICE = re.compile(r"(XL|L|M)?(?:\d+×\d+ cm| - \d jaja)?(\d{2,5})din")  # noqa: RUF001 - as on the site
 _BOTTLE_PRICE = re.compile(r"(.+) (0\.\d+)(\d{3})din")
 _PER_KILO = re.compile(r"(?<=[^\W\d_])кг$")  # glued to the name: "Лигње на жарукг"
+_AGE = re.compile(r"\s(?:- )?(\d{1,2})\s?[gг]\.?$")  # noqa: RUF001 - years, in Cyrillic too
+_LITRES = re.compile(r"\d[\d.,]*\s?[lл]\b")
+_NOTE = re.compile(r"(?!.*\b(?:alk|алк)\b)(?:\S+ ){7,}\S+\.")  # a sentence, not a dish
 _COMMAS_PRICES = re.compile(r"(.+?),{2,}\s*(\d+(?:/ ?\d+)*)(?:rsd)?")
 _LETTER_LIST = re.compile(r"M-(\d+), L-(\d+), XL-(\d+)")
 _SENTENCE = re.compile(r"\b(?:je|је)\b")  # noqa: RUF001 - Latin and Cyrillic
@@ -77,7 +80,8 @@ def _between_slashes(text: str | None) -> list[str]:
 def price_below(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish, its description, and a line with only the price.
 
-    A price per kilogram gets a name of its own, because the menu can also have a portion.
+    A price per kilogram gets a name of its own, because the menu can also have a portion. The
+    "12 g." of a whisky are years when its glass is on another line.
 
     Yields:
         The dishes in menu order.
@@ -87,10 +91,14 @@ def price_below(lines: Sequence[Line]) -> Iterator[Dish]:
         if line.heading or _NUMBERED.match(line.text):
             block = [] if line.heading else [line.text]
         elif (hit := _PRICE_LINE.fullmatch(line.text)) is None:
-            block.append(line.text)
+            if not _NOTE.fullmatch(line.text):
+                block.append(line.text)
         else:
             names = [text for text in block if len(text) <= _LONGEST_NAME]
             if names:
+                if any(_LITRES.match(text) for text in block):
+                    block = [_AGE.sub(r" \1 godina", text) for text in block]
+                    names[0] = _AGE.sub(r" \1 godina", names[0])
                 size = size_in(" ".join([hit[2] or "", *block]))
                 name = _PER_KILO.sub(" (кг)", names[0])
                 yield Dish(name=clean(name), price=_number(hit[1]), size=size)

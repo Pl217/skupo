@@ -263,6 +263,31 @@ def test_price_below_with_a_price_per_kilogram_glued_to_the_name() -> None:
     ]
 
 
+def test_price_below_with_ages_and_notes() -> None:
+    lines = _lines(
+        "Uz suve poslastice konzumiraju se vina starijeg godišta.",
+        "Bela vina se piju uz ribu i laganu hranu.",
+        "Sovinjon blan „Zvonko Bogdan“ iz podruma Bača - alk. 13,5% vol.",
+        "0.75l",
+        "2190 rsd",
+        "Čivas 12 g.",
+        "0,03l",
+        "520 rsd",
+        "Rakija - 18g",
+        "0,03l",
+        "550 rsd",
+        "Med 15 g",
+        "60 rsd",
+    )
+
+    assert read_dishes(lines, Layout("price_below")) == [
+        Dish(name="Sovinjon blan „Zvonko Bogdan“ iz podruma Bača", price=2190, size="750 ml"),
+        Dish(name="Čivas 12 godina", price=520, size="30 ml"),
+        Dish(name="Rakija 18 godina", price=550, size="30 ml"),
+        Dish(name="Med", price=60, size="15 g"),
+    ]
+
+
 def test_letter_sizes_with_the_prices_above_the_name() -> None:
     lines = _lines("# Menu", "# M-420, L-850, XL-1150", "# Amigos", "pelat, sir", "# Kraj")
 
