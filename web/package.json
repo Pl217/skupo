@@ -13,7 +13,7 @@
     "test": "vitest run --project node --project 'chromium*' && vitest run --project 'firefox-webkit*' --coverage.enabled=false"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.11",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
