@@ -333,7 +333,7 @@ def test_misread_names_are_corrected_by_what_is_known() -> None:
     names = {"Supe": {"kba": "Riblja čorba"}}
 
     def spelled(*names_read: str) -> list[str]:
-        return [dish.name for dish in spell(read(*names_read), menu, names)]
+        return [dish.name for dish in spell(read(*names_read), menu, names)[0]]
 
     # A dish that is gone is no longer looked for, and one name is not given twice.
     assert spelled("Teleca čopba", "KBA", "Pileća sупа") == [  # noqa: RUF001
@@ -343,4 +343,24 @@ def test_misread_names_are_corrected_by_what_is_known() -> None:
     ]
     assert spelled("Teleća čorba", "Teleća čorba 2x") == ["Teleća čorba", "Teleća čorba 2x"]
     assert spelled("Teleća čorba", "Jareća čorba") == ["Teleća čorba", "Jareća čorba"]
-    assert spell([Dish(name="Teleca čopba", price=500)], menu, names)[0].name == "Teleca čopba"
+    assert spell([Dish(name="Teleca čopba", price=500)], menu, names)[0][0].name == "Teleca čopba"
+
+
+def test_a_guessed_name_is_given_once_and_doubted_when_the_price_differs() -> None:
+    def read(**prices: int) -> list[Dish]:
+        return [Dish(name=name, price=price) for name, price in prices.items()]
+
+    menu = _menu(pilecacorba=400)
+
+    assert spell(read(pilecacorda=400), menu, {}) == (read(pilecacorba=400), [])
+    assert spell(read(telecacorba=480), menu, {}) == (
+        read(pilecacorba=480),
+        ["telecacorba 480 may not be pilecacorba"],
+    )
+    assert spell(read(pilecacorda=400, pilecacorka=500), menu, {}) == (
+        read(pilecacorba=400, pilecacorka=500),
+        [],
+    )
+    glasses = read(pilecacorda=400) * 2
+    assert spell(glasses, menu, {}) == (read(pilecacorba=400) * 2, [])
+    assert spell(read(corda=400), menu, {"": {"corba": "Čorba"}})[1] == []

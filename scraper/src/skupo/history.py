@@ -61,7 +61,9 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
 
 
-def spell(dishes: Iterable[Dish], menu: Menu, names: Mapping[str, Mapping[str, str]]) -> list[Dish]:
+def spell(
+    dishes: Iterable[Dish], menu: Menu, names: Mapping[str, Mapping[str, str]]
+) -> tuple[list[Dish], list[str]]:
     """Correct the names of dishes that were read from a picture.
 
     `names` has the right names by section, and there by the id of what is read. The names already
@@ -69,28 +71,41 @@ def spell(dishes: Iterable[Dish], menu: Menu, names: Mapping[str, Mapping[str, s
     taken for that one, because the same picture is not read the same way everywhere.
 
     Returns:
-        The dishes in the same order.
+        The dishes in the same order, and the names that may be of another dish instead: those that
+        are only nearly the same and have another price.
     """
     dishes = list(dishes)
     known: defaultdict[str, dict[str, str]] = defaultdict(dict)
+    prices: defaultdict[tuple[str, str], set[int]] = defaultdict(set)
     for item in menu.items:
         if item.gone is None:
             known[item.section or ""][key(item.name)] = item.name
+            prices[item.section or "", item.name].add(item.history[-1].price)
     for section, right in names.items():
         known[section] |= right
     read = {(dish.section or "", key(dish.name)) for dish in dishes}
     taken = {(section, known[section].get(id_)) for section, id_ in read}
+    guessed: dict[tuple[str, str], str] = {}
     result: list[Dish] = []
+    doubts: list[str] = []
     for dish in dishes:
-        section = dish.section or ""
+        section, id_ = dish.section or "", key(dish.name)
         right = known[section]
-        name = right.get(key(dish.name))
+        name = right.get(id_, guessed.get((section, id_)))
         if name is None:
-            free = [id_ for id_, each in right.items() if (section, each) not in taken]
-            close = get_close_matches(key(dish.name), free, 1, _SIMILAR_NAMES)
-            name = right[close[0]] if close else None
+            free = [other for other, each in right.items() if (section, each) not in taken]
+            close = get_close_matches(id_, free, 1, _SIMILAR_NAMES)
+            if close:
+                name = guessed[section, id_] = right[close[0]]
+                taken.add((section, name))
+        if (
+            name
+            and (section, id_) in guessed
+            and dish.price not in (prices[section, name] or {dish.price})
+        ):
+            doubts.append(f"{dish.name} {dish.price} may not be {name}")
         result.append(replace(dish, name=name) if name else dish)
-    return result
+    return result, doubts
 
 
 def use_new_names(found: dict[str, Dish], renamed: Mapping[str, str]) -> dict[str, Dish]:
