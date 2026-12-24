@@ -19,6 +19,7 @@ class Place:
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
     `more_pages` are the other addresses of a menu that is spread over several.
     `page_titles` names each of the pages, `url` first, when they do not say what they list.
+    `shown_at` is the page for people, when `url` is only a file, such as one of many pictures.
     `links` are parts of the addresses of the menu's files, when `url` is only the page that links
     to them, and `links_host` is where they are when that is another site.
     `script` tells how a menu that is a picture is written, "cyrillic" or "latin". Its `areas` are
@@ -31,6 +32,7 @@ class Place:
     address: str
     url: str
     layout: Layout
+    shown_at: str | None = None
     links: Sequence[str] = ()
     links_host: str | None = None
     more_pages: Sequence[str] = ()
@@ -119,11 +121,17 @@ def _areas(row: dict[object, object]) -> Iterator[Area]:
 
     Yields:
         The areas, all with the same title.
+
+    Raises:
+        ValueError: If the page is not counted from 1.
     """
+    page = _whole(row, "page")
+    if page < 1:
+        raise ValueError(f"the first page is 1 in {row}")
     for top, bottom in _spans(row, "rows"):
         for left, right in _spans(row, "columns"):
             yield Area(
-                page=_whole(row, "page"),
+                page=page,
                 box=(left, top, right, bottom),
                 title=_optional(row, "title"),
                 one_dish=row.get("one_dish") is True,
@@ -159,6 +167,7 @@ def load_places(data: Path) -> dict[str, Place]:
                 sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
             ),
+            shown_at=_optional(row, "shown_at"),
             links=_texts(row, "links"),
             links_host=_optional(row, "links_host"),
             more_pages=_texts(row, "more_pages"),

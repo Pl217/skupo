@@ -35,6 +35,7 @@ def test_load_places(tmp_path: Path) -> None:
             "names": {"Pice": {"margarila": "Margarita"}},
             "more_pages": ["https://a.rs/pice"],
             "page_titles": ["Hrana", "Piće"],
+            "shown_at": "https://a.rs/jelovnik",
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
@@ -67,6 +68,7 @@ def test_load_places(tmp_path: Path) -> None:
             names={"Pice": {"margarila": "Margarita"}},
             more_pages=("https://a.rs/pice",),
             page_titles=("Hrana", "Piće"),
+            shown_at="https://a.rs/jelovnik",
         ),
     }
 
@@ -138,3 +140,10 @@ def test_a_price_must_be_a_number(tmp_path: Path) -> None:
 
     with pytest.raises(TypeError, match="price must be a whole number"):
         load_menu(tmp_path, "a")
+
+
+def test_pages_of_a_picture_count_from_one(tmp_path: Path) -> None:
+    (tmp_path / "places.json").write_text(json.dumps([{**_PLACE, "areas": [{"page": 0}]}]), "utf-8")
+
+    with pytest.raises(ValueError, match="the first page is 1"):
+        load_places(tmp_path)

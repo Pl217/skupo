@@ -120,7 +120,7 @@ const Place = z.strictObject({
   areas: z
     .array(
       z.strictObject({
-        page: z.int(),
+        page: z.int().positive(),
         title: z.string().optional(),
         columns: z.array(z.tuple([z.number(), z.number()])).optional(),
         rows: z.array(z.tuple([z.number(), z.number()])).optional(),

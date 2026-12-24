@@ -28,7 +28,7 @@ class Report:
         body = f"""\
 The menu of {place.name} was not saved. The website keeps showing the last good prices.
 
-Menu: {place.url}
+Menu: {place.shown_at or place.url}
 
 What looks wrong:
 
@@ -53,7 +53,7 @@ These dishes of {place.name} disappeared while similar ones appeared (old name, 
 
 {_quoted(pairs)}
 
-Menu: {place.url}
+Menu: {place.shown_at or place.url}
 
 For each pair that is the same dish, add the line to `renamed` of `{place.slug}` in
 `data/places.json`: the next check joins their price histories. Then close this issue.
