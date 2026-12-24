@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-01-21", "origin": "archive", "edited": "2024-11-13"}, {"date": "2025-10-11", "origin": "archive", "edited": "2025-08-27"}, {"date": "2026-06-09", "origin": "archive", "edited": "2026-02-04"}, {"date": "2026-12-23", "origin": "site"}],
+{"copies": [{"date": "2025-01-21", "origin": "archive", "edited": "2024-11-13"}, {"date": "2025-10-11", "origin": "archive", "edited": "2025-08-27"}, {"date": "2026-06-09", "origin": "archive", "edited": "2026-02-04", "last_seen": "2026-12-23"}],
 "items": [
 {"id": "govedja prsuta", "name": "Говеђа пршута", "kind": "food", "section": "Хладна предјела", "history": [{"date": "2025-01-21", "price": 720, "size": "100 g"}, {"date": "2026-06-09", "price": 740, "size": "100 g"}]},
 {"id": "svinjska prsuta", "name": "Свињска пршута", "kind": "food", "section": "Хладна предјела", "history": [{"date": "2025-01-21", "price": 540, "size": "100 g"}, {"date": "2026-06-09", "price": 620, "size": "100 g"}]},

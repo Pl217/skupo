@@ -1,4 +1,4 @@
-{"copies": [{"date": "2023-03-26", "origin": "archive", "edited": "2023-01-08"}, {"date": "2024-11-10", "origin": "archive", "edited": "2024-09-13"}, {"date": "2026-08-19", "origin": "archive", "edited": "2026-08-02"}, {"date": "2026-12-23", "origin": "site"}],
+{"copies": [{"date": "2023-03-26", "origin": "archive", "edited": "2023-01-08"}, {"date": "2024-11-10", "origin": "archive", "edited": "2024-09-13"}, {"date": "2026-08-19", "origin": "archive", "edited": "2026-08-02", "last_seen": "2026-12-23"}],
 "items": [
 {"id": "panuozzo pollo", "name": "Panuozzo pollo", "kind": "food", "section": "Doručak", "history": [{"date": "2023-03-26", "price": 700}, {"date": "2024-11-10", "price": 540}, {"date": "2026-08-19", "price": 620}]},
 {"id": "panuozzo tuna", "name": "Panuozzo tuna", "kind": "food", "section": "Doručak", "history": [{"date": "2023-03-26", "price": 650}, {"date": "2024-11-10", "price": 580}, {"date": "2026-08-19", "price": 620}]},
