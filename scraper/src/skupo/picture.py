@@ -1,0 +1,303 @@
+"""Read the text of menus that are pictures, with Tesseract.
+
+One reading is not enough: Tesseract now and then takes a line under a price for a digit. Each part
+of a menu is read at several sizes, and a price is sure once most readings that have one agree.
+"""
+
+import csv
+import os
+import re
+import statistics
+import subprocess
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
+
+from skupo.model import Line
+from skupo.names import price_in, size_in, without_price, without_sizes
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator, Sequence
+
+    from skupo.model import Area, Box
+
+_TESSERACT = "/usr/bin/tesseract"
+_PDFINFO = "/usr/bin/pdfinfo"
+_PDFIMAGES = "/usr/bin/pdfimages"
+_PDFTOPPM = "/usr/bin/pdftoppm"
+_LANGUAGES = {"cyrillic": "srp", "latin": "hrv"}
+# How large to show the page, and whether to look for scattered text (11) or one block of it (6).
+_READINGS = ((1.0, "11"), (0.87, "11"), (1.13, "6"), (1.27, "11"), (0.73, "6"))
+_BEST_HEIGHT = 3000
+_BEST_ENLARGED = 3.3  # times; a small picture turns too blurry
+_ENOUGH = 2
+_ENOUGH_FOR_SIZE = 3
+_AT_ONCE = os.process_cpu_count() or 1
+_TIMEOUT = 110
+_POINTS = 72  # in an inch
+_PAGE_SIZE = re.compile(r"^Page +\d+ size: +([\d.]+) x ([\d.]+) pts", re.MULTILINE)
+_PICTURE_SIZE = re.compile(r"^ +(\d+) +\d+ image +\d+ +(\d+)", re.MULTILINE)
+_SAME_ROW = 0.0045  # of the height of the page
+_NEXT_ROW = 0.0125
+_CURRENCY = re.compile(r"\b(?:RSD|ди[нм])\b", re.IGNORECASE)
+_LETTERS = re.compile(r"[^\W\d_]{3}")
+_DIGITS = str.maketrans("ОOoоЗзlI|", "000033111")  # noqa: RUF001 - letters that look like digits
+_NEARLY_NUMBER = re.compile(
+    r"(?=\S*\d|[ОOЗ]+(?:гр|gr|g)\b)([\dОOoоЗзlI|]{2,})(?=\.?$|(?:гр|тр|gr|g)\b)"  # noqa: RUF001
+)
+_LITRES = re.compile(r"\b[0OО]\s?[.,]?\s?(\d{1,3})\s?[LlЛл1I|]\b")  # noqa: RUF001 - "0.4 L"
+_GRAMS = re.compile(r"(?<=\d)\s?[гт][рp]\b")  # noqa: RUF001 - and read as "т"
+_TOO_LONG = 30  # a row of dots, read as noughts
+_WORD = re.compile(r"[^\W_]")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class _Page:
+    """A page of one of the files, with its size in points."""
+
+    pdf: bytes
+    number: int
+    width: float
+    height: float
+    best_height: float  # in pixels, to read it
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class _Word:
+    """A word and its place, as shares of the height of the page."""
+
+    x: float
+    y: float
+    text: str
+    sure: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class _Row:
+    y: float
+    text: str
+    sure: float
+
+    @property
+    def price(self) -> str | None:
+        hit = price_in(self.text)
+        return re.sub(r"[.,]", "", hit[1]) if hit else None
+
+    @property
+    def size(self) -> str | None:
+        return size_in(without_price(self.text))
+
+
+def _run(command: Sequence[str], body: bytes) -> bytes:
+    done = subprocess.run(  # noqa: S603 - fixed programs, the picture goes in on stdin
+        command,
+        input=body,
+        capture_output=True,
+        check=True,
+        timeout=_TIMEOUT,
+        env={"OMP_THREAD_LIMIT": "1"},
+    )
+    return done.stdout
+
+
+def _as_pdf(body: bytes, language: str) -> bytes:
+    """Put a picture into a PDF, which Poppler can then show at any size.
+
+    Returns:
+        The PDF; a file that is one already stays as it is.
+    """
+    if body.startswith(b"%PDF-"):
+        return body
+    return _run((_TESSERACT, "stdin", "stdout", "-l", language, "--psm", "7", "pdf"), body)
+
+
+def _spelled(text: str) -> str:
+    """Repair digits that were read as letters, and the unit of "300 g".
+
+    Returns:
+        The text of a row, corrected.
+    """
+    text = _NEARLY_NUMBER.sub(lambda hit: hit[1].translate(_DIGITS), text)
+    return _LITRES.sub(r"0,\1l", _GRAMS.sub(" гр", text))  # noqa: RUF001
+
+
+def _rows(words: Iterable[_Word]) -> Iterator[_Row]:
+    rows: list[list[_Word]] = []
+    for word in sorted(words, key=lambda word: word.y):
+        if rows and word.y - rows[-1][0].y < _SAME_ROW:
+            rows[-1].append(word)
+        else:
+            rows.append([word])
+    for row in rows:
+        row.sort(key=lambda word: word.x)
+        yield _Row(
+            y=statistics.mean(word.y for word in row),
+            text=_spelled(" ".join(word.text for word in row)),
+            sure=statistics.mean(word.sure for word in row),
+        )
+
+
+def _read(page: _Page, box: Box, reading: tuple[float, str], language: str) -> list[_Row]:
+    """Read one area once.
+
+    Returns:
+        Its rows from top to bottom.
+    """
+    share, mode = reading
+    height = page.best_height * share
+    width = height * page.width / page.height
+    left, top, right, bottom = box
+    place = {
+        "-x": width * left,
+        "-y": height * top,
+        "-W": width * (right - left),
+        "-H": height * (bottom - top),
+    }
+    picture = _run(
+        (
+            *(_PDFTOPPM, "-gray", "-singlefile", "-r", f"{height * _POINTS / page.height:.3f}"),
+            *("-f", str(page.number), "-l", str(page.number)),
+            *(part for flag, value in place.items() for part in (flag, str(round(value / 100)))),
+            "-",
+        ),
+        page.pdf,
+    )
+    table = _run((_TESSERACT, "stdin", "stdout", "-l", language, "--psm", mode, "tsv"), picture)
+    found = csv.DictReader(
+        table.decode("utf-8").splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE
+    )
+    return list(
+        _rows(
+            _Word(
+                x=int(word["left"]) / height,
+                y=(int(word["top"]) + int(word["height"]) / 2) / height,
+                text=word["text"],
+                sure=float(word["conf"]),
+            )
+            for word in found
+            if _WORD.search(word["text"] or "") and len(word["text"]) < _TOO_LONG
+        )
+    )
+
+
+def _most(values: Iterable[str | None], enough: int = _ENOUGH) -> str | None:
+    """Find what more than half of the readings that have a value agree on.
+
+    Returns:
+        The value, or None.
+    """
+    counted = Counter(value for value in values if value)
+    value, votes = counted.most_common(1)[0] if counted else (None, 0)
+    return value if votes >= enough and votes > counted.total() / 2 else None
+
+
+def _letters(text: str) -> bool:
+    return _LETTERS.search(_CURRENCY.sub("", text)) is not None
+
+
+def _agreed(readings: Sequence[Sequence[_Row]], *, sizes: bool) -> list[tuple[float, Line]]:
+    """Join the readings of one area row by row.
+
+    Returns:
+        The rows that enough readings have, as the surest one with the agreed price spells them,
+        and where they are.
+    """
+    groups: list[list[_Row]] = []
+    for row in sorted((row for rows in readings for row in rows), key=lambda row: row.y):
+        if groups and row.y - groups[-1][0].y < _SAME_ROW:
+            groups[-1].append(row)
+        else:
+            groups.append([row])
+    rows: list[tuple[float, Line]] = []
+    for group in groups:
+        if len(group) < _ENOUGH:
+            continue
+        price = _most(row.price for row in group)
+        size = _most((row.size for row in group), _ENOUGH_FOR_SIZE) if sizes else None
+        best = max(
+            group,
+            key=lambda r: (r.price == price, _letters(r.text), r.size == size, r.sure),
+        )
+        text = best.text if size else without_sizes(best.text)  # small print, seldom read well
+        rows.append((best.y, Line(text=text, unsure=best.price != price)))
+    return rows
+
+
+def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
+    for pdf in pdfs:
+        text = _run((_PDFINFO, "-l", "-1", "-"), pdf).decode("utf-8", "replace")
+        table = _run((_PDFIMAGES, "-list", "-"), pdf).decode("utf-8", "replace")
+        tallest: defaultdict[int, int] = defaultdict(int)
+        for page, height in _PICTURE_SIZE.findall(table):
+            tallest[int(page)] = max(tallest[int(page)], int(height))
+        for number, (width, height) in enumerate(_PAGE_SIZE.findall(text), start=1):
+            best = min(_BEST_HEIGHT, tallest[number] * _BEST_ENLARGED or _BEST_HEIGHT)
+            yield _Page(
+                pdf=pdf, number=number, width=float(width), height=float(height), best_height=best
+            )
+
+
+def _lines(rows: Sequence[tuple[float, Line]]) -> Iterator[Line]:
+    """Put a price that stands alone, half a row below its dish, next to it.
+
+    Yields:
+        The lines from top to bottom.
+    """
+    above: tuple[float, Line] | None = None
+    for y, line in rows:
+        if above is None:
+            above = (y, line)
+        elif (
+            not _letters(line.text)
+            and price_in(line.text)
+            and y - above[0] < _NEXT_ROW
+            and not price_in(above[1].text)
+        ):
+            yield replace(line, text=f"{above[1].text} {line.text}")
+            above = None
+        else:
+            yield above[1]
+            above = (y, line)
+    if above:
+        yield above[1]
+
+
+def _one_dish(rows: Sequence[Line]) -> Iterator[Line]:
+    """Join the rows of an area that holds one dish.
+
+    Yields:
+        Its larger price alone, if there are two, then the whole name with the other price.
+    """
+    priced = [(hit[1], line.unsure) for line in rows if (hit := price_in(line.text))]
+    if not priced:
+        return
+    *larger, (price, unsure) = priced
+    for each, not_sure in larger:
+        yield Line(text=each, unsure=not_sure)
+    name = " ".join(" ".join(without_price(line.text) for line in rows).split())
+    yield Line(text=f"{name} {price}", unsure=unsure)
+
+
+def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) -> list[Line]:
+    """Read the lines of a menu made of pictures, or of PDFs with pictures.
+
+    Returns:
+        The lines area by area, each area below its title.
+    """
+    language = _LANGUAGES[script]
+    with ThreadPoolExecutor(_AT_ONCE) as pool:
+        pages = list(_pages(pool.map(lambda body: _as_pdf(body, language), files)))
+        jobs = [
+            [
+                pool.submit(_read, pages[area.page - 1], area.box, reading, language)
+                for reading in _READINGS
+            ]
+            for area in areas
+        ]
+        lines: list[Line] = []
+        for area, readings in zip(areas, jobs, strict=True):
+            lines += [Line(text=area.title, heading=True)] if area.title else []
+            rows = _agreed([job.result() for job in readings], sizes=area.sizes)
+            lines += _one_dish([line for _, line in rows]) if area.one_dish else _lines(rows)
+    return lines

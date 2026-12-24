@@ -74,7 +74,10 @@ const pivnica = {
 };
 
 const files: Record<string, unknown> = {
-  'places.json': [place('izvor', 'Izvor'), place('pivnica', 'Pivnica')],
+  'places.json': [
+    place('izvor', 'Izvor'),
+    { ...place('pivnica', 'Pivnica'), shown_at: 'https://pivnica.example/' },
+  ],
   'menus/izvor.json': izvor,
   'menus/pivnica.json': pivnica,
 };
@@ -150,6 +153,15 @@ test('hiding drinks applies at once and is remembered', async () => {
 
   get(again, 'input[type=checkbox]', HTMLInputElement).click();
   expect(all(again, 'h2')).toContain('Piće');
+});
+
+test.each([
+  ['izvor', 'https://izvor.example/meni'],
+  ['pivnica', 'https://pivnica.example/'],
+])('%s links to the page for visitors', async (slug, address) => {
+  const root = await open(`?m=${slug}`);
+
+  expect(get(root, 'main > .muted a', HTMLAnchorElement).href).toBe(address);
 });
 
 test('a place shows its menu, history and what is gone', async () => {

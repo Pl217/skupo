@@ -6,7 +6,7 @@ from itertools import zip_longest
 from typing import TYPE_CHECKING
 
 from skupo.model import Dish, Kind, Line
-from skupo.names import clean, key, section_name, size_in
+from skupo.names import clean, key, price_in, section_name, size_in, without_price
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
@@ -69,6 +69,10 @@ _PRICES_ABOVE = re.compile(r"\d{2,4}(?: \d{2,4})*")
 _GLUED_DRINK = re.compile(r"(\D.*?)\s?(0,0[35]|0,25|0,[2357]|1/1)?(\d{2,3})")
 _ALL_SIZES = re.compile(r"\d+ (?:k?g|gr)\b")
 _FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
+_DINARS = re.compile(r"\s?ди", re.IGNORECASE)
+_REAL = re.compile(r"[^\W\d_]{3}")
+_REAL_END = re.compile(r"[^\W\d_]{3}|^\d{2}$")  # an age can stand last: "Chivas Regal 12"
+_NO_SIZE = re.compile(r"[2-9]\d{3} ml|\d g")  # a lost comma ("0,7l") or digit
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -686,7 +690,86 @@ def price_on_its_own(lines: Sequence[Line]) -> Iterator[Dish]:
     return _prices_first(lines)
 
 
+def _words(text: str) -> str:
+    """Drop what is left of icons, frames and photos: bits without a word.
+
+    Returns:
+        The text between the first and the last word or number.
+    """
+    parts = text.split()
+    while parts and not _REAL.search(parts[0]):
+        parts.pop(0)
+    while parts and not _REAL_END.search(parts[-1]):
+        parts.pop()
+    return " ".join(parts)
+
+
+def _prices(lines: Sequence[Line]) -> list[re.Match[str] | None]:
+    """Find the price on each line that has one.
+
+    Returns:
+        One entry per line. Where most prices say "дин", other numbers are portions.
+    """
+    hits = [None if line.heading else price_in(line.text) for line in lines]
+    dinars = [
+        hit if hit and _DINARS.match(line.text, hit.end()) else None
+        for line, hit in zip(lines, hits, strict=True)
+    ]
+    return dinars if sum(map(bool, dinars)) > sum(map(bool, hits)) / 2 else hits
+
+
+def from_picture(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a menu that was a picture: a dish with its price on the same row, or on one below.
+
+    The price can also stand first. When the larger portion has a price too, it stands alone right
+    above. The amount is with the dish, or at the end of what is in it: "I PITA HLEB, 430GR".
+
+    Yields:
+        One dish per price.
+    """
+    block: list[str] = []
+    dish: Dish | None = None
+    sized = False
+    larger: int | None = None
+    for line, hit in zip(lines, _prices(lines), strict=True):
+        if line.heading:
+            block = []
+            larger, sized = None, True
+            continue
+        if hit is None:
+            block.append(line.text)
+            if dish and not sized and (size := size_in(line.text)) and size.endswith(" g"):
+                dish = replace(dish, size=size)  # the last one, the first can be of the meat alone
+            continue
+        if dish:
+            yield dish
+            dish = None
+        around = without_price(line.text)
+        rest = _words(around)
+        names = (
+            [rest]
+            if _REAL.search(re.sub(r"\(.*", "", rest))
+            else [*filter(None, map(_words, block))]
+        )
+        price = _number(hit[1].replace(",", "."))
+        if names:
+            size = size_in(" ".join([around, *names]))
+            if size and _NO_SIZE.fullmatch(size):
+                size = None
+            sized = size is not None
+            name = clean(names[0])
+            if larger:
+                yield Dish(name=name, price=larger)
+                name += " (manja)"
+            dish = Dish(name=name, price=price, size=size)
+        larger = None if names else price
+        block = []
+    if dish:
+        yield dish
+
+
 READERS: dict[str, Reader] = {
+    "from_picture": from_picture,
     "price_below": price_below,
     "slash_sizes": slash_sizes,
     "price_at_end": price_at_end,

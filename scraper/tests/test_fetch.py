@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 import pytest
 
 from skupo import fetch as module
-from skupo.fetch import AGENT, FetchError, fetch
+from skupo.fetch import AGENT, FetchError, fetch, fetch_linked
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -89,13 +89,33 @@ def test_a_download_that_breaks_off_is_reported(monkeypatch: pytest.MonkeyPatch)
         fetch(_MENU)
 
 
-def test_a_menu_with_a_changing_address_is_found_by_its_link(serve: _Serve) -> None:
+def test_menus_with_a_changing_address_are_found_by_their_links(serve: _Serve) -> None:
     page = (
-        b'<a href="/o-nama">O nama</a><a class="b" href="files/meni-2026.pdf?a=1&amp;b=2">Meni</a>'
+        b'<img src="/pice-3.png"><a href="/o-nama">O nama</a>'
+        b'<a class="b" href="files/meni-2026.pdf?a=1&amp;b=2">Meni</a>'
     )
-    serve({_ROBOTS: b"", _MENU: page, "https://a.rs/files/meni-2026.pdf?a=1&b=2": b"menu"})
+    serve(
+        {
+            _ROBOTS: b"",
+            _MENU: page,
+            "https://a.rs/files/meni-2026.pdf?a=1&b=2": b"menu",
+            "https://a.rs/pice-3.png": b"drinks",
+        }
+    )
 
-    assert fetch(_MENU, "/meni-") == b"menu"
+    assert fetch_linked(_MENU, ["/meni-", "/pice-"]) == [b"menu", b"drinks"]
+
+
+def test_a_menu_can_be_on_another_site_that_is_known(serve: _Serve) -> None:
+    pages = {
+        _ROBOTS: b"",
+        _MENU: b'<a href="https://files.example/x.pdf">Meni</a>',
+        "https://files.example/robots.txt": b"",
+        "https://files.example/x.pdf": b"menu",
+    }
+    serve({**pages})
+
+    assert fetch_linked(_MENU, [".pdf"], "files.example") == [b"menu"]
 
 
 @pytest.mark.parametrize(
@@ -111,7 +131,7 @@ def test_a_link_to_the_menu_must_exist_on_the_same_site(
     serve({_ROBOTS: b"", _MENU: page})
 
     with pytest.raises(FetchError, match=message):
-        fetch(_MENU, "meni-")
+        fetch_linked(_MENU, ["meni-"])
 
 
 def test_a_huge_file_is_refused(serve: _Serve, monkeypatch: pytest.MonkeyPatch) -> None:

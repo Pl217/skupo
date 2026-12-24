@@ -3,7 +3,7 @@
 import statistics
 from collections import defaultdict
 from dataclasses import replace
-from difflib import SequenceMatcher
+from difflib import SequenceMatcher, get_close_matches
 from typing import TYPE_CHECKING
 
 from skupo.model import Copy, Dish, Item, Menu, PricePoint
@@ -59,6 +59,38 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
                 f"{key(dish.name, numbers=True)} {dish.size or ''}".strip(): dish for dish in same
             }
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
+
+
+def spell(dishes: Iterable[Dish], menu: Menu, names: Mapping[str, Mapping[str, str]]) -> list[Dish]:
+    """Correct the names of dishes that were read from a picture.
+
+    `names` has the right names by section, and there by the id of what is read. The names already
+    in the menu count too. A name that is nearly one that no other dish of its section has is
+    taken for that one, because the same picture is not read the same way everywhere.
+
+    Returns:
+        The dishes in the same order.
+    """
+    dishes = list(dishes)
+    known: defaultdict[str, dict[str, str]] = defaultdict(dict)
+    for item in menu.items:
+        if item.gone is None:
+            known[item.section or ""][key(item.name)] = item.name
+    for section, right in names.items():
+        known[section] |= right
+    read = {(dish.section or "", key(dish.name)) for dish in dishes}
+    taken = {(section, known[section].get(id_)) for section, id_ in read}
+    result: list[Dish] = []
+    for dish in dishes:
+        section = dish.section or ""
+        right = known[section]
+        name = right.get(key(dish.name))
+        if name is None:
+            free = [id_ for id_, each in right.items() if (section, each) not in taken]
+            close = get_close_matches(key(dish.name), free, 1, _SIMILAR_NAMES)
+            name = right[close[0]] if close else None
+        result.append(replace(dish, name=name) if name else dish)
+    return result
 
 
 def use_new_names(found: dict[str, Dish], renamed: Mapping[str, str]) -> dict[str, Dish]:

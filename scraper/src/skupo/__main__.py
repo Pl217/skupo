@@ -9,9 +9,18 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
-from skupo.fetch import FetchError, fetch
-from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
+from skupo.fetch import FetchError, fetch, fetch_linked
+from skupo.history import (
+    add_copy,
+    connect,
+    identify,
+    maybe_renamed,
+    problems,
+    spell,
+    use_new_names,
+)
 from skupo.model import Line, Origin
+from skupo.picture import picture_lines
 from skupo.readers import read_dishes
 from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
@@ -24,6 +33,25 @@ if TYPE_CHECKING:
 
 # What a page can cause that is broken, or built differently than last time.
 _BAD_PAGE = (FetchError, subprocess.SubprocessError, zlib.error, LookupError, TypeError, ValueError)
+
+
+def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
+    if place.script:
+        return picture_lines(pages, place.script, place.areas)
+    lines: list[Line] = []
+    for title, page in zip(place.page_titles or [""] * len(pages), pages, strict=True):
+        lines += [Line(text=title, heading=True)] if title else []
+        lines += menu_lines(page)
+    return lines
+
+
+def _download(place: Place) -> list[bytes]:
+    first = (
+        fetch_linked(place.url, place.links, place.links_host)
+        if place.links
+        else [fetch(place.url)]
+    )
+    return [*first, *map(fetch, place.more_pages)]
 
 
 def _add(  # noqa: PLR0913 - all but the first three are named
@@ -41,14 +69,14 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    lines: list[Line] = []
-    for title, page in zip(place.page_titles or [""] * len(pages), pages, strict=True):
-        lines += [Line(text=title, heading=True)] if title else []
-        lines += menu_lines(page)
+    lines = _read(place, pages)
     dishes = read_dishes(lines, place.layout)
     menu = connect(load_menu(data, place.slug), place.renamed)
+    if place.script:
+        dishes = spell(dishes, menu, place.names)
     found = use_new_names(identify(dishes), place.renamed)
     wrong = problems(menu, found)
+    wrong += [f"price not read for sure: {line.text}" for line in lines if line.unsure]
     if wrong and not (trust and found):
         report.held(place, wrong)
         return wrong
@@ -69,7 +97,7 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) 
     held = 0
     for place in places:
         try:
-            pages = [fetch(place.url, place.link), *map(fetch, place.more_pages)]
+            pages = _download(place)
             wrong = _add(
                 data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
             )

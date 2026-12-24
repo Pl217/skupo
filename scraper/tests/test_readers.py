@@ -826,3 +826,42 @@ def test_price_on_its_own_in_the_first_layout() -> None:
         Dish(name="Pljeskavica", price=220, size="200 g"),
         Dish(name="Pečurke", price=300, size="200 g"),
     ]
+
+
+def test_from_picture() -> None:
+    lines = _lines(
+        "# Predjela",
+        "_ PROJA S SIROM - 450 RSD",
+        "SIR, 80 g SIRA,",
+        "JAJA, 300GR",
+        "# Pice",
+        "1510 Rso 33 cm",
+        "» srpska pica",
+        "990 eso 24 cm",
+        "# Salate",
+        "Šopska salata",
+        "(sa sirom)",
+        "420",
+        "Chivas 18 940",
+        "Tavče 4 g 500",
+        "sa kobasicom",
+    )
+
+    assert read_dishes(lines, Layout("from_picture")) == [
+        Dish(name="PROJA S SIROM", price=450, size="300 g", section="Predjela"),
+        Dish(name="srpska pica", price=1510, section="Pice"),
+        Dish(name="srpska pica (manja)", price=990, section="Pice"),
+        Dish(name="Šopska salata", price=420, section="Salate"),
+        Dish(name="Chivas 18", price=940, section="Salate"),
+        Dish(name="Tavče", price=500, section="Salate"),
+    ]
+
+
+def test_from_picture_where_prices_say_the_currency() -> None:
+    lines = _lines("Сомун 220 комад", "100 дин", "Гулаш 350 900 дин", "Супа", "300 дин")
+
+    assert [(dish.name, dish.price) for dish in read_dishes(lines, Layout("from_picture"))] == [
+        ("Сомун 220 комад", 100),
+        ("Гулаш", 900),
+        ("Супа", 300),
+    ]

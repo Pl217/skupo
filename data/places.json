@@ -914,7 +914,7 @@
     "name": "Enigma",
     "address": "Radoja Domanovića 36",
     "url": "https://enigmarestoran.rs/",
-    "link": "restoran-meni",
+    "links": ["restoran-meni"],
     "reader": "columns",
     "plain_titles": true,
     "drinks_start_at": ["bezalkoholna pica"],

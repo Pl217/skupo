@@ -1,0 +1,183 @@
+import stat
+import subprocess
+from itertools import starmap
+from typing import TYPE_CHECKING
+
+import pytest
+
+from skupo import picture as module
+from skupo.model import Area, Line
+from skupo.picture import picture_lines
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+_WHOLE = [Area(page=1)]
+
+
+# Letters as lines on a grid of 4 x 6: the container has no fonts to draw a menu with.
+_SHAPES = {
+    "A": ["0,0 2,6 4,0", "0.7,2 3.3,2"],
+    "K": ["0,0 0,6", "4,6 0,2.4", "1.4,3.7 4,0"],
+    "P": ["0,0 0,6 3,6 4,5 4,4 3,3 0,3"],
+    "S": ["4,5.2 3,6 1,6 0,5 0,4 1,3.2 3,2.8 4,2 4,1 3,0 1,0 0,0.8"],
+    "U": ["0,6 0,1 1,0 3,0 4,1 4,6"],
+    "0": ["1,0 0,1.5 0,4.5 1,6 3,6 4,4.5 4,1.5 3,0 1,0"],
+    "4": ["3,0 3,6 0,2 4,2"],
+    "5": ["3.8,6 0.6,6 0.3,3.4 1.2,3.9 3,3.9 4,2.8 4,1 3,0 1,0 0,0.8"],
+}
+
+
+def _drawn(left: int, bottom: int, text: str) -> str:
+    commands: list[str] = []
+    for place, letter in enumerate(text):
+        for line in _SHAPES.get(letter, ()):
+            points = [point.split(",") for point in line.split()]
+            spots = [
+                f"{left + 2 * float(x) + 12 * place:.1f} {bottom + 2 * float(y):.1f}"
+                for x, y in points
+            ]
+            commands.append(f"{' l '.join(spots).replace(' l ', ' m ', 1)} l S")
+    return " ".join(commands)
+
+
+def _pdf(*rows: tuple[int, int, str]) -> bytes:
+    """Make a page of 400 x 600 points; each row says how far from the left and the bottom.
+
+    Returns:
+        The PDF, which Poppler reads although it has no table of contents.
+    """
+    content = f"1.6 w 1 J 1 j {' '.join(starmap(_drawn, rows))}"
+    return (
+        "%PDF-1.4\n"
+        "1 0 obj <</Type /Catalog /Pages 2 0 R>> endobj\n"
+        "2 0 obj <</Type /Pages /Kids [3 0 R] /Count 1>> endobj\n"
+        "3 0 obj <</Type /Page /Parent 2 0 R /MediaBox [0 0 400 600] /Contents 4 0 R>> endobj\n"
+        f"4 0 obj <</Length {len(content)}>> stream\n{content}\nendstream endobj\n"
+        "trailer <</Root 1 0 R>>\n%%EOF"
+    ).encode("ascii")
+
+
+_MENU = _pdf((40, 500, "SUPA"), (300, 500, "450"), (40, 400, "KUPUS"), (300, 400, "450"))
+
+
+def test_the_lines_of_a_picture_are_read() -> None:
+    picture = subprocess.run(
+        ("/usr/bin/pdftoppm", "-png", "-singlefile", "-r", "200", "-"),
+        input=_MENU,
+        capture_output=True,
+        check=True,
+    ).stdout
+
+    assert picture_lines([picture], "latin", _WHOLE) == [
+        Line(text="SUPA 450"),
+        Line(text="KUPUS 450"),
+    ]
+
+
+def test_each_area_is_read_below_its_title() -> None:
+    soup = Area(page=1, box=(0, 10, 100, 25), title="Supe")
+    stew = Area(page=2, box=(0, 25, 100, 50), title="Kuvana jela")
+
+    assert picture_lines([_MENU, _MENU], "latin", [stew, soup]) == [
+        Line(text="Kuvana jela", heading=True),
+        Line(text="KUPUS 450"),
+        Line(text="Supe", heading=True),
+        Line(text="SUPA 450"),
+    ]
+
+
+type _Rows = list[tuple[float, str]]
+
+
+def _read(
+    monkeypatch: pytest.MonkeyPatch, *readings: _Rows, sizes: bool = True, one_dish: bool = False
+) -> list[Line]:
+    """Let Tesseract read these rows, a list per reading, each with its place from the top.
+
+    Returns:
+        What becomes of them.
+    """
+    left = [
+        [module._Row(y=y, text=text, sure=90 - place) for y, text in rows]
+        for place, rows in enumerate(readings)
+    ]
+    monkeypatch.setattr(module, "_READINGS", module._READINGS[: len(left)])
+    monkeypatch.setattr(module, "_AT_ONCE", 1)
+    monkeypatch.setattr(module, "_read", lambda *_arguments: left.pop(0))
+    return picture_lines([_MENU], "latin", [Area(page=1, sizes=sizes, one_dish=one_dish)])
+
+
+def test_the_price_most_readings_have_is_taken(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert _read(
+        monkeypatch, [(0.1, "Gulaš 300")], [(0.101, "Gulaš 900")], [(0.102, "Gulas 900 din")]
+    ) == [Line(text="Gulaš 900")]
+
+
+def test_a_price_without_a_majority_is_not_sure(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert _read(monkeypatch, [(0.1, "Gulaš 300")], [(0.1, "Gulaš 900")]) == [
+        Line(text="Gulaš 300", unsure=True)
+    ]
+
+
+def test_a_row_only_one_reading_has_is_a_stain(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert _read(monkeypatch, [(0.1, "Gulaš 900"), (0.2, "_- 10")], [(0.1, "Gulaš 900")]) == [
+        Line(text="Gulaš 900")
+    ]
+
+
+def test_a_portion_that_is_not_read_the_same_is_left_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: list[_Rows] = [[(0.1, f"Gulaš {size} g 900")] for size in (300, 800, 300)]
+
+    assert _read(monkeypatch, *rows) == [Line(text="Gulaš   900")]
+    rows[1] = rows[0]
+    assert _read(monkeypatch, *rows) == [Line(text="Gulaš 300 g 900")]
+    assert _read(monkeypatch, *rows, sizes=False) == [Line(text="Gulaš   900")]
+
+
+def test_a_price_half_a_row_lower_belongs_to_the_dish(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: _Rows = [(0.1, "Gulaš"), (0.11, "900 RSD"), (0.2, "Supa"), (0.22, "400"), (0.23, "x")]
+
+    assert _read(monkeypatch, rows, rows) == [
+        Line(text="Gulaš 900 RSD"),
+        Line(text="Supa"),
+        Line(text="400"),
+        Line(text="x"),
+    ]
+
+
+def test_the_rows_of_one_dish_are_joined(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: _Rows = [(0.1, "ćuretina na 1660 RSD"), (0.12, "azijski način 1040 RSD"), (0.13, "300g")]
+
+    assert _read(monkeypatch, rows, rows, one_dish=True, sizes=False) == [
+        Line(text="1660"),
+        Line(text="ćuretina na azijski način 1040"),
+    ]
+    assert _read(monkeypatch, rows[2:], rows[2:], one_dish=True) == []
+
+
+def test_an_area_can_be_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert _read(monkeypatch, [], []) == []
+
+
+@pytest.mark.parametrize(
+    ("read", "meant"),
+    [
+        ("Урнебес З00гр 5ОО", "Урнебес 300 гр 500"),  # noqa: RUF001
+        ("Ајвар 100тр", "Ајвар 100 гр"),  # noqa: RUF001
+        ("Sok 0.25L 210", "Sok 0,25l 210"),
+        ("Зимница 100 ЗОЗ", "Зимница 100 ЗОЗ"),  # noqa: RUF001
+    ],
+)
+def test_digits_read_as_letters_are_corrected(read: str, meant: str) -> None:
+    assert module._spelled(read) == meant
+
+
+def test_a_program_that_hangs_is_stopped(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    program = tmp_path / "sleeps"
+    program.write_text("#!/bin/sh\nexec sleep 30\n", "utf-8")
+    program.chmod(stat.S_IRWXU)
+    monkeypatch.setattr(module, "_TIMEOUT", 0.1)
+
+    with pytest.raises(subprocess.TimeoutExpired):
+        module._run([str(program)], b"")

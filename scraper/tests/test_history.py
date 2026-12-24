@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
+from skupo.history import add_copy, connect, identify, maybe_renamed, problems, spell, use_new_names
 from skupo.model import Copy, Dish, Item, Kind, Menu, Origin, PricePoint
 
 
@@ -320,3 +320,27 @@ def test_sections_are_kept_and_a_copy_without_them_is_suspicious() -> None:
     menu = add_copy(menu, dish("Predjela"), date="2025-01-01", origin=Origin.SITE)
     assert menu.items[0].section == "Predjela"
     assert menu.items[0].history == (PricePoint(date="2024-01-01", price=100),)
+
+
+def test_misread_names_are_corrected_by_what_is_known() -> None:
+    def read(*names: str) -> list[Dish]:
+        return [Dish(name=name, price=500, section="Supe") for name in names]
+
+    menu = add_copy(
+        Menu(), identify(read("Teleća čorba", "Pileća supa")), date="2024-01-01", origin=Origin.SITE
+    )
+    menu = add_copy(menu, identify(read("Teleća čorba")), date="2025-01-01", origin=Origin.SITE)
+    names = {"Supe": {"kba": "Riblja čorba"}}
+
+    def spelled(*names_read: str) -> list[str]:
+        return [dish.name for dish in spell(read(*names_read), menu, names)]
+
+    # A dish that is gone is no longer looked for, and one name is not given twice.
+    assert spelled("Teleca čopba", "KBA", "Pileća sупа") == [  # noqa: RUF001
+        "Teleća čorba",
+        "Riblja čorba",
+        "Pileća sупа",  # noqa: RUF001
+    ]
+    assert spelled("Teleća čorba", "Teleća čorba 2x") == ["Teleća čorba", "Teleća čorba 2x"]
+    assert spelled("Teleća čorba", "Jareća čorba") == ["Teleća čorba", "Jareća čorba"]
+    assert spell([Dish(name="Teleca čopba", price=500)], menu, names)[0].name == "Teleca čopba"

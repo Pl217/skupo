@@ -28,6 +28,25 @@ class Line:
 
     text: str
     heading: bool = False
+    unsure: bool = False  # its price was hard to read in a picture
+
+
+type Box = tuple[float, float, float, float]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Area:
+    """A part of a menu that is a picture, such as one of its columns.
+
+    `page` counts through all files of the menu, and `box` is the left, top, right and bottom edge
+    in percent of that page.
+    """
+
+    page: int
+    box: Box = (0, 0, 100, 100)
+    title: str | None = None
+    one_dish: bool = False  # whose name can take several rows, and which can have two prices
+    sizes: bool = True  # whether the portions are printed clearly enough to read
 
 
 @dataclass(frozen=True, slots=True)

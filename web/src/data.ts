@@ -103,7 +103,9 @@ const Place = z.strictObject({
   name: z.string(),
   address: z.string(),
   url: z.url({ protocol: /^https$/u }),
-  link: z.string().optional(),
+  shown_at: z.url({ protocol: /^https$/u }).optional(),
+  links: z.array(z.string()).optional(),
+  links_host: z.string().optional(),
   more_pages: z.array(z.url({ protocol: /^https$/u })).optional(),
   page_titles: z.array(z.string()).optional(),
   reader: z.string(),
@@ -114,6 +116,20 @@ const Place = z.strictObject({
   dated: z.literal(true).optional(),
   sections: z.record(z.string(), z.string()).optional(),
   renamed: z.record(z.string(), z.string()).optional(),
+  script: z.enum(['cyrillic', 'latin']).optional(),
+  areas: z
+    .array(
+      z.strictObject({
+        page: z.int(),
+        title: z.string().optional(),
+        columns: z.array(z.tuple([z.number(), z.number()])).optional(),
+        rows: z.array(z.tuple([z.number(), z.number()])).optional(),
+        one_dish: z.boolean().optional(),
+        sizes: z.boolean().optional(),
+      }),
+    )
+    .optional(),
+  names: z.record(z.string(), z.record(z.string(), z.string())).optional(),
 });
 export type Place = z.infer<typeof Place>;
 

@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from http.client import HTTPMessage
     from typing import IO
 
@@ -77,24 +78,21 @@ def _allowed(url: str) -> bool:
     return rules.can_fetch(AGENT, url)
 
 
-def _linked(page: bytes, url: str, link: str) -> str:
-    for hit in re.finditer(r'href="([^"]+)"', page.decode("utf-8", "replace")):
+def _linked(page: bytes, url: str, link: str, host: str | None) -> str:
+    for hit in re.finditer(r'(?:href|src)="([^"]+)"', page.decode("utf-8", "replace")):
         target = urljoin(url, html.unescape(hit[1]))
         if link in target:
-            if _host(target) != _host(url):
+            if _host(target) != (host or _host(url)):
                 raise FetchError(f"{url} links to a menu on another site: {target}")
             return target
     raise FetchError(f"{url} has no link with {link!r}")
 
 
-def fetch(url: str, link: str | None = None) -> bytes:
-    """Download one menu, if the site's robots.txt allows it.
-
-    With `link`, the menu is the first address on the page at `url` that contains it: some places
-    give their PDF a new name with every change.
+def fetch(url: str) -> bytes:
+    """Download one page or file, if the site's robots.txt allows it.
 
     Returns:
-        The page or PDF as it was sent.
+        The body as it was sent.
 
     Raises:
         FetchError: If the site refuses, fails, or leads somewhere else.
@@ -102,7 +100,19 @@ def fetch(url: str, link: str | None = None) -> bytes:
     try:
         if not _allowed(url):
             raise FetchError(f"robots.txt does not allow {url}")
-        page = _get(url)
-        return page if link is None else fetch(_linked(page, url, link))
+        return _get(url)
     except (OSError, HTTPException) as error:  # a cut-off reply is only the second
         raise FetchError(f"{url}: {error}") from error
+
+
+def fetch_linked(url: str, links: Iterable[str], host: str | None = None) -> list[bytes]:
+    """Download the files of a menu that a page links to or shows.
+
+    Each is the first address on the page that contains the part in `links`: some places give a
+    new menu a new address. They must be on the same site, or on `host`.
+
+    Returns:
+        The files in the order of `links`.
+    """
+    page = fetch(url)
+    return [fetch(_linked(page, url, link, host)) for link in links]

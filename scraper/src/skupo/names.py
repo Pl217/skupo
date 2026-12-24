@@ -22,7 +22,7 @@ _UNITS = {
     "cl": ("ml", 10),
     **dict.fromkeys(("l", "л"), ("ml", 1000)),
 }
-_SIZE = re.compile(
+SIZE = re.compile(
     r"(\d+(?:[.,]\d+)?)\s*"
     r"(grama|gr|g|гр|г|kg|кг|ml|мл|cl|l|л)"  # noqa: RUF001 - Cyrillic on purpose
     r"(?![^\W\d_])",
@@ -30,6 +30,13 @@ _SIZE = re.compile(
 )
 
 _LITRES = re.compile(r"(?<![\d.,])0[.,](?!0\b)\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
+
+_PRICE = re.compile(
+    r"(?<![\d.,])(\d{1,2}[.,]?\d{2}0|\d{1,2}0)(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
+    re.IGNORECASE,
+)
+_CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdenoprs]{2,3})\b\.?)?", re.IGNORECASE)
+_DINARS = re.compile(r"\s?(?:ди|[acdenoprs]{3}\b)", re.IGNORECASE)  # RSD in small print is a blur
 
 _PICTURES = re.compile(
     r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff\ue000-\uf8ff]"
@@ -44,7 +51,7 @@ def key(name: str, *, numbers: bool = False) -> str:
         left out unless `numbers` is set or they count pieces, years or guests.
     """
     text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
-    text = _SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
+    text = SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
     word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o| años| osob)"
     return " ".join(hit[0] for hit in re.finditer(word, text))
 
@@ -55,7 +62,7 @@ def size_in(text: str) -> str | None:
     Returns:
         The size in grams or millilitres, such as "250 g", or None.
     """
-    sizes = _SIZE.finditer(text)
+    sizes = SIZE.finditer(text)
     hit = next((hit for hit in sizes if re.search(r"[1-9]", hit[1])), None)  # not "0,0 l"
     if hit is None:
         litres = _LITRES.search(text)
@@ -64,13 +71,43 @@ def size_in(text: str) -> str | None:
     return f"{float(hit[1].replace(',', '.')) * factor:g} {unit}"
 
 
+def price_in(text: str) -> re.Match[str] | None:
+    """Find the price in a row of a picture.
+
+    Returns:
+        The last number that can be one, but rather one with its currency than one without.
+    """
+    hits = [*_PRICE.finditer(text)]
+    marked = [hit for hit in hits if _DINARS.match(text, hit.end())]
+    return next(reversed(marked or hits), None)
+
+
+def without_price(text: str) -> str:
+    """Take out the price that `price_in` finds, and its currency.
+
+    Returns:
+        The rest of the text.
+    """
+    hit = price_in(text)
+    return f"{text[: hit.start()]} {_CURRENCY.sub(' ', text[hit.end() :])}" if hit else text
+
+
+def without_sizes(text: str) -> str:
+    """Take out the portion sizes.
+
+    Returns:
+        The rest of the text.
+    """
+    return _LITRES.sub(" ", SIZE.sub(" ", text))
+
+
 def section_name(heading: str) -> str:
     """Turn a heading such as "BELA VINA / WHITE WINE" into the name of a section.
 
     Returns:
         The first language only, without capitals throughout: "Bela vina".
     """
-    text = _LITRES.sub(" ", _SIZE.sub(" ", heading.split("/", maxsplit=1)[0]))
+    text = without_sizes(heading.split("/", maxsplit=1)[0])
     text = " ".join(re.sub(r"\(\s*\)", " ", text).replace(",", ", ").split()).strip(" -\u2013*")
     return text.capitalize() if text.isupper() else text
 
@@ -86,7 +123,7 @@ def clean(name: str) -> str:
     text = re.sub(r"^\d+\.\s+(?=\D)|Ø\s*\d+\s*cm", "", text)
     text = text.split(" / ", maxsplit=1)[0]
     text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
-    text = _LITRES.sub(" ", _SIZE.sub(" ", text))
+    text = _LITRES.sub(" ", SIZE.sub(" ", text))
     text = re.sub(r"\b\d{3,}\s*kom\b", "", text)  # a slip: nobody serves 100 flatbreads
     text = re.sub(r"(?<=\()\s+|\s+(?=\))", "", text)
     return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

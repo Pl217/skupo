@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from typing import TYPE_CHECKING
 
-from skupo.model import Copy, Item, Kind, Layout, Menu, Origin, PricePoint
+from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Iterator, Mapping, Sequence
     from pathlib import Path
 
 
@@ -19,7 +19,10 @@ class Place:
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
     `more_pages` are the other addresses of a menu that is spread over several.
     `page_titles` names each of the pages, `url` first, when they do not say what they list.
-    `link` is part of the address of the menu, when `url` is only the page that links to it.
+    `links` are parts of the addresses of the menu's files, when `url` is only the page that links
+    to them, and `links_host` is where they are when that is another site.
+    `script` tells how a menu that is a picture is written, "cyrillic" or "latin". Its `areas` are
+    then read one by one, and `names` corrects what is misread, by section.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 
@@ -28,10 +31,14 @@ class Place:
     address: str
     url: str
     layout: Layout
-    link: str | None = None
+    links: Sequence[str] = ()
+    links_host: str | None = None
     more_pages: Sequence[str] = ()
     page_titles: Sequence[str] = ()
     dated: bool = False
+    script: str | None = None
+    areas: Sequence[Area] = ()
+    names: Mapping[str, Mapping[str, str]] = dataclass_field(default_factory=dict)
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
 
@@ -78,6 +85,59 @@ def _names(row: dict[object, object], field: str) -> dict[str, str] | None:
     return {str(name): _text(names, str(name)) for name in names}
 
 
+def _list(row: dict[object, object], field: str) -> list[dict[object, object]]:
+    return _rows(row[field]) if field in row else []
+
+
+def _spans(row: dict[object, object], field: str) -> list[tuple[float, float]]:
+    """Read pairs such as [[5, 48], [52, 95]]: from where to where, in percent.
+
+    Returns:
+        The pairs; the whole page when the field is missing.
+
+    Raises:
+        TypeError: If the field is not a list.
+        ValueError: If one of its values is not such a pair.
+    """
+    if field not in row:
+        return [(0, 100)]
+    spans = row[field]
+    if not isinstance(spans, list):
+        raise TypeError(f"{field} must be a list in {row}")
+    result: list[tuple[float, float]] = []
+    for span in spans:
+        match span:
+            case [int() | float() as start, int() | float() as end] if 0 <= start < end <= 100:
+                result.append((start, end))
+            case _:
+                raise ValueError(f"{span} in {field} is not a start and an end in percent")
+    return result
+
+
+def _areas(row: dict[object, object]) -> Iterator[Area]:
+    """Read a part of a page. With `columns` and `rows` it is a grid, read row by row.
+
+    Yields:
+        The areas, all with the same title.
+    """
+    for top, bottom in _spans(row, "rows"):
+        for left, right in _spans(row, "columns"):
+            yield Area(
+                page=_whole(row, "page"),
+                box=(left, top, right, bottom),
+                title=_optional(row, "title"),
+                one_dish=row.get("one_dish") is True,
+                sizes=row.get("sizes") is not False,
+            )
+
+
+def _names_by_section(row: dict[object, object]) -> dict[str, dict[str, str]]:
+    if "names" not in row:
+        return {}
+    sections = _rows([row["names"]])[0]
+    return {str(section): _names(sections, str(section)) or {} for section in sections}
+
+
 def load_places(data: Path) -> dict[str, Place]:
     """Read the list of restaurants.
 
@@ -99,10 +159,14 @@ def load_places(data: Path) -> dict[str, Place]:
                 sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
             ),
-            link=_optional(row, "link"),
+            links=_texts(row, "links"),
+            links_host=_optional(row, "links_host"),
             more_pages=_texts(row, "more_pages"),
             page_titles=_texts(row, "page_titles"),
             dated=row.get("dated") is True,
+            script=_optional(row, "script"),
+            areas=tuple(area for part in _list(row, "areas") for area in _areas(part)),
+            names=_names_by_section(row),
             renamed=_names(row, "renamed") or {},
         )
         for row in rows

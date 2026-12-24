@@ -65,10 +65,13 @@ One entry in `data/places.json`:
 | Field | Meaning |
 | --- | --- |
 | `slug`, `name`, `address`, `url` | The name in links and file names, what visitors see, and the menu's https address |
-| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`), `one_line` (`Lepinja, 120 din`), `last_number` (`Lepinja 200g 120`), `under_heading` (dish as a heading, `0,3l 340,00` below), `letter_sizes` (pizzas in M, L and XL), `price_between` (dish, then only `1.480`, then `250g`), `name_then_price` (dish, description, then only `1.190`, or `260 / 5.800` for two sizes), `with_code` (`703 Riba 880 RSD`), `weight_then_price` (a PDF with `Lepinja     250g` and the price on one of the next lines), `price_above` (`580 RSD`, then the dish as a heading), `price_glued` (dish, then `500 g1.600 RSD`), `columns` (a PDF with `LEPINJA   200 g   120rsd`), `variants` (dish as a heading, then `650 DIN`, or a price for each kind of meat), `portions_below` (dish as a heading, then `550/950`, then `200gr/400gr`), `sizes_in_heading` (`Krilca 300/500g` as a heading, then `350 / 650 rsd`), `named_sizes` (`Mala 26 · Srednja 36 · Porodična 46710 – 860 – 1350`), `heading_or_line` (dish as a heading or a line, then only `1130`), `price_in_heading` (dish and `560,00 din.` in a heading each, maybe with a heading for each size), `whole_and_half` (dish as a heading, then `410 RSD`, or `280 RSD – 380 RSD` for half and a whole portion), `standard_and_family` (pizza as a heading, then `950 din 1.800 din`) or `price_on_its_own` (dish, then `480 RSD` or `480din`, or only `480` above the dish) |
+| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`), `one_line` (`Lepinja, 120 din`), `last_number` (`Lepinja 200g 120`), `under_heading` (dish as a heading, `0,3l 340,00` below), `letter_sizes` (pizzas in M, L and XL), `price_between` (dish, then only `1.480`, then `250g`), `name_then_price` (dish, description, then only `1.190`, or `260 / 5.800` for two sizes), `with_code` (`703 Riba 880 RSD`), `weight_then_price` (a PDF with `Lepinja     250g` and the price on one of the next lines), `price_above` (`580 RSD`, then the dish as a heading), `price_glued` (dish, then `500 g1.600 RSD`), `columns` (a PDF with `LEPINJA   200 g   120rsd`), `variants` (dish as a heading, then `650 DIN`, or a price for each kind of meat), `portions_below` (dish as a heading, then `550/950`, then `200gr/400gr`), `sizes_in_heading` (`Krilca 300/500g` as a heading, then `350 / 650 rsd`), `named_sizes` (`Mala 26 · Srednja 36 · Porodična 46710 – 860 – 1350`), `heading_or_line` (dish as a heading or a line, then only `1130`), `price_in_heading` (dish and `560,00 din.` in a heading each, maybe with a heading for each size), `whole_and_half` (dish as a heading, then `410 RSD`, or `280 RSD – 380 RSD` for half and a whole portion), `standard_and_family` (pizza as a heading, then `950 din 1.800 din`) or `price_on_its_own` (dish, then `480 RSD` or `480din`, or only `480` above the dish). For a menu that is a picture: `from_picture` |
 | `more_pages` | Only when the menu is spread over several pages: a list of the other addresses, read after `url` |
 | `page_titles` | Only when those pages do not say what they list: a title for each page, `url` first, which works like a heading above it |
-| `link` | Only when the address of the menu changes, such as a PDF with the year in its name: `url` is then the page that links to it, and `link` a part of the address that stays the same |
+| `shown_at` | Only when `url` is a file that nobody would want to open, such as the first of many pictures: the page for visitors |
+| `links` | Only when the addresses of the menu's files change, such as a PDF with the year in its name: `url` is then the page that links to them, and `links` a list with a part of each address that stays the same |
+| `links_host` | Only when those files are on another site: its name, such as `files.example` |
+| `script`, `areas`, `names` | Only for a menu that is a picture, see [below](#a-menu-that-is-a-picture) |
 | `food_starts_at`, `drinks_start_at` | Lists of the lines where the menu switches to food or to drinks. It starts with food, unless only `food_starts_at` is given |
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |
@@ -78,3 +81,22 @@ One entry in `data/places.json`:
 
 Lines are written the way the scraper compares them: lowercase, Latin, without accents and without
 a translation after " / ". "HLEB / BREAD" is `hleb`.
+
+### A menu that is a picture
+
+Some menus are photos or scans, or PDFs made of them. The scraper reads those with Tesseract, five
+times at different sizes, and takes the price that most readings agree on. When they do not agree,
+the menu is held back like any other that looks wrong.
+
+- `reader` is `from_picture`.
+- `script` is `cyrillic` or `latin`: how the menu is written.
+- `areas` lists the parts to read, in the order of the menu. Each has a `page` (counted through all
+  files), a `title`, which is the section, and `columns` and `rows`, pairs of where they start and
+  end in percent of the page. Leave drawings and headings out. `"sizes": false` ignores the
+  portions where they are printed too small to read. `"one_dish": true` is for a part with a single
+  dish: its name can take several rows, and a second, lower price is a small portion.
+- `names` corrects names that are misread or that take two rows, by section: the name as it is
+  read, in the spelling above, and the right one. A name that is nearly one of these, or one that
+  is already in the menu, is corrected by itself.
+
+Compare every price with the picture before the first commit.

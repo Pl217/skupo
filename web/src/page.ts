@@ -234,7 +234,11 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
       'p',
       { class: 'muted' },
       `${place.address} · `,
-      el('a', { href: place.url, rel: 'noreferrer' }, 'jelovnik na sajtu restorana'),
+      el(
+        'a',
+        { href: place.shown_at ?? place.url, rel: 'noreferrer' },
+        'jelovnik na sajtu restorana',
+      ),
       ` · provereno ${dateText(menu.checked)}`,
     ),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),

@@ -7,7 +7,7 @@ import pytest
 
 from skupo import __main__ as program
 from skupo.fetch import FetchError
-from skupo.model import Origin
+from skupo.model import Area, Line, Origin
 from skupo.store import load_menu
 
 _ROW = {"address": "Ulica 1", "reader": "price_below"}
@@ -27,13 +27,19 @@ def data(tmp_path: Path) -> Path:
 def web(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
     pages: dict[str, bytes] = {}
 
-    def fake_fetch(url: str, _link: str | None = None) -> bytes:
+    def fake_fetch(url: str) -> bytes:
         if url not in pages:
             raise FetchError(f"{url}: gone")
         return pages[url]
 
     monkeypatch.setattr(program, "fetch", fake_fetch)
     return pages
+
+
+def _change_place(data: Path, **fields: object) -> None:
+    places = json.loads((data / "places.json").read_text("utf-8"))
+    places[0] |= fields
+    (data / "places.json").write_text(json.dumps(places), "utf-8")
 
 
 def _run(data: Path, *arguments: str) -> int:
@@ -212,3 +218,44 @@ def test_running_the_program_exits_with_its_result(
         runpy.run_path(str(Path(program.__file__)), run_name="__main__")
 
     assert end.value.code == 0
+
+
+def test_a_menu_of_pictures_is_found_read_and_corrected(
+    data: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _change_place(
+        data,
+        links=["/meni.png"],
+        reader="from_picture",
+        script="cyrillic",
+        areas=[{"page": 1, "title": "Supe"}],
+        names={"Supe": {"celeca corba": "Телећа чорба"}},
+    )
+
+    def fake_lines(pages: list[bytes], script: str, areas: tuple[Area, ...]) -> list[Line]:
+        assert (pages, script, areas) == ([b"picture"], "cyrillic", (Area(page=1, title="Supe"),))
+        return [Line(text="Supe", heading=True), Line(text="Целећа чорба 450")]
+
+    monkeypatch.setattr(program, "fetch_linked", lambda *_arguments: [b"picture"])
+    monkeypatch.setattr(program, "picture_lines", fake_lines)
+
+    assert _run(data, "check", "a") == 0
+
+    (item,) = load_menu(data, "a").items
+    assert (item.id, item.name) == ("teleca corba", "Телећа чорба")
+
+
+def test_a_price_that_is_not_sure_is_not_saved(
+    data: Path,
+    web: dict[str, bytes],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _change_place(data, reader="from_picture", script="latin")
+    web["https://a.rs/"] = b"picture"
+    lines = [Line(text="Supa 450"), Line(text="Riba 900", unsure=True)]
+    monkeypatch.setattr(program, "picture_lines", lambda *_arguments: lines)
+
+    assert _run(data, "check", "a") == 1
+
+    assert "a: NOT SAVED, please look: price not read for sure: Riba 900" in capsys.readouterr().err
