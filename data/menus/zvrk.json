@@ -30,6 +30,6 @@
 {"id": "lignje na zaru", "name": "Lignje na žaru", "kind": "food", "section": "Riba", "history": [{"date": "2026-01-20", "price": 1680, "size": "300 g"}]},
 {"id": "pastrmka", "name": "Pastrmka", "kind": "food", "section": "Riba", "history": [{"date": "2026-01-20", "price": 1080, "size": "400 g"}]},
 {"id": "moravska salata", "name": "Moravska salata", "kind": "food", "section": "Salate", "history": [{"date": "2026-01-20", "price": 380, "size": "350 g"}]},
-{"id": "albanac becarac kom", "name": "Albanac - bećarac - 100kom", "kind": "food", "section": "Pecivo", "history": [{"date": "2026-01-20", "price": 220}]},
-{"id": "domaca lepinja kom", "name": "Domaća lepinja - 100kom", "kind": "food", "section": "Pecivo", "history": [{"date": "2026-01-20", "price": 90}]}
+{"id": "albanac becarac", "name": "Albanac - bećarac", "kind": "food", "section": "Pecivo", "history": [{"date": "2026-01-20", "price": 220}]},
+{"id": "domaca lepinja", "name": "Domaća lepinja", "kind": "food", "section": "Pecivo", "history": [{"date": "2026-01-20", "price": 90}]}
 ]}

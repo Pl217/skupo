@@ -86,5 +86,6 @@ def clean(name: str) -> str:
     text = text.split(" / ", maxsplit=1)[0]
     text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
     text = _LITRES.sub(" ", _SIZE.sub(" ", text))
+    text = re.sub(r"\b\d{3,}\s*kom\b", "", text)  # a slip: nobody serves 100 flatbreads
     text = re.sub(r"(?<=\()\s+|\s+(?=\))", "", text)
     return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

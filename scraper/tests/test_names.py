@@ -58,6 +58,8 @@ def test_size_in(text: str, expected: str | None) -> None:
         ("Maj Vej alk 16% vol", "Maj Vej"),
         ("Alkoholni koktel", "Alkoholni koktel"),
         ("Heineken 0.0", "Heineken 0.0"),
+        ("Domaća lepinja - 100kom", "Domaća lepinja"),
+        ("Sarmice - 3kom", "Sarmice - 3kom"),
         ("Garden (POSNI / VEGAN) 380 grama", "Garden"),
     ],
 )
