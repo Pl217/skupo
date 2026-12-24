@@ -12,6 +12,8 @@ from skupo.names import clean, key, section_name, size_in
         ("Đuveč, Њоке, Џигерица", "djuvec njoke dzigerica"),
         ("Ćevapi (10 kom)", "cevapi 10 kom"),
         ("Ćevapi (5 kom)", "cevapi 5 kom"),
+        ("Chivas 12 Y.O.", "chivas 12 y o"),
+        ("Havana 7 años", "havana 7 a os"),
     ],
 )
 def test_key_ignores_spelling_differences(name: str, expected: str) -> None:

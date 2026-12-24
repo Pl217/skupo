@@ -39,7 +39,7 @@ One entry in `data/places.json`:
 | Field | Meaning |
 | --- | --- |
 | `slug`, `name`, `address`, `url` | The name in links and file names, what visitors see, and the menu's https address |
-| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`), `one_line` (`Lepinja, 120 din`), `last_number` (`Lepinja 200g 120`), `under_heading` (dish as a heading, `0,3l 340,00` below) or `letter_sizes` (pizzas in M, L and XL) |
+| `reader` | The rule for the menu's layout: `price_below` (dish, then a line with the price), `price_at_end` (`Lepinja ... 120,00`), `slash_sizes` (dish, then only `610`, or `610 / 910 / 1500` for three sizes), `after_dash` (`Lepinja - 120 din.`), `one_line` (`Lepinja, 120 din`), `last_number` (`Lepinja 200g 120`), `under_heading` (dish as a heading, `0,3l 340,00` below), `letter_sizes` (pizzas in M, L and XL), `price_between` (dish, then only `1.480`, then `250g`), `name_then_price` (dish, description, then only `1.190`, or `260 / 5.800` for two sizes), `with_code` (`703 Riba 880 RSD`) or `weight_then_price` (a PDF with `Lepinja     250g` and the price on one of the next lines) |
 | `food_starts_at`, `drinks_start_at` | Lists of the lines where the menu switches to food or to drinks. It starts with food, unless only `food_starts_at` is given |
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |

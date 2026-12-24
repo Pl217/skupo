@@ -25,7 +25,7 @@ _ONE_LINE = re.compile(
 )
 _LAST_NUMBER = re.compile(rf"(\S.*?)[\s.]+{_NUMBER}\s*(?:rsd)?")
 _AMOUNT_PRICE = re.compile(
-    rf"(?:(\d\S*|kom)\s+)?{_NUMBER}(?:[.,]00|\s*din\.?)(?:\s\D*)?", re.IGNORECASE
+    rf"(?:(\d\S*|kom)\s+)?{_NUMBER}(?:[.,]00|\s*(?:din|rsd)\.?)(?:\s\D*)?", re.IGNORECASE
 )
 _SIZE_ONLY = re.compile(r"\d[\d.,]*\s?\w{1,2}\.?")
 _LETTER_PRICE = re.compile(r"(XL|L|M)?(?:\d+×\d+ cm| - \d jaja)?(\d{2,5})din")  # noqa: RUF001 - as on the site
@@ -37,6 +37,12 @@ _SIZE_LAST = re.compile(r"[-\u2013]\s*(\d[\d.,]*\s?\w{1,2})$")
 _SLASH_PRICES = re.compile(r"\d{2,4}(?:\s*/\s*\d{2,4})*")
 _ROW = re.compile(rf"(\S.*?)\s+{_NUMBER},00")
 _DASH = re.compile(rf"(.+?) - {_NUMBER} ?дин[.,]?(?: / {_NUMBER}(?: ?дин\.?)?)?")
+_BARE_PRICE = re.compile(rf"{_NUMBER}(?:,00)?")
+_WEIGHT_AT_EDGE = re.compile(r"^\(?\d[\d.,]*\s?k?g\b|\d[\d.,]*\s?k?g$")
+_BARE_PRICES = re.compile(rf"{_NUMBER}(?:\s*/\s*{_NUMBER})?")
+_WITH_CODE = re.compile(rf"[A-Z]?\d*\.?\s+(\S.*?)\s*{_NUMBER}\s?RSD(.*)")
+_NAME_WEIGHT = re.compile(r"(?:(\S.*?)\s{3,})?((?:\d+ / )?\d+\s?g)")
+_PRICE_RIGHT = re.compile(rf"(.*?)\s*(/ )?{_NUMBER} rsd")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -46,6 +52,10 @@ _BEER_SIZES = ("300 ml", "500 ml")
 
 def _number(text: str) -> int:
     return int(text.replace(".", ""))
+
+
+def _between_slashes(text: str | None) -> list[str]:
+    return text.split("/") if text else []
 
 
 def price_below(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -177,7 +187,11 @@ def under_heading(lines: Sequence[Line]) -> Iterator[Dish]:
             )
             # "03,l" and "033l" are slips for "0,3l" and "0,33l".
             amount = re.sub(r"^0[.,]?(\d+)[.,]?(?=l)", r"0,\1", hit[1] or "")
-            yield Dish(name=clean(full), price=_number(hit[2]), size=size_in(amount) or size)
+            yield Dish(
+                name=clean(full),
+                price=_number(hit[2]),
+                size=size_in(amount) or size or size_in(name),
+            )
         else:
             about.append(line.text)
         before = line.text
@@ -216,6 +230,86 @@ def letter_sizes(lines: Sequence[Line]) -> Iterator[Dish]:
         before = line.text
 
 
+def price_between(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish, a line with only the price, and a line that starts or ends with the weight.
+
+    Yields:
+        The dishes in menu order.
+    """
+    for name, price, below in zip_longest(lines, lines[1:], lines[2:]):
+        hit = _BARE_PRICE.fullmatch(price.text) if price else None
+        if hit is None:
+            continue
+        weight = _WEIGHT_AT_EDGE.search(below.text) if below and not below.heading else None
+        size = size_in(weight[0]) if weight else size_in(name.text)
+        yield Dish(name=clean(name.text), price=_number(hit[1]), size=size)
+
+
+def name_then_price(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish, maybe a description, and a line with only the price.
+
+    A drink can have two prices, "260 / 5.800", for the "0.03 / 0.7" on the line above.
+
+    Yields:
+        One dish per price.
+    """
+    block: list[str] = []
+    for line in lines:
+        hit = None if line.heading else _BARE_PRICES.fullmatch(line.text)
+        if hit and block:
+            prices = [price for price in hit.groups() if price]
+            sizes = block[-1].split("·")[-1].split("/") if len(prices) > 1 else [block[0]]
+            for price, size in zip(prices, sizes, strict=False):
+                yield Dish(name=clean(block[0]), price=_number(price), size=size_in(size))
+        if hit or line.heading:
+            block = []
+        else:
+            block.append(line.text)
+
+
+def with_code(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "703 Fried fish 880 RSD", where a long name goes on below the price.
+
+    Yields:
+        The dishes in menu order.
+    """
+    dishes: list[tuple[list[str], int]] = []
+    for line in lines:
+        if hit := _WITH_CODE.fullmatch(line.text):
+            dishes.append(([hit[1], hit[3]], _number(hit[2])))
+        elif dishes:
+            dishes[-1][0].append(line.text)
+    for words, price in dishes:
+        name = " ".join(words)
+        yield Dish(name=clean(name), price=price, size=size_in(name))
+
+
+def weight_then_price(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Dish     250g" and the price at the end of one of the next lines.
+
+    Two dishes can share a line: "Platter/ Small platter     560 / 300g", then "3100 rsd" and
+    "/ 2150 rsd".
+
+    Yields:
+        The dishes in menu order.
+    """
+    names: list[str] = []
+    weights: list[str] = []
+    before = ""
+    for line in lines:
+        if hit := _NAME_WEIGHT.fullmatch(line.text):
+            names = _between_slashes(hit[1])
+            weights = _between_slashes(hit[2])
+        elif hit := _PRICE_RIGHT.fullmatch(line.text):
+            if not hit[2] and not names:  # the dish is on the price's line, or above a list
+                names = [hit[1] if hit[1][:1].isupper() else before]
+            if names:
+                size = size_in(f"{weights.pop(0).strip(' g')} g") if weights else size_in(hit[1])
+                yield Dish(name=clean(names.pop(0)), price=_number(hit[3]), size=size)
+        elif line.text[0].isupper():
+            before = line.text
+
+
 READERS: dict[str, Reader] = {
     "price_below": price_below,
     "slash_sizes": slash_sizes,
@@ -225,6 +319,10 @@ READERS: dict[str, Reader] = {
     "last_number": last_number,
     "under_heading": under_heading,
     "letter_sizes": letter_sizes,
+    "price_between": price_between,
+    "name_then_price": name_then_price,
+    "with_code": with_code,
+    "weight_then_price": weight_then_price,
 }
 
 

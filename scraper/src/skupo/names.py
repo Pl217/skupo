@@ -42,7 +42,7 @@ def key(name: str) -> str:
     """
     text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
     text = _SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
-    return " ".join(word[0] for word in re.finditer(r"[a-z]+|\d+(?=\)? kom)", text))
+    return " ".join(word[0] for word in re.finditer(r"[a-z]+|\d+(?=\)? kom| y\.o| años)", text))
 
 
 def size_in(text: str) -> str | None:
