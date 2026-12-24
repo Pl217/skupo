@@ -408,11 +408,22 @@ def variants(lines: Sequence[Line]) -> Iterator[Dish]:
         yield Dish(name=clean(dish[:1].upper() + dish[1:]), price=_number(hit[1]), size=size)
 
 
+def _split_name(name: str) -> list[str]:
+    """Name both dishes of "Pasulj posni/sa slaninom": "Pasulj posni" and "Pasulj sa slaninom".
+
+    Returns:
+        The two names, or none when the name has no such choice.
+    """
+    first, _, second = name.partition("/")
+    return [first, f"{first.rpartition(' ')[0]} {second}"] if second else []
+
+
 def portions_below(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, "550/950", and "200gr/400gr" below.
 
-    "550/950 - 640/1.040" has a second line of portions, "Sa kajmakom: 250gr/500gr". The site's
-    older layout has rows: "|| Čvarci 100gr. – 200,00".
+    "550/950 - 640/1.040" has a second line of portions, "Sa kajmakom: 250gr/500gr". Two prices with
+    one weight are the two dishes of a name with a choice; the weight is that of the first. The
+    site's older layout has rows: "|| Čvarci 100gr. – 200,00".
 
     Yields:
         One dish per price.
@@ -430,8 +441,13 @@ def portions_below(lines: Sequence[Line]) -> Iterator[Dish]:
             for prices, below in zip(line.text.split(" - "), rest, strict=False):
                 label, _, weights = below.text.rpartition(": ")
                 dish = name if label in {"", "Standard"} else f"{name} {label.lower()}"
-                for price, weight in zip(prices.split("/"), weights.split("/"), strict=False):
-                    yield Dish(name=clean(dish), price=_number(price), size=size_in(weight))
+                amounts = prices.split("/")
+                portions = weights.split("/")
+                choice = _split_name(dish) if len(portions) < len(amounts) else []
+                portions += [""] * len(choice[1:])
+                names = choice or [dish] * len(amounts)
+                for each, price, weight in zip(names, amounts, portions, strict=False):
+                    yield Dish(name=clean(each), price=_number(price), size=size_in(weight))
 
 
 READERS: dict[str, Reader] = {

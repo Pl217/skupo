@@ -488,9 +488,15 @@ def test_portions_below() -> None:
         "# 02.Pršuta",
         "650",
         "100gr - domaća",
-        "# 03.Pasulj",
+        "# 03.Pasulj posni/sa slaninom",
         "490/750",
         "400gr + meso",
+        "# Sveže/suve paprike",
+        "740",
+        "400gr",
+        "# Gulaš",
+        "800/900",
+        "300gr",
         "# 04.Somun",
         "90",
     )
@@ -501,7 +507,10 @@ def test_portions_below() -> None:
         Dish(name="Ćevapi sa kajmakom", price=640, size="250 g"),
         Dish(name="Ćevapi sa kajmakom", price=1040, size="500 g"),
         Dish(name="Pršuta", price=650, size="100 g"),
-        Dish(name="Pasulj", price=490, size="400 g"),
+        Dish(name="Pasulj posni", price=490, size="400 g"),
+        Dish(name="Pasulj sa slaninom", price=750),
+        Dish(name="Sveže/suve paprike", price=740, size="400 g"),
+        Dish(name="Gulaš", price=800, size="300 g"),
         Dish(name="Somun", price=90),
     ]
 
