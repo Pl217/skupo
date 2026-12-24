@@ -27,6 +27,7 @@ def test_load_places(tmp_path: Path) -> None:
             "dated": True,
             "link": "meni.pdf",
             "more_pages": ["https://a.rs/pice"],
+            "page_titles": ["Hrana", "Piće"],
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
@@ -50,6 +51,7 @@ def test_load_places(tmp_path: Path) -> None:
             dated=True,
             link="meni.pdf",
             more_pages=("https://a.rs/pice",),
+            page_titles=("Hrana", "Piće"),
         ),
     }
 

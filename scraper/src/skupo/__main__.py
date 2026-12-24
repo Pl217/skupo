@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from skupo.fetch import FetchError, fetch
 from skupo.history import add_copy, connect, identify, maybe_renamed, problems, use_new_names
-from skupo.model import Origin
+from skupo.model import Line, Origin
 from skupo.readers import read_dishes
 from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
@@ -41,7 +41,10 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    lines = [line for page in pages for line in menu_lines(page)]
+    lines: list[Line] = []
+    for title, page in zip(place.page_titles or [""] * len(pages), pages, strict=True):
+        lines += [Line(text=title, heading=True)] if title else []
+        lines += menu_lines(page)
     dishes = read_dishes(lines, place.layout)
     menu = connect(load_menu(data, place.slug), place.renamed)
     found = use_new_names(identify(dishes), place.renamed)

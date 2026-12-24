@@ -150,6 +150,24 @@ def test_a_menu_can_have_several_pages(data: Path, web: dict[str, bytes], tmp_pa
     assert [len(item.history) for item in load_menu(data, "a").items] == [1, 2]
 
 
+def test_pages_that_do_not_say_what_they_list_can_be_given_titles(
+    data: Path, web: dict[str, bytes]
+) -> None:
+    places = json.loads((data / "places.json").read_text("utf-8"))
+    places[0] |= {"more_pages": ["https://a.rs/2"], "page_titles": ["Pice", "Paste"]}
+    (data / "places.json").write_text(json.dumps(places), "utf-8")
+    web["https://a.rs/"] = b"<p>Carbonara</p><p>900 rsd</p>"
+    web["https://a.rs/2"] = b"<p>Carbonara</p><p>700 rsd</p>"
+
+    assert _run(data, "check", "a") == 0
+
+    items = load_menu(data, "a").items
+    assert [(item.section, item.history[0].price) for item in items] == [
+        ("Pice", 900),
+        ("Paste", 700),
+    ]
+
+
 def test_the_report_tells_which_issues_to_open_and_close(
     data: Path, web: dict[str, bytes], tmp_path: Path
 ) -> None:

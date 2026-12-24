@@ -62,6 +62,9 @@ _THREE_SIZES = re.compile(
 )
 _LAST_PRICE = re.compile(rf"(?:(0\.\d+l)\s?/\s?)?{_NUMBER}(?:rsd|,00 RSD)?")
 _PORTION_LINE = re.compile(r"(?:.*\. ?)?(\d+ grama)")
+_RANGE = re.compile(r"(\d[\d ]*) RSD \u2013 (\d[\d ]*) RSD.*|(\d[\d ]*) RSD")
+_TWO_PRICES = re.compile(r"(\d[\d.,]*) din(?: (\d[\d.,]*) din)?")
+_FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -165,10 +168,18 @@ def after_dash(lines: Sequence[Line]) -> Iterator[Dish]:
 def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "DISH, 650 din", with the amount in the name, after the price or on the next line.
 
+    An older layout has a dish, "650 RSD", and the dish once more as a heading.
+
     Yields:
         The dishes in menu order.
     """
+    before = ""
     for line, following in zip_longest(lines, lines[1:]):
+        name, before = before, line.text
+        price = _PRICE_LINE.fullmatch(line.text)
+        if price and following and following.heading and following.text == name:
+            yield Dish(name=clean(name), price=_number(price[1]))
+            continue
         hit = _ONE_LINE.fullmatch(line.text)
         if hit is None or len(line.text) > _LONGEST_NAME or _SENTENCE.search(line.text):
             continue
@@ -536,6 +547,81 @@ def heading_or_line(lines: Sequence[Line]) -> Iterator[Dish]:
         above = line.text
 
 
+def price_in_heading(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish and its price, "560,00 din.", in a heading each, with the rest between them.
+
+    An online shop has a heading and a price for each choice, "300 g", "MALA" or "1/2 WAFL".
+    There the button below the price says "Naruči" instead of "Dodaj u korpu".
+
+    Yields:
+        One dish per price.
+    """
+    dish = ""
+    headings: list[str] = []
+    about: list[str] = []
+    for line, following in zip_longest(lines, lines[1:]):
+        hit = _PRICE_LINE.fullmatch(line.text) if line.heading else None
+        if line.text == "Odaberite dodatke":
+            headings = []
+        elif hit is None and line.heading:
+            headings.append(re.sub(r"\s*/ .*", "", line.text).replace("``", '"'))
+            about = []
+        elif hit is None:
+            about.append(line.text)
+        elif headings:
+            name = choice = headings[-1]
+            size = size_in(" ".join([name, *about]))
+            if following and following.text == "Naruči":
+                dish = headings[-2] if len(headings) > 1 else dish
+                if size:
+                    name = dish
+                elif choice.split()[-1] not in dish.split():
+                    name = f"{dish} {choice.lower().replace('porodicna', 'porodična')}"
+            yield Dish(name=clean(name), price=_number(hit[1]), size=size)
+            headings = []
+
+
+def whole_and_half(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, and "410 RSD", or "280 RSD – 380 RSD" for half and a whole one.
+
+    Yields:
+        One dish per price; the whole portion has only the name of the dish.
+    """  # noqa: RUF002 - the dash as on the site
+    name = ""
+    for line in lines:
+        if line.heading:
+            name = clean(line.text)
+        elif name and (hit := _RANGE.fullmatch(line.text)):
+            yield Dish(name=name, price=int((hit[2] or hit[3]).replace(" ", "")))
+            if hit[1]:
+                yield Dish(name=f"{name} (pola porcije)", price=int(hit[1].replace(" ", "")))
+
+
+def standard_and_family(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a pizza in a heading and "950 din 1.800 din" for the standard and the family one.
+
+    Other dishes have one price, or a line for each filling: "Nutella, plazma - 350 din".
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    size: str | None = None
+    for line in lines:
+        if line.heading:
+            name = clean(line.text)
+            size = size_in(line.text)
+        elif hit := _TWO_PRICES.fullmatch(line.text):
+            labels = (" standardna", " porodična") if hit[2] else ("",)
+            for label, price in zip(labels, (hit[1], hit[2]), strict=False):
+                number = int(re.sub(r"[.,]", "", price))
+                yield Dish(name=f"{name}{label}", price=number, size=size)
+        elif hit := _FILLING.fullmatch(line.text):
+            yield Dish(name=f"{name}: {hit[1]}", price=int(hit[2]))
+        elif line.text.startswith("("):  # "(porcija od 150g)"
+            size = size_in(line.text)
+
+
 READERS: dict[str, Reader] = {
     "price_below": price_below,
     "slash_sizes": slash_sizes,
@@ -557,6 +643,9 @@ READERS: dict[str, Reader] = {
     "sizes_in_heading": sizes_in_heading,
     "named_sizes": named_sizes,
     "heading_or_line": heading_or_line,
+    "price_in_heading": price_in_heading,
+    "whole_and_half": whole_and_half,
+    "standard_and_family": standard_and_family,
 }
 
 
@@ -597,6 +686,8 @@ def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
                 kind = Kind.FOOD
             if sections is not None:
                 section = sections.get(start, section)
+                if layout.plain_titles and start in sections:
+                    line = replace(line, heading=True)  # noqa: PLW2901 - it is one, by what it does
             elif line.heading and not line.text.endswith("."):  # a sentence is a note
                 section = section_name(line.text)
             if (kind, section) != parts[-1][:2]:

@@ -647,3 +647,122 @@ def test_heading_or_line() -> None:
         Dish(name="FANTA", price=270, size="250 ml", section="Vode"),
         Dish(name="NES", price=190, size="330 ml", section="Vode"),
     ]
+
+
+def test_one_line_in_the_older_layout() -> None:
+    lines = _lines("Irska čorba", "280 RSD", "# Irska čorba", "junetina", "Bez jela", "300 RSD")
+
+    assert read_dishes(lines, Layout("one_line", sections={}))[0] == Dish(
+        name="Irska čorba", price=280
+    )
+
+
+def test_a_title_that_is_an_ordinary_line_is_no_dish() -> None:
+    lines = _lines("Vinjak", "0.03l", "200 RSD", "Viski", "Jameson", "0.03l", "320 RSD")
+    layout = Layout("price_below", sections={"viski": "Viski"}, plain_titles=True)
+
+    assert read_dishes(lines, layout) == [
+        Dish(name="Vinjak", price=200, size="30 ml"),
+        Dish(name="Jameson", price=320, size="30 ml", section="Viski"),
+    ]
+
+
+def test_price_in_heading() -> None:
+    lines = _lines(
+        "# 100,00 din.",
+        "# Sarma / Sarma",
+        "# Musaka/ Moussaka",
+        "0,300 kg.",
+        "# 780,00 din.",
+        "# Specijalitet ``Galija``",
+        "# 3250,00 din.",
+        "# Smuđ",
+        "# 00,00 din.",
+    )
+
+    assert read_dishes(lines, Layout("price_in_heading", sections={})) == [
+        Dish(name="Musaka", price=780, size="300 g"),
+        Dish(name='Specijalitet "Galija"', price=3250),
+    ]
+
+
+def test_price_in_heading_with_choices() -> None:
+    lines = _lines(
+        "# PIZZERIA",
+        "# VESUVIO",
+        "Pelat",
+        "# MALA",
+        "# 879,00 RSD",
+        "Naruči",
+        "# Odaberite dodatke",
+        "Masline (+110 RSD) - +",
+        "# PORODICNA",
+        "# 1.929,00 RSD",
+        "Naruči",
+        "Dodaj u korpu",
+        "# NJOKE",
+        "# 300G",
+        "# 639,00 RSD",
+        "Naruči",
+        "Dodaj u korpu",
+        "# LEPINJA",
+        "# 99,00 RSD",
+        "Dodaj u korpu",
+        "# WAFL",
+        "Krem",
+        "# 1/2 WAFL",
+        "# 509,00 RSD",
+        "Naruči",
+    )
+
+    assert read_dishes(lines, Layout("price_in_heading", sections={})) == [
+        Dish(name="VESUVIO mala", price=879),
+        Dish(name="VESUVIO porodična", price=1929),
+        Dish(name="NJOKE", price=639, size="300 g"),
+        Dish(name="LEPINJA", price=99),
+        Dish(name="1/2 WAFL", price=509),
+    ]
+
+
+def test_whole_and_half() -> None:
+    lines = _lines(
+        "100 RSD",
+        "# OMLET",
+        "380 RSD",
+        "Cela porcija, Pola porcije",
+        "# BIFTEK SALATA",
+        "800 RSD \N{EN DASH} 1 080 RSDRaspon cena: od 800 RSD do 1 080 RSD",
+    )
+
+    assert read_dishes(lines, Layout("whole_and_half", sections={})) == [
+        Dish(name="OMLET", price=380),
+        Dish(name="BIFTEK SALATA", price=1080),
+        Dish(name="BIFTEK SALATA (pola porcije)", price=800),
+    ]
+
+
+def test_standard_and_family() -> None:
+    lines = _lines(
+        "# Margherita",
+        "750 din 1,400 din",
+        "Paradajz sos",
+        "# Hrono pizza",
+        "/ din",
+        "# Capricciosa mala",
+        "440 din",
+        "dodatak za standardne pice - 150 din",
+        "# Slatke palačinke",
+        "(porcija od 2 komada)",
+        "Nutella, plazma - 350 din",
+        "# Tzatziki salata",
+        "(porcija od 250g)",
+        "300 din",
+    )
+
+    assert read_dishes(lines, Layout("standard_and_family", sections={})) == [
+        Dish(name="Margherita standardna", price=750),
+        Dish(name="Margherita porodična", price=1400),
+        Dish(name="Capricciosa mala", price=440),
+        Dish(name="Slatke palačinke: Nutella, plazma", price=350),
+        Dish(name="Tzatziki salata", price=300, size="250 g"),
+    ]

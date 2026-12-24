@@ -18,6 +18,7 @@ class Place:
 
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
     `more_pages` are the other addresses of a menu that is spread over several.
+    `page_titles` names each of the pages, `url` first, when they do not say what they list.
     `link` is part of the address of the menu, when `url` is only the page that links to it.
     `dated` tells that the menu says truthfully when it was last edited.
     """
@@ -29,6 +30,7 @@ class Place:
     layout: Layout
     link: str | None = None
     more_pages: Sequence[str] = ()
+    page_titles: Sequence[str] = ()
     dated: bool = False
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
@@ -99,6 +101,7 @@ def load_places(data: Path) -> dict[str, Place]:
             ),
             link=_optional(row, "link"),
             more_pages=_texts(row, "more_pages"),
+            page_titles=_texts(row, "page_titles"),
             dated=row.get("dated") is True,
             renamed=_names(row, "renamed") or {},
         )
