@@ -32,6 +32,8 @@ def test_key_ignores_spelling_differences(name: str, expected: str) -> None:
         ("Vinjak 0,03", "30 ml"),
         ("Burger 610 grama", "610 g"),
         ("Heineken 0.0", None),
+        ("Pivo 0,0 l", None),
+        ("Pivo 0,0 % 0,33 l", "330 ml"),
         ("Pivo 0,5 %", None),
         ("Pizza 32 cm", None),
         ("5 gurmana", None),

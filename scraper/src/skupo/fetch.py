@@ -4,6 +4,7 @@ import html
 import re
 import urllib.request
 from http import HTTPStatus
+from http.client import HTTPException
 from typing import TYPE_CHECKING, override
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
@@ -103,5 +104,5 @@ def fetch(url: str, link: str | None = None) -> bytes:
             raise FetchError(f"robots.txt does not allow {url}")
         page = _get(url)
         return page if link is None else fetch(_linked(page, url, link))
-    except OSError as error:
+    except (OSError, HTTPException) as error:  # a cut-off reply is only the second
         raise FetchError(f"{url}: {error}") from error

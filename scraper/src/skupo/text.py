@@ -79,8 +79,9 @@ class _Page(HTMLParser):
     def _note_tab(self, tag: str, attrs: dict[str, str | None]) -> None:
         """Show the title of a tab above what the tab holds, as a heading."""
         if tag == "a":
-            self._tab = attrs.get("data-w-tab") or (attrs.get("href") or "").removeprefix("#")
-            self._tabs[self._tab] = ""
+            target = attrs.get("data-w-tab") or (attrs.get("href") or "").removeprefix("#")
+            self._tab = target or None
+            self._tabs[target] = ""
         elif "tab" in (attrs.get("class") or ""):
             title = self._tabs.get(attrs.get("data-w-tab") or attrs.get("id") or "", "")
             if title:

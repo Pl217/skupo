@@ -53,6 +53,21 @@ def test_check_saves_what_it_can_and_reports_the_rest(
     assert "b: NOT SAVED, please look: https://b.rs/: gone" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    "broken", [b"const DATA=[{}];", b"const DATA=[broken];", b"\x1f\x8bbroken"]
+)
+def test_a_page_that_cannot_be_read_does_not_stop_the_others(
+    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str], broken: bytes
+) -> None:
+    web["https://a.rs/"] = broken
+    web["https://b.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
+
+    assert _run(data, "check") == 1
+
+    assert [item.name for item in load_menu(data, "b").items] == ["Gulaš"]
+    assert "a: NOT SAVED" in capsys.readouterr().err
+
+
 def test_check_only_the_named_place(data: Path, web: dict[str, bytes]) -> None:
     web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
 

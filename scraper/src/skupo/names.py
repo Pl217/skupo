@@ -55,7 +55,8 @@ def size_in(text: str) -> str | None:
     Returns:
         The size in grams or millilitres, such as "250 g", or None.
     """
-    hit = _SIZE.search(text)
+    sizes = _SIZE.finditer(text)
+    hit = next((hit for hit in sizes if re.search(r"[1-9]", hit[1])), None)  # not "0,0 l"
     if hit is None:
         litres = _LITRES.search(text)
         return litres and f"{float(litres[0].replace(',', '.')) * 1000:g} ml"

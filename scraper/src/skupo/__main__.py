@@ -4,6 +4,7 @@ import argparse
 import datetime
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
@@ -20,6 +21,9 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from skupo.store import Place
+
+# What a page can cause that is broken, or built differently than last time.
+_BAD_PAGE = (FetchError, subprocess.SubprocessError, zlib.error, LookupError, TypeError, ValueError)
 
 
 def _add(  # noqa: PLR0913 - all but the first three are named
@@ -66,8 +70,8 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) 
             wrong = _add(
                 data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
             )
-        except (FetchError, subprocess.SubprocessError) as error:
-            wrong = [str(error)]
+        except _BAD_PAGE as error:  # the other menus must still be checked
+            wrong = [str(error) if isinstance(error, FetchError) else repr(error)]
             report.held(place, wrong)
         if wrong:
             held += 1

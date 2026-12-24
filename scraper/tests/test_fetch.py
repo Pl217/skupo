@@ -2,7 +2,7 @@ import io
 import urllib.request
 from email.message import Message
 from http import HTTPStatus
-from http.client import HTTPMessage
+from http.client import HTTPMessage, IncompleteRead
 from typing import TYPE_CHECKING
 from urllib.error import HTTPError
 
@@ -75,6 +75,17 @@ def test_a_failing_site_is_reported(serve: _Serve, pages: dict[str, bytes | HTTP
     serve(pages)
 
     with pytest.raises(FetchError, match="HTTP Error"):
+        fetch(_MENU)
+
+
+def test_a_download_that_breaks_off_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Opener:
+        def open(self, _request: object, *, timeout: int) -> io.BytesIO:
+            raise IncompleteRead(b"half", timeout)
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: Opener())
+
+    with pytest.raises(FetchError, match="IncompleteRead"):
         fetch(_MENU)
 
 
