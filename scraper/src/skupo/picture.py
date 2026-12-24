@@ -48,6 +48,9 @@ _NEARLY_NUMBER = re.compile(
 )
 _LITRES = re.compile(r"\b[0OО]\s?[.,]?\s?(\d{1,3})\s?[LlЛл1I|]\b")  # noqa: RUF001 - "0.4 L"
 _GRAMS = re.compile(r"(?<=\d)\s?[гт][рp]\b")  # noqa: RUF001 - and read as "т"
+_ODD_PRICE = re.compile(  # menus round to tens, so it may be misread, but is no less a price
+    r"[^\W\d_]{3}.*(?<![\d.,])[1-9]\d?[.,]?\d[1-9]\s?(?:RSD|din|дин)?\.?$", re.IGNORECASE
+)
 _TOO_LONG = 30  # a row of dots, read as noughts
 _WORD = re.compile(r"[^\W_]")
 
@@ -215,12 +218,15 @@ def _agreed(readings: Sequence[Sequence[_Row]], *, sizes: bool) -> list[tuple[fl
             continue
         price = _most(row.price for row in group)
         size = _most((row.size for row in group), _ENOUGH_FOR_SIZE) if sizes else None
+        priced = [row for row in group if row.price]
+        split = price is None and len(priced) > len(group) / 2  # fewer may be a portion
+        odd = price is None and _most("odd" if _ODD_PRICE.search(r.text) else "no" for r in group)
         best = max(
-            group,
+            priced if split else group,
             key=lambda r: (r.price == price, _letters(r.text), r.size == size, r.sure),
         )
         text = best.text if size else without_sizes(best.text)  # small print, seldom read well
-        rows.append((best.y, Line(text=text, unsure=best.price != price)))
+        rows.append((best.y, Line(text=text, unsure=best.price != price or odd == "odd")))
     return rows
 
 
@@ -254,7 +260,8 @@ def _lines(rows: Sequence[tuple[float, Line]]) -> Iterator[Line]:
             and y - above[0] < _NEXT_ROW
             and not price_in(above[1].text)
         ):
-            yield replace(line, text=f"{above[1].text} {line.text}")
+            unsure = above[1].unsure or line.unsure
+            yield replace(line, text=f"{above[1].text} {line.text}", unsure=unsure)
             above = None
         else:
             yield above[1]
@@ -267,10 +274,12 @@ def _one_dish(rows: Sequence[Line]) -> Iterator[Line]:
     """Join the rows of an area that holds one dish.
 
     Yields:
-        Its larger price alone, if there are two, then the whole name with the other price.
+        Its larger price alone, if there are two, then the whole name with the other price. Without
+        a price, only the rows that may have one.
     """
     priced = [(hit[1], line.unsure) for line in rows if (hit := price_in(line.text))]
     if not priced:
+        yield from (line for line in rows if line.unsure)
         return
     *larger, (price, unsure) = priced
     for each, not_sure in larger:
@@ -286,7 +295,8 @@ def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) ->
         The lines area by area, each area below its title.
     """
     language = _LANGUAGES[script]
-    with ThreadPoolExecutor(_AT_ONCE) as pool:
+    pool = ThreadPoolExecutor(_AT_ONCE)
+    try:
         pages = list(_pages(pool.map(lambda body: _as_pdf(body, language), files)))
         jobs = [
             [
@@ -300,4 +310,6 @@ def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) ->
             lines += [Line(text=area.title, heading=True)] if area.title else []
             rows = _agreed([job.result() for job in readings], sizes=area.sizes)
             lines += _one_dish([line for _, line in rows]) if area.one_dish else _lines(rows)
-    return lines
+        return lines
+    finally:
+        pool.shutdown(cancel_futures=True)  # after an error, the rest would only take time

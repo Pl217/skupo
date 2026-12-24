@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.names import clean, key, section_name, size_in
+from skupo.names import clean, key, price_in, section_name, size_in
 
 
 @pytest.mark.parametrize(
@@ -82,3 +82,8 @@ def test_clean(name: str, expected: str) -> None:
 )
 def test_section_name(heading: str, expected: str) -> None:
     assert section_name(heading) == expected
+
+
+def test_a_price_does_not_start_with_nought() -> None:
+    assert price_in("Krompir 00 2") is None
+    assert price_in("Krompir 040") is None

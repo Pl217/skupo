@@ -758,7 +758,7 @@ def from_picture(lines: Sequence[Line]) -> Iterator[Dish]:
                 size = None
             sized = size is not None
             name = clean(names[0])
-            if larger:
+            if larger and larger > price:  # else the price of a dish whose name was not read
                 yield Dish(name=name, price=larger)
                 name += " (manja)"
             dish = Dish(name=name, price=price, size=size)

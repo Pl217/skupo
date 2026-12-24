@@ -839,6 +839,7 @@ def test_from_picture() -> None:
         "» srpska pica",
         "990 eso 24 cm",
         "# Salate",
+        "300",
         "Šopska salata",
         "(sa sirom)",
         "420",

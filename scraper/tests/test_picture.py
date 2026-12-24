@@ -1,5 +1,6 @@
 import stat
 import subprocess
+import time
 from itertools import starmap
 from typing import TYPE_CHECKING
 
@@ -181,3 +182,40 @@ def test_a_program_that_hangs_is_stopped(monkeypatch: pytest.MonkeyPatch, tmp_pa
 
     with pytest.raises(subprocess.TimeoutExpired):
         module._run([str(program)], b"")
+
+
+def test_a_price_that_some_readings_miss_is_still_doubted(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: list[_Rows] = [[(0.1, text)] for text in ("Gulaš", "Gulaš 300", "Gulaš 900")]
+
+    assert _read(monkeypatch, *rows, rows[0]) == [Line(text="Gulaš")]
+    assert _read(monkeypatch, *rows) == [Line(text="Gulaš 300", unsure=True)]
+    assert _read(monkeypatch, *rows[:2], rows[0]) == [Line(text="Gulaš")]
+
+
+def test_a_price_that_is_not_rounded_is_not_sure(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: _Rows = [(0.1, "Espreso 195"), (0.2, "Vinjak 12"), (0.3, "Sok 0,75"), (0.31, "300")]
+
+    assert _read(monkeypatch, rows, rows) == [
+        Line(text="Espreso 195", unsure=True),
+        Line(text="Vinjak 12"),
+        Line(text="Sok   300"),
+    ]
+    assert _read(monkeypatch, rows[:1], rows[:1], one_dish=True) == [
+        Line(text="Espreso 195", unsure=True)
+    ]
+
+
+def test_an_error_stops_the_other_readings(monkeypatch: pytest.MonkeyPatch) -> None:
+    started: list[int] = []
+
+    def hangs(*_arguments: object) -> list[module._Row]:
+        started.append(1)
+        time.sleep(0.05)
+        raise subprocess.TimeoutExpired("tesseract", 1)
+
+    monkeypatch.setattr(module, "_AT_ONCE", 1)
+    monkeypatch.setattr(module, "_read", hangs)
+
+    with pytest.raises(subprocess.TimeoutExpired):
+        picture_lines([_MENU], "latin", _WHOLE * 10)
+    assert len(started) < 5

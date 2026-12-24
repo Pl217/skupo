@@ -86,7 +86,8 @@ a translation after " / ". "HLEB / BREAD" is `hleb`.
 
 Some menus are photos or scans, or PDFs made of them. The scraper reads those with Tesseract, five
 times at different sizes, and takes the price that most readings agree on. When they do not agree,
-the menu is held back like any other that looks wrong.
+the menu is held back like any other that looks wrong. So it is when a price does not end in 0, or
+when a name is only nearly one that is known and has another price: that can be another dish.
 
 - `reader` is `from_picture`.
 - `script` is `cyrillic` or `latin`: how the menu is written.
