@@ -1010,5 +1010,121 @@
       "ustipci": "ustipci 500 g",
       "zelena salata": "zelena"
     }
+  },
+  {
+    "slug": "helm",
+    "name": "Helm",
+    "address": "Vizantijski bulevar 25",
+    "url": "https://helm-meni.pages.dev/",
+    "reader": "price_below",
+    "drinks_start_at": ["karta pica", "specijaliteti od kafe"],
+    "food_starts_at": ["brzi zalogaji uz kafu"]
+  },
+  {
+    "slug": "komitet",
+    "name": "Komitet Taproom",
+    "address": "Kralja Stefana Prvovenčanog 11",
+    "url": "https://komitetpivara.com/taproom_menu/",
+    "reader": "sizes_in_heading",
+    "sections": {
+      "burgeri": "Burgeri",
+      "kobasice": "Kobasice",
+      "piletina": "Piletina",
+      "krompirici": "Krompirići",
+      "reci cheese": "Reci Cheese"
+    }
+  },
+  {
+    "slug": "la-strega",
+    "name": "La Strega",
+    "address": "Jovana Ristića 10",
+    "url": "https://picerijalastrega.rs/meni.html",
+    "reader": "named_sizes",
+    "ends_at": "navigacija",
+    "sections": {
+      "klasicne": "Klasične",
+      "specijaliteti kuce": "Specijaliteti kuće",
+      "posne pice": "Posne pice"
+    }
+  },
+  {
+    "slug": "zvrk",
+    "name": "Zvrk",
+    "address": "Generala Milojka Lešjanina 70",
+    "url": "https://kafanazvrk.rs/meni",
+    "reader": "price_below",
+    "drinks_start_at": ["pica"]
+  },
+  {
+    "slug": "nemir",
+    "name": "Nemir",
+    "address": "Učitelj Tasina 17",
+    "url": "https://pivnicanemir.com/hrana/",
+    "more_pages": [
+      "https://pivnicanemir.com/hrana/dorucak/",
+      "https://pivnicanemir.com/hrana/predjela/",
+      "https://pivnicanemir.com/hrana/burgeri/",
+      "https://pivnicanemir.com/obroci/",
+      "https://pivnicanemir.com/pice/"
+    ],
+    "reader": "heading_or_line",
+    "dated": true,
+    "drinks_start_at": ["pice"],
+    "food_starts_at": ["hrana"],
+    "sections": {
+      "daske": "Daske",
+      "daska": "Daske",
+      "salate": "Salate",
+      "prilozi": "Prilozi",
+      "burito": "Burito",
+      "sendvici": "Sendviči",
+      "kobasice": "Kobasice",
+      "gotova jela": "Gotova jela",
+      "svinjetina": "Svinjetina",
+      "junetina": "Junetina",
+      "piletina": "Piletina",
+      "dezert": "Dezert",
+      "deciji meni": "Dečiji meni",
+      "dorucak": "Doručak",
+      "dorucak uz dorucak espresso kafa din": "Doručak",
+      "predjela": "Predjela",
+      "burgeri": "Burgeri",
+      "dodaci za burgere": "Dodaci za burgere",
+      "obroci": "Obroci",
+      "topli napici": "Topli napici",
+      "sokovi": "Sokovi",
+      "cedjeno voce": "Ceđeno voće",
+      "vode": "Vode",
+      "energetska pica": "Energetska pića",
+      "zestoka pica": "Žestoka pića",
+      "vina": "Vina",
+      "grickalice": "Grickalice"
+    },
+    "renamed": {
+      "austrijska kobasica sa sirom": "kobasica sa sirom",
+      "baconanadegges": "bacon and eggs",
+      "baconandeggs": "bacon and eggs",
+      "barbara aleksic rose": "aleksic barbara rose",
+      "breskva": "next breskva",
+      "cokoladica zivotinjkso carstvo": "cokoladica zivotinjsko carstvo",
+      "dimljeni svinjski vrat novo": "dimljeni svinjski vrat",
+      "djus": "next djus",
+      "fry n rip porcija": "fry n dip porcija",
+      "grilovani cedar i kackavalj": "extra grilovani cedar i kackavalj",
+      "jabuka": "next jabuka",
+      "mirocki sir": "grilovani mirocki sir",
+      "nostalgija aleksic crno": "aleksic nostalgija crno",
+      "olmeca blanco": "tekila olmeca blanco",
+      "omlet sa austrijskom kobasicom": "omlet sa kobasicom sa sirom",
+      "pivski gulas samo sredom": "pivski gulas za dve osobe samo sredom",
+      "ribic u saftu cetvrtkom i petkom": "ribic u saftu",
+      "rubin vinjak": "rubin vinjak 33 ml",
+      "rubin vinjak 5": "rubin vinjak 5 33 ml",
+      "rum domaca zupa": "rum domaci zupa",
+      "sendvic sa przenicama": "sendvic sa przenicama monte kristo sendvic",
+      "zivkovic dunjevaca": "zivkovic dunjeva",
+      "zivkovic sante": "zivkovic sante biljaka",
+      "zuti cvet aleksic belo": "aleksic zuti cvet belo"
+    }
   }
 ]

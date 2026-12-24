@@ -177,7 +177,7 @@
 {"id": "erdinger", "name": "Erdinger", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-23", "price": 440, "size": "330 ml"}]},
 {"id": "san miguel", "name": "San miguel", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-23", "price": 440, "size": "330 ml"}]},
 {"id": "lav premium", "name": "Lav premium", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-23", "price": 270, "size": "330 ml"}]},
-{"id": "tub rg", "name": "Tub0rg", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-23", "price": 290, "size": "330 ml"}]},
+{"id": "tub rg", "name": "Tub0rg 0,0", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-23", "price": 290, "size": "330 ml"}]},
 {"id": "johnnie walker red label", "name": "Johnnie Walker Red Label", "kind": "drink", "section": "Viski", "history": [{"date": "2026-12-23", "price": 280, "size": "30 ml"}]},
 {"id": "johnnie walker black label", "name": "Johnnie Walker Black Label", "kind": "drink", "section": "Viski", "history": [{"date": "2026-12-23", "price": 390, "size": "60 ml"}]},
 {"id": "johnnie walker 18 y o", "name": "Johnnie Walker 18 y.o", "kind": "drink", "section": "Viski", "history": [{"date": "2026-12-23", "price": 850, "size": "30 ml"}]},
