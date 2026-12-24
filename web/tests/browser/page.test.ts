@@ -240,6 +240,17 @@ test('a place with one copy of its menu has no chart', async () => {
   expect(all(root, '.change')).toEqual(['Cene se prate od 1. januara 2024.']);
 });
 
+test('a yearly rate is not worked out from a few weeks', async () => {
+  const menu = { ...izvor, copies: [{ ...izvor.copies[0], last_seen: '2020-03-01' }] };
+  const items = [{ ...izvor.items[0], history: [{ date: start, price: 100 }] }];
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? files[path] : { ...menu, items }),
+  );
+
+  expect(all(root, '.change')).toEqual(['Cene se prate od 1. januara 2020.']);
+});
+
 test('an unknown place leads back to the list', async () => {
   const root = await open('?m=nema');
 

@@ -2,13 +2,14 @@ import { trendChart } from './chart.ts';
 import { type Item, loadMenu, loadPlaces, type Menu, type Place, type ReadJson } from './data.ts';
 import { dishRow, itemChange } from './dish.ts';
 import { el } from './dom.ts';
-import { perYear, type TrendPoint, trend } from './prices.ts';
+import { perYear, type TrendPoint, trend, yearOf } from './prices.ts';
 import { dateText, fold, monthText, percentText } from './text.ts';
 
 const HIDE_DRINKS = 'bez-pica';
 const SHORTEST_SEARCH = 2;
 const MOST_RESULTS = 100;
 const FEWEST_COMPARED = 3; // fewer dishes say little about a whole section
+const SHORTEST_TREND = 0.25; // years; a yearly rate from less than that would mislead
 const KIND_TITLES = { food: 'Hrana', drink: 'Piće' } as const;
 
 type Site = { url: URL; read: ReadJson; storage: Storage };
@@ -42,7 +43,7 @@ const trendOf = (menu: Menu, kind: Item['kind']): TrendPoint[] =>
 const summary = (menu: Menu, hideDrinks: boolean): Node[] => {
   const start = menu.copies[0].date;
   const food = trendOf(menu, 'food').at(-1);
-  if (food === undefined || food.date === start) {
+  if (food === undefined || yearOf(food.date) - yearOf(start) < SHORTEST_TREND) {
     return [el('p', { class: 'change' }, `Cene se prate od ${dateText(start)}`)];
   }
   const rate = percentText(perYear(food.change, start, food.date));
