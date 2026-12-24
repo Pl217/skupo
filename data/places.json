@@ -1482,5 +1482,735 @@
       "kafa": "Kafa",
       "osvezenje": "Osveženje"
     }
+  },
+  {
+    "slug": "cairska-kafana",
+    "name": "Čairska kafana",
+    "address": "9. brigade 19",
+    "url": "https://www.cairskakafana.rs/?page_id=976",
+    "links": [
+      "/dorucak.png",
+      "/hladna-predjela.png",
+      "/sube-i-corbe.png",
+      "/topla-predjela.png",
+      "/salate.png",
+      "/tradicionalna-jela.png",
+      "/specijaliteti.png",
+      "/rostilj.png",
+      "/riba.png",
+      "/dezerti.png"
+    ],
+    "reader": "from_picture",
+    "script": "cyrillic",
+    "areas": [
+      { "page": 1, "title": "Doručak" },
+      { "page": 2, "title": "Hladna predjela" },
+      { "page": 3, "title": "Supe i čorbe", "rows": [[0, 39]] },
+      { "page": 3, "title": "Hleb", "rows": [[39, 70]] },
+      { "page": 4, "title": "Topla predjela" },
+      { "page": 5, "title": "Salate" },
+      { "page": 6, "title": "Tradicionalna jela" },
+      { "page": 7, "title": "Specijaliteti kuće" },
+      { "page": 8, "title": "Specijaliteti sa roštilja" },
+      { "page": 9, "title": "Riba" },
+      { "page": 10, "title": "Dezerti" }
+    ],
+    "renamed": {
+      "ajvar": "ajvar sezonski",
+      "sladoled kugla": "sladoled kugla sezonski"
+    }
+  },
+  {
+    "slug": "meze",
+    "name": "Kafana Meze",
+    "address": "Koste Stamenkovića 3",
+    "url": "https://www.kafanamezenis.com/",
+    "links": ["meni-hrane.jpg"],
+    "reader": "from_picture",
+    "script": "cyrillic",
+    "areas": [
+      { "page": 1, "title": "Doručak", "columns": [[9.6, 24.6]], "rows": [[15.2, 47.7]] },
+      { "page": 1, "title": "Hladno meze", "columns": [[9.6, 24.6]], "rows": [[50.4, 92.3]] },
+      { "page": 1, "title": "Supe i čorbe", "columns": [[34.8, 41.9]], "rows": [[25, 32.8]] },
+      { "page": 1, "title": "Prilozi", "columns": [[34.8, 41.9]], "rows": [[37.2, 64]] },
+      { "page": 1, "title": "Toplo meze", "columns": [[42.6, 57.6]], "rows": [[6.8, 26.8]] },
+      { "page": 1, "title": "Roštilj", "columns": [[42.6, 57.6]], "rows": [[29.2, 59.6]] },
+      { "page": 1, "title": "Roštilj na kilo", "columns": [[42.6, 57.6]], "rows": [[61.6, 65.2]] },
+      { "page": 1, "title": "Deca su naše blago", "columns": [[42.6, 57.6]], "rows": [[85, 94]] },
+      { "page": 1, "title": "Salate", "columns": [[57.9, 65.7]], "rows": [[6, 93.4]] },
+      { "page": 1, "title": "Gotova jela", "columns": [[75.8, 91.1]], "rows": [[5.9, 20.2]] },
+      { "page": 1, "title": "Specijaliteti kuće", "columns": [[75.8, 91.1]], "rows": [[22.3, 42.8]] },
+      { "page": 1, "title": "Specijaliteti kuće na kilo", "columns": [[75.8, 91.1]], "rows": [[46.3, 49.8]] },
+      { "page": 1, "title": "Riba", "columns": [[75.8, 91.1]], "rows": [[52.2, 56]] },
+      { "page": 1, "title": "Slatkiši", "columns": [[91.5, 99.4]], "rows": [[16.3, 55]] }
+    ],
+    "names": {
+      "Doručak": {
+        "przenice ribaljke ajkar pavlaka": "Прженице рибаљке",
+        "przenija zoogr": "Прженија",
+        "jaja na oko kom": "Јаја на око",
+        "jaja sa slaninom zkom": "Јаја са сланином",
+        "jaja sa suvim vratom zkom": "Јаја са сувим вратом",
+        "jaja sa pecenicom kom": "Јаја са печеницом",
+        "omlet sa sirom zjar": "Омлет са сиром",
+        "jaje dodatak": "Јаје, додатак",
+        "somun komad": "Сомун"
+      },
+      "Hladno meze": {
+        "njegoseva misao zoogr": "Његошева мисао",
+        "adzijino meze boo": "Аџијино мезе",
+        "srbija": "Србија брале",
+        "meze": "Мезе сир",
+        "mazano zoo": "Мазано",
+        "sjenicki sir zogr": "Сјенички сир",
+        "ovciji sir hogr": "Овчији сир",
+        "koziji sir zoogr": "Козији сир",
+        "kajmak kogr": "Кајмак",
+        "kravlji sir sa sremusem zoogr": "Крављи сир са сремушем",
+        "ovciji kackavalj ogr": "Овчији качкаваљ",
+        "paprika u pavlaci oogr": "Паприка у павлаци",
+        "cvarci oogr": "Чварци",
+        "pecenica oogr dim": "Печеница",
+        "kulen njkogr": "Кулен",
+        "njeguska prsuta kogr": "Његушка пршута",
+        "svinjska prsuta oogr": "Свињска пршута",
+        "kraski vrat kogr": "Крашки врат",
+        "pihtije jo gr sehonski": "Пихтије"
+      },
+      "Supe i čorbe": {
+        "pileca corbica pereki": "Пилећа чорбица"
+      },
+      "Prilozi": {
+        "krompir u caksire jso": "Кромпир у чакшире"
+      },
+      "Toplo meze": {
+        "meze bomba mihs vrste sira kulsi praguta": "Мезе бомба",
+        "pohovane paprike porcija 2 kom": "Поховане паприке",
+        "pecurke na grilu zogr": "Печурке на грилу",
+        "bukovaca na grilu zeogr": "Буковача на грилу",
+        "suve sljive u panceti punjene sirom zoo": "Суве шљиве у панчети пуњене сиром",
+        "grilovani sir sa sremusem zoo": "Гриловани сир са сремушем",
+        "grilovani sir halumi skripavac zoo": "Гриловани сир Халуми шкрипавац",
+        "belmuz zogr": "Белмуж"
+      },
+      "Roštilj": {
+        "bela vesalica coogr": "Бела вешалица",
+        "punjena vesalica coogr": "Пуњена вешалица",
+        "pileca dzigerica u panceti na raznjicu uogr": "Пилећа џигерица у панчети на ражњићу",
+        "up p ipci": "Уштипци",
+        "pljeskavica mala njogr": "Пљескавица мала",
+        "gurmanska pljeskavica oogr": "Гурманска пљескавица",
+        "meze pljeskavica zootr": "Мезе пљескавица",
+        "zagrljajasti cevapi doogr": "Загрљајасти ћевапи",
+        "cevapi na kajmaku": "Загрљајасти ћевапи на кајмаку",
+        "rca na kajmaku zet": "Ребарца на кајмаку"
+      },
+      "Roštilj na kilo": {
+        "svinjski": "Свињски врат"
+      },
+      "Deca su naše blago": {
+        "deciji pomfrit njogr": "Дечији помфрит",
+        "ciken nagets zoogr": "Чикен нагетс"
+      },
+      "Salate": {
+        "grcka coo": "Грчка",
+        "srpska dogr": "Српска",
+        "vitaminska ogr": "Витаминска",
+        "uriebes": "Урнебес",
+        "trljanica zoogr": "Трљаница",
+        "pretrljano zso": "Претрљано",
+        "krastavac zoogr": "Краставац",
+        "paradajz coogr": "Парадајз са сирење",
+        "kupus svez zvogr": "Купус свеж",
+        "sveza papricica komad": "Свежа папричица",
+        "vomad": "Белолучена паприка",
+        "papricica komad": "Белолучена љута папричица",
+        "meljute belolucene": "Мезе из башту",
+        "kornisomi feferoni paprika": "Мезе из подрум",
+        "kiseli kupus zoogr": "Кисели купус",
+        "ajvar domaci zoo": "Ајвар домаћи",
+        "ljutenica domaca zoo": "Љутеница домаћа",
+        "krompir salata zogr": "Кромпир салата"
+      },
+      "Gotova jela": {
+        "sarmica vinovom": "Сармица у виновом листу",
+        "kupus sarma sezonska": "Купус сарма",
+        "suve punjene paprike zoogr": "Суве пуњене паприке",
+        "muckalica dzogr": "Мућкалица",
+        "pileci sote sa pecurkama sogr": "Пилећи соте са печуркама",
+        "tavce oogr": "Тавче"
+      },
+      "Specijaliteti kuće": {
+        "niska zica zoogr": "Нишка жица",
+        "seljacko meso o gr sezonski": "Сељачко месо",
+        "vlaska magija zoogr": "Влашка магија"
+      },
+      "Specijaliteti kuće na kilo": {
+        "jagnjetina ispod saca bez kostiju": "Јагњетина испод сача",
+        "teletina ispod saca bezkostiju": "Телетина испод сача"
+      },
+      "Riba": {
+        "pastrmka sa krompir salatom": "Пастрмка са кромпир салатом (1 кг)",
+        "smudj sa krompir salatom": "Смуђ са кромпир салатом (1 кг)"
+      },
+      "Slatkiši": {
+        "sladoledom": "Колач јабука-цимет са сладоледом",
+        "sladoled": "Сладолед, кугла"
+      }
+    }
+  },
+  {
+    "slug": "gurmanova-tajna",
+    "name": "Gurmanova Tajna",
+    "address": "Trg Republike 2, Niška Banja",
+    "url": "https://gurmanovatajna.rs/images/jelovnik.pdf",
+    "reader": "from_picture",
+    "script": "cyrillic",
+    "drinks_start_at": ["zestoka alkoholna pica"],
+    "areas": [
+      { "page": 2, "title": "Hladna predjela", "columns": [[29.5, 75.5]], "rows": [[4.3, 23.2]] },
+      { "page": 2, "title": "Topla predjela", "columns": [[29.5, 75.5]], "rows": [[23.6, 42.2]] },
+      { "page": 2, "title": "Čorbe", "columns": [[29.5, 75.5]], "rows": [[43.3, 47]] },
+      { "page": 2, "title": "Salate", "columns": [[29.5, 75.5]], "rows": [[49.3, 81.9]] },
+      { "page": 2, "title": "Varivo", "columns": [[29.5, 75.5]], "rows": [[83.6, 88.6]] },
+      { "page": 2, "title": "Hleb", "columns": [[29.5, 75.5]], "rows": [[89.2, 97.6]] },
+      { "page": 3, "title": "Jela po porudžbini", "columns": [[29.5, 75.5]], "rows": [[3.5, 17.4]] },
+      { "page": 3, "title": "Šnicle", "columns": [[29.5, 75.5]], "rows": [[20, 24.8]] },
+      { "page": 3, "title": "Pečenja", "columns": [[29.5, 75.5]], "rows": [[27.6, 32.2]] },
+      { "page": 3, "title": "Gotova jela", "columns": [[29.5, 75.5]], "rows": [[34.5, 48.5]] },
+      { "page": 3, "title": "Specijaliteti sa roštilja", "columns": [[29.5, 75.5]], "rows": [[49.5, 84]] },
+      { "page": 3, "title": "Riba", "columns": [[29.5, 75.5]], "rows": [[86.4, 96.4]] },
+      { "page": 4, "title": "Dezert", "columns": [[29.5, 75.5]], "rows": [[2, 31.2]] },
+      { "page": 4, "title": "Žestoka alkoholna pića", "columns": [[29.5, 75.5]], "rows": [[33.4, 71.4]], "sizes": false },
+      { "page": 4, "title": "Viski", "columns": [[29.5, 75.5]], "rows": [[71.8, 80.4]], "sizes": false },
+      { "page": 4, "title": "Konjak", "columns": [[29.5, 75.5]], "rows": [[81, 86.6]], "sizes": false },
+      { "page": 4, "title": "Aperitiv", "columns": [[29.5, 75.5]], "rows": [[87, 98]], "sizes": false },
+      { "page": 5, "title": "Piva, veća", "columns": [[29.5, 75.5]], "rows": [[3.5, 14.8]], "sizes": false },
+      { "page": 5, "title": "Piva, manja", "columns": [[29.5, 75.5]], "rows": [[16, 35.6]], "sizes": false },
+      { "page": 5, "title": "Sokovi", "columns": [[29.5, 75.5]], "rows": [[36.2, 56]], "sizes": false },
+      { "page": 5, "title": "Topli napici", "columns": [[29.5, 75.5]], "rows": [[60.3, 73.2]], "sizes": false },
+      { "page": 5, "title": "Mineralne vode, veće", "columns": [[29.5, 75.5]], "rows": [[73.1, 77.3]], "sizes": false },
+      { "page": 5, "title": "Mineralne vode, manje", "columns": [[29.5, 75.5]], "rows": [[80.3, 85]], "sizes": false }
+    ],
+    "names": {
+      "Hladna predjela": {
+        "hladna daska": "Хладна даска",
+        "prsuta": "Пршута",
+        "daska sir": "Даска сир",
+        "pihtije": "Пихтије",
+        "sir sjenicki": "Сир сјенички",
+        "sirjastrebacki": "Сир јастребачки",
+        "kajmak": "Кајмак",
+        "urnebes": "Урнебес",
+        "ovci sir": "Овчи сир",
+        "masline": "Маслине"
+      },
+      "Topla predjela": {
+        "grilovano povrce": "Гриловано поврће",
+        "pohovani kackavalj": "Поховани качкаваљ",
+        "pohovana paprika kom": "Похована паприка",
+        "pecurke na zaru": "Печурке на жару",
+        "sukana pita": "Сукана пита",
+        "omlet sa sirom": "Омлет са сиром",
+        "omlet sa sunkom n slaninom": "Омлет са шунком и сланином",
+        "halumi": "Халуми",
+        "pohovani sir": "Поховани сир",
+        "sprza": "Спржа"
+      },
+      "Čorbe": {
+        "teleca corba": "Телећа чорба"
+      },
+      "Salate": {
+        "sopska": "Шопска",
+        "srpska": "Српска",
+        "paradajz": "Парадајз",
+        "krastavac": "Краставац",
+        "moravska": "Моравска",
+        "kupus": "Купус",
+        "zelena": "Зелена",
+        "paprika u ulju kom": "Паприка у уљу",
+        "papricica u ulju kom": "Папричица у уљу",
+        "bitaminska": "Витаминска",
+        "tarator": "Таратор",
+        "grcka": "Грчка",
+        "mesana porcija": "Мешана",
+        "krompir salata": "Кромпир салата",
+        "tursija": "Туршија",
+        "kiseli kupus": "Кисели купус",
+        "trljanica": "Трљаница"
+      },
+      "Varivo": {
+        "pomfrit porcija": "Помфрит",
+        "bareni krompir porcija": "Барени кромпир"
+      },
+      "Hleb": {
+        "lepinja kom": "Лепиња",
+        "albanska salata porcija": "Албанска салата",
+        "lepinja sa sirom kom": "Лепиња са сиром",
+        "mediteranski hleb": "Медитерански хлеб"
+      },
+      "Jela po porudžbini": {
+        "gastronomski sote": "Гастрономски соте",
+        "dileci sote": "Пилећи соте",
+        "teleci medaljon": "Телећи медаљон",
+        "biftek": "Бифтек",
+        "muckalica": "Мућкалица",
+        "rebarca na kajmaku": "Ребарца на кајмаку",
+        "gurmansko batace": "Гурманско батаче"
+      },
+      "Šnicle": {
+        "karadjordjeva snicaa": "Карађорђева шницла",
+        "becka snicaa": "Бечка шницла"
+      },
+      "Pečenja": {
+        "jagnjetina ispod": "Јагњетина испод сача (1 кг)",
+        "teletina ispod saca": "Телетина испод сача (1 кг)"
+      },
+      "Gotova jela": {
+        "pasuljnatarce": "Пасуљ на тавче",
+        "sarmica od binovog lista": "Сармица од виновог листа",
+        "jagnjece sarmice": "Јагњеће сармице",
+        "gulas": "Гулаш",
+        "svadbarski kupus": "Свадбарски купус",
+        "srnekci gulas": "Срнећи гулаш"
+      },
+      "Specijaliteti sa roštilja": {
+        "cevali": "Ћевапи",
+        "cevapi na kajmaku": "Ћевапи на кајмаку",
+        "pljeskavica": "Пљескавица",
+        "pljeskavica na kajmaku": "Пљескавица на кајмаку",
+        "bela besalica": "Бела вешалица",
+        "dimljena besalica": "Димљена вешалица (1 кг)",
+        "sbinjski raznjic": "Свињски ражњић",
+        "pileci raznjic": "Пилећи ражњић",
+        "dzigerica u skrami": "Џигерица у скрами",
+        "kobasica": "Кобасица",
+        "gurmanska pljeskavica": "Гурманска пљескавица",
+        "punjeni cevap": "Пуњени ћевап",
+        "punjena besalica": "Пуњена вешалица",
+        "ustipci": "Уштипци",
+        "pilece belo": "Пилеће бело",
+        "pileci batak": "Пилећи батак",
+        "punjeni pileci djatak": "Пуњени пилећи батак",
+        "punjeno pilece": "Пуњено пилеће бело",
+        "snicla od svinjskog vrata": "Шницла од свињског врата (1 кг)"
+      },
+      "Riba": {
+        "pastrmka na zaru potocara": "Пастрмка на жару Поточара (1 кг)",
+        "brancin": "Бранцин (1 кг)",
+        "orada": "Орада (1 кг)",
+        "losos na zaru": "Лосос на жару (1 кг)",
+        "dimljeni saran": "Димљени шаран (1 кг)"
+      },
+      "Dezert": {
+        "krem i plazma kom": "Палачинка, крем и плазма",
+        "mmed i orasi kom": "Палачинка, мед и ораси",
+        "dzem komm": "Палачинка, џем",
+        "baklava": "Баклава",
+        "orasnica kom": "Орасница",
+        "ciz kejk kom": "Чиз кејк",
+        "papucaki kom": "Папуцаки",
+        "tulumba kom": "Тулумба",
+        "trilece kom": "Трилеће",
+        "dubai kom": "Дубаи",
+        "zesket kozne uevap kom": "Secret Roshe (веган)",
+        "rubin malina kom": "Рубин малина",
+        "saadoled u tegancanja kom": "Сладолед у теглицама"
+      },
+      "Žestoka alkoholna pića": {
+        "vottka soz": "Вотка",
+        "smirnof votka soz": "Смирноф вотка",
+        "stomaklija soz": "Стомаклија",
+        "dzin ooz": "Џин",
+        "vinjak soz": "Вињак",
+        "viljamovka": "Виљамовка",
+        "dunjevaca": "Дуњевача",
+        "kajsijevaca": "Кајсијевача",
+        "zuta sa r ooz": "Жута оса",
+        "lincura ooz": "Линцура",
+        "mastika soz": "Мастика",
+        "uzo soz": "Узо",
+        "rum": "Рум",
+        "crnogorska a soz": "Црногорска лоза",
+        "medovaca soz": "Медовача",
+        "sljivovica ooz": "Шљивовица",
+        "sokolova sljiva dunja kajsnja": "Соколова (шљива, дуња, кајсија)",
+        "zolta": "Жолта",
+        "kostic sljiva dunja": "Костић (шљива, дуња)"
+      },
+      "Viski": {
+        "balantajn": "Балантајн",
+        "dzoni voker": "Џони Вокер",
+        "civas ooz": "Чивас",
+        "dzek denijels soz": "Џек Денијелс",
+        "jamesom ooz": "Џејмсон"
+      },
+      "Konjak": {
+        "badel konjak ooz": "Бадел коњак",
+        "stok ooz": "Шток",
+        "henesi": "Хенеси ВС"
+      },
+      "Aperitiv": {
+        "kampari ooz": "Кампари",
+        "bejlis ooz": "Бејлис",
+        "jegermajster": "Јегермајстер",
+        "vermut": "Вермут",
+        "martini": "Мартини",
+        "gorki list": "Горки лист"
+      },
+      "Piva, veća": {
+        "jeden": "Јелен",
+        "niksicko": "Никшићко",
+        "niksicko tamno": "Никшићко тамно",
+        "staropramen": "Старопрамен",
+        "toceno veliko": "Точено, велико",
+        "toceno veliko madri": "Точено Мадри, велико"
+      },
+      "Piva, manja": {
+        "jelen": "Јелен",
+        "niksikko": "Никшићко",
+        "stela drtois": "Стела Артоис",
+        "staropramen": "Старопрамен",
+        "toceno malo": "Точено, мало",
+        "niksicko tamno ozz": "Никшићко тамно",
+        "baavario": "Бавариа",
+        "korona": "Корона",
+        "aspaa sajder javuka malina": "Аспал (сајдер)",
+        "toceno malo madri": "Точено Мадри, мало",
+        "madri olo": "Мадри"
+      },
+      "Sokovi": {
+        "pepsi maks": "Пепси Макс",
+        "pepsi": "Пепси",
+        "mirauda": "Миринда",
+        "seben": "Севен ап",
+        "biter": "Битер",
+        "tonik": "Тоник",
+        "ledeni caj": "Ледени чај",
+        "hel": "Хел",
+        "limunada cedjena": "Лимунада, цеђена",
+        "golf": "Голф"
+      },
+      "Topli napici": {
+        "espreso": "Еспресо",
+        "caj": "Чај",
+        "domaca kafa": "Домаћа кафа",
+        "grejana rakija": "Грејана ракија",
+        "kuvano vino": "Кувано вино"
+      },
+      "Mineralne vode, veće": {
+        "knjaz ant": "Књаз",
+        "akva viba": "Аква Вива"
+      },
+      "Mineralne vode, manje": {
+        "knjaz ozz": "Књаз",
+        "akva viva": "Аква Вива"
+      }
+    }
+  },
+  {
+    "slug": "komuna",
+    "name": "Komuna gastro bar",
+    "address": "Nikole Pašića 32b",
+    "url": "https://komunagastrobar.com/menu",
+    "links": [".pdf"],
+    "links_host": "framerusercontent.com",
+    "reader": "from_picture",
+    "script": "latin",
+    "drinks_start_at": ["bezalkoholna pica"],
+    "food_starts_at": ["dorucak"],
+    "areas": [
+      { "page": 2, "title": "Bezalkoholna pića", "columns": [[13, 90]], "rows": [[0, 75]] },
+      { "page": 3, "title": "Dnevna doza vitamina", "columns": [[13, 90]], "rows": [[10, 66]] },
+      { "page": 4, "title": "Kafa", "columns": [[13, 90]] },
+      { "page": 5, "title": "Kafa", "columns": [[18, 90]] },
+      { "page": 6, "title": "Žestina", "columns": [[13, 90]] },
+      { "page": 7, "title": "Žestina", "columns": [[13, 90]], "rows": [[0, 90]] },
+      { "page": 8, "title": "Žestina", "columns": [[13, 90]], "rows": [[0, 88]] },
+      { "page": 9, "title": "Žestina", "columns": [[13, 90]], "rows": [[0, 87]] },
+      { "page": 11, "title": "Pivo - flaša", "columns": [[13, 90]], "rows": [[0, 65]] },
+      { "page": 12, "title": "Pivo - draft", "columns": [[13, 90]], "rows": [[0, 85]] },
+      { "page": 21, "title": "Doručak", "columns": [[13, 90]], "rows": [[0, 88]] },
+      { "page": 22, "title": "Doručak", "columns": [[13, 90]], "rows": [[0, 46]] },
+      { "page": 22, "title": "Hleb", "columns": [[13, 90]], "rows": [[46, 70]] },
+      { "page": 23, "title": "Burgeri", "columns": [[13, 90]], "rows": [[0, 82]] },
+      { "page": 25, "title": "Obrok salate", "columns": [[13, 90]], "rows": [[0, 80]] },
+      { "page": 26, "title": "Sendviči", "columns": [[13, 90]], "rows": [[0, 85]] },
+      { "page": 27, "title": "Junetina", "columns": [[13, 90]], "rows": [[0, 45]] },
+      { "page": 28, "title": "Riba i vege", "columns": [[13, 90]], "rows": [[0, 72]] },
+      { "page": 29, "title": "Svinjetina", "columns": [[13, 90]], "rows": [[0, 82]] },
+      { "page": 30, "title": "Piletina i ćuretina", "columns": [[13, 90]], "rows": [[0, 86]] },
+      { "page": 31, "title": "Paste", "columns": [[13, 90]], "rows": [[0, 63]] },
+      { "page": 31, "title": "Dečiji meni", "columns": [[13, 90]], "rows": [[65, 95]] },
+      { "page": 32, "title": "Tapas i dodaci", "columns": [[13, 85]] },
+      { "page": 33, "title": "Tapas i dodaci", "columns": [[13, 90]], "rows": [[0, 66]] },
+      { "page": 33, "title": "Daske", "columns": [[13, 90]], "rows": [[69, 90]] },
+      { "page": 34, "title": "Daske", "columns": [[13, 90]], "rows": [[0, 35]] },
+      { "page": 34, "title": "Salate", "columns": [[13, 90]], "rows": [[36, 85]] },
+      { "page": 35, "title": "Poslastice", "columns": [[19, 90]] }
+    ],
+    "names": {
+      "Dnevna doza vitamina": {
+        "sveze": "IMUNADA",
+        "cepeni": "CEĐENI MIKS",
+        "grejpfrut miksv": "GREJPFRUT MIKS"
+      },
+      "Kafa": {
+        "bsd": "AFFOGATO",
+        "latte": "COFFEE MOCCA LATTE"
+      },
+      "Žestina": {
+        "hendrick": "HENDRICK'S",
+        "pink gordon": "PINK GORDON'S"
+      },
+      "Pivo - flaša": {
+        "sol": "SOL"
+      }
+    }
+  },
+  {
+    "slug": "pleasure-cair",
+    "name": "Pleasure Čair",
+    "address": "9. brigade 27",
+    "shown_at": "https://pleasurecair.rs/e-meni/SR/",
+    "url": "https://pleasurecair.rs/e-meni/SR/files/page/3.jpg",
+    "more_pages": [
+      "https://pleasurecair.rs/e-meni/SR/files/page/4.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/5.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/6.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/7.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/8.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/9.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/16.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/17.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/18.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/19.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/20.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/21.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/22.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/23.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/24.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/25.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/26.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/27.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/28.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/29.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/30.jpg",
+      "https://pleasurecair.rs/e-meni/SR/files/page/31.jpg"
+    ],
+    "reader": "from_picture",
+    "script": "latin",
+    "drinks_start_at": ["topli napici"],
+    "food_starts_at": ["za dobro jutro"],
+    "areas": [
+      { "page": 1, "title": "Topli napici", "columns": [[18, 95]], "rows": [[11, 82]] },
+      { "page": 2, "title": "Bezalkoholna pića" },
+      { "page": 3, "title": "Voćni miksevi", "columns": [[19.6, 37], [38, 55.4], [56.3, 73.7], [74.6, 92.4]], "rows": [[20, 27], [38, 45]], "sizes": false },
+      { "page": 3, "title": "Frapei", "columns": [[17, 32], [33, 47.7], [48.6, 63.6], [64.5, 79.5], [80, 95]], "rows": [[64.6, 72.6]], "sizes": false },
+      { "page": 3, "title": "Smutiji", "columns": [[17, 32], [33, 47.7], [48.6, 63.6], [64.5, 79.5], [80, 95]], "rows": [[88.2, 95.2]], "sizes": false },
+      { "page": 4, "title": "Žestoka pića", "columns": [[5, 83]], "rows": [[13, 30], [47.8, 95]] },
+      { "page": 5, "title": "Žestoka pića", "columns": [[18, 55], [56, 94]], "rows": [[16, 90]] },
+      { "page": 6, "title": "Kokteli", "columns": [[7.2, 25], [25.6, 43.4], [44.2, 61.9], [62.6, 80.3]], "rows": [[23.5, 31.7], [44.1, 52.3], [64.6, 72.9], [85.3, 93.6]], "sizes": false },
+      { "page": 7, "title": "Kokteli", "columns": [[19.6, 37], [38, 55.4], [56.3, 73.7], [74.6, 92.4]], "rows": [[21.2, 29.5], [41.9, 50.2], [54, 70.6]], "sizes": false },
+      { "page": 7, "title": "Bezalkoholni kokteli", "columns": [[19.6, 37], [38, 55.4], [56.3, 73.7], [74.6, 92.4]], "rows": [[81.8, 95.8]], "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[39.7, 81.9]], "rows": [[13.2, 16.5]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[4.8, 46.4]], "rows": [[24.5, 27.9]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[39.7, 81.9]], "rows": [[36.1, 39.5]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[4.8, 46.4]], "rows": [[48.1, 51.5]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[39.7, 81.9]], "rows": [[59.8, 63.2]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[4.8, 46.4]], "rows": [[72.2, 75.5]], "one_dish": true, "sizes": false },
+      { "page": 8, "title": "Za dobro jutro", "columns": [[39.7, 81.9]], "rows": [[84.2, 87.6]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[52.2, 94.4]], "rows": [[12.7, 16.1]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[17.2, 58.8]], "rows": [[22.2, 25.6]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[52.2, 94.4]], "rows": [[33.2, 36.5]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[17.2, 58.8]], "rows": [[42.8, 46.2]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[52.2, 94.4]], "rows": [[53.2, 56.5]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[17.2, 58.8]], "rows": [[64.2, 67.6]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[52.2, 94.4]], "rows": [[74.2, 77.5]], "one_dish": true, "sizes": false },
+      { "page": 9, "title": "Sendviči", "columns": [[17.2, 58.8]], "rows": [[84.5, 87.9]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[39.7, 81.9]], "rows": [[13.0, 16.4]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[4.8, 46.4]], "rows": [[26.9, 30.3]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[39.7, 81.9]], "rows": [[40.8, 44.2]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[4.8, 46.4]], "rows": [[54.9, 58.3]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[39.7, 81.9]], "rows": [[68.7, 72.1]], "one_dish": true, "sizes": false },
+      { "page": 10, "title": "Za svako doba dana", "columns": [[4.8, 46.4]], "rows": [[82.8, 86.2]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[52.2, 94.4]], "rows": [[12.4, 15.8]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[17.2, 58.8]], "rows": [[24.0, 27.4]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[52.2, 94.4]], "rows": [[35.5, 38.8]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[17.2, 58.8]], "rows": [[47.5, 50.9]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[52.2, 94.4]], "rows": [[59.8, 63.2]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[17.2, 58.8]], "rows": [[71.5, 74.9]], "one_dish": true, "sizes": false },
+      { "page": 11, "title": "Predjela", "columns": [[52.2, 94.4]], "rows": [[83.7, 87.1]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Čorbe i supe", "columns": [[39.7, 81.9]], "rows": [[11.9, 15.3]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Čorbe i supe", "columns": [[4.8, 46.4]], "rows": [[22.7, 26.1]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Čorbe i supe", "columns": [[39.7, 81.9]], "rows": [[31.6, 35.0]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Čorbe i supe", "columns": [[4.8, 46.4]], "rows": [[41.7, 45.1]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Čorbe i supe", "columns": [[39.7, 81.9]], "rows": [[51.0, 54.4]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Salate", "columns": [[4.8, 46.4]], "rows": [[65.9, 69.3]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Salate", "columns": [[39.7, 81.9]], "rows": [[75.6, 79.0]], "one_dish": true, "sizes": false },
+      { "page": 12, "title": "Salate", "columns": [[4.8, 46.4]], "rows": [[86.2, 89.6]], "one_dish": true, "sizes": false },
+      { "page": 13, "title": "Obrok salate", "columns": [[52.2, 94.4]], "rows": [[15.3, 18.7]], "one_dish": true, "sizes": false },
+      { "page": 13, "title": "Obrok salate", "columns": [[17.2, 58.8]], "rows": [[31.5, 34.8]], "one_dish": true, "sizes": false },
+      { "page": 13, "title": "Obrok salate", "columns": [[52.2, 94.4]], "rows": [[47.2, 50.5]], "one_dish": true, "sizes": false },
+      { "page": 13, "title": "Obrok salate", "columns": [[17.2, 58.8]], "rows": [[64.3, 67.7]], "one_dish": true, "sizes": false },
+      { "page": 13, "title": "Obrok salate", "columns": [[52.2, 94.4]], "rows": [[81.0, 84.4]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Rižota", "columns": [[39.7, 81.9]], "rows": [[13.8, 17.2]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Rižota", "columns": [[4.8, 46.4]], "rows": [[25.6, 29.0]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Rižota", "columns": [[39.7, 81.9]], "rows": [[38.2, 41.6]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Testenine", "columns": [[4.8, 46.4]], "rows": [[59.3, 62.7]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Testenine", "columns": [[39.7, 81.9]], "rows": [[71.2, 74.5]], "one_dish": true, "sizes": false },
+      { "page": 14, "title": "Testenine", "columns": [[4.8, 46.4]], "rows": [[83.7, 87.1]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[52.2, 94.4]], "rows": [[13.4, 16.8]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[17.2, 58.8]], "rows": [[25.0, 28.4]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[52.2, 94.4]], "rows": [[37.1, 40.5]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[17.2, 58.8]], "rows": [[48.8, 52.2]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[52.2, 94.4]], "rows": [[60.4, 63.8]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[17.2, 58.8]], "rows": [[72.8, 76.2]], "one_dish": true, "sizes": false },
+      { "page": 15, "title": "Paste", "columns": [[52.2, 94.4]], "rows": [[84.3, 87.7]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[39.7, 81.9]], "rows": [[13.2, 16.5]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[4.8, 46.4]], "rows": [[24.7, 28.1]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[39.7, 81.9]], "rows": [[36.1, 39.5]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[4.8, 46.4]], "rows": [[46.9, 50.3]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[39.7, 81.9]], "rows": [[59.1, 62.5]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[4.8, 46.4]], "rows": [[71.2, 74.6]], "one_dish": true, "sizes": false },
+      { "page": 16, "title": "Pice", "columns": [[39.7, 81.9]], "rows": [[83.4, 86.8]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[52.2, 94.4]], "rows": [[12.7, 16.1]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[17.2, 58.8]], "rows": [[26.6, 30.0]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[52.2, 94.4]], "rows": [[40.8, 44.2]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[17.2, 58.8]], "rows": [[55.2, 58.6]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[52.2, 94.4]], "rows": [[69.3, 72.7]], "one_dish": true, "sizes": false },
+      { "page": 17, "title": "Piletina", "columns": [[17.2, 58.8]], "rows": [[82.5, 85.8]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[39.7, 81.9]], "rows": [[13.3, 16.7]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[4.8, 46.4]], "rows": [[26.6, 30.0]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[39.7, 81.9]], "rows": [[40.8, 44.2]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[4.8, 46.4]], "rows": [[54.8, 58.2]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[39.7, 81.9]], "rows": [[68.6, 72.0]], "one_dish": true, "sizes": false },
+      { "page": 18, "title": "Ćuretina", "columns": [[4.8, 46.4]], "rows": [[82.8, 86.2]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[52.2, 94.4]], "rows": [[12.7, 16.1]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[17.2, 58.8]], "rows": [[25.8, 29.2]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[52.2, 94.4]], "rows": [[40.0, 43.4]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[17.2, 58.8]], "rows": [[53.5, 56.9]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[52.2, 94.4]], "rows": [[66.1, 69.5]], "one_dish": true, "sizes": false },
+      { "page": 19, "title": "Specijaliteti kuće", "columns": [[17.2, 58.8]], "rows": [[81.5, 84.9]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[39.7, 81.9]], "rows": [[13.6, 16.5]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[4.8, 46.4]], "rows": [[26.1, 29.5]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[39.7, 81.9]], "rows": [[41.0, 44.4]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[4.8, 46.4]], "rows": [[54.2, 57.6]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[39.7, 81.9]], "rows": [[68.2, 71.3]], "one_dish": true, "sizes": false },
+      { "page": 20, "title": "Ribe i lignje", "columns": [[4.8, 46.4]], "rows": [[82.4, 85.8]], "one_dish": true, "sizes": false },
+      { "page": 21, "title": "Dodaci", "rows": [[9, 58]] },
+      { "page": 21, "title": "Dodaci", "columns": [[18, 55], [56, 94]], "rows": [[61, 93]] },
+      { "page": 22, "title": "Palačinke i poslastice", "columns": [[7.3, 31.3], [31.8, 55.7], [56.3, 80.4]], "rows": [[25.2, 34], [44, 54], [65, 74], [85.2, 93.7]], "sizes": false },
+      { "page": 23, "title": "Kolači", "columns": [[19.6, 43.3], [44.3, 67.9], [69, 92.8]], "rows": [[21.3, 30.4], [41, 50], [60.9, 70.4]], "sizes": false },
+      { "page": 23, "title": "Sirovi kolači", "columns": [[19.6, 43.3], [44.3, 67.9], [69, 92.8]], "rows": [[83.7, 93.7]], "sizes": false }
+    ],
+    "renamed": {
+      "biftek u biber sosu": "biftek sa izborom sosa",
+      "margarita": "margarita (pice)",
+      "nutela": "nutela (palacinke i poslastice)"
+    },
+    "names": {
+      "Topli napici": {
+        "caf frappe": "café frappe"
+      },
+      "Bezalkoholna pića": {
+        "sprite iii": "Sprite",
+        "chweppes bitter": "Schweppes bitter",
+        "next premium sok boca": "Next premium sok",
+        "cedevita pomorandza limun limeta zova": "Cedevita",
+        "ledeni caj fuze tea": "Ledeni čaj (Fuze Tea)"
+      },
+      "Frapei": {
+        "voda": "Whey protein",
+        "mds": "Bobičasti",
+        "iii": "Dr. Oetker",
+        "aii": "Oreo shake"
+      },
+      "Smutiji": {
+        "ina": "Kupina"
+      },
+      "Kokteli": {
+        "russian": "Russian white/black",
+        "sex on the": "Sex on the beach",
+        "bombay saphire": "G.M.S.P.",
+        "gel": "Watermelon dream",
+        "long island": "Long Island iced tea"
+      },
+      "Bezalkoholni kokteli": {
+        "treo": "Pink",
+        "pel": "Bezalkoholni mojito"
+      },
+      "Za svako doba dana": {
+        "ohovane punjene paprike": "Pohovane punjene paprike"
+      },
+      "Predjela": {
+        "prsutom taqitos": "Taqitos sa pršutom",
+        "bezglutenski rsl brusketi": "Bezglutenski brusketi",
+        "pohovane tikvice u iohovane u ukuruznom brasnu": "Pohovane tikvice u kukuruznom brašnu"
+      },
+      "Čorbe i supe": {
+        "supa supa od povrca": "Bistra supa od povrća"
+      },
+      "Rižota": {
+        "rizoto sa biftekom isumskim pecurkama": "Rižoto sa biftekom i šumskim pečurkama"
+      },
+      "Paste": {
+        "pasta igamborima": "Pasta sa lososom i gamborima",
+        "pasta sa spanacem": "Pasta sa spanaćem"
+      },
+      "Pice": {
+        "margarita m rszd margarita": "Margarita",
+        "margarita m rszd margarita manja": "Margarita (manja)",
+        "specijal pica specijal pica": "Specijal pica",
+        "specijal pica specijal pica manja": "Specijal pica (manja)"
+      },
+      "Piletina": {
+        "kori od giletina ackavalja i parmezana": "Piletina u kori od kačkavalja i parmezana",
+        "pileci medaljoni sa slaninom i porcije": "Pileći medaljoni sa slaninom",
+        "pileci medaljoni sa slaninom i porcije manja": "Pileći medaljoni sa slaninom (manja)"
+      },
+      "Ćuretina": {
+        "curetina na sicilijanski nacin vcije": "Ćuretina na sicilijanski način",
+        "curetina na sicilijanski nacin vcije manja": "Ćuretina na sicilijanski način (manja)",
+        "saltimbocca srso curetina": "Saltimbocca ćuretina",
+        "saltimbocca srso curetina manja": "Saltimbocca ćuretina (manja)",
+        "curetina u belom vinu ije": "Ćuretina u belom vinu",
+        "curetina u belom vinu ije manja": "Ćuretina u belom vinu (manja)"
+      },
+      "Ribe i lignje": {
+        "brancin dalmatinskim varivom": "Brancin sa dalmatinskim varivom",
+        "orada s grilovanim povrcem": "Orada sa grilovanim povrćem",
+        "pastrmka pastrmka sa bademima": "Pastrmka sa bademima",
+        "ohovane lignje porcje": "Pohovane lignje",
+        "ohovane lignje porcje manja": "Pohovane lignje (manja)"
+      },
+      "Žestoka pića": {
+        "stara sokolova vinjak itnie": "Stara Sokolova vinjak",
+        "travarica lekovitih trava manastir sukovo": "Travarica",
+        "kraljica prirodna od sljive odlezala u hrastovom buretu godina": "Kraljica",
+        "magija prirodna kajsija": "Magija (kajsija)",
+        "nostalgija prirodna dunja": "Nostalgija (dunja)",
+        "nirvana prirodna kruska": "Nirvana (kruška)",
+        "opsesija prirodna malina": "Opsesija (malina)",
+        "koketa vocni liker od visanja": "Koketa (liker od višnje)",
+        "medena sljivovica med i propolis": "Medena",
+        "camino blanco roa": "Camino blanco",
+        "rare": "J&B Rare",
+        "famous": "Famous grouse",
+        "bulleit": "Bulleit bourbon",
+        "four roses single barre": "Four roses Single Barrel",
+        "campati": "Campari"
+      },
+      "Palačinke i poslastice": {
+        "ciao": "Ciao, pistachio"
+      },
+      "Kolači": {
+        "chesse cake": "Cheese cake",
+        "krem": "Krem brule",
+        "cokoladni": "Čokoladni sufle",
+        "domaci": "Domaći čokoladni kolač",
+        "ogrkiuvo": "Baklave (2 kom)"
+      }
+    }
   }
 ]
