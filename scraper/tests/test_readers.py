@@ -732,6 +732,9 @@ def test_whole_and_half() -> None:
         "Cela porcija, Pola porcije",
         "# BIFTEK SALATA",
         "800 RSD \N{EN DASH} 1 080 RSDRaspon cena: od 800 RSD do 1 080 RSD",
+        "Cela porcija, Pola porcije",
+        "# CEZAR SALATA",
+        "490 RSD",
     )
 
     assert read_dishes(lines, Layout("whole_and_half", sections={})) == [
@@ -765,4 +768,61 @@ def test_standard_and_family() -> None:
         Dish(name="Capricciosa mala", price=440),
         Dish(name="Slatke palačinke: Nutella, plazma", price=350),
         Dish(name="Tzatziki salata", price=300, size="250 g"),
+    ]
+
+
+def test_price_on_its_own_now() -> None:
+    lines = _lines("Kajmak 200g", "Kajmak", "650 RSD")
+
+    assert read_dishes(lines, Layout("price_on_its_own")) == [
+        Dish(name="Kajmak", price=650, size="200 g")
+    ]
+
+
+def test_price_on_its_own_in_the_layout_of_2025() -> None:
+    lines = _lines(
+        "# Bečka šnicla",
+        "# 1000din",
+        "400g(svinjski file)",
+        "# Prženija 250g",
+        "# 450din",
+        "(paprika, paradajz, jaja)",
+        "Stara Sokolova",
+        "(šljiva, dunja,",
+        "viljamovka)",
+        "300din",
+        "0,03l",
+        "Sladoled",
+        "100din",
+    )
+
+    assert read_dishes(lines, Layout("price_on_its_own", sections={})) == [
+        Dish(name="Bečka šnicla", price=1000, size="400 g"),
+        Dish(name="Prženija", price=450, size="250 g"),
+        Dish(name="Stara Sokolova", price=300, size="30 ml"),
+        Dish(name="Sladoled", price=100),
+    ]
+
+
+def test_price_on_its_own_in_the_first_layout() -> None:
+    lines = _lines(
+        "Ouzo 0,03130",
+        "Knjaz Miloš 1/1130",
+        "Guarana150",
+        "# Roštilj",
+        "170 220",
+        "Pljeskavica 150 gr / 200 gr",
+        "Burger 150 gr / 200 gr",
+        "300",
+        "Pečurke 200 gr / 400 gr",
+        "350",
+    )
+
+    assert read_dishes(lines, Layout("price_on_its_own", sections={})) == [
+        Dish(name="Ouzo", price=130, size="30 ml"),
+        Dish(name="Knjaz Miloš", price=130, size="1000 ml"),
+        Dish(name="Guarana", price=150),
+        Dish(name="Pljeskavica", price=170, size="150 g"),
+        Dish(name="Pljeskavica", price=220, size="200 g"),
+        Dish(name="Pečurke", price=300, size="200 g"),
     ]

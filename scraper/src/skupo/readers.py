@@ -64,6 +64,10 @@ _LAST_PRICE = re.compile(rf"(?:(0\.\d+l)\s?/\s?)?{_NUMBER}(?:rsd|,00 RSD)?")
 _PORTION_LINE = re.compile(r"(?:.*\. ?)?(\d+ grama)")
 _RANGE = re.compile(r"(\d[\d ]*) RSD \u2013 (\d[\d ]*) RSD.*|(\d[\d ]*) RSD")
 _TWO_PRICES = re.compile(r"(\d[\d.,]*) din(?: (\d[\d.,]*) din)?")
+_DIN_LINE = re.compile(r"(\d{2,4})din")
+_PRICES_ABOVE = re.compile(r"\d{2,4}(?: \d{2,4})*")
+_GLUED_DRINK = re.compile(r"(\D.*?)\s?(0,0[35]|0,25|0,[2357]|1/1)?(\d{2,3})")
+_ALL_SIZES = re.compile(r"\d+ (?:k?g|gr)\b")
 _FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
@@ -584,17 +588,23 @@ def price_in_heading(lines: Sequence[Line]) -> Iterator[Dish]:
 def whole_and_half(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, and "410 RSD", or "280 RSD – 380 RSD" for half and a whole one.
 
+    The line above tells which portions the dish has. With both of them but one price, the other
+    is sold out and nothing tells which, so the dish is left out.
+
     Yields:
         One dish per price; the whole portion has only the name of the dish.
     """  # noqa: RUF002 - the dash as on the site
-    name = ""
+    name = before = ""
+    both = False
     for line in lines:
         if line.heading:
             name = clean(line.text)
-        elif name and (hit := _RANGE.fullmatch(line.text)):
+            both = before == "Cela porcija, Pola porcije"
+        elif name and (hit := _RANGE.fullmatch(line.text)) and (hit[1] or not both):
             yield Dish(name=name, price=int((hit[2] or hit[3]).replace(" ", "")))
             if hit[1]:
                 yield Dish(name=f"{name} (pola porcije)", price=int(hit[1].replace(" ", "")))
+        before = line.text
 
 
 def standard_and_family(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -622,6 +632,60 @@ def standard_and_family(lines: Sequence[Line]) -> Iterator[Dish]:
             size = size_in(line.text)
 
 
+def _din_below(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Kajmak", "550din" and "200g", with notes in brackets anywhere.
+
+    Yields:
+        The dishes in menu order.
+    """
+    name = ""
+    note = False
+    for line, following in zip_longest(lines, lines[1:]):
+        if note or line.text.startswith("("):
+            note = ")" not in line.text
+        elif hit := _DIN_LINE.fullmatch(line.text):
+            portion = _SIZE_FIRST.match(following.text) if following else None
+            size = size_in(portion[0]) if portion else size_in(name)
+            yield Dish(name=clean(name), price=int(hit[1]), size=size)
+        elif not _SIZE_FIRST.match(line.text):
+            name = line.text
+
+
+def _prices_first(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "170 220", then "Pljeskavica 150 gr / 200 gr", and drinks such as "Ouzo 0,03130".
+
+    Yields:
+        One dish per price.
+    """
+    for line, following in zip_longest(lines, lines[1:]):
+        if line.heading:
+            continue
+        if _PRICES_ABOVE.fullmatch(line.text) and following:
+            sizes = [size_in(size) for size in _ALL_SIZES.findall(following.text)]
+            for price, size in zip_longest(line.text.split(), sizes):
+                if price:
+                    yield Dish(name=clean(following.text), price=int(price), size=size)
+        elif hit := _GLUED_DRINK.fullmatch(line.text):
+            size = size_in("1 l" if hit[2] == "1/1" else f"{hit[2]} l")
+            yield Dish(name=clean(hit[1]), price=int(hit[3]), size=size)
+
+
+def price_on_its_own(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a menu whose layouts all had the price on a line of its own.
+
+    It is "480 RSD" below the dish now. Before that it was "480din", with the portion below, and
+    at first only "350" above the dish.
+
+    Returns:
+        The dishes in menu order.
+    """
+    if any(_DIN_LINE.fullmatch(line.text) for line in lines):
+        return _din_below(lines)
+    if any(_PRICE_LINE.fullmatch(line.text) for line in lines):
+        return price_below(lines)
+    return _prices_first(lines)
+
+
 READERS: dict[str, Reader] = {
     "price_below": price_below,
     "slash_sizes": slash_sizes,
@@ -646,6 +710,7 @@ READERS: dict[str, Reader] = {
     "price_in_heading": price_in_heading,
     "whole_and_half": whole_and_half,
     "standard_and_family": standard_and_family,
+    "price_on_its_own": price_on_its_own,
 }
 
 
