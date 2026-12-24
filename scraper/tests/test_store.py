@@ -26,6 +26,7 @@ def test_load_places(tmp_path: Path) -> None:
             "renamed": {"pica": "bela pica"},
             "dated": True,
             "link": "meni.pdf",
+            "more_pages": ["https://a.rs/pice"],
         },
     ]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
@@ -48,6 +49,7 @@ def test_load_places(tmp_path: Path) -> None:
             renamed={"pica": "bela pica"},
             dated=True,
             link="meni.pdf",
+            more_pages=("https://a.rs/pice",),
         ),
     }
 

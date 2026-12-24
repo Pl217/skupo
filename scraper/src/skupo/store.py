@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from skupo.model import Copy, Item, Kind, Layout, Menu, Origin, PricePoint
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
     from pathlib import Path
 
 
@@ -17,6 +17,7 @@ class Place:
     """A restaurant and how to read its menu.
 
     `renamed` leads from ids that dishes had under an older name to the ids they have now.
+    `more_pages` are the other addresses of a menu that is spread over several.
     `link` is part of the address of the menu, when `url` is only the page that links to it.
     `dated` tells that the menu says truthfully when it was last edited.
     """
@@ -27,6 +28,7 @@ class Place:
     url: str
     layout: Layout
     link: str | None = None
+    more_pages: Sequence[str] = ()
     dated: bool = False
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
@@ -96,6 +98,7 @@ def load_places(data: Path) -> dict[str, Place]:
                 plain_titles=row.get("plain_titles") is True,
             ),
             link=_optional(row, "link"),
+            more_pages=_texts(row, "more_pages"),
             dated=row.get("dated") is True,
             renamed=_names(row, "renamed") or {},
         )

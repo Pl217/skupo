@@ -16,7 +16,7 @@ _SPELLING = str.maketrans(
     }
 )
 _UNITS = {
-    **dict.fromkeys(("g", "gr", "г", "гр"), ("g", 1)),  # noqa: RUF001 - Cyrillic on purpose
+    **dict.fromkeys(("g", "gr", "grama", "г", "гр"), ("g", 1)),  # noqa: RUF001 - Cyrillic on purpose
     **dict.fromkeys(("kg", "кг"), ("g", 1000)),
     **dict.fromkeys(("ml", "мл"), ("ml", 1)),
     "cl": ("ml", 10),
@@ -24,12 +24,12 @@ _UNITS = {
 }
 _SIZE = re.compile(
     r"(\d+(?:[.,]\d+)?)\s*"
-    r"(gr|g|гр|г|kg|кг|ml|мл|cl|l|л)"  # noqa: RUF001 - Cyrillic on purpose
+    r"(grama|gr|g|гр|г|kg|кг|ml|мл|cl|l|л)"  # noqa: RUF001 - Cyrillic on purpose
     r"(?![^\W\d_])",
     re.IGNORECASE,
 )
 
-_LITRES = re.compile(r"(?<![\d.,])0[.,]\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
+_LITRES = re.compile(r"(?<![\d.,])0[.,](?!0\b)\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 
 _PICTURES = re.compile(
     r"[\u203c\u2190-\u2bff\ufe0f\u200d\U0001f000-\U0001faff\ue000-\uf8ff]"
@@ -83,7 +83,8 @@ def clean(name: str) -> str:
     text = re.sub(r"\s*(?:\.{2,}|(?:- )?\b(?:alk|алк)\b).*$", "", name)
     text = _PICTURES.sub("", text)
     text = re.sub(r"^\d+\.\s+(?=\D)|Ø\s*\d+\s*cm", "", text)
+    text = text.split(" / ", maxsplit=1)[0]
     text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
-    text = _LITRES.sub(" ", _SIZE.sub(" ", text.split(" / ", maxsplit=1)[0]))
+    text = _LITRES.sub(" ", _SIZE.sub(" ", text))
     text = re.sub(r"(?<=\()\s+|\s+(?=\))", "", text)
     return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

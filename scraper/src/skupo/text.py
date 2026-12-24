@@ -1,6 +1,7 @@
 """Turn a saved web page or PDF into the lines a visitor would see."""
 
 import datetime
+import json
 import re
 import subprocess
 import zlib
@@ -16,6 +17,8 @@ if TYPE_CHECKING:
 # Codes of a WordPress menu plugin, which a site shows as they are when the plugin is off.
 _CODE = re.compile(r"\[(vc_custom_heading|woodmart_menu_price)\s([^\]]*)\]")
 _CODE_VALUE = re.compile(r"(\w+)=[“”″\"]([^“”″\"]*)[“”″\"]")
+# A menu kept as data in a script, which builds the page from it.
+_DATA = re.compile(r"^const DATA=(\[.*\]);", re.MULTILINE)
 _HIDDEN = frozenset({"script", "style", "noscript", "svg", "template"})
 _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
@@ -114,14 +117,40 @@ def _poppler(body: bytes, *command: str) -> str:
     return done.stdout.decode("utf-8", "replace")
 
 
+def _rows(row: object, field: str) -> list[dict[str, object]]:
+    rows = row.get(field) if isinstance(row, dict) else None
+    return [dict(each) for each in rows if isinstance(each, dict)] if isinstance(rows, list) else []
+
+
+def _data_lines(groups: object) -> Iterator[Line]:
+    """Show a menu kept as data the way its page does, without the descriptions.
+
+    Yields:
+        The headings, and for each dish its name and its price with the portion.
+    """
+    for group in _rows({"groups": groups}, "groups"):
+        yield Line(text=str(group["title"]), heading=True)
+        for section in _rows(group, "secs"):
+            yield Line(text=str(section["sr"]), heading=True)
+            for dish in _rows(section, "items"):
+                yield Line(text=str(dish["sr"]))
+                yield Line(text=f"{dish['price']} RSD {dish.get('vol', '')}".strip())
+            for note in _rows(section, "notes"):
+                yield Line(text=f"{note['label']} ({note['text']})")
+                yield Line(text=f"{note['price']} RSD")
+
+
 def html_lines(body: bytes) -> list[Line]:
     """Read the visible lines of a web page.
 
     Returns:
         The lines in page order, with headings marked.
     """
+    text = _html(body)
+    if data := _DATA.search(text):
+        return list(_data_lines(json.loads(data[1])))
     page = _Page()
-    page.feed(_html(body))
+    page.feed(text)
     page.close()
     page.flush()
     return [line for shown in page.lines for line in _codes(shown) if line.text]

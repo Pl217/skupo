@@ -529,3 +529,77 @@ def test_portions_below_in_the_older_rows() -> None:
         Dish(name="Pihtije", price=200),
         Dish(name="Palačinke", price=210),
     ]
+
+
+def test_sizes_in_heading() -> None:
+    lines = _lines(
+        "# Krilca 300/500g",
+        "350 / 650 rsd",
+        "# Prstići 250g",
+        "510 rsd",
+        "# Pomfrit",
+        "310 rsd",
+        "250g, kečap",
+        "# Burger",
+        "1150 rsd",
+        "Govedina 200g, luk",
+        "# Onion rings",
+        "390 rsd",
+    )
+
+    assert read_dishes(lines, Layout("sizes_in_heading", sections={})) == [
+        Dish(name="Krilca", price=350, size="300 g"),
+        Dish(name="Krilca", price=650, size="500 g"),
+        Dish(name="Prstići", price=510, size="250 g"),
+        Dish(name="Pomfrit", price=310, size="250 g"),
+        Dish(name="Burger", price=1150),
+        Dish(name="Onion rings", price=390),
+    ]
+
+
+def test_named_sizes() -> None:
+    lines = _lines(
+        "# Verde",
+        "Pelat, pečurke",
+        "Mala 26 · Srednja 36 · Porodična 46760 \u2013 890 \u2013 1320",
+        "# Piroška",
+        "Jedna veličina950",
+    )
+
+    assert read_dishes(lines, Layout("named_sizes", sections={})) == [
+        Dish(name="Verde mala", price=760),
+        Dish(name="Verde srednja", price=890),
+        Dish(name="Verde porodična", price=1320),
+        Dish(name="Piroška", price=950),
+    ]
+
+
+def test_heading_or_line() -> None:
+    lines = _lines(
+        "Početna",
+        "# Burgeri",
+        "Cena",
+        "# Nemiročki burger 610 grama",
+        "230 grama mesa, pomfrit 150 grama",
+        "820rsd",
+        "# 880rsd",
+        "# Urnebes",
+        "sir, ulje. 200 grama",
+        "450",
+        "# Vode 0.33L",
+        "ROSA",
+        "180",
+        "FANTA",
+        "0.25l/270",
+        "NES",
+        "190,00 RSD",
+    )
+    sections = {"burgeri": "Burgeri", "vode": "Vode"}
+
+    assert read_dishes(lines, Layout("heading_or_line", sections=sections)) == [
+        Dish(name="Nemiročki burger", price=820, size="610 g", section="Burgeri"),
+        Dish(name="Urnebes", price=450, size="200 g", section="Burgeri"),
+        Dish(name="ROSA", price=180, size="330 ml", section="Vode"),
+        Dish(name="FANTA", price=270, size="250 ml", section="Vode"),
+        Dish(name="NES", price=190, size="330 ml", section="Vode"),
+    ]

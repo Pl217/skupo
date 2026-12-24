@@ -104,6 +104,7 @@ const Place = z.strictObject({
   address: z.string(),
   url: z.url({ protocol: /^https$/u }),
   link: z.string().optional(),
+  more_pages: z.array(z.url({ protocol: /^https$/u })).optional(),
   reader: z.string(),
   drinks_start_at: z.array(z.string()).optional(),
   food_starts_at: z.array(z.string()).optional(),

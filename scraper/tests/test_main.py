@@ -27,7 +27,7 @@ def data(tmp_path: Path) -> Path:
 def web(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
     pages: dict[str, bytes] = {}
 
-    def fake_fetch(url: str, _link: str | None) -> bytes:
+    def fake_fetch(url: str, _link: str | None = None) -> bytes:
         if url not in pages:
             raise FetchError(f"{url}: gone")
         return pages[url]
@@ -111,6 +111,28 @@ def test_the_day_of_editing_is_kept_only_for_places_that_tell_it_truthfully(
 
     assert load_menu(data, "a").copies[0].edited == "2024-05-05"
     assert load_menu(data, "b").copies[0].edited is None
+
+
+def test_a_menu_can_have_several_pages(data: Path, web: dict[str, bytes], tmp_path: Path) -> None:
+    places = json.loads((data / "places.json").read_text("utf-8"))
+    places[0] |= {"more_pages": ["https://a.rs/pice"], "dated": True}
+    (data / "places.json").write_text(json.dumps(places), "utf-8")
+    page = '<meta property="article:modified_time" content="{}T10:00:00+00:00" />'
+    page += "<p>{}</p><p>{} rsd</p>"
+    food, drinks = tmp_path / "food", tmp_path / "drinks"
+    food.write_text(page.format("2024-02-02", "Supa", 200), "utf-8")
+    drinks.write_text(page.format("2024-03-03", "Kafa", 100), "utf-8")
+
+    assert _run(data, "import", "a", "2024-04-04", str(food), str(drinks)) == 0
+    assert [item.name for item in load_menu(data, "a").items] == ["Supa", "Kafa"]
+    assert load_menu(data, "a").copies[0].edited == "2024-03-03"
+
+    web["https://a.rs/"] = food.read_bytes()
+    assert _run(data, "check", "a") == 1, "the page with the drinks is gone"
+
+    web["https://a.rs/pice"] = page.format("2025-05-05", "Kafa", 120).encode()
+    assert _run(data, "check", "a") == 0
+    assert [len(item.history) for item in load_menu(data, "a").items] == [1, 2]
 
 
 def test_a_copy_without_prices_is_never_saved(data: Path, tmp_path: Path) -> None:

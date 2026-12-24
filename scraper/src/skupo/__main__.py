@@ -22,20 +22,22 @@ if TYPE_CHECKING:
 
 
 def _add(
-    data: Path, place: Place, body: bytes, *, date: str, origin: Origin, trust: bool
+    data: Path, place: Place, pages: Sequence[bytes], *, date: str, origin: Origin, trust: bool
 ) -> list[str]:
-    """Read one copy and save it, unless it looks wrong.
+    """Read one copy, which can have several pages, and save it, unless it looks wrong.
 
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    dishes = read_dishes(menu_lines(body), place.layout)
+    lines = [line for page in pages for line in menu_lines(page)]
+    dishes = read_dishes(lines, place.layout)
     menu = connect(load_menu(data, place.slug), place.renamed)
     found = use_new_names(identify(dishes), place.renamed)
     wrong = problems(menu, found)
     if wrong and not (trust and found):
         return wrong
-    edited = edited_on(body) if place.dated else None
+    days = [day for page in pages if place.dated and (day := edited_on(page))]
+    edited = max(days, default=None)
     menu = add_copy(menu, found, date=date, origin=origin, edited=edited)
     save_menu(data, place.slug, menu)
     print(f"{place.slug}: {len(found)} items on {date}")
@@ -49,8 +51,8 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool) -> int:
     held = 0
     for place in places:
         try:
-            body = fetch(place.url, place.link)
-            wrong = _add(data, place, body, date=date, origin=Origin.SITE, trust=trust)
+            pages = [fetch(place.url, place.link), *map(fetch, place.more_pages)]
+            wrong = _add(data, place, pages, date=date, origin=Origin.SITE, trust=trust)
         except (FetchError, subprocess.SubprocessError) as error:
             wrong = [str(error)]
         if wrong:
@@ -74,7 +76,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     saved = commands.add_parser("import", help="add a saved copy; oldest copies first")
     saved.add_argument("slug")
     saved.add_argument("date", type=lambda text: datetime.date.fromisoformat(text).isoformat())
-    saved.add_argument("file", type=Path)
+    saved.add_argument("file", type=Path, nargs="+", help="every page of the menu")
     saved.add_argument("--origin", type=Origin, choices=list(Origin), default=Origin.ARCHIVE)
     options = parser.parse_args(arguments)
 
@@ -85,7 +87,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     wrong = _add(
         options.data,
         places[options.slug],
-        options.file.read_bytes(),
+        [file.read_bytes() for file in options.file],
         date=options.date,
         origin=options.origin,
         trust=options.trust,

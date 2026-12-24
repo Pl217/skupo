@@ -1,4 +1,5 @@
 import gzip
+import json
 import subprocess
 
 import pytest
@@ -67,6 +68,31 @@ def test_the_title_of_a_tab_is_a_heading_above_what_it_holds() -> None:
         "Niš",
         "Sok",
         "Čaj",
+    ]
+
+
+def test_a_menu_kept_as_data_is_shown_like_on_its_page() -> None:
+    beers = {
+        "sr": "PIVA",
+        "items": [
+            {"sr": "Moretti", "price": "360,00", "vol": "0,33 l"},
+            {"sr": "Mohito", "price": "600,00"},
+        ],
+        "notes": [{"label": "Dodaci", "text": "limun", "price": "80"}],
+    }
+    data = json.dumps([{"title": "KARTA PIĆA", "secs": [beers, {"sr": "VINA"}]}])
+    page = f"<h1>Meni</h1><script>\nconst DATA={data};\nconst app=1;</script>"
+
+    assert menu_lines(page.encode()) == [
+        Line(text="KARTA PIĆA", heading=True),
+        Line(text="PIVA", heading=True),
+        Line(text="Moretti"),
+        Line(text="360,00 RSD 0,33 l"),
+        Line(text="Mohito"),
+        Line(text="600,00 RSD"),
+        Line(text="Dodaci (limun)"),
+        Line(text="80 RSD"),
+        Line(text="VINA", heading=True),
     ]
 
 

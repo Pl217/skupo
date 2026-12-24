@@ -50,6 +50,13 @@ _MEASURE = re.compile(r"[\d,]+(?: GR)?")
 _PORTION_PRICES = re.compile(r"[\d.]{2,6}(?:/[\d.]{3,6})?(?: - [\d.]{3,6}/[\d.]{3,6})?")
 _ROW_WITH_DASH = re.compile(rf"(?:\|\| )?(\S.*?) \u2013 {_NUMBER},00")
 _NAME_END = re.compile(r"\s+(?:[\d.]+\s?)?(?:k?gr?|kom|porcija)\b|\s*\(")
+_SIZES = re.compile(r"\s(\d+(?:/\d+)*)\s?g$")
+_PRICES = re.compile(r"\d+(?: / \d+)*(?= rsd$)")
+_THREE_SIZES = re.compile(
+    r"(\w+) \d\d · (\w+) \d\d · (\w+) \d\d(\d{3,4}) \u2013 (\d{3,4}) \u2013 (\d{3,4})"
+)
+_LAST_PRICE = re.compile(rf"(?:(0\.\d+l)\s?/\s?)?{_NUMBER}(?:rsd|,00 RSD)?")
+_PORTION_LINE = re.compile(r"(?:.*\. ?)?(\d+ grama)")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -450,6 +457,65 @@ def portions_below(lines: Sequence[Line]) -> Iterator[Dish]:
                     yield Dish(name=clean(each), price=_number(price), size=size_in(weight))
 
 
+def sizes_in_heading(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Krilca 300/500g" in a heading and "350 / 650 rsd" below.
+
+    A dish without a weight in its name can have it below the price: "250g, kečap".
+
+    Yields:
+        One dish per price.
+    """
+    for heading, below, about in zip(lines, lines[1:], [*lines[2:], Line(text="")], strict=False):
+        prices = _PRICES.match(below.text)
+        if not heading.heading or prices is None:
+            continue
+        amounts = prices[0].split(" / ")
+        sizes = _SIZES.search(heading.text)
+        weights = sizes[1].split("/") if sizes else re.findall(r"^\d+(?=g,)", about.text) or [""]
+        name = clean(heading.text[: sizes.start()] if sizes else heading.text)
+        for price, weight in zip(amounts, weights, strict=False):
+            yield Dish(name=name, price=int(price), size=size_in(f"{weight} g"))
+
+
+def named_sizes(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read pizzas in a heading, with "Mala 26 · Srednja 36 · Porodična 46710 - 860 - 1350" below.
+
+    Yields:
+        One dish per price, named after its size.
+    """
+    name = ""
+    for line in lines:
+        if line.heading:
+            name = clean(line.text)
+        elif hit := _THREE_SIZES.fullmatch(line.text):
+            for label, price in ((hit[1], hit[4]), (hit[2], hit[5]), (hit[3], hit[6])):
+                yield Dish(name=f"{name} {label.lower()}", price=int(price))
+        elif one := re.fullmatch(r"Jedna veličina(\d{3,4})", line.text):
+            yield Dish(name=name, price=int(one[1]))
+
+
+def heading_or_line(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, what is in it, and only "1130" or "820rsd".
+
+    Below the title of a section, a drink can also be a line: "Fanta", then "0.25l/270". The
+    title can have the size of all its drinks. A price in a heading is the one for delivery.
+
+    Yields:
+        The dishes in menu order.
+    """
+    title = lines[0].text if lines else ""
+    name = above = ""
+    for line in lines[1:]:
+        hit = _LAST_PRICE.fullmatch(line.text)
+        if line.heading:
+            name = name if hit else line.text
+        elif hit:
+            portion = _PORTION_LINE.fullmatch(above)
+            size = size_in(hit[1] or name) or size_in(portion[1] if portion else title)
+            yield Dish(name=clean(name or above), price=_number(hit[2]), size=size)
+        above = line.text
+
+
 READERS: dict[str, Reader] = {
     "price_below": price_below,
     "slash_sizes": slash_sizes,
@@ -468,6 +534,9 @@ READERS: dict[str, Reader] = {
     "columns": columns,
     "variants": variants,
     "portions_below": portions_below,
+    "sizes_in_heading": sizes_in_heading,
+    "named_sizes": named_sizes,
+    "heading_or_line": heading_or_line,
 }
 
 
