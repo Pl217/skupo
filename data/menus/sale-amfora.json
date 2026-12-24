@@ -338,7 +338,7 @@
 {"id": "svinjski raznjic", "name": "Свињски ражњић", "kind": "food", "section": "Jela sa roštilja", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 600, "size": "400 g"}]},
 {"id": "punjeni batak", "name": "Пуњени батак", "kind": "food", "section": "Jela sa roštilja", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 540, "size": "500 g"}]},
 {"id": "jagnjetina", "name": "Јагњетина", "kind": "food", "section": "Jela po porudžbini", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 2000, "size": "1000 g"}]},
-{"id": "dimljena butkica osobe", "name": "Димљена буткица (2 особе)", "kind": "food", "section": "Jela po porudžbini", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 1300}]},
+{"id": "dimljena butkica 2 osobe", "name": "Димљена буткица (2 особе)", "kind": "food", "section": "Jela po porudžbini", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 1300}]},
 {"id": "skusa", "name": "Скуша", "kind": "food", "section": "Riblji specijaliteti", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 500, "size": "400 g"}]},
 {"id": "filet soma", "name": "Филет сома", "kind": "food", "section": "Riblji specijaliteti", "gone": "2022-12-01", "history": [{"date": "2017-07-23", "price": 500, "size": "400 g"}]}
 ]}

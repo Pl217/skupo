@@ -82,7 +82,7 @@
 {"id": "punjena vesalica", "name": "Punjena vešalica", "kind": "food", "section": "Jela sa roštilja", "history": [{"date": "2022-12-04", "price": 900}, {"date": "2024-02-27", "price": 1090}, {"date": "2026-12-23", "price": 1250, "size": "500 g"}]},
 {"id": "marinirani svinjski vrat", "name": "Marinirani svinjski vrat", "kind": "food", "section": "Jela sa roštilja", "history": [{"date": "2026-12-23", "price": 980, "size": "250 g"}]},
 {"id": "mesano meso za dve osobe", "name": "Mešano meso(za dve osobe)", "kind": "food", "section": "Jela sa roštilja", "history": [{"date": "2022-12-04", "price": 1300, "size": "700 g"}, {"date": "2024-02-27", "price": 1800, "size": "700 g"}, {"date": "2026-12-23", "price": 1920, "size": "750 g"}]},
-{"id": "triologija za osobe", "name": "Triologija (za 2 osobe)", "kind": "food", "section": "Specijaliteti kuće", "history": [{"date": "2026-12-23", "price": 1950}]},
+{"id": "triologija za 2 osobe", "name": "Triologija (za 2 osobe)", "kind": "food", "section": "Specijaliteti kuće", "history": [{"date": "2026-12-23", "price": 1950}]},
 {"id": "kapama cair", "name": "Kapama \"Čair\"", "kind": "food", "section": "Specijaliteti kuće", "history": [{"date": "2026-12-23", "price": 1500}]},
 {"id": "voz juzna pruga", "name": "Voz \"Južna pruga\"", "kind": "food", "section": "Specijaliteti kuće", "history": [{"date": "2026-12-23", "price": 5600}]},
 {"id": "pastrmka", "name": "Pastrmka", "kind": "food", "section": "Ribe i morski plodovi", "history": [{"date": "2022-12-04", "price": 800}, {"date": "2024-02-27", "price": 900}, {"date": "2026-12-23", "price": 950, "size": "250 g"}]},
