@@ -215,6 +215,7 @@
 {"id": "limunada casa", "name": "Limunada čaša", "kind": "drink", "section": "Prirodni sokovi", "history": [{"date": "2026-12-25", "price": 220, "size": "200 ml"}]},
 {"id": "rosa 750 ml", "name": "Rosa", "kind": "drink", "section": "Prirodne vode", "history": [{"date": "2026-12-25", "price": 200, "size": "750 ml"}]},
 {"id": "rosa 330 ml", "name": "Rosa", "kind": "drink", "section": "Prirodne vode", "history": [{"date": "2026-12-25", "price": 120, "size": "330 ml"}]},
-{"id": "mineralna voda heba", "name": "Mineralna voda “Heba”", "kind": "drink", "section": "Mineralne vode", "history": [{"date": "2026-12-25", "price": 220, "size": "1000 ml"}]},
-{"id": "mineralna voda knjaz milos", "name": "Mineralna voda “Knjaz Miloš”", "kind": "drink", "section": "Mineralne vode", "history": [{"date": "2026-12-25", "price": 120}]}
+{"id": "mineralna voda heba 1000 ml", "name": "Mineralna voda “Heba”", "kind": "drink", "section": "Mineralne vode", "history": [{"date": "2026-12-25", "price": 220, "size": "1000 ml"}]},
+{"id": "mineralna voda knjaz milos", "name": "Mineralna voda “Knjaz Miloš”", "kind": "drink", "section": "Mineralne vode", "history": [{"date": "2026-12-25", "price": 120}]},
+{"id": "mineralna voda heba 200 ml", "name": "Mineralna voda “Heba”", "kind": "drink", "section": "Mineralne vode", "history": [{"date": "2026-12-25", "price": 45, "size": "200 ml"}]}
 ]}

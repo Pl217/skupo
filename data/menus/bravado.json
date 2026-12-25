@@ -141,6 +141,7 @@
 {"id": "marinirane pecurke", "name": "Marinirane pečurke", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 160, "size": "100 g"}]},
 {"id": "jaje", "name": "Jaje", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 70}]},
 {"id": "francuska salata 100 g", "name": "Francuska salata", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 200, "size": "100 g"}]},
+{"id": "zelena salata 100 g", "name": "Zelena salata", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 40, "size": "100 g"}]},
 {"id": "rukola", "name": "Rukola", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 50, "size": "30 g"}]},
 {"id": "paradajz", "name": "Paradajz", "kind": "food", "section": "Nadevi za sendvič", "history": [{"date": "2026-12-25", "price": 50}]},
 {"id": "paleta sireva", "name": "Paleta sireva", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-25", "price": 2200}]},

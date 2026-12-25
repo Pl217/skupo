@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-04-05", "origin": "archive", "edited": "2023-08-02"}, {"date": "2024-09-15", "origin": "archive", "edited": "2024-05-17"}, {"date": "2026-12-23", "origin": "site", "edited": "2025-11-14", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2024-04-05", "origin": "archive", "edited": "2023-08-02"}, {"date": "2024-09-15", "origin": "archive", "edited": "2024-05-17"}, {"date": "2026-12-23", "origin": "site", "edited": "2025-11-14", "last_seen": "2026-12-25"}],
 "items": [
 {"id": "dulanovic sljiva", "name": "Dulanović šljiva", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 200}, {"date": "2024-09-15", "price": 220}, {"date": "2026-12-23", "price": 240}]},
 {"id": "dulanovic viljamovka", "name": "Dulanović viljamovka", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 240}, {"date": "2024-09-15", "price": 250}, {"date": "2026-12-23", "price": 270}]},
@@ -45,6 +45,8 @@
 {"id": "baraba dunja", "name": "Baraba dunja", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 240}, {"date": "2024-09-15", "price": 280}]},
 {"id": "baraba viljamovka", "name": "Baraba viljamovka", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2024-04-05", "price": 240}, {"date": "2024-09-15", "price": 280}]},
 {"id": "zora sljiva", "name": "Zora šljiva", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 340}]},
+{"id": "emperius sljiva 12 godina", "name": "Emperius šljiva 12 godina", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 880}]},
+{"id": "emperius sljiva 15 godina", "name": "Emperius šljiva 15 godina", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 1660}]},
 {"id": "damska sljiva", "name": "Damska šljiva", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 480}]},
 {"id": "vozdov grumen kajsija", "name": "Voždov grumen kajsija", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 370}]},
 {"id": "medovaca", "name": "Medovača", "kind": "drink", "section": "Rakije i aperitivi", "history": [{"date": "2026-12-23", "price": 450}]},

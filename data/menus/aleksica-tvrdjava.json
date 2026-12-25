@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-25"}],
 "items": [
 {"id": "njeguski prsut", "name": "Njeguški pršut", "kind": "food", "section": "Hladno predjelo", "history": [{"date": "2026-12-23", "price": 500, "size": "100 g"}]},
 {"id": "kraski vrat", "name": "Kraški vrat", "kind": "food", "section": "Hladno predjelo", "history": [{"date": "2026-12-23", "price": 500, "size": "100 g"}]},
@@ -148,6 +148,7 @@
 {"id": "pepa prase", "name": "Pepa Prase", "kind": "food", "section": "Dečji meni", "history": [{"date": "2026-12-23", "price": 599}]},
 {"id": "lepinja", "name": "Lepinja", "kind": "food", "section": "Hleb", "history": [{"date": "2026-12-23", "price": 99}]},
 {"id": "hrono hleb", "name": "Hrono hleb", "kind": "food", "section": "Hleb", "history": [{"date": "2026-12-23", "price": 160, "size": "100 g"}]},
+{"id": "domaci hleb", "name": "Domaći hleb", "kind": "food", "section": "Hleb", "history": [{"date": "2026-12-23", "price": 30}]},
 {"id": "pomfrit", "name": "Pomfrit", "kind": "food", "section": "Prilozi", "history": [{"date": "2026-12-23", "price": 399, "size": "200 g"}]},
 {"id": "pekarski krompir", "name": "Pekarski krompir", "kind": "food", "section": "Prilozi", "history": [{"date": "2026-12-23", "price": 399, "size": "200 g"}]},
 {"id": "grilovano povrce", "name": "Grilovano povrće", "kind": "food", "section": "Prilozi", "history": [{"date": "2026-12-23", "price": 449, "size": "200 g"}]},

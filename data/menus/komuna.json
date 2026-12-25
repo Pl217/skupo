@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-25"}],
 "items": [
 {"id": "negazirani sok next", "name": "NEGAZIRANI SOK NEXT", "kind": "drink", "section": "Bezalkoholna pića", "history": [{"date": "2026-12-24", "price": 290, "size": "200 ml"}]},
 {"id": "ledeni caj od breskve 400 ml", "name": "LEDENI ČAJ OD BRESKVE", "kind": "drink", "section": "Bezalkoholna pića", "history": [{"date": "2026-12-24", "price": 290, "size": "400 ml"}]},
@@ -60,6 +60,7 @@
 {"id": "frappe natural banana jagoda", "name": "FRAPPE 100% NATURAL *BANANA, JAGODA", "kind": "drink", "section": "Kafa", "history": [{"date": "2026-12-24", "price": 540}]},
 {"id": "milk shake plazma cokolada", "name": "MILK SHAKE *PLAZMA, ČOKOLADA", "kind": "drink", "section": "Kafa", "history": [{"date": "2026-12-24", "price": 540}]},
 {"id": "kuvano vino", "name": "KUVANO VINO", "kind": "drink", "section": "Kafa", "history": [{"date": "2026-12-24", "price": 470}]},
+{"id": "bademovo mleko dodatak", "name": "BADEMOVO MLEKO DODATAK", "kind": "drink", "section": "Kafa", "history": [{"date": "2026-12-24", "price": 30}]},
 {"id": "drambuie", "name": "DRAMBUIE", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 420}]},
 {"id": "bulleit rye", "name": "BULLEIT RYE", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 480}]},
 {"id": "bulleit bourbon", "name": "BULLEIT BOURBON", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 430}]},
@@ -78,6 +79,8 @@
 {"id": "glenfiddich", "name": "GLENFIDDICH 12", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 480}]},
 {"id": "four roses", "name": "FOUR ROSES", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 310}]},
 {"id": "smirnoff", "name": "SMIRNOFF", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 310}]},
+{"id": "finlandia", "name": "FINLANDIA", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 310}]},
+{"id": "finlandia sa ukusom", "name": "FINLANDIA sa ukusom", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 340}]},
 {"id": "beluga", "name": "BELUGA", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 530}]},
 {"id": "finsbury dry", "name": "FINSBURY DRY", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 290}]},
 {"id": "hendrick s", "name": "HENDRICK'S", "kind": "drink", "section": "Žestina", "history": [{"date": "2026-12-24", "price": 420}]},

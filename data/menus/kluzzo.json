@@ -1,4 +1,4 @@
-{"copies": [{"date": "2019-04-12", "origin": "archive", "last_seen": "2020-07-31"}, {"date": "2021-05-07", "origin": "archive"}, {"date": "2021-09-26", "origin": "archive", "last_seen": "2021-12-08"}, {"date": "2023-10-04", "origin": "archive", "last_seen": "2024-05-21"}, {"date": "2024-07-16", "origin": "archive", "last_seen": "2024-09-20"}, {"date": "2026-04-19", "origin": "archive", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2019-04-12", "origin": "archive", "last_seen": "2020-07-31"}, {"date": "2021-05-07", "origin": "archive"}, {"date": "2021-09-26", "origin": "archive", "last_seen": "2021-12-08"}, {"date": "2023-10-04", "origin": "archive", "last_seen": "2024-05-21"}, {"date": "2024-07-16", "origin": "archive", "last_seen": "2024-09-20"}, {"date": "2026-04-19", "origin": "archive", "last_seen": "2026-12-25"}],
 "items": [
 {"id": "double cheese", "name": "Double cheese", "kind": "food", "section": "Tostevi i sendviči", "history": [{"date": "2019-04-12", "price": 240, "size": "500 g"}, {"date": "2021-05-07", "price": 260, "size": "500 g"}, {"date": "2023-10-04", "price": 340, "size": "500 g"}, {"date": "2024-07-16", "price": 380, "size": "500 g"}, {"date": "2026-04-19", "price": 410, "size": "500 g"}]},
 {"id": "standard", "name": "Standard", "kind": "food", "section": "Tostevi i sendviči", "history": [{"date": "2019-04-12", "price": 120, "size": "270 g"}, {"date": "2021-05-07", "price": 140, "size": "270 g"}, {"date": "2023-10-04", "price": 210, "size": "270 g"}, {"date": "2024-07-16", "price": 250, "size": "270 g"}, {"date": "2026-04-19", "price": 270, "size": "270 g"}]},
@@ -15,7 +15,11 @@
 {"id": "srpski tost", "name": "Srpski tost", "kind": "food", "section": "Tostevi i sendviči", "history": [{"date": "2026-04-19", "price": 450, "size": "500 g"}]},
 {"id": "bruno sendvic", "name": "Bruno sendvič", "kind": "food", "section": "Tostevi i sendviči", "history": [{"date": "2026-04-19", "price": 500, "size": "350 g"}]},
 {"id": "chicken twist", "name": "Chicken twist", "kind": "food", "section": "Tostevi i sendviči", "history": [{"date": "2026-04-19", "price": 600, "size": "550 g"}]},
-{"id": "dukat jogurt", "name": "Dukat jogurt", "kind": "drink", "section": "Pića", "history": [{"date": "2023-10-04", "price": 60, "size": "250 g"}, {"date": "2024-07-16", "price": 80, "size": "250 g"}]},
+{"id": "masline", "name": "Masline", "kind": "food", "section": "Dodaci", "history": [{"date": "2023-10-04", "price": 30}]},
+{"id": "pecurke", "name": "Pečurke", "kind": "food", "section": "Dodaci", "history": [{"date": "2023-10-04", "price": 30}]},
+{"id": "ajvar", "name": "Ajvar", "kind": "food", "section": "Dodaci", "history": [{"date": "2023-10-04", "price": 30}]},
+{"id": "topi sir", "name": "Topi sir", "kind": "food", "section": "Dodaci", "history": [{"date": "2019-04-12", "price": 40}]},
+{"id": "dukat jogurt", "name": "Dukat jogurt", "kind": "drink", "section": "Pića", "history": [{"date": "2021-05-07", "price": 40, "size": "250 g"}, {"date": "2023-10-04", "price": 60, "size": "250 g"}, {"date": "2024-07-16", "price": 80, "size": "250 g"}]},
 {"id": "balans", "name": "Balans", "kind": "drink", "section": "Pića", "history": [{"date": "2021-05-07", "price": 60, "size": "330 g"}, {"date": "2023-10-04", "price": 90, "size": "330 g"}, {"date": "2024-07-16", "price": 100, "size": "330 g"}]},
 {"id": "coca cola", "name": "Coca cola", "kind": "drink", "section": "Pića", "history": [{"date": "2024-07-16", "price": 130}]},
 {"id": "coca zero", "name": "Coca Zero", "kind": "drink", "section": "Pića", "history": [{"date": "2024-07-16", "price": 130}]},

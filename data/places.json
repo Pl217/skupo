@@ -5,6 +5,11 @@
     "address": "Bulevar Nemanjića 11b",
     "url": "https://boutiquerestoran.com/boutique-nis",
     "reader": "one_line",
+    "names": {
+      "Pizzeria": {
+        "focaccia": ["FOCACCIA", "FOCACCIA sa parmezanom", "FOCACCIA sa tri vrste namaza"]
+      }
+    },
     "drinks_start_at": ["bezalkoholna pica"],
     "food_starts_at": ["dezerti"],
     "renamed": {
@@ -35,6 +40,11 @@
     "address": "Davidova 8",
     "url": "https://irishpubcrazyhorse.com/meni",
     "reader": "one_line",
+    "names": {
+      "Prilozi": {
+        "pikantni krompir": ["Pikantni krompir", "Pikantni krompir umesto pomfrita"]
+      }
+    },
     "drinks_start_at": ["bezalkoholna pica"],
     "food_starts_at": ["deserti"],
     "ends_at": "jelovnik",
@@ -193,6 +203,11 @@
     "address": "Mihajla Pupina 18",
     "url": "https://restoranizvor.com/restoran-izvor-meni.pdf",
     "reader": "price_at_end",
+    "names": {
+      "Rakije i aperitivi": {
+        "emperius sljiva": ["Emperius šljiva 12 godina", "Emperius šljiva 15 godina"]
+      }
+    },
     "dated": true,
     "food_starts_at": ["hleb"],
     "sections": {
@@ -251,6 +266,7 @@
     "address": "Nikole Pašića bb",
     "url": "https://www.kluzzo.com/ponuda",
     "reader": "under_heading",
+    "lowest_price": 30,
     "drinks_start_at": ["pica"],
     "food_starts_at": ["slatke palacinke"],
     "sections": {
@@ -319,6 +335,7 @@
     "address": "Vojvode Vuka 12",
     "url": "https://ministarstvobeerbar.com/",
     "reader": "under_heading",
+    "lowest_price": 40,
     "drinks_start_at": ["tocena piva"],
     "food_starts_at": ["hrana"],
     "sections": {
@@ -576,6 +593,11 @@
     "address": "Nikole Pašića 36",
     "url": "https://restoranstambolijski.rs/jelovnik",
     "reader": "price_below",
+    "names": {
+      "Belo vino": {
+        "terasa": ["Terasa Šardone", "Terasa Sovinjon blan"]
+      }
+    },
     "drinks_start_at": ["aperitiv"],
     "sections": {
       "dorucak": "Doručak",
@@ -906,6 +928,7 @@
     "address": "Bulevar Nikole Tesle bb",
     "url": "https://aleksic.tvrdjava.rs/meni.html",
     "reader": "price_glued",
+    "lowest_price": 30,
     "drinks_start_at": ["topli i hladni napici"],
     "ends_at": "rezervisite sto i uzivajte"
   },
@@ -1916,6 +1939,7 @@
     "links": [".pdf"],
     "links_host": "framerusercontent.com",
     "reader": "from_picture",
+    "lowest_price": 30,
     "script": "latin",
     "drinks_start_at": ["bezalkoholna pica"],
     "food_starts_at": ["dorucak"],
@@ -1960,6 +1984,7 @@
         "latte": "COFFEE MOCCA LATTE"
       },
       "Žestina": {
+        "finlandia": ["FINLANDIA", "FINLANDIA sa ukusom"],
         "hendrick": "HENDRICK'S",
         "pink gordon": "PINK GORDON'S"
       },
@@ -2106,6 +2131,9 @@
     ],
     "renamed": {
       "biftek u biber sosu": "biftek sa izborom sosa",
+      "courvoisier": "courvoisier v s o p",
+      "martell": "martell v s o p",
+      "remy martin": "remy martin v s o p",
       "margarita": "margarita (pice)",
       "nutela": "nutela (palacinke i poslastice)"
     },
@@ -2185,6 +2213,14 @@
         "ohovane lignje porcje manja": "Pohovane lignje (manja)"
       },
       "Žestoka pića": {
+        "ballantine": ["ballantine's 12 godina", "ballantine's 17 godina", "ballantine's 30 godina"],
+        "chivas regal": ["chivas regal 12 godina", "chivas regal 18 godina"],
+        "chivas": "chivas regal 21 godina",
+        "famous grouse": "famous grouse 12 godina",
+        "martell": ["martell V.S.O.P.", "martell XO"],
+        "courvoisier": ["courvoisier V.S.O.P.", "courvoisier XO"],
+        "remy martin": ["remy martin V.S.O.P.", "remy martin XO"],
+        "vinjak": ["vinjak", "vinjak 5", "vinjak XO"],
         "stara sokolova vinjak itnie": "Stara Sokolova vinjak",
         "travarica lekovitih trava manastir sukovo": "Travarica",
         "kraljica prirodna od sljive odlezala u hrastovom buretu godina": "Kraljica",
@@ -2223,6 +2259,7 @@
     "links_host": "api.niskimeni.rs",
     "dated": true,
     "reader": "from_picture",
+    "lowest_price": 40,
     "script": "latin",
     "drinks_start_at": ["topli i hladni napici"],
     "areas": [
@@ -2568,6 +2605,7 @@
         "oslic fileti": "OSLIĆ, FILETI"
       },
       "Salate": {
+        "mladjeluk": "MLADI LUK",
         "sopska salata ge sb ce e soo": "ŠOPSKA SALATA",
         "krastavac": "KRASTAVAC SALATA",
         "svezi kupus os r vao": "SVEŽI KUPUS",
@@ -2600,6 +2638,7 @@
         "cube borovnica mix": "CUBE BOROVNICA MIX"
       },
       "Vode": {
+        "aqua viva negazirana": ["AQUA VIVA (NEGAZIRANA) 1 l", "AQUA VIVA (NEGAZIRANA) 0,33 l"],
         "soda sifon": "SODA, SIFON",
         "aqua viva": "AQUA VIVA (NEGAZIRANA)"
       },
@@ -2884,6 +2923,9 @@
       }
     ],
     "names": {
+      "Vode": {
+        "heba gazirana": ["Хеба газирана (флаша)", "Хеба газирана", "Хеба газирана", "Хеба газирана"]
+      },
       "Doručak": {
         "kabak": "Кабак омлет",
         "jaje na oko sa": "Јаје на око са сланином, кобасицом или сиром",
@@ -2971,6 +3013,8 @@
     "links_host": "api.niskimeni.rs",
     "dated": true,
     "reader": "dots_between",
+    "lowest_price": 45,
+    "renamed": {"mineralna voda heba": "mineralna voda heba 1000 ml"},
     "drinks_start_at": ["zestoka pica"],
     "sections": {
       "ladni mezeluci": "Hladni mezeluci",
@@ -3055,6 +3099,7 @@
     "links_host": "api.niskimeni.rs",
     "dated": true,
     "reader": "spaced_digits",
+    "lowest_price": 40,
     "drinks_start_at": ["karta pica", "karta vina"],
     "food_starts_at": ["jelovnik"],
     "sections": {
