@@ -9,7 +9,7 @@ from skupo.model import Dish, Kind, Line
 from skupo.names import clean, key, price_in, section_name, size_in, without_price
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Sequence
 
     from skupo.model import Layout
 
@@ -40,7 +40,7 @@ _SENTENCE = re.compile(r"\b(?:je|је)\b")  # noqa: RUF001 - Latin and Cyrillic
 _SIZE_FIRST = re.compile(r"\(?\d[\d.,]*\s?\w{1,2}\b")
 _SIZE_LAST = re.compile(r"[-\u2013]\s*(\d[\d.,]*\s?\w{1,2})$")
 _SLASH_PRICES = re.compile(r"\d{2,4}(?:\s*/\s*\d{2,4})*")
-_ROW = re.compile(rf"(\S.*?)\s+{_NUMBER},00")
+_ROW = re.compile(rf"(\S.*?)\s+{_NUMBER}[.,]00")
 _DASH = re.compile(rf"(.+?) - {_NUMBER} ?дин[.,]?(?: / {_NUMBER}(?: ?дин\.?)?)?")
 _BARE_PRICE = re.compile(rf"{_NUMBER}(?:,00)?")
 _WEIGHT_AT_EDGE = re.compile(r"^\(?\d[\d.,]*\s?k?g\b|\d[\d.,]*\s?k?g$")
@@ -70,9 +70,9 @@ _GLUED_DRINK = re.compile(r"(\D.*?)\s?(0,0[35]|0,25|0,[2357]|1/1)?(\d{2,3})")
 _ALL_SIZES = re.compile(r"\d+ (?:k?g|gr)\b")
 _FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
 _DINARS = re.compile(r"\s?ди", re.IGNORECASE)
-_REAL = re.compile(r"[^\W\d_]{3}")
+_REAL = re.compile(r"[^\W\d_]{3}|7 ?[Uu]p")
 _REAL_END = re.compile(  # an age can stand last: "Chivas Regal 12", "Aberlour 12YO"
-    r"[^\W\d_]{3}|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
+    r"[^\W\d_]{3}|7 ?[Uu]p$|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
 )
 _NO_SIZE = re.compile(r"[2-9]\d{3} ml|\d g")  # a lost comma ("0,7l") or digit
 _DINAR_PRICE = re.compile(r"(?<![\d.,])([1-9] \d{3}|[1-9]\d?\.?\d{3}|[1-9]\d{1,2})\s*дин\b\.?")
@@ -91,6 +91,13 @@ _THIMBLE = re.compile(r"\(0,0(\d) l\)")
 _DOTS = re.compile(r"(?:\s*\.){2,}\s*|\s\.\s")  # between the columns, but not in "13. Juli"
 _DOTS_PRICE = re.compile(rf"{_NUMBER}[.,]00")
 _TWO_SIZES = re.compile(r"0[.,]\d+/0[.,]\d+")
+_PRICE_LEFT = re.compile(rf"{_NUMBER} (?:RSD|RDS)(?:\s{{3,}}(\S.*))?")  # "RDS" is a slip
+_PRICE_FAR_RIGHT = re.compile(r"(\S.*?)\s{3,}(\d{2,3}) RSD")
+_CAPITALS = re.compile(r"[^\W\d_a-zčćšžđ]{4}")
+_NUMBERED_NAME = re.compile(r"\d+\.\s+(\S.*?)(?:\.{2,}|\s{3,}|$)")
+_ACROSS = re.compile(r"^[^\W\d_]+ (\d\d)cm\b")
+_DIN_PRICES = re.compile(r"\b(\d{3,4})(?=\s+din\b|$)")
+_WHOLE = 1.8  # times the price of a piece, at least
 _PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
 _SPACED_PRICE = re.compile(
     r"([^\s/].*?)\s{2,}(?:0 )?([1-9](?:[ .]{0,3}\d){1,4}) ?, ?0 ?0(?:\s{2,}.*)?"
@@ -916,6 +923,70 @@ def from_picture(lines: Sequence[Line]) -> Iterator[Dish]:
         yield dish
 
 
+def price_over_name(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "350 RSD", then "Pileći batak 250g". What is in it can stand right of the price.
+
+    It then goes on below, before the name, which is in capitals: "KNAPP! PIVSKI WRAP". Extras
+    have the price on their row: "slanina   50 RSD".
+
+    Yields:
+        The dishes in menu order.
+    """
+    price: int | None = None
+    described = False
+    for line in lines:
+        if hit := _PRICE_LEFT.fullmatch(line.text):
+            price, described = _number(hit[1]), hit[2] is not None
+        elif price is None:
+            if hit := _PRICE_FAR_RIGHT.fullmatch(line.text):
+                yield Dish(name=clean(hit[1]), price=_number(hit[2]), size=size_in(hit[1]))
+        elif not described or _CAPITALS.match(line.text):
+            yield Dish(name=clean(line.text), price=price, size=size_in(line.text))
+            price = None
+
+
+def _piece_and_whole(prices: Iterable[int]) -> list[tuple[int | None, int]]:
+    pairs: list[tuple[int | None, int]] = []
+    last = 0
+    for price in prices:
+        if last and price > _WHOLE * last:
+            pairs[-1] = (last, price)
+        elif price != last:
+            pairs.append((None, price))
+        last = price
+    return pairs
+
+
+def piece_and_whole(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "1. SIR ... 1/4 170 din 1/1 850 din", a section with prices for a piece and a whole.
+
+    The text of such a PDF has the prices before, after or between the names, and some rows twice,
+    but always in the same order. So names and prices are paired by their order, and only when
+    there are as many of them.
+
+    Yields:
+        One dish per price, or none when they do not fit together.
+    """
+    names: list[str] = []
+    across = ""
+    for line in lines:
+        if hit := _ACROSS.search(line.text):
+            across = f" {hit[1]} cm"
+        elif hit := _NUMBERED_NAME.match(line.text):
+            name = clean(hit[1]) + across
+            names += [name] if name not in names[-1:] else []
+    names = names or [clean(line.text) for line in lines[:1]]
+    pairs = _piece_and_whole(int(hit) for line in lines for hit in _DIN_PRICES.findall(line.text))
+    if len(pairs) > len(names):
+        pairs = list(dict.fromkeys(pairs))
+    if len(pairs) != len(names):
+        return
+    for name, (one, whole) in zip(names, pairs, strict=True):
+        yield Dish(name=name, price=whole)
+        if one:
+            yield Dish(name=f"{name} (komad)", price=one)
+
+
 READERS: dict[str, Reader] = {
     "from_picture": from_picture,
     "price_below": price_below,
@@ -933,6 +1004,8 @@ READERS: dict[str, Reader] = {
     "price_above": price_above,
     "price_glued": price_glued,
     "columns": columns,
+    "price_over_name": price_over_name,
+    "piece_and_whole": piece_and_whole,
     "dinars_in_row": dinars_in_row,
     "dots_between": dots_between,
     "name_and_translation": name_and_translation,

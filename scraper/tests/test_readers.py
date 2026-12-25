@@ -49,12 +49,14 @@ def test_price_at_end_with_drinks_first() -> None:
         "/ Fried peppers/ 1.620,00",
         "Slatko 5,00",
         "Kajmak 40,00",
+        "Prebranac 450g 390.00",
     )
 
     assert read_dishes(lines, Layout("price_at_end", food_starts_at=["hleb"])) == [
         Dish(name="Dunja", price=240, size="30 ml", kind=Kind.DRINK),
         Dish(name="Pohovana paprika sa sirom", price=1620),
         Dish(name="Kajmak", price=40),
+        Dish(name="Prebranac", price=390, size="450 g"),
     ]
 
 
@@ -890,6 +892,7 @@ def test_from_picture() -> None:
         "sa kobasicom",
         "SARME por. 620 rsi",
         "Vinjak XO xx 660",
+        "7Up o,25 250",
     )
 
     assert read_dishes(lines, Layout("from_picture")) == [
@@ -901,6 +904,7 @@ def test_from_picture() -> None:
         Dish(name="Tavče", price=500, section="Salate"),
         Dish(name="SARME", price=620, section="Salate"),
         Dish(name="Vinjak XO", price=660, section="Salate"),
+        Dish(name="7Up", price=250, section="Salate"),
     ]
 
 
@@ -1031,4 +1035,67 @@ def test_category_below() -> None:
         Dish(name="Tuna", price=1050, size="550 g", section="Salate"),
         Dish(name="Espresso", price=150, kind=Kind.DRINK, section="Kafe"),
         Dish(name="Čizkejk", price=320, section="Slatkiši"),
+    ]
+
+
+def test_price_over_name() -> None:
+    lines = _lines(
+        "# Roštilj",
+        "350 RSD",
+        "Pileći batak 250g",
+        "Radno vreme",
+        "640 RDS     Pileće belo, kačkavalj,",
+        "zelena salata",
+        "KNAPP! PIVSKI WRAP 300g",
+        "slanina      50 RSD",
+    )
+
+    assert read_dishes(lines, Layout("price_over_name")) == [
+        Dish(name="Pileći batak", price=350, size="250 g", section="Roštilj"),
+        Dish(name="KNAPP! PIVSKI WRAP", price=640, size="300 g", section="Roštilj"),
+        Dish(name="slanina", price=50, section="Roštilj"),
+    ]
+
+
+def test_piece_and_whole() -> None:
+    lines = _lines(
+        "# Pite",
+        "1. SIR ........ 1/4 170 din 1/1 650 din",
+        "1. SIR ........ 1/4 170 din 1/1 650 din",
+        "2. MESO     1/4 200 din",
+        "800 din",
+        "3. ZELJE",
+        "300 din",
+        "# Pice",
+        "PIZZA 32cm",
+        "250",
+        "900 din",
+        "1. Kapričoza",
+        "2. Vezuvio",
+        "250 din 900 din",
+        "270 din 950 din",
+        "# Pastrmajlija",
+        "Pastrmajlija",
+        "700 din",
+        "700 din",
+        "# Sokovi",
+        "1. Pepsi",
+        "2. Fanta",
+        "200 din",
+    )
+
+    assert [
+        (dish.section, dish.name, dish.price)
+        for dish in read_dishes(lines, Layout("piece_and_whole"))
+    ] == [
+        ("Pite", "SIR", 650),
+        ("Pite", "SIR (komad)", 170),
+        ("Pite", "MESO", 800),
+        ("Pite", "MESO (komad)", 200),
+        ("Pite", "ZELJE", 300),
+        ("Pice", "Kapričoza 32 cm", 900),
+        ("Pice", "Kapričoza 32 cm (komad)", 250),
+        ("Pice", "Vezuvio 32 cm", 950),
+        ("Pice", "Vezuvio 32 cm (komad)", 270),
+        ("Pastrmajlija", "Pastrmajlija", 700),
     ]
