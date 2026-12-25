@@ -92,10 +92,11 @@ def test_every_reader_is_explained() -> None:
 
 
 def test_every_setting_is_explained() -> None:
-    text = (_DOCS / "adding-a-place.md").read_text("utf-8")
-    settings = {setting for place in _PLACES for setting in place}
+    titles = ["Basic settings", "Finding the menu", "Sections and drinks", "Other settings"]
+    settings = [code for title in titles for code in _codes(_part("adding-a-place.md", title))]
+    assert {setting for place in _PLACES for setting in place} <= set(settings)
     fields = {field for place in _PLACES for area in place.get("areas", ()) for field in area}
-    assert settings | fields <= set(_codes(text))
+    assert fields <= set(_codes(_part("adding-a-place.md", "Areas")))
 
 
 @pytest.mark.parametrize("page", _PAGES, ids=lambda page: page.name)

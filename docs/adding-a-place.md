@@ -138,6 +138,10 @@ most readings agree on. It holds the menu back when:
 | `areas` | The parts to read, in the order of the menu. Leave out drawings and headings |
 | `names` | Corrects names that are misread or take two rows, by section: the name as it is read and the right one. A name that is nearly one of these, or one already in the menu, is corrected by itself |
 
+Compare every price with the picture before the first commit.
+
+### Areas
+
 Each of the `areas` has:
 
 | Field | Meaning |
@@ -149,21 +153,29 @@ Each of the `areas` has:
 | `dotted` | `true` for rows of dots between the dish and its price, which are read as words |
 | `sizes` | `false` to ignore portions that are printed too small to read |
 
-Compare every price with the picture before the first commit.
-
 ## Older copies
 
 1. Look for copies of the menu's address on archive.org and save them in `research/`, which git
    ignores.
-2. Add them from the oldest to the newest, before the first `check`. If the menu is already saved,
-   delete its file first and check it again at the end. For a place already on the site, that also
-   drops older copies that are not added again, so add all of them. A menu with several pages needs
-   all its files in one command:
+2. If the menu is already saved, delete its file, because copies can only be added from the oldest to
+   the newest. Do this only when nothing gets lost, see [below](#when-a-menu-file-can-be-deleted).
+3. Add the copies, oldest first. A menu with several pages needs all its files in one command:
 
    ```bash
    docker compose run --rm tools-py python -m skupo import <place> 2024-04-05 ../research/file.pdf
    ```
 
-3. Add a row for each copy to [older-copies.csv](older-copies.csv). A test fails without it.
+4. Run `check` again to add today's menu.
+5. Add rows to [older-copies.csv](older-copies.csv) for each older copy that the menu file now lists.
+   Copies without a change are not listed. A test fails if a row is missing or left over.
 
-Only copies with a change are kept, so not every copy you add appears in the menu file.
+### When a menu file can be deleted
+
+A deleted file is read again from its copies, so all of them must still be there:
+
+| What the menu file has | Can it be deleted? |
+| --- | --- |
+| Only today's menu | Yes |
+| Older copies with `yes` in [older-copies.csv](older-copies.csv) | Yes, if you add all of them again |
+| Older copies with `no` | No: today's settings do not read them |
+| Changes that the weekly check found (several copies with the origin `site`) | No: those menus were not kept |

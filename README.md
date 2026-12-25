@@ -2,8 +2,8 @@
 
 What restaurants and kafanas in Niš charge, now and in the past: **<https://pl217.github.io/skupo/>**
 
-Skupo ("expensive" in Serbian) reads the menus that restaurants publish, keeps every price change, and
-shows how much each dish and the typical dish went up.
+Skupo ("expensive" in Serbian) reads the menus that restaurants publish, keeps every price change,
+and shows how much each dish and the typical dish went up.
 
 ## How it works
 
