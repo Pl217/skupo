@@ -51,6 +51,7 @@ class Area:
     one_dish: bool = False  # whose name can take several rows, and which can have two prices
     dotted: bool = False  # whether rows of dots lead to the prices, which are read as words
     sizes: bool = True  # whether the portions are printed clearly enough to read
+    large: bool = False  # whether the print is large, which is read better when shown smaller
 
 
 @dataclass(frozen=True, slots=True)

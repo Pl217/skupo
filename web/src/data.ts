@@ -132,6 +132,7 @@ const Place = z.strictObject({
         rows: z.array(z.tuple([z.number(), z.number()])).optional(),
         one_dish: z.boolean().optional(),
         dotted: z.boolean().optional(),
+        large: z.boolean().optional(),
         sizes: z.boolean().optional(),
       }),
     )

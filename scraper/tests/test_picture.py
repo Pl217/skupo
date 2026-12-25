@@ -97,6 +97,7 @@ def _read(
     sizes: bool = True,
     one_dish: bool = False,
     dotted: bool = False,
+    large: bool = False,
 ) -> list[Line]:
     """Let Tesseract read these rows, a list per reading, each with its place from the top.
 
@@ -110,7 +111,7 @@ def _read(
     monkeypatch.setattr(module, "_READINGS", module._READINGS[: len(left)])
     monkeypatch.setattr(module, "_AT_ONCE", 1)
     monkeypatch.setattr(module, "_read", lambda *_arguments: left.pop(0))
-    area = Area(page=1, sizes=sizes, one_dish=one_dish, dotted=dotted)
+    area = Area(page=1, sizes=sizes, one_dish=one_dish, dotted=dotted, large=large)
     return picture_lines([_MENU], "latin", [area])
 
 
@@ -150,6 +151,13 @@ def test_a_price_half_a_row_lower_belongs_to_the_dish(monkeypatch: pytest.Monkey
         Line(text="400"),
         Line(text="x"),
     ]
+
+
+def test_large_print_may_be_less_even(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: list[_Rows] = [[(0.1, "Šlag 70")], [(0.107, "Šlag 70")]]
+
+    assert _read(monkeypatch, *rows) == []
+    assert _read(monkeypatch, *rows, large=True) == [Line(text="Šlag 70")]
 
 
 def test_the_rows_of_one_dish_are_joined(monkeypatch: pytest.MonkeyPatch) -> None:

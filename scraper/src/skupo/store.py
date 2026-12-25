@@ -142,6 +142,7 @@ def _areas(row: dict[object, object]) -> Iterator[Area]:
                 title=_optional(row, "title"),
                 one_dish=row.get("one_dish") is True,
                 dotted=row.get("dotted") is True,
+                large=row.get("large") is True,
                 sizes=row.get("sizes") is not False,
             )
 

@@ -20,7 +20,7 @@ from skupo.names import key, price_in, size_in, without_price, without_sizes
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
 
-    from skupo.model import Area, Box
+    from skupo.model import Area
 
 _TESSERACT = "/usr/bin/tesseract"
 _PDFINFO = "/usr/bin/pdfinfo"
@@ -31,14 +31,19 @@ _LANGUAGES = {"cyrillic": "srp", "latin": "hrv"}
 _READINGS = ((1.0, "11"), (0.87, "11"), (1.13, "6"), (1.27, "11"), (0.73, "6"))
 _BEST_HEIGHT = 3000
 _BEST_ENLARGED = 3.3  # times; a small picture turns too blurry
+_LARGE_PRINT = 0.6  # of the best height; Tesseract misreads letters that are too large
 _ENOUGH = 2
 _ENOUGH_FOR_SIZE = 3
 _AT_ONCE = os.process_cpu_count() or 1
 _TIMEOUT = 110
 _POINTS = 72  # in an inch
 _PAGE_SIZE = re.compile(r"^Page +\d+ size: +([\d.]+) x ([\d.]+) pts", re.MULTILINE)
-_PICTURE_SIZE = re.compile(r"^ +(\d+) +\d+ image +\d+ +(\d+)", re.MULTILINE)
+_PICTURE_SIZE = re.compile(  # its page, its height in pixels, and how many of them are an inch
+    r"^ +(\d+) +\d+ image +\d+ +(\d+) .* (\d+) +\S+ +\S+$", re.MULTILINE
+)
+_LARGE = 0.5  # share of the height of the page; smaller pictures are only drawings
 _SAME_ROW = 0.0045  # of the height of the page
+_SAME_LARGE_ROW = 0.013
 _NEXT_ROW = 0.0125
 _CURRENCY = re.compile(r"\b(?:RSD|ди[нм])\b", re.IGNORECASE)
 _LETTERS = re.compile(r"[^\W\d_]{3}")
@@ -138,10 +143,14 @@ def _spelled(text: str) -> str:
     return _LITRES.sub(lambda hit: f"0,{hit[1].translate(_DIGITS)}l", text)
 
 
-def _rows(words: Iterable[_Word]) -> Iterator[_Row]:
+def _same_row(area: Area) -> float:
+    return _SAME_LARGE_ROW if area.large else _SAME_ROW
+
+
+def _rows(words: Iterable[_Word], near: float) -> Iterator[_Row]:
     rows: list[list[_Word]] = []
     for word in sorted(words, key=lambda word: word.y):
-        if rows and word.y - rows[-1][0].y < _SAME_ROW:
+        if rows and word.y - rows[-1][0].y < near:
             rows[-1].append(word)
         else:
             rows.append([word])
@@ -154,16 +163,16 @@ def _rows(words: Iterable[_Word]) -> Iterator[_Row]:
         )
 
 
-def _read(page: _Page, box: Box, reading: tuple[float, str], language: str) -> list[_Row]:
+def _read(page: _Page, area: Area, reading: tuple[float, str], language: str) -> list[_Row]:
     """Read one area once.
 
     Returns:
         Its rows from top to bottom.
     """
     share, mode = reading
-    height = page.best_height * share
+    height = page.best_height * share * (_LARGE_PRINT if area.large else 1)
     width = height * page.width / page.height
-    left, top, right, bottom = box
+    left, top, right, bottom = area.box
     place = {
         "-x": width * left,
         "-y": height * top,
@@ -185,14 +194,17 @@ def _read(page: _Page, box: Box, reading: tuple[float, str], language: str) -> l
     )
     return list(
         _rows(
-            _Word(
-                x=int(word["left"]) / height,
-                y=(int(word["top"]) + int(word["height"]) / 2) / height,
-                text=word["text"],
-                sure=float(word["conf"]),
-            )
-            for word in found
-            if _WORD.search(word["text"] or "") and len(word["text"]) < _TOO_LONG
+            (
+                _Word(
+                    x=int(word["left"]) / height,
+                    y=(int(word["top"]) + int(word["height"]) / 2) / height,
+                    text=word["text"],
+                    sure=float(word["conf"]),
+                )
+                for word in found
+                if _WORD.search(word["text"] or "") and len(word["text"]) < _TOO_LONG
+            ),
+            _same_row(area),
         )
     )
 
@@ -250,7 +262,7 @@ def _agreed(readings: Sequence[Sequence[_Row]], area: Area) -> list[tuple[float,
     """
     groups: list[list[_Row]] = []
     for row in sorted((row for rows in readings for row in rows), key=lambda row: row.y):
-        if groups and row.y - groups[-1][0].y < _SAME_ROW:
+        if groups and row.y - groups[-1][0].y < _same_row(area):
             groups[-1].append(row)
         else:
             groups.append([row])
@@ -281,11 +293,16 @@ def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
     for pdf in pdfs:
         text = _run((_PDFINFO, "-l", "-1", "-"), pdf).decode("utf-8", "replace")
         table = _run((_PDFIMAGES, "-list", "-"), pdf).decode("utf-8", "replace")
-        tallest: defaultdict[int, int] = defaultdict(int)
-        for page, height in _PICTURE_SIZE.findall(table):
-            tallest[int(page)] = max(tallest[int(page)], int(height))
+        pictures: defaultdict[int, list[tuple[int, int]]] = defaultdict(list)
+        for page, pixels, per_inch in _PICTURE_SIZE.findall(table):
+            pictures[int(page)].append((int(pixels), int(per_inch)))
         for number, (width, height) in enumerate(_PAGE_SIZE.findall(text), start=1):
-            best = min(_BEST_HEIGHT, tallest[number] * _BEST_ENLARGED or _BEST_HEIGHT)
+            large = [
+                pixels
+                for pixels, per_inch in pictures[number]
+                if pixels / per_inch * _POINTS > _LARGE * float(height)
+            ]
+            best = min(_BEST_HEIGHT, max(large, default=0) * _BEST_ENLARGED or _BEST_HEIGHT)
             yield _Page(
                 pdf=pdf, number=number, width=float(width), height=float(height), best_height=best
             )
@@ -347,7 +364,7 @@ def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) ->
         pages = list(_pages(pool.map(lambda body: _as_pdf(body, language), files)))
         jobs = [
             [
-                pool.submit(_read, pages[area.page - 1], area.box, reading, language)
+                pool.submit(_read, pages[area.page - 1], area, reading, language)
                 for reading in _READINGS
             ]
             for area in areas

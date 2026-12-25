@@ -171,6 +171,7 @@ Each of the `areas` has:
 | `columns`, `rows` | Pairs of where they start and end, in percent of the page |
 | `one_dish` | `true` for a part with a single dish. Its name can take several rows, and a second, lower price is a small portion |
 | `dotted` | `true` for rows of dots between the dish and its price, which are read as words |
+| `large` | `true` when the letters are large, about 2% of the height of the page. They are read better when shown smaller |
 | `sizes` | `false` to ignore portions that are printed too small to read |
 
 ## Older copies
