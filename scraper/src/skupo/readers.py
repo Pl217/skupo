@@ -92,7 +92,7 @@ _DOTS = re.compile(r"(?:\s*\.){2,}\s*|\s\.\s")  # between the columns, but not i
 _DOTS_PRICE = re.compile(rf"{_NUMBER}[.,]00")
 _TWO_SIZES = re.compile(r"0[.,]\d+/0[.,]\d+")
 _PRICE_LEFT = re.compile(rf"{_NUMBER} (?:RSD|RDS)(?:\s{{3,}}(\S.*))?")  # "RDS" is a slip
-_PRICE_FAR_RIGHT = re.compile(r"(\S.*?)\s{3,}(\d{2,3}) RSD")
+_PRICE_FAR_RIGHT = re.compile(rf"(\S.*?)\s{{3,}}{_NUMBER} RSD")
 _CAPITALS = re.compile(r"[^\W\d_a-zčćšžđ]{4}")
 _NUMBERED_NAME = re.compile(r"\d+\.\s+(\S.*?)(?:\.{2,}|\s{3,}|$)")
 _ACROSS = re.compile(r"^[^\W\d_]+ (\d\d)cm\b")
@@ -945,13 +945,15 @@ def price_over_name(lines: Sequence[Line]) -> Iterator[Dish]:
             price = None
 
 
-def _piece_and_whole(prices: Iterable[int]) -> list[tuple[int | None, int]]:
+def _piece_and_whole(prices: Iterable[int], *, repeated: bool) -> list[tuple[int | None, int]]:
     pairs: list[tuple[int | None, int]] = []
     last = 0
     for price in prices:
-        if last and price > _WHOLE * last:
+        if repeated and price == last:
+            continue
+        if pairs and pairs[-1] == (None, last) and price > _WHOLE * last:
             pairs[-1] = (last, price)
-        elif price != last:
+        else:
             pairs.append((None, price))
         last = price
     return pairs
@@ -961,11 +963,13 @@ def piece_and_whole(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "1. SIR ... 1/4 170 din 1/1 850 din", a section with prices for a piece and a whole.
 
     The text of such a PDF has the prices before, after or between the names, and some rows twice,
-    but always in the same order. So names and prices are paired by their order, and only when
-    there are as many of them.
+    but always in the same order. So names and prices are paired by their order.
 
     Yields:
-        One dish per price, or none when they do not fit together.
+        One dish per price.
+
+    Raises:
+        ValueError: When there are more prices than names or fewer, so that they cannot be paired.
     """
     names: list[str] = []
     across = ""
@@ -976,11 +980,14 @@ def piece_and_whole(lines: Sequence[Line]) -> Iterator[Dish]:
             name = clean(hit[1]) + across
             names += [name] if name not in names[-1:] else []
     names = names or [clean(line.text) for line in lines[:1]]
-    pairs = _piece_and_whole(int(hit) for line in lines for hit in _DIN_PRICES.findall(line.text))
-    if len(pairs) > len(names):
-        pairs = list(dict.fromkeys(pairs))
-    if len(pairs) != len(names):
+    prices = [int(hit) for line in lines for hit in _DIN_PRICES.findall(line.text)]
+    if not prices:
         return
+    once = _piece_and_whole(prices, repeated=True)
+    ways = (_piece_and_whole(prices, repeated=False), once, list(dict.fromkeys(once)))
+    pairs = next((way for way in ways if len(way) == len(names)), None)
+    if pairs is None:
+        raise ValueError(f"{len(names)} names do not fit {len(once)} prices: {', '.join(names)}")
     for name, (one, whole) in zip(names, pairs, strict=True):
         yield Dish(name=name, price=whole)
         if one:

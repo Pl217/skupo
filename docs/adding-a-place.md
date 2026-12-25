@@ -132,7 +132,7 @@ starts a new line, and bold text is a heading.
 | `spaced_digits` | `Lepinja   1 2 0 , 00` |
 | `name_and_translation` | The dish, its translation, and `400 din.` below or to the right of that |
 | `price_over_name` | `350 RSD` ↵ `Lepinja 250g`. What is in it can stand right of the price, and then the name is in capitals |
-| `piece_and_whole` | `1. LEPINJA ... 1/4 170 din 1/1 850 din`, for a piece and a whole one. The prices can also stand before or after the names |
+| `piece_and_whole` | `1. LEPINJA ... 1/4 170 din 1/1 850 din`, for a piece and a whole one. The prices can also stand before or after the names. When a section has more or fewer prices than names, the menu is held back |
 
 ### Pictures
 

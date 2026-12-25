@@ -1,3 +1,5 @@
+import pytest
+
 from skupo.model import Dish, Kind, Layout, Line
 from skupo.readers import read_dishes
 
@@ -1048,12 +1050,14 @@ def test_price_over_name() -> None:
         "zelena salata",
         "KNAPP! PIVSKI WRAP 300g",
         "slanina      50 RSD",
+        "Kifla sa svime      1.200 RSD",
     )
 
     assert read_dishes(lines, Layout("price_over_name")) == [
         Dish(name="Pileći batak", price=350, size="250 g", section="Roštilj"),
         Dish(name="KNAPP! PIVSKI WRAP", price=640, size="300 g", section="Roštilj"),
         Dish(name="slanina", price=50, section="Roštilj"),
+        Dish(name="Kifla sa svime", price=1200, section="Roštilj"),
     ]
 
 
@@ -1078,10 +1082,13 @@ def test_piece_and_whole() -> None:
         "Pastrmajlija",
         "700 din",
         "700 din",
-        "# Sokovi",
-        "1. Pepsi",
-        "2. Fanta",
-        "200 din",
+        "# Lepinje",
+        "1. Mala   300 din",
+        "2. Srednja   300 din",
+        "3. Velika   1/4 170 din 1/1 320 din",
+        "4. Porodična   850 din",
+        "# Napomena",
+        "Hvala na poseti",
     )
 
     assert [
@@ -1098,4 +1105,16 @@ def test_piece_and_whole() -> None:
         ("Pice", "Vezuvio 32 cm", 950),
         ("Pice", "Vezuvio 32 cm (komad)", 270),
         ("Pastrmajlija", "Pastrmajlija", 700),
+        ("Lepinje", "Mala", 300),
+        ("Lepinje", "Srednja", 300),
+        ("Lepinje", "Velika", 320),
+        ("Lepinje", "Velika (komad)", 170),
+        ("Lepinje", "Porodična", 850),
     ]
+
+
+def test_a_price_missing_for_a_piece_or_whole_is_not_guessed() -> None:
+    lines = _lines("# Sokovi", "1. Pepsi", "2. Fanta", "200 din")
+
+    with pytest.raises(ValueError, match="2 names do not fit 1 prices: Pepsi, Fanta"):
+        read_dishes(lines, Layout("piece_and_whole"))
