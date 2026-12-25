@@ -36,7 +36,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
-| [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. |
+| [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. The beers have a Johnnie Walker Black because the menu does. |
 | [Helm](https://pl217.github.io/skupo/?m=helm) | Own site | Web page | |
 | [Irish Pub Crazy Horse](https://pl217.github.io/skupo/?m=crazy-horse) | Own site | Web page | Glovo is typically 7% more expensive than today's menu. Copies from 2017 to 2020 come from its web shop, whose prices are taken as dine-in. |
 | [Izvor](https://pl217.github.io/skupo/?m=izvor) | Own site | PDF | Not to be confused with Milin Izvor, which has the same owner. |

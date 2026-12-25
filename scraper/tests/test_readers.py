@@ -1055,6 +1055,10 @@ def test_category_and_price() -> None:
         "Bela vina 0,75l 890,00 рсд",
         "# Domaća pita",
         "390 din. Dodaj u korpu",
+        "# Lepinja",
+        "Burgeri 1.090,00 рсд 890,00 рсд",
+        "# Pogača",
+        "Burgeri 540,00 рсд sada 490,00 рсд na akciji",
         "Ukupno 0,00 рсд",
     )
 
@@ -1063,6 +1067,8 @@ def test_category_and_price() -> None:
         Dish(name="Somun", price=70, section="Burgeri"),
         Dish(name="(posno) Tuna baget", price=890, size="300 g", section="Burgeri"),
         Dish(name="Domaća pita", price=390, section="Burgeri"),
+        Dish(name="Lepinja", price=1090, section="Burgeri"),
+        Dish(name="Pogača", price=540, section="Burgeri"),
     ]
 
 

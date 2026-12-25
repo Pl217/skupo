@@ -23,7 +23,9 @@ _NUMBERED = re.compile(r"\d+\.\s+\D")
 _ONE_LINE = re.compile(
     rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
 )
-_CATEGORY_PRICE = re.compile(rf"\D.*? {_NUMBER},00 рсд|{_NUMBER} din\. Dodaj u korpu")
+_CATEGORY_PRICE = re.compile(
+    rf"\D(?:(?!рсд).)*? {_NUMBER},00 рсд(?: .*)?|{_NUMBER} din\. Dodaj u korpu"
+)
 _TWO_PORTIONS = re.compile(
     rf"(\S.*?)[\s.]*(\d+\s?g)\s?/\s?(\d+\s?g)\s+{_NUMBER}\s?/\s?{_NUMBER} din", re.IGNORECASE
 )
@@ -596,6 +598,7 @@ def category_and_price(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, and "Burgeri 1.090,00 рсд" below: its categories and its price.
 
     New dishes are marked for a while: "(novo) Panino" and "(novo i posno) Tuna baget".
+    Of two prices, the first is the regular one, and the other is for a sale.
 
     Yields:
         One dish per price.
