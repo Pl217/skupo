@@ -108,7 +108,8 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
     el(
       'p',
       { class: 'lead' },
-      'Cene iz jelovnika na sajtovima restorana, sada i ranije. ',
+      'Cene iz jelovnika restorana, sada i ranije: sa njihovih sajtova, a gde ih nema, ',
+      'sa niskimeni.rs i kudanaklopu.com. ',
       'Procenat je tipična promena cene jela koja su sve vreme na jelovniku.',
     ),
     el(
@@ -237,8 +238,10 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
       el(
         'a',
         { href: place.shown_at ?? place.url, rel: 'noreferrer' },
-        'jelovnik na sajtu restorana',
+        `jelovnik na sajtu ${place.source ?? 'restorana'}`,
       ),
+      // Another site may still have an old menu, so say how old it is.
+      place.source !== undefined && menu.edited !== undefined ? ` od ${dateText(menu.edited)}` : '',
       ` · provereno ${dateText(menu.checked)}`,
     ),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),

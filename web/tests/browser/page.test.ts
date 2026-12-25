@@ -255,6 +255,26 @@ test('the chart goes on to the last check, but only changes are listed', async (
   expect(root.textContent).toContain('provereno 1. jula 2024.');
 });
 
+test('a menu from another site says which one and how old it is', async () => {
+  const places = [{ ...place('izvor', 'Izvor'), source: 'meni.example' }];
+  const openWith = (menu: unknown): Promise<HTMLElement> =>
+    open('?m=izvor', (path) => Promise.resolve(path === 'places.json' ? places : menu));
+  const [first, second] = izvor.copies;
+
+  const known = await openWith({
+    ...izvor,
+    copies: [first, { ...second, edited: '2023-12-20' }],
+  });
+  const unknown = await openWith(izvor);
+
+  expect(all(known, 'main > .muted')).toEqual([
+    'Ulica 1 · jelovnik na sajtu meni.example od 20. decembra 2023. · provereno 1. januara 2024.',
+  ]);
+  expect(all(unknown, 'main > .muted')).toEqual([
+    'Ulica 1 · jelovnik na sajtu meni.example · provereno 1. januara 2024.',
+  ]);
+});
+
 test('a place with one copy of its menu has no chart', async () => {
   const root = await open('?m=pivnica');
 

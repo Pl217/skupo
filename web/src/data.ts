@@ -86,6 +86,8 @@ const Menu = z
     return {
       /** The day the restaurant's menu was last looked at. */
       checked: last.last_seen ?? last.date,
+      /** The day the menu itself was last changed, where it says so. */
+      edited: last.edited,
       copies,
       items: items.map(
         ({ history: [start, ...later], gone, ...item }): Item => ({
@@ -103,6 +105,7 @@ const Place = z.strictObject({
   name: z.string(),
   address: z.string(),
   url: z.url({ protocol: /^https$/u }),
+  source: z.string().optional(),
   shown_at: z.url({ protocol: /^https$/u }).optional(),
   links: z.array(z.string()).optional(),
   links_host: z.string().optional(),
@@ -125,6 +128,7 @@ const Place = z.strictObject({
         columns: z.array(z.tuple([z.number(), z.number()])).optional(),
         rows: z.array(z.tuple([z.number(), z.number()])).optional(),
         one_dish: z.boolean().optional(),
+        dotted: z.boolean().optional(),
         sizes: z.boolean().optional(),
       }),
     )
