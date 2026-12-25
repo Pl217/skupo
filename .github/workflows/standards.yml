@@ -5,6 +5,9 @@ name: standards
 
 on:
   push:
+    # Dependabot's first commit there has the package without its image, so it always fails.
+    # The run below starts when playwright-image.yml adds the image.
+    branches-ignore: ["dependabot/npm_and_yarn/web/playwright-*"]
   # The commits of reformat.yml and playwright-image.yml start no push run. This run waits for
   # an approval in the pull request (GitHub's rule for commits a workflow made).
   pull_request:
