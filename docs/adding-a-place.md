@@ -100,7 +100,7 @@ starts a new line, and bold text is a heading.
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
 | `after_dash` | `Lepinja - 120 din.` |
-| `one_line` | `Lepinja, 120 din` |
+| `one_line` | `Lepinja, 120 din`, or `Lepinja ... 500g /250g 200/120 din` for two portions |
 | `last_number` | `Lepinja 200g 120` |
 | `with_code` | `703 Riba 880 RSD` |
 | `letter_sizes` | Pizzas in M, L and XL |

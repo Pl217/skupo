@@ -137,6 +137,7 @@ def test_one_line() -> None:
         "Kravlji sir, paprika \N{EN DASH} 250g",
         "Srpska Ø32cm 990 rsd",
         "Orada 2700 RSD/kg",
+        "Daska......500g /250g  2200/1100 din",
     )
 
     assert read_dishes(lines, Layout("one_line", sections={"dorucak": "Doručak"})) == [
@@ -146,6 +147,8 @@ def test_one_line() -> None:
         Dish(name="Pečena paprika", price=740, size="250 g", section="Doručak"),
         Dish(name="Srpska", price=990, section="Doručak"),
         Dish(name="Orada", price=2700, size="1000 g", section="Doručak"),
+        Dish(name="Daska", price=2200, size="500 g", section="Doručak"),
+        Dish(name="Daska", price=1100, size="250 g", section="Doručak"),
     ]
 
 

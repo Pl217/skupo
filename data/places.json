@@ -2751,11 +2751,61 @@
     "slug": "gusar",
     "name": "Gusar",
     "address": "Jadranska 2",
-    "url": "https://kudanaklopu.com/nis/restorani/gusar/jelovnik",
-    "source": "kudanaklopu.com",
+    "url": "https://www.niskimeni.rs/gusar",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
     "dated": true,
-    "reader": "price_below",
-    "drinks_start_at": ["piva"]
+    "reader": "one_line",
+    "drinks_start_at": ["karta pica", "vinska karta"],
+    "food_starts_at": ["hrana"],
+    "sections": {
+      "rakije": "Rakije",
+      "podrum palic": "Rakije",
+      "premium rakije": "Rakije",
+      "likeri": "Likeri",
+      "viski": "Viski",
+      "konjak": "Konjak",
+      "bela pica": "Bela pića",
+      "pivo": "Pivo",
+      "cider": "Cider",
+      "vode": "Vode",
+      "energetska pica": "Energetska pića",
+      "sokovi": "Sokovi",
+      "topli napici": "Topli napici",
+      "dorucak": "Doručak",
+      "obrok salate": "Obrok salate",
+      "salate": "Salate",
+      "hladna predjela": "Hladna predjela",
+      "sirevi": "Sirevi",
+      "topla predjela": "Topla predjela",
+      "corbe": "Čorbe",
+      "jela sa rostilja": "Jela sa roštilja",
+      "prilozi": "Prilozi",
+      "jela po narudzbini": "Jela po narudžbini",
+      "gotova jela": "Gotova jela",
+      "riblji specijaliteti": "Riblji specijaliteti",
+      "pizza": "Pizza",
+      "desert": "Desert",
+      "penusava vina": "Penušava vina",
+      "vino na casu": "Vino na čašu",
+      "vinarija doja blace srbija": "Vina"
+    },
+    "names": {
+      "Doručak": {
+        "cusar przenice": "Gusar prženice"
+      },
+      "Topla predjela": {
+        "brusketi sa dimljenim lososom posno 4 kom": "Brusketi sa dimljenim lososom (posno)",
+        "pohovana paprika": ["Pohovana paprika", "Pohovana paprika sa sirom i kajmakom"]
+      },
+      "Jela po narudžbini": {
+        "gusar le sa suvim sljivama": "Gusar file sa suvim šljivama",
+        "pizoto sa gamborima": "Rižoto sa gamborima",
+        "pizoto sa dimljenom piletinom i pecurkama": "Rižoto sa dimljenom piletinom i pečurkama",
+        "pizoto sa povrcem": "Rižoto sa povrćem"
+      }
+    }
   },
   {
     "slug": "kabak",

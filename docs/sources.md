@@ -44,8 +44,8 @@ What this showed in December 2026:
 
 | Site | Compared with the delivery services |
 | --- | --- |
-| niskimeni.rs | Seven menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Riblja konoba, 3M Food, Verige. Found on neither service, so not compared: Bosfor, Bravado, Na ćošku, Nišlijska mehana, Ponoć, Tri fenjera |
-| kudanaklopu.com | Copies of Wolt: Dušanov konak, KNAPP!, 3M Food, Verige. Of Glovo: Riblja konoba. Of MisterD: Libra. Probably of Wolt, by its descriptions: Gusar. Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
+| niskimeni.rs | Seven menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Riblja konoba, 3M Food, Verige. Only MisterD's list for Kabak was lower, because it is older. Gusar has its menu here from before the copy on kudanaklopu.com. On none of the services, so not compared: Bosfor, Bravado, Na ćošku, Nišlijska mehana, Ponoć, Tri fenjera |
+| kudanaklopu.com | Copies: KNAPP!, 3M Food (Wolt), Libra (MisterD), Dušanov konak, Riblja konoba, Verige (the same on several services). Probably a copy of Wolt, by its descriptions: Gusar. Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
 
 Wolt and MisterD list their places in their sitemaps, and Glovo on its pages by kind of food. MisterD
 shows a menu only in a browser. Donesi is now part of Glovo, and its page does not open.

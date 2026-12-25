@@ -32,15 +32,15 @@ menu is read are in [data/places.json](../data/places.json).
 | [ChaIRSKI](https://pl217.github.io/skupo/?m=chairski) | Own site | Web page | Its web shop promises prices 15% lower than elsewhere: Wolt is typically 15% higher, so these are taken as dine-in. |
 | [Čairska kafana](https://pl217.github.io/skupo/?m=cairska-kafana) | Own site | Picture | One older copy comes from niskimeni.rs. |
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
-| [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive, and kudanaklopu.com has Wolt's prices. |
+| [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive and MisterD 23%, and kudanaklopu.com has Wolt's prices. |
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
-| [Gusar](https://pl217.github.io/skupo/?m=gusar) | kudanaklopu.com | Web page | The menu on its own site is broken. In doubt: this menu has the descriptions of Wolt word for word, so its prices are probably those of Wolt in July 2026. The older copy from niskimeni.rs is the restaurant's own menu of July 2025. |
+| [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. |
 | [Helm](https://pl217.github.io/skupo/?m=helm) | Own site | Web page | |
 | [Irish Pub Crazy Horse](https://pl217.github.io/skupo/?m=crazy-horse) | Own site | Web page | Glovo is typically 7% more expensive than today's menu. Copies from 2017 to 2020 come from its web shop, whose prices are taken as dine-in. |
 | [Izvor](https://pl217.github.io/skupo/?m=izvor) | Own site | PDF | Not to be confused with Milin Izvor, which has the same owner. |
-| [Kabak](https://pl217.github.io/skupo/?m=kabak) | niskimeni.rs | Picture | The QR code on its printed menu leads to this page. The PDF also has hidden text with other prices, so the picture is read. Wolt is typically 9% more expensive. |
+| [Kabak](https://pl217.github.io/skupo/?m=kabak) | niskimeni.rs | Picture | The QR code on its printed menu leads to this page. The PDF also has hidden text with other prices, so the picture is read. Wolt is typically 9% more expensive, and MisterD has older, lower prices. |
 | [Kafana Galija](https://pl217.github.io/skupo/?m=galija) | Own site | Web page | |
 | [Kafana Meze](https://pl217.github.io/skupo/?m=meze) | Own site | Picture | |
 | [Kluzzo](https://pl217.github.io/skupo/?m=kluzzo) | Own site | Web page | |
@@ -62,7 +62,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Ponoć](https://pl217.github.io/skupo/?m=ponoc) | niskimeni.rs | PDF | |
 | [Porta Crveni Pevac](https://pl217.github.io/skupo/?m=porta-crveni-pevac) | Own site | Web page | Listed elsewhere as Porta or as Crveni Pevac. |
 | [Portirnica](https://pl217.github.io/skupo/?m=portirnica) | Own site | Web page | The cheaper afternoon offers are left out. |
-| [Riblja konoba](https://pl217.github.io/skupo/?m=riblja-konoba) | niskimeni.rs | PDF | Drinks are left out: their pages cannot be read reliably. Wolt and Glovo are typically 20% more expensive, and the newer menu on kudanaklopu.com has Glovo's prices. |
+| [Riblja konoba](https://pl217.github.io/skupo/?m=riblja-konoba) | niskimeni.rs | PDF | Drinks are left out: their pages cannot be read reliably. Wolt, Glovo and MisterD are typically 20% more expensive, and the newer menu on kudanaklopu.com has Glovo's prices. |
 | [Riva](https://pl217.github.io/skupo/?m=riva) | Own site | Web page | |
 | [Sale Amfora](https://pl217.github.io/skupo/?m=sale-amfora) | Own site | Web page | |
 | [Señorita](https://pl217.github.io/skupo/?m=senorita) | Own site | Web page | |
@@ -74,7 +74,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Tri fenjera](https://pl217.github.io/skupo/?m=tri-fenjera) | niskimeni.rs | PDF | One older copy comes from kudanaklopu.com, and its prices fit. |
 | [Tuti Fruti](https://pl217.github.io/skupo/?m=tuti-fruti) | Own site | Web page | The menu has five pages. A sixth would have to be added to the settings. |
 | [Verde Rosso](https://pl217.github.io/skupo/?m=verde-rosso) | Own site | Web page | |
-| [Verige](https://pl217.github.io/skupo/?m=verige) | niskimeni.rs | PDF | Its own site is gone. Wolt is typically 22% more expensive, and the newer, shorter menu on kudanaklopu.com has Wolt's prices. |
+| [Verige](https://pl217.github.io/skupo/?m=verige) | niskimeni.rs | PDF | Its own site is gone. Wolt is typically 22% more expensive and MisterD 20%, and the newer, shorter menu on kudanaklopu.com has Wolt's prices. |
 | [Vidovdan](https://pl217.github.io/skupo/?m=vidovdan) | Own site | Web page | The copy from 2021 is from vidovdan.rs, which is now an unrelated blog. |
 | [Vinarija Malča](https://pl217.github.io/skupo/?m=malca) | Own site | Web page | restoranmalca.rs is the same restaurant, but has only party menus. |
 | [XO Pizza](https://pl217.github.io/skupo/?m=xo-pizza) | Own site | Web page | Delivery is charged separately, so the prices are the same for dine-in. |

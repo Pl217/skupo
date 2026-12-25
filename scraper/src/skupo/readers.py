@@ -24,6 +24,9 @@ _ONE_LINE = re.compile(
     rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
 )
 _CATEGORY_PRICE = re.compile(rf"\D.*? {_NUMBER},00 рсд")
+_TWO_PORTIONS = re.compile(
+    rf"(\S.*?)[\s.]*(\d+\s?g)\s?/\s?(\d+\s?g)\s+{_NUMBER}\s?/\s?{_NUMBER} din", re.IGNORECASE
+)
 _LAST_NUMBER = re.compile(rf"(\S.*?)[\s.]+{_NUMBER}\s*(?:rsd)?")
 _AMOUNT_PRICE = re.compile(
     rf"(?:(\d\S*|kom)\s+)?{_NUMBER}(?:[.,]00|\s*(?:din|rsd)\.?)(?:\s\D*)?", re.IGNORECASE
@@ -209,6 +212,7 @@ def after_dash(lines: Sequence[Line]) -> Iterator[Dish]:
 def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "DISH, 650 din", with the amount in the name, after the price or on the next line.
 
+    A line can have two portions: "Daska ... 500g /250g  2200/1100 din".
     An older layout has a dish, "650 RSD", and the dish once more as a heading.
 
     Yields:
@@ -220,6 +224,10 @@ def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
         price = _PRICE_LINE.fullmatch(line.text)
         if price and following and following.heading and following.text == name:
             yield Dish(name=clean(name), price=_number(price[1]))
+            continue
+        if both := _TWO_PORTIONS.fullmatch(line.text):
+            for size, cost in ((both[2], both[4]), (both[3], both[5])):
+                yield Dish(name=clean(both[1]), price=_number(cost), size=size_in(size))
             continue
         hit = _ONE_LINE.fullmatch(line.text)
         if hit is None or len(line.text) > _LONGEST_NAME or _SENTENCE.search(line.text):
