@@ -75,9 +75,11 @@ _REAL_END = re.compile(  # an age can stand last: "Chivas Regal 12", "Aberlour 1
     r"[^\W\d_]{3}|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
 )
 _NO_SIZE = re.compile(r"[2-9]\d{3} ml|\d g")  # a lost comma ("0,7l") or digit
-_DINAR_PRICE = re.compile(r"(?<![\d.,])([1-9]\d?\.?\d{3}|[1-9]\d{1,2})\s*дин\b\.?")
+_DINAR_PRICE = re.compile(r"(?<![\d.,])([1-9] \d{3}|[1-9]\d?\.?\d{3}|[1-9]\d{1,2})\s*дин\b\.?")
 _FILLER = re.compile(r"_+|\.{2,}")
-_PORTION = re.compile(r"\s*\((?:порција|1? ?шољица|комад|ком\.?|[\d,]+ (?:g|kg|l))\)|\s*\.? ?\)?$")
+_PORTION = re.compile(
+    r"\s*\((?:порција|1? ?шољица|комад|(?:\d+ )?(?:ком|kom)\.?|[\d,]+ (?:g|kg|l))\)"
+)
 _PORTION_START = re.compile(
     r"\s*(?:(?<!\S)[\d,]+\s?(?:кг|гр|л)|порција|(?:\d )?комада?|(?<!\S)ком)\s*$"  # noqa: RUF001
 )
@@ -94,7 +96,7 @@ _BEER_SIZES = ("300 ml", "500 ml")
 
 
 def _number(text: str) -> int:
-    return int(text.replace(".", ""))
+    return int(text.replace(".", "").replace(" ", ""))
 
 
 def _between_slashes(text: str | None) -> list[str]:
