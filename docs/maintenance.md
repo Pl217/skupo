@@ -19,8 +19,9 @@ What runs by itself, and what a person has to do now and then.
 | What happened | What to do |
 | --- | --- |
 | An issue says that a menu looks wrong | Open the menu and compare. If the new prices are right, run `update` by hand (Actions, "Run workflow") with the place and "trust". If they are not, correct the place's settings or its reader |
-| An issue says that a dish may only have a new name | If it is the same dish, add it to [`renamed`](adding-a-place.md#other-settings). The next check joins the two histories |
-| A menu's address is gone | Look for the new one. If there is none, move the place in [places.md](places.md) |
+| An issue says that a dish may only have a new name | If it is the same dish, add it to [`renamed`](adding-a-place.md#other-settings). The next check joins the two histories. Then close the issue |
+| A menu's address is gone | Look for the new one |
+| A place closed, or has no menu with prices any more | Remove it from `data/places.json`, delete its file in `data/menus/` and its rows in [older-copies.csv](older-copies.csv), and move it to "Left out" in [places.md](places.md#left-out) |
 | Dependabot opens a pull request | Wait for the checks and merge it, never with "squash" or "rebase" |
 | A Playwright pull request | Approve the waiting checks after `playwright-image` has added its commit, then merge |
 

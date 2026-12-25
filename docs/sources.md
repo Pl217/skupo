@@ -85,7 +85,8 @@ These are harmless but useless:
 
 ## Manners
 
-- Open a site that is not in this repository only after the project's owner agrees.
+- Open only the sites in `data/places.json` and their copies on archive.org. For any other, ask the
+  project's owner first, also when it is named in these pages.
 - Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
 - Keep saved pages out of git, in `research/`: some have people's contact details.
