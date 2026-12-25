@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 from skupo.model import Line
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterator, Sequence
 
 # Codes of a WordPress menu plugin, which a site shows as they are when the plugin is off.
 _CODE = re.compile(r"\[(vc_custom_heading|woodmart_menu_price)\s([^\]]*)\]")
@@ -27,6 +27,7 @@ _PDFTOTEXT = "/usr/bin/pdftotext"
 _PDFINFO = "/usr/bin/pdfinfo"
 _PAGE_EDITED = re.compile(r'<meta property="article:modified_time" content="([^"]+)"')
 _LISTING_EDITED = re.compile(r"Datum poslednjeg ažuriranja:(?:\s|<[^>]*>)*(\d\d)\.(\d\d)\.(\d{4})")
+_PDF_SIZE = re.compile(r"^Page +(\d+) size: +([\d.]+) x ([\d.]+) pts", re.MULTILINE)
 _PDF_EDITED = re.compile(r"^ModDate:\s+(\S+)$", re.MULTILINE)
 
 
@@ -158,24 +159,40 @@ def html_lines(body: bytes) -> list[Line]:
     return [line for shown in page.lines for line in _codes(shown) if line.text]
 
 
-def pdf_lines(body: bytes) -> list[Line]:
-    """Read the text of a PDF with its columns kept side by side.
+def _parts(body: bytes, columns: Sequence[tuple[float, float]]) -> Iterator[tuple[str, ...]]:
+    """Find where the columns are, given from where to where they go in percent of a page.
+
+    Yields:
+        What tells pdftotext to read only that column, page after page.
+    """
+    for page, width, height in _PDF_SIZE.findall(_poppler(body, _PDFINFO, "-l", "-1", "-")):
+        for left, right in columns:
+            start, end = (round(float(width) * edge / 100) for edge in (left, right))
+            box = ("-x", start, "-y", 0, "-W", end - start, "-H", round(float(height)))
+            yield tuple(map(str, ("-f", page, "-l", page, *box)))
+
+
+def pdf_lines(body: bytes, columns: Sequence[tuple[float, float]] = ()) -> list[Line]:
+    """Read the text of a PDF, column by column when `columns` tells where they are.
 
     Returns:
         The lines in page order.
     """
-    text = _poppler(body, _PDFTOTEXT, "-layout", "-enc", "UTF-8", "-", "-")
+    text = "\n".join(
+        _poppler(body, _PDFTOTEXT, *part, "-layout", "-enc", "UTF-8", "-", "-")
+        for part in (_parts(body, columns) if columns else [()])
+    )
     lines = text.replace("\f", "\n").splitlines()
     return [Line(text=line.strip()) for line in lines if line.strip()]
 
 
-def menu_lines(body: bytes) -> list[Line]:
+def menu_lines(body: bytes, columns: Sequence[tuple[float, float]] = ()) -> list[Line]:
     """Read the lines of a menu, whichever format it has.
 
     Returns:
         The lines in page order.
     """
-    return pdf_lines(body) if body.startswith(b"%PDF-") else html_lines(body)
+    return pdf_lines(body, columns) if body.startswith(b"%PDF-") else html_lines(body)
 
 
 def edited_on(body: bytes) -> str | None:

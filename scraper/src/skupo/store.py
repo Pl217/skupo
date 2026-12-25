@@ -25,6 +25,7 @@ class Place:
     `script` tells how a menu that is a picture is written, "cyrillic" or "latin". Its `areas` are
     then read one by one, and `names` corrects what is misread, by section. For other menus,
     `names` completes names that only make sense below the title of their section.
+    `columns` tells where the columns of a PDF are, from left to right in percent of the page.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 
@@ -39,6 +40,7 @@ class Place:
     more_pages: Sequence[str] = ()
     page_titles: Sequence[str] = ()
     dated: bool = False
+    columns: Sequence[tuple[float, float]] = ()
     script: str | None = None
     areas: Sequence[Area] = ()
     names: Mapping[str, Mapping[str, str]] = dataclass_field(default_factory=dict)
@@ -175,6 +177,7 @@ def load_places(data: Path) -> dict[str, Place]:
             more_pages=_texts(row, "more_pages"),
             page_titles=_texts(row, "page_titles"),
             dated=row.get("dated") is True,
+            columns=_spans(row, "columns") if "columns" in row else (),
             script=_optional(row, "script"),
             areas=tuple(area for part in _list(row, "areas") for area in _areas(part)),
             names=_names_by_section(row),

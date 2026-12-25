@@ -2,7 +2,7 @@
 
 import re
 from dataclasses import replace
-from itertools import zip_longest
+from itertools import pairwise, zip_longest
 from typing import TYPE_CHECKING
 
 from skupo.model import Dish, Kind, Line
@@ -91,6 +91,13 @@ _THIMBLE = re.compile(r"\(0,0(\d) l\)")
 _DOTS = re.compile(r"(?:\s*\.){2,}\s*|\s\.\s")  # between the columns, but not in "13. Juli"
 _DOTS_PRICE = re.compile(rf"{_NUMBER}[.,]00")
 _TWO_SIZES = re.compile(r"0[.,]\d+/0[.,]\d+")
+_PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
+_SPACED_PRICE = re.compile(
+    r"([^\s/].*?)\s{2,}(?:0 )?([1-9](?:[ .]{0,3}\d){1,4}) ?, ?0 ?0(?:\s{2,}.*)?"
+)
+_PORTIONS_IN_ROW = re.compile(r"(\S.*?)\s{2,}(\d{2,4}(?:/\d{2,4})?) din")
+_TWO_WEIGHTS = re.compile(r"\s+(\d+)g?/(\d+)g$", re.IGNORECASE)
+_PRICES_THEN_CATEGORY = re.compile(r"(\d{2,4}(?:/\d{2,4})?) ?din")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -497,6 +504,78 @@ def dots_between(lines: Sequence[Line]) -> Iterator[Dish]:
             )
 
 
+def name_and_translation(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with a dish, its translation and "400 din.", which can be right of the latter.
+
+    Yields:
+        The dishes in menu order.
+    """
+    block: list[str] = []
+    for line in lines:
+        hit = _PRICE_AT_RIGHT.fullmatch(line.text)
+        block += [] if hit and hit[1] is None else [hit[1] if hit else line.text]
+        if hit and block:
+            name = block[-2:][0]
+            yield Dish(name=clean(name), price=_number(hit[2]), size=size_in(name))
+            block = []
+
+
+def spaced_digits(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Lazanje   1 . 1 5 0 , 00", where the digits stand apart.
+
+    A long name starts on the row above: its second one is lowercase. The grapes of a wine can
+    have the price of a glass, "/MERLOT/   0,125   450,00", which such a menu lists again.
+
+    Yields:
+        The dishes in menu order.
+    """
+    before = ""
+    for line in lines:
+        if hit := _SPACED_PRICE.fullmatch(line.text):
+            row = hit[1]
+            name = f"{before} {row}" if row[0].islower() else row
+            price = int(re.sub(r"\D", "", hit[2]))
+            yield Dish(name=clean(name), price=price, size=size_in(row))
+        before = line.text
+
+
+def portions_in_row(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Ćevapi   200/300g   430/650 din" or "Pasulj 400g   400 din".
+
+    Yields:
+        One dish per price.
+    """
+    for line in lines:
+        if hit := _PORTIONS_IN_ROW.fullmatch(line.text):
+            weights = _TWO_WEIGHTS.search(hit[1])
+            name = clean(_PORTION_WORD.sub("", hit[1][: weights.start()] if weights else hit[1]))
+            sizes = [f"{weight} g" for weight in weights.groups()] if weights else [size_in(hit[1])]
+            for price, size in zip(hit[2].split("/"), sizes, strict=True):
+                yield Dish(name=name, price=int(price), size=size)
+
+
+def category_below(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Tuna 350/550g" in a heading, what is in it, "690/840 din", and its section below.
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    for line, following in pairwise(lines):
+        if line.heading:
+            name = line.text
+        elif name and (hit := _PRICES_THEN_CATEGORY.fullmatch(line.text)):
+            weights = _TWO_WEIGHTS.search(name)
+            sizes = [f"{weight} g" for weight in weights.groups()] if weights else [None]
+            for price, size in zip(hit[1].split("/"), sizes, strict=True):
+                yield Dish(
+                    name=clean(name[: weights.start()] if weights else name),
+                    price=int(price),
+                    size=size,
+                    section=following.text,
+                )
+
+
 def variants(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, then "650 DIN" or one price for each kind of meat.
 
@@ -856,6 +935,10 @@ READERS: dict[str, Reader] = {
     "columns": columns,
     "dinars_in_row": dinars_in_row,
     "dots_between": dots_between,
+    "name_and_translation": name_and_translation,
+    "spaced_digits": spaced_digits,
+    "portions_in_row": portions_in_row,
+    "category_below": category_below,
     "variants": variants,
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,
@@ -913,7 +996,9 @@ def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
                 parts.append((kind, section, []))
         parts[-1][2].append(line)
     return [
-        replace(dish, kind=part_kind, section=part_section)
+        replace(dish, kind=Kind.DRINK if key(dish.section) in layout.drinks_start_at else part_kind)
+        if dish.section
+        else replace(dish, kind=part_kind, section=part_section)
         for part_kind, part_section, part in parts
         for dish in reader(part)
         if dish.price >= _LOWEST_PRICE

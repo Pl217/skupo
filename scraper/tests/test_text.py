@@ -107,6 +107,14 @@ def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
     assert second.text == "Sarma"
 
 
+def test_a_pdf_with_two_columns_is_read_column_by_column() -> None:
+    text = b"BT /F 10 Tf 20 150 Td (Gulas) Tj 160 0 Td (Pivo) Tj -160 -40 Td (Sarma) Tj ET"
+
+    lines = menu_lines(_pdf(text), [(0, 50), (50, 100)])
+
+    assert [line.text for line in lines] == ["Gulas", "Sarma", "Pivo"]
+
+
 def test_a_broken_pdf_is_an_error() -> None:
     with pytest.raises(subprocess.CalledProcessError):
         menu_lines(b"%PDF-1.4 nothing here")

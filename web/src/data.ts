@@ -119,6 +119,7 @@ const Place = z.strictObject({
   ends_at: z.string().optional(),
   plain_titles: z.literal(true).optional(),
   dated: z.literal(true).optional(),
+  columns: z.array(z.tuple([z.number(), z.number()])).optional(),
   sections: z.record(z.string(), z.string()).optional(),
   renamed: z.record(z.string(), z.string()).optional(),
   script: z.enum(['cyrillic', 'latin']).optional(),

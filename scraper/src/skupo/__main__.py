@@ -43,7 +43,7 @@ def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
     lines: list[Line] = []
     for title, page in zip(place.page_titles or [""] * len(pages), pages, strict=True):
         lines += [Line(text=title, heading=True)] if title else []
-        lines += menu_lines(page)
+        lines += menu_lines(page, place.columns)
     return lines
 
 
