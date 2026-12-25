@@ -19,8 +19,8 @@ rules were applied to are in [places.md](places.md).
 | --- | --- |
 | Dine-in prices; pickup prices only for a place without dine-in | They are what a guest pays |
 | When the menu gives a discount for pickup, and the place has no dine-in, the lower price counts (`pickup_discount`) | It is what one pays there, and the page says so |
-| No prices from Wolt, Glovo, Donesi or similar | They are higher than in the restaurant |
-| Wolt and Glovo may be opened to compare with | Helper sites copy their menus without saying so, and [a comparison shows it](sources.md#comparing-with-a-delivery-service) |
+| No prices from Wolt, Glovo, MisterD or similar | They are higher than in the restaurant |
+| Wolt, Glovo and MisterD may be opened to compare with | Helper sites copy their menus without saying so, and [a comparison shows it](sources.md#comparing-with-a-delivery-service) |
 | A web shop on a restaurant's own site counts as dine-in, unless it says otherwise | Nothing shows that they differ, and it is the restaurant's own word |
 | The restaurant's own site comes first, helper sites only fill gaps | Fewer hands between the menu and us |
 | Offers for certain hours are left out | They are not the regular price |
@@ -45,6 +45,7 @@ rules were applied to are in [places.md](places.md).
 | Decision | Why |
 | --- | --- |
 | The main percentage counts only food; drinks have their own | They rise differently |
+| A place is written the way it writes its own name, also with unusual capitals: ChaIRSKI, KNAPP! | Guests recognize it, and the capitals can mean something: ChaIRSKI hides "Irski", Irish |
 | Everything is in Latin script | One script to search in, whichever the menu uses |
 | The restaurant's own sections are kept | Guests know them from the menu |
 | A menu unchanged for six months gets a warning, after a year a stronger one | The prices are then probably higher |

@@ -35,7 +35,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
-| [Gusar](https://pl217.github.io/skupo/?m=gusar) | kudanaklopu.com | Web page | The menu on its own site is broken. Wolt is typically 14% more expensive, and an older copy from niskimeni.rs fits, so the prices are taken as dine-in. |
+| [Gusar](https://pl217.github.io/skupo/?m=gusar) | kudanaklopu.com | Web page | The menu on its own site is broken. In doubt: this menu has the descriptions of Wolt word for word, so its prices are probably those of Wolt in July 2026. The older copy from niskimeni.rs is the restaurant's own menu of July 2025. |
 | [Helm](https://pl217.github.io/skupo/?m=helm) | Own site | Web page | |
 | [Irish Pub Crazy Horse](https://pl217.github.io/skupo/?m=crazy-horse) | Own site | Web page | Glovo is typically 7% more expensive than today's menu. Copies from 2017 to 2020 come from its web shop, whose prices are taken as dine-in. |
 | [Izvor](https://pl217.github.io/skupo/?m=izvor) | Own site | PDF | Not to be confused with Milin Izvor, which has the same owner. |
@@ -83,8 +83,6 @@ menu is read are in [data/places.json](../data/places.json).
 
 | Place | Menu from | Format | Menu date | What to settle first |
 | --- | --- | --- | --- | --- |
-| Libra | kudanaklopu.com | Web page | 2026-08-09 | Nothing: Wolt and Glovo are typically 9% more expensive, so the prices are taken as dine-in |
-| Chairski | Own site | Web page | 2026-12-23 | Nothing: Wolt is typically 15% more expensive, which is the discount that its web shop promises |
 | Saloon | niskimeni.rs | Picture | 2026-03-16 | Whether this bar serves more than drinks |
 | KUL BAR 2 MK | niskimeni.rs | PDF | 2026-02-17 | Whether it is a place to eat: over half of the menu is drinks |
 | Kul pasta i rižoto bar | niskimeni.rs | PDF | 2025-12-26 | Whether it has seats |
@@ -130,6 +128,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Kod Rajka | No prices | Its own site is gone |
 | Koi sushi | No prices | |
 | La casa del Burrito | Not allowed | Probably closed too |
+| Libra | No prices | Its own site has no menu. kudanaklopu.com has the prices of MisterD, a delivery service |
 | Majdan | No prices | |
 | Marger | No prices | School restaurant, Obrenovićeva 57 |
 | Maša Bistro Bar | No prices | Its own site refuses secure connections |
@@ -168,7 +167,7 @@ menu is read are in [data/places.json](../data/places.json).
 
 Places with prices on kudanaklopu.com, newest menu first. Many of these menus are
 copies from a delivery service. Before adding one,
-[compare it with Wolt and Glovo](sources.md#comparing-with-a-delivery-service) and find
+[compare it with the delivery services](sources.md#comparing-with-a-delivery-service) and find
 out whether the restaurant has a menu of its own.
 
 | Place | Kind | Menu date | Dishes |
