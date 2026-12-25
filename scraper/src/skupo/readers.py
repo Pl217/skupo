@@ -23,6 +23,7 @@ _NUMBERED = re.compile(r"\d+\.\s+\D")
 _ONE_LINE = re.compile(
     rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
 )
+_CATEGORY_PRICE = re.compile(rf"\D.*? {_NUMBER},00 рсд")
 _LAST_NUMBER = re.compile(rf"(\S.*?)[\s.]+{_NUMBER}\s*(?:rsd)?")
 _AMOUNT_PRICE = re.compile(
     rf"(?:(\d\S*|kom)\s+)?{_NUMBER}(?:[.,]00|\s*(?:din|rsd)\.?)(?:\s\D*)?", re.IGNORECASE
@@ -583,6 +584,20 @@ def category_below(lines: Sequence[Line]) -> Iterator[Dish]:
                 )
 
 
+def category_and_price(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, and "Burgeri 1.090,00 рсд" below: its categories and its price.
+
+    New dishes are marked for a while: "(novo) Panino" and "(novo i posno) Tuna baget".
+
+    Yields:
+        One dish per price.
+    """
+    for above, line in pairwise(lines):
+        if above.heading and (hit := _CATEGORY_PRICE.fullmatch(line.text)):
+            name = re.sub(r"\(novo\)|(?<=\()novo i ", "", above.text)
+            yield Dish(name=clean(name), price=_number(hit[1]), size=size_in(name))
+
+
 def variants(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, then "650 DIN" or one price for each kind of meat.
 
@@ -1019,6 +1034,7 @@ READERS: dict[str, Reader] = {
     "spaced_digits": spaced_digits,
     "portions_in_row": portions_in_row,
     "category_below": category_below,
+    "category_and_price": category_and_price,
     "variants": variants,
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,

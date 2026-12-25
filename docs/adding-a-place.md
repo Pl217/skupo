@@ -7,7 +7,7 @@ right settings.
 
 1. Look the place up in [places.md](places.md): it may have been left out for a reason.
 2. Choose the menu as [sources.md](sources.md) says, and make sure it has dine-in prices.
-   A menu from a helper site has to be [compared with Wolt and Glovo](sources.md#comparing-with-a-delivery-service).
+   A menu from a helper site has to be [compared with delivery services](sources.md#comparing-with-a-delivery-service).
 3. Add the entry with the [basic settings](#basic-settings) and the [reader](#readers) that fits.
 4. Try the settings. This saves nothing, so repeat it until the result is right. Compare every dish,
    price, portion and section with the menu, and what is food or drink. Then look at the
@@ -120,6 +120,7 @@ starts a new line, and bold text is a heading.
 | `portions_below` | **Ćevapi** ↵ `550/950` ↵ `200gr/400gr` |
 | `sizes_in_heading` | **Krilca 300/500g** ↵ `350 / 650 rsd` |
 | `category_below` | **Tuna 350/550g** ↵ `690/840 din` ↵ its section |
+| `category_and_price` | **Lepinja** ↵ `Hleb 1.090,00 рсд`, with its categories before the price |
 
 ### PDFs
 

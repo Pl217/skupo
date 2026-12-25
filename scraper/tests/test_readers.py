@@ -1040,6 +1040,26 @@ def test_category_below() -> None:
     ]
 
 
+def test_category_and_price() -> None:
+    lines = _lines(
+        "# Burgeri",
+        "Prikazano je svih 3 rezultata",
+        "# (novo) Kraba burger (posno)",
+        "Burgeri 1.090,00 рсд",
+        "# Somun",
+        "Burgeri, Pileće meso 70,00 рсд",
+        "# (novo i posno) Tuna baget 300g",
+        "Bela vina 0,75l 890,00 рсд",
+        "Ukupno 0,00 рсд",
+    )
+
+    assert read_dishes(lines, Layout("category_and_price", sections={"burgeri": "Burgeri"})) == [
+        Dish(name="Kraba burger (posno)", price=1090, section="Burgeri"),
+        Dish(name="Somun", price=70, section="Burgeri"),
+        Dish(name="(posno) Tuna baget", price=890, size="300 g", section="Burgeri"),
+    ]
+
+
 def test_price_over_name() -> None:
     lines = _lines(
         "# Roštilj",
