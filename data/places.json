@@ -3442,12 +3442,7 @@
     },
     "lowest_price": 40,
     "renamed": {
-      "pileci batak": "pileci batak 1000 g",
-      "pivska": "pivska sa kackavaljem",
-      "pepsi": "pepsi 500 ml",
-      "pepsi max": "pepsi max 500 ml",
-      "mirinda": "mirinda 500 ml",
-      "up": "up 500 ml"
+      "pivska": "pivska sa kackavaljem"
     },
     "drinks_start_at": ["pica"],
     "sections": {
