@@ -72,18 +72,20 @@ const trendOf = (menu: Menu, kind: Item['kind'], today: string): TrendPoint[] =>
 const summary = (menu: Menu, hideDrinks: boolean, today: string): Node[] => {
   const start = menu.copies[0].date;
   const food = trendOf(menu, 'food', today).at(-1);
-  if (food === undefined || yearOf(food.date) - yearOf(start) < SHORTEST_TREND) {
+  const short = food === undefined || yearOf(food.date) - yearOf(start) < SHORTEST_TREND;
+  if (food === undefined || (short && food.change === 0)) {
     return [el('p', { class: 'change' }, `Cene se prate od ${dateText(start)}`)];
   }
-  const rate = percentText(perYear(food.change, start, food.date));
-  const until = oldSince(menu, today);
-  const end = until === undefined ? '' : ` do ${monthText(until)}`;
+  const rate = short
+    ? ''
+    : `, prosečno ${percentText(perYear(food.change, start, food.date))} godišnje`;
+  const end = oldSince(menu, today) === undefined ? '' : ` do ${monthText(food.date)}`;
   const main = el(
     'p',
     { class: 'change' },
     'Hrana ',
     el('b', {}, percentText(food.change)),
-    ` od ${monthText(start)}${end}, prosečno ${rate} godišnje`,
+    ` od ${monthText(start)}${end}${rate}`,
   );
   const drinks = trendOf(menu, 'drink', today).at(-1);
   return hideDrinks || drinks === undefined
@@ -193,10 +195,11 @@ const sectionList = (
 ): Node[] =>
   sections.flatMap(({ title, items }, at) => {
     const last = trend(copies, items).at(-1);
+    const end = until === undefined || last === undefined ? '' : ` do ${monthText(last.date)}`;
     const rise =
       last === undefined || last.date === copies[0].date || last.dishes < FEWEST_COMPARED
         ? ''
-        : ` ${percentText(last.change)} od ${monthText(copies[0].date)}`;
+        : ` ${percentText(last.change)} od ${monthText(copies[0].date)}${end}`;
     return [
       el('h2', { id: `s${at}` }, title, el('small', {}, rise)),
       el('ul', { class: 'dishes' }, ...items.map((item) => dishRow(item, { until }))),

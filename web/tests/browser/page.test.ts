@@ -381,3 +381,41 @@ test('an old menu claims nothing about the time after it', async () => {
   expect(all(single, '.change')).toEqual(['Cene se prate od 1. januara 2024.']);
   expect(all(single, '.dish .about')[0]).toBe('cena iz januara 2024.');
 });
+
+test('the headline of an old menu ends where its comparison does', async () => {
+  const dish = (id: string, on: string, gone?: string) => ({
+    id,
+    name: id,
+    kind: 'food',
+    ...(gone !== undefined && { gone }),
+    history: [
+      { date: on, price: 100 },
+      ...(on === start ? [{ date: '2020-02-01', price: 110 }] : []),
+    ],
+  });
+  const menu = {
+    copies: [start, '2020-02-01', end].map((date) => ({ date, origin: 'archive' })),
+    items: [dish('a', start, end), dish('b', start, end), dish('c', end)],
+  };
+  const openWith = (value: unknown): Promise<HTMLElement> =>
+    open(
+      '?m=izvor',
+      (path) => Promise.resolve(path === 'places.json' ? files[path] : value),
+      '2024-08-01',
+    );
+
+  // Too short for a yearly rate, but the rise is known.
+  expect(all(await openWith(menu), '.change')).toEqual([
+    'Hrana +10% od januara 2020. do februara 2020.',
+  ]);
+});
+
+test('a section of an old menu says until when its rise is known', async () => {
+  const root = await open('?m=izvor', read, '2024-08-01');
+  const order = get(root, 'select', HTMLSelectElement);
+
+  order.value = 'change';
+  order.dispatchEvent(new Event('change'));
+
+  expect(all(root, 'h2')[0]).toBe('Najviše poskupelo +45% od januara 2020. do januara 2024.');
+});
