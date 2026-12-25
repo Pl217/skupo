@@ -41,7 +41,7 @@ _PAGE_SIZE = re.compile(r"^Page +\d+ size: +([\d.]+) x ([\d.]+) pts", re.MULTILI
 _PICTURE_SIZE = re.compile(  # its page, its height in pixels, and how many of them are an inch
     r"^ +(\d+) +\d+ image +\d+ +(\d+) .* (\d+) +\S+ +\S+$", re.MULTILINE
 )
-_LARGE = 0.5  # share of the height of the page; smaller pictures are only drawings
+_HALF_PAGE = 0.5  # share of the height of the page; smaller pictures are only drawings
 _SAME_ROW = 0.0045  # of the height of the page
 _SAME_LARGE_ROW = 0.013
 _NEXT_ROW = 0.0125
@@ -300,7 +300,7 @@ def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
             large = [
                 pixels
                 for pixels, per_inch in pictures[number]
-                if pixels / per_inch * _POINTS > _LARGE * float(height)
+                if pixels * _POINTS > _HALF_PAGE * float(height) * per_inch
             ]
             best = min(_BEST_HEIGHT, max(large, default=0) * _BEST_ENLARGED or _BEST_HEIGHT)
             yield _Page(

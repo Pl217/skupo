@@ -11,6 +11,7 @@ from skupo.model import Area, Line
 from skupo.picture import picture_lines
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from pathlib import Path
 
 _WHOLE = [Area(page=1)]
@@ -158,6 +159,49 @@ def test_large_print_may_be_less_even(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert _read(monkeypatch, *rows) == []
     assert _read(monkeypatch, *rows, large=True) == [Line(text="Šlag 70")]
+
+
+@pytest.mark.parametrize(
+    ("pictures", "height"),
+    [
+        ([(500, 72)], 1650),  # as high as the page of 600 points
+        ([(200, 72)], 3000),  # only a drawing
+        ([(500, 72), (900, 600)], 1650),  # the drawing is finer, but still small
+        ([(500, 0)], 1650),  # of an unknown size
+        ([], 3000),
+    ],
+)
+def test_a_page_is_shown_as_large_as_its_main_picture_allows(
+    monkeypatch: pytest.MonkeyPatch, pictures: list[tuple[int, int]], height: float
+) -> None:
+    table = "\n".join(
+        f"   1     {at} image     400   {pixels}  rgb  3  8  jpeg  no  9  0  {inch}  {inch} 9K 5%"
+        for at, (pixels, inch) in enumerate(pictures)
+    )
+    monkeypatch.setattr(
+        module,
+        "_run",
+        lambda command, _given: (
+            table.encode() if "-list" in command else b"Page    1 size:      400 x 600 pts"
+        ),
+    )
+
+    assert [page.best_height for page in module._pages([_MENU])] == [pytest.approx(height)]
+
+
+def test_large_print_is_shown_smaller(monkeypatch: pytest.MonkeyPatch) -> None:
+    page = module._Page(pdf=_MENU, number=1, width=400, height=600, best_height=3000)
+    shown: list[str] = []
+
+    def run(command: Sequence[str], _given: bytes) -> bytes:
+        shown.extend(command[command.index("-r") + 1 :][:1] if "-r" in command else ())
+        return b""
+
+    monkeypatch.setattr(module, "_run", run)
+    for large in (False, True):
+        assert module._read(page, Area(page=1, large=large), (1.0, "11"), "hrv") == []
+
+    assert shown == ["360.000", "216.000"]
 
 
 def test_the_rows_of_one_dish_are_joined(monkeypatch: pytest.MonkeyPatch) -> None:
