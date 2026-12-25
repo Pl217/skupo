@@ -120,7 +120,7 @@ starts a new line, and bold text is a heading.
 | `portions_below` | **Ćevapi** ↵ `550/950` ↵ `200gr/400gr` |
 | `sizes_in_heading` | **Krilca 300/500g** ↵ `350 / 650 rsd` |
 | `category_below` | **Tuna 350/550g** ↵ `690/840 din` ↵ its section |
-| `category_and_price` | **Lepinja** ↵ `Hleb 1.090,00 рсд`, with its categories before the price |
+| `category_and_price` | **Lepinja** ↵ `Hleb 1.090,00 рсд`, with its categories before the price, or `390 din. Dodaj u korpu` |
 
 ### PDFs
 

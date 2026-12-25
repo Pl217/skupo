@@ -23,7 +23,7 @@ _NUMBERED = re.compile(r"\d+\.\s+\D")
 _ONE_LINE = re.compile(
     rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
 )
-_CATEGORY_PRICE = re.compile(rf"\D.*? {_NUMBER},00 рсд")
+_CATEGORY_PRICE = re.compile(rf"\D.*? {_NUMBER},00 рсд|{_NUMBER} din\. Dodaj u korpu")
 _TWO_PORTIONS = re.compile(
     rf"(\S.*?)[\s.]*(\d+\s?g)\s?/\s?(\d+\s?g)\s+{_NUMBER}\s?/\s?{_NUMBER} din", re.IGNORECASE
 )
@@ -603,7 +603,7 @@ def category_and_price(lines: Sequence[Line]) -> Iterator[Dish]:
     for above, line in pairwise(lines):
         if above.heading and (hit := _CATEGORY_PRICE.fullmatch(line.text)):
             name = re.sub(r"\(novo\)|(?<=\()novo i ", "", above.text)
-            yield Dish(name=clean(name), price=_number(hit[1]), size=size_in(name))
+            yield Dish(name=clean(name), price=_number(hit[1] or hit[2]), size=size_in(name))
 
 
 def variants(lines: Sequence[Line]) -> Iterator[Dish]:
