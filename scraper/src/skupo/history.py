@@ -1,7 +1,7 @@
 """Add a new copy of a menu to what is already known, and spot suspicious copies."""
 
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import replace
 from difflib import SequenceMatcher, get_close_matches
 from typing import TYPE_CHECKING
@@ -214,6 +214,34 @@ def swapped(menu: Menu, found: dict[str, Dish]) -> list[str]:
         for price in [item.history[-1].price]
         if (name := new.get((item.section, price)))
     ]
+
+
+def mixed_up(menu: Menu, dishes: Sequence[Dish], names: Names) -> list[str]:
+    """Look for dishes with the same name that a list in `names` may no longer tell apart.
+
+    Such a list goes by the order of the menu. After a change there, one dish would get the price
+    of another. When the last copy did not have all of them, there is nothing to mix up.
+
+    Returns:
+        What is different in the menu now.
+    """
+    last = {
+        (item.section or "", item.name): item.history[-1].price
+        for item in menu.items
+        if item.gone is None
+    }
+    result: list[str] = []
+    for section, given in names.items():
+        for id_, right in given.items():
+            now = [d.price for d in dishes if (d.section or "", key(d.name)) == (section, id_)]
+            before = [last.get((section, clean(name))) for name in right]
+            if isinstance(right, str) or not now or None in before:
+                continue
+            if len(now) != len(right):
+                result.append(f"{id_}: stands for {len(right)} dishes, but the menu has {len(now)}")
+            elif now != before and Counter(now) == Counter(before):
+                result.append(f"{id_}: the dishes with this name may be in another order")
+    return result
 
 
 def _seen(item: Item, dish: Dish, date: str) -> Item:

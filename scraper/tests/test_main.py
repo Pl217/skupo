@@ -303,3 +303,19 @@ def test_a_price_that_is_too_low_does_not_take_the_name_of_another_dish(
 
     (item,) = load_menu(data, "a").items
     assert (item.name, item.gone, len(item.history)) == ("Teleca corba", None, 1)
+
+
+def test_a_menu_with_fewer_dishes_of_one_name_is_held_back(
+    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str]
+) -> None:
+    _change_place(data, names={"": {"fokaca": ["Fokača", "Fokača sa sirom"]}})
+    web["https://a.rs/"] = "<p>Fokača</p><p>260 rsd</p><p>Fokača</p><p>380 rsd</p>".encode()
+    assert _run(data, "check", "a") == 0
+    before = load_menu(data, "a")
+    assert [item.name for item in before.items] == ["Fokača", "Fokača sa sirom"]
+
+    web["https://a.rs/"] = "<p>Fokača</p><p>380 rsd</p>".encode()
+
+    assert _run(data, "check", "a") == 1
+    assert "fokaca: stands for 2 dishes, but the menu has 1" in capsys.readouterr().err
+    assert load_menu(data, "a") == before

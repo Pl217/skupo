@@ -15,6 +15,7 @@ from skupo.history import (
     connect,
     identify,
     maybe_renamed,
+    mixed_up,
     name_in_full,
     problems,
     spell,
@@ -75,6 +76,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     found = use_new_names(identify(named), place.renamed)
     if place.script:
         doubts += swapped(menu, found)
+    doubts += mixed_up(menu, likely, place.names)
     doubts += [f"price not read for sure: {line.text}" for line in lines if line.unsure]
     days = [day for page in pages if place.dated and (day := edited_on(page))]
     return Look(

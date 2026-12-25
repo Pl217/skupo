@@ -5,6 +5,7 @@ from skupo.history import (
     connect,
     identify,
     maybe_renamed,
+    mixed_up,
     name_in_full,
     problems,
     spell,
@@ -108,6 +109,24 @@ def test_problems_of_a_misread_copy() -> None:
         "a: 100 -> 1000",
         "b: 100 -> 1000",
         "c: 100 -> 1000",
+    ]
+
+
+def test_dishes_with_one_name_can_be_mixed_up_after_a_change_in_the_menu() -> None:
+    def read(*prices: int) -> list[Dish]:
+        return [Dish(name="Fokača", price=price, section="Pice") for price in prices]
+
+    names: Names = {"Pice": {"fokaca": ("Fokača", "Fokača sa sirom"), "mala": "Mala pica"}}
+    found = identify(name_in_full(read(260, 380), names))
+    menu = add_copy(Menu(), found, date="2025-01-01", origin=Origin.ARCHIVE)
+
+    assert mixed_up(menu, read(260, 380), names) == []
+    assert mixed_up(menu, read(280, 400), names) == []
+    assert mixed_up(menu, [], names) == []
+    assert mixed_up(Menu(), read(380), names) == []
+    assert mixed_up(menu, read(380), names) == ["fokaca: stands for 2 dishes, but the menu has 1"]
+    assert mixed_up(menu, read(380, 260), names) == [
+        "fokaca: the dishes with this name may be in another order"
     ]
 
 
