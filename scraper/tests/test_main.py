@@ -287,3 +287,19 @@ def test_a_dish_that_is_too_cheap_is_not_saved(data: Path, web: dict[str, bytes]
     assert _run(data, "check", "a") == 0
 
     assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
+
+
+def test_a_price_that_is_too_low_does_not_take_the_name_of_another_dish(
+    data: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _change_place(data, links=["/meni.png"], reader="from_picture", script="latin")
+    lines = [Line(text="Teleca corba 450")]
+    monkeypatch.setattr(program, "fetch_linked", lambda *_arguments: [b"picture"])
+    monkeypatch.setattr(program, "picture_lines", lambda *_arguments: lines)
+    assert _run(data, "check", "a") == 0
+
+    lines[:] = [Line(text="Telcca corba 40"), Line(text="Telaca corba 450")]
+    assert _run(data, "check", "a") == 0
+
+    (item,) = load_menu(data, "a").items
+    assert (item.name, item.gone, len(item.history)) == ("Teleca corba", None, 1)

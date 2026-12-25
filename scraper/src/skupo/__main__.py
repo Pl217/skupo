@@ -67,12 +67,12 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     lines = _read(place, pages)
     read = read_dishes(lines, place.layout)
     doubts: list[str] = []
+    likely = [dish for dish in read if dish.price >= place.lowest_price]
     if place.script:
-        named, doubts = spell(read, menu, place.names)
+        named, doubts = spell(likely, menu, place.names)
     else:
-        named = name_in_full(read, place.names)
-    likely = [dish for dish in named if dish.price >= place.lowest_price]
-    found = use_new_names(identify(likely), place.renamed)
+        named = name_in_full(likely, place.names)
+    found = use_new_names(identify(named), place.renamed)
     if place.script:
         doubts += swapped(menu, found)
     doubts += [f"price not read for sure: {line.text}" for line in lines if line.unsure]

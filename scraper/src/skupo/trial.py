@@ -30,8 +30,9 @@ _FILLER = re.compile(r"(?:\s*[._]){3,}\s*|\s+")
 class Look:
     """One copy of a menu as it was read, before anything is saved.
 
-    `read` are all dishes as the menu names them, and `named` the same ones with the names from the
-    place's settings. `found` are those to save, by id. `wrong` tells why not to save them.
+    `read` are all dishes as the menu names them. `named` are those that are not too cheap to be
+    true, with the names from the place's settings. `found` are the ones to save, by id, and
+    `wrong` tells why not to save them.
     """
 
     lines: Sequence[Line]
@@ -126,9 +127,8 @@ def skipped(place: Place, look: Look) -> list[Dish]:
     """
     names = {key(dish.name) for dish in look.found.values()}
     return [
-        dish
-        for dish in look.named
-        if dish.price < place.lowest_price or key(dish.name) not in names
+        *(dish for dish in look.read if dish.price < place.lowest_price),
+        *(dish for dish in look.named if key(dish.name) not in names),
     ]
 
 
@@ -149,7 +149,11 @@ def unused(place: Place, look: Look) -> list[str]:
         "ends_at": [layout.ends_at] if layout.ends_at else [],
         "sections": layout.sections or {},
     }
-    read = Counter((dish.section or "", key(dish.name)) for dish in look.read)
+    read = Counter(
+        (dish.section or "", key(dish.name))
+        for dish in look.read
+        if dish.price >= place.lowest_price
+    )
     # In a picture, a name also corrects what is only nearly spelled like it.
     named = {(dish.section or "", dish.name) for dish in look.named} if place.script else set()
     return [

@@ -82,10 +82,11 @@ def test_skipped_dishes() -> None:
     supa, supa_again = Dish(name="Supa", price=200), Dish(name="SUPA", price=200)
     ajvar = Dish(name="Ajvar", price=30)
     tonno = [Dish(name="Tonno", price=900), Dish(name="Tonno", price=700)]
-    look = replace(_LOOK, named=[supa, supa_again, ajvar, *tonno], found={"supa": supa})
+    named = [supa, supa_again, *tonno]
+    look = replace(_LOOK, read=[ajvar, *named], named=named, found={"supa": supa})
 
     assert skipped(_PLACE, look) == [ajvar, *tonno]
-    cheap = replace(look, found={"supa": supa, "ajvar": ajvar})
+    cheap = replace(look, named=[ajvar, *named], found={"supa": supa, "ajvar": ajvar})
     assert skipped(replace(_PLACE, lowest_price=30), cheap) == tonno
 
 
@@ -103,11 +104,14 @@ def test_settings_that_do_nothing() -> None:
             "mala": "Mala pljeskavica",
             "velka": "Velika pljeskavica",
             "posna": ("Posna", "Posna mala"),
+            "ljuta": ("Ljuta", "Ljuta mala"),
         }
     }
     read = [
         Dish(name="Kafa", price=150, kind=Kind.DRINK),
         Dish(name="Mala", price=300, section="Pljeskavice"),
+        Dish(name="Ljuta", price=400, section="Pljeskavice"),
+        Dish(name="Ljuta", price=5, section="Pljeskavice"),
     ]
 
     assert unused(
@@ -120,6 +124,7 @@ def test_settings_that_do_nothing() -> None:
         'sections: "supe"',
         'names: "velka" in "Pljeskavice"',
         'names: "posna" in "Pljeskavice"',
+        'names: "ljuta" in "Pljeskavice"',
         "dated: the menu does not say when it was edited",
     ]
     dated = replace(_PLACE, dated=True)
