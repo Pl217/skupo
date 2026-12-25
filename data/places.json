@@ -2934,5 +2934,61 @@
         "mesano meso ustipci dimljena vesalica hajducki raznjic valjkani cevapi pilece prstici punjena vesalica albanska salata": "Мешано месо 5 (уштипци, димљена вешалица, хајдучки ражњић, ваљкани ћевапи, пилећи прстићи, пуњена вешалица)"
       }
     }
+  },
+  {
+    "slug": "mrak",
+    "name": "Mrak",
+    "address": "Bulevar 12. februar bb",
+    "url": "https://kudanaklopu.com/nis/kafane/kafana-mrak/jelovnik",
+    "source": "kudanaklopu.com",
+    "dated": true,
+    "reader": "price_below"
+  },
+  {
+    "slug": "verige",
+    "name": "Verige",
+    "address": "Stanoja Glavaša 39",
+    "url": "https://www.niskimeni.rs/verige",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "dots_between",
+    "drinks_start_at": ["zestoka pica"],
+    "sections": {
+      "ladni mezeluci": "Hladni mezeluci",
+      "sirevi": "Sirevi",
+      "toplo meze": "Toplo meze",
+      "morska riba": "Morska riba",
+      "recna riba": "Rečna riba",
+      "lignje": "Lignje",
+      "corbe": "Čorbe",
+      "jela": "Jela",
+      "rostilj": "Roštilj",
+      "pecenje": "Pečenje",
+      "obrok salate": "Obrok salate",
+      "salate": "Salate",
+      "prilozi": "Prilozi",
+      "poslastice": "Poslastice",
+      "lebac": "Hleb",
+      "zestoka pica": "Žestoka pića",
+      "aperitivi": "Aperitivi",
+      "dizestivi": "Dižestivi",
+      "buteljirana bela vina": "Buteljirana bela vina",
+      "buteljirana roze vina": "Buteljirana roze vina",
+      "buteljirana crna vina": "Buteljirana crna vina",
+      "stona bela vina": "Stona bela vina",
+      "stona roze vina": "Stona roze vina",
+      "stona crna vina": "Stona crna vina",
+      "vocna vina": "Voćna vina",
+      "mala vina asice": "Mala vina, čašice",
+      "penusava vina": "Penušava vina",
+      "piva": "Piva",
+      "topli napici": "Topli napici",
+      "gazirani sokovi": "Gazirani sokovi",
+      "prirodni sokovi": "Prirodni sokovi",
+      "prirodne vode": "Prirodne vode",
+      "mineralne vode": "Mineralne vode"
+    }
   }
 ]
