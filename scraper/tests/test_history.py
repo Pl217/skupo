@@ -5,6 +5,7 @@ from skupo.history import (
     connect,
     identify,
     maybe_renamed,
+    name_in_full,
     problems,
     spell,
     swapped,
@@ -399,3 +400,17 @@ def test_a_new_dish_for_the_price_of_a_missing_one_may_be_misread() -> None:
 
     assert swapped(menu, found) == ["komo 620 may be sarma"]
     assert swapped(add_copy(menu, found, date="2024-02-01", origin=Origin.SITE), found) == []
+
+
+def test_names_that_lean_on_the_title_of_their_section_are_completed() -> None:
+    read = [
+        Dish(name="Mala", price=500, size="200 g", section="Pljeskavice"),
+        Dish(name="Punjeni ćevap", price=1500, section="Pljeskavice"),
+        Dish(name="Mala", price=300, section="Pice"),
+        Dish(name="Mala", price=200),
+    ]
+
+    named = name_in_full(read, {"Pljeskavice": {"mala": "Mala pljeskavica"}})
+
+    assert [dish.name for dish in named] == ["Mala pljeskavica", "Punjeni ćevap", "Mala", "Mala"]
+    assert named[0].size == "200 g"

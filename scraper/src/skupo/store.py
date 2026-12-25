@@ -23,7 +23,8 @@ class Place:
     `links` are parts of the addresses of the menu's files, when `url` is only the page that links
     to them, and `links_host` is where they are when that is another site.
     `script` tells how a menu that is a picture is written, "cyrillic" or "latin". Its `areas` are
-    then read one by one, and `names` corrects what is misread, by section.
+    then read one by one, and `names` corrects what is misread, by section. For other menus,
+    `names` completes names that only make sense below the title of their section.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 

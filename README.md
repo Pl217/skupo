@@ -72,7 +72,8 @@ One entry in `data/places.json`:
 | `shown_at` | Only when `url` is a file that nobody would want to open, such as the first of many pictures: the page for visitors |
 | `links` | Only when the addresses of the menu's files change, such as a PDF with the year in its name: `url` is then the page that links to them, and `links` a list with a part of each address that stays the same |
 | `links_host` | Only when those files are on another site: its name, such as `files.example` |
-| `script`, `areas`, `names` | Only for a menu that is a picture, see [below](#a-menu-that-is-a-picture) |
+| `script`, `areas` | Only for a menu that is a picture, see [below](#a-menu-that-is-a-picture) |
+| `names` | Only when names make no sense without the title of their section, such as `Mala` below `Pljeskavice`: by section, the name as the menu has it, in the spelling below, and the full one. For a menu that is a picture, see [below](#a-menu-that-is-a-picture) |
 | `food_starts_at`, `drinks_start_at` | Lists of the lines where the menu switches to food or to drinks. It starts with food, unless only `food_starts_at` is given |
 | `ends_at` | Only when the page repeats the menu, or has an old one, further down: the line where that starts |
 | `sections` | Only when the headings alone do not show the sections: the lines that open one, and the name to show |

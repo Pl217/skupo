@@ -115,6 +115,20 @@ def spell(
     return result, doubts
 
 
+def name_in_full(dishes: Iterable[Dish], names: Mapping[str, Mapping[str, str]]) -> list[Dish]:
+    """Give dishes the names in `names`, by section and by the id of what the menu says.
+
+    Some menus have "Mala" and "Velika" below "Pljeskavice", which means nothing in a search.
+
+    Returns:
+        The dishes in the same order.
+    """
+    return [
+        replace(dish, name=names.get(dish.section or "", {}).get(key(dish.name), dish.name))
+        for dish in dishes
+    ]
+
+
 def use_new_names(found: dict[str, Dish], renamed: Mapping[str, str]) -> dict[str, Dish]:
     """Give dishes that an older copy lists under an older name the id they have now.
 

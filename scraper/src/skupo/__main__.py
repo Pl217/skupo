@@ -15,6 +15,7 @@ from skupo.history import (
     connect,
     identify,
     maybe_renamed,
+    name_in_full,
     problems,
     spell,
     swapped,
@@ -76,6 +77,8 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     doubts: list[str] = []
     if place.script:
         dishes, doubts = spell(dishes, menu, place.names)
+    else:
+        dishes = name_in_full(dishes, place.names)
     found = use_new_names(identify(dishes), place.renamed)
     if place.script:
         doubts += swapped(menu, found)
