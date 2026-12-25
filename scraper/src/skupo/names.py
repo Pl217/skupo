@@ -35,7 +35,7 @@ _PRICE = re.compile(
     r"(?<![\d.,])([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?:[.,][0oоOО]{2})?(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
     re.IGNORECASE,
 )
-_CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdeinoprs]{2,3})\b\.?)?", re.IGNORECASE)
+_CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdenoprs]{2,3}|[cnrs]{1,2}i)\b\.?)?", re.IGNORECASE)
 _DINARS = re.compile(r"\s?(?:ди|[acdenoprs]{3}\b)", re.IGNORECASE)  # RSD in small print is a blur
 
 _PICTURES = re.compile(

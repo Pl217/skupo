@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.names import clean, key, price_in, section_name, size_in
+from skupo.names import clean, key, price_in, section_name, size_in, without_price
 
 
 @pytest.mark.parametrize(
@@ -98,3 +98,10 @@ def test_a_price_can_end_in_hundredths(text: str) -> None:
 
     assert hit is not None
     assert hit[1] == "1.100"
+
+
+@pytest.mark.parametrize(
+    ("text", "rest"), [("Supa 260,00 rsi", "Supa"), ("350 SIR NA ŽARU", "SIR NA ŽARU")]
+)
+def test_only_a_blurred_currency_goes_with_the_price(text: str, rest: str) -> None:
+    assert without_price(text).strip() == rest
