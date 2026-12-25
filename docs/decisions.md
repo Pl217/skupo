@@ -1,0 +1,57 @@
+# Decisions
+
+What was decided about this project and why. If you change one, change its row. The places these
+rules were applied to are in [places.md](places.md).
+
+## Which places
+
+| Decision | Why |
+| --- | --- |
+| As many places in Niš and around it as there is good data for | The more places, the more the site says about prices in the city |
+| Better no place than a wrong price | People compare prices here, and one wrong menu spoils the trust in all |
+| Only places that serve food; cake cafés and drink-only bars are out | The site is about eating out |
+| Of a hotel, only its restaurant | The rest is not food |
+| Two restaurants with one owner are two places | Their prices can differ, as with Izvor and Milin Izvor |
+
+## Which prices
+
+| Decision | Why |
+| --- | --- |
+| Dine-in prices; pickup prices only for a place without dine-in | They are what a guest pays |
+| No prices from Wolt, Glovo, Donesi or similar | They are higher than in the restaurant |
+| A web shop on a restaurant's own site counts as dine-in, unless it says otherwise | Nothing shows that they differ, and it is the restaurant's own word |
+| The restaurant's own site comes first, helper sites only fill gaps | Fewer hands between the menu and us |
+| Offers for certain hours are left out | They are not the regular price |
+| No reviews, and no other facts about the places | Google shows them only after a sign-in and forbids storing them |
+
+## Reading menus
+
+| Decision | Why |
+| --- | --- |
+| No AI in the scraper: only rules and text recognition (Tesseract) | The same menu must always give the same prices, and every rule can be tested |
+| A menu that looks wrong is not saved; it opens a GitHub issue | A person has to look, and the other menus go on |
+| Drinks are read too | It is easier than leaving them out, and visitors can hide them |
+| Prices under 50 dinars are ignored | Nearly always a digit is missing |
+| Only copies where something changed are recorded, from the earliest day they were seen | Otherwise the data would grow every week without saying anything new |
+| A price change gets the date of the menu when the menu says it truthfully | It is closer to the day of the change than the day of our visit |
+| Dishes that a restaurant renamed keep their history | The price rise is what matters, not the name |
+| Clear typos in portions are corrected | "100kom" of flatbread is a slip |
+
+## Showing them
+
+| Decision | Why |
+| --- | --- |
+| The main percentage counts only food; drinks have their own | They rise differently |
+| Everything is in Latin script | One script to search in, whichever the menu uses |
+| The restaurant's own sections are kept | Guests know them from the menu |
+| A menu unchanged for six months gets a warning, after a year a stronger one | The prices are then probably higher |
+| No yearly percentage in the first three months | It would blow up small changes |
+
+## Settled for single places
+
+| Place | Decision | Why |
+| --- | --- | --- |
+| Izvor | The scanned menu of October 2019 is not typed in by hand | Too much work for one copy |
+| Nemir | The beer pages stay out | The selection changes too often to compare |
+| Vidovdan | Both variants of the bean dish are kept | They are two dishes with two prices |
+| Sale Amfora | Stays, although its prices have not changed since 2023 | The warning tells visitors |
