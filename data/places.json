@@ -3363,6 +3363,7 @@
     "links_host": "api.niskimeni.rs",
     "dated": true,
     "reader": "piece_and_whole",
+    "pickup_discount": 20,
     "sections": {
       "domace sukane pite": "Domaće sukane pite",
       "pizza cm": "Pizza",

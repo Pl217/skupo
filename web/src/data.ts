@@ -144,6 +144,7 @@ const Place = z.strictObject({
     )
     .optional(),
   lowest_price: z.int().positive().optional(),
+  pickup_discount: z.int().positive().max(99).optional(),
 });
 export type Place = z.infer<typeof Place>;
 

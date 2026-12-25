@@ -305,6 +305,16 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
       place.source !== undefined && menu.edited !== undefined ? ` od ${dateText(menu.edited)}` : '',
       ` · provereno ${dateText(menu.checked)}`,
     ),
+    // The linked menu shows other prices, so say why.
+    ...(place.pickup_discount === undefined
+      ? []
+      : [
+          el(
+            'p',
+            { class: 'muted' },
+            `Mesto nema stolove, pa su ovo cene za lično preuzimanje: ${String(place.pickup_discount)}% niže nego na jelovniku.`,
+          ),
+        ]),
     ...ageWarning(menu, site.today),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),
     list,

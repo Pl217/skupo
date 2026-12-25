@@ -275,6 +275,18 @@ test('a menu from another site says which one and how old it is', async () => {
   ]);
 });
 
+test('a place without tables says that its prices are for pickup', async () => {
+  const places = [{ ...place('izvor', 'Izvor'), pickup_discount: 20 }];
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? places : izvor),
+  );
+
+  expect(all(root, 'main > .muted')[1]).toBe(
+    'Mesto nema stolove, pa su ovo cene za lično preuzimanje: 20% niže nego na jelovniku.',
+  );
+});
+
 test('a place with one copy of its menu has no chart', async () => {
   const root = await open('?m=pivnica');
 

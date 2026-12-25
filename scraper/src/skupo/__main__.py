@@ -5,6 +5,7 @@ import datetime
 import subprocess
 import sys
 import zlib
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
@@ -33,7 +34,7 @@ from skupo.trial import Look, describe
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from skupo.model import Menu
+    from skupo.model import Dish, Menu
     from skupo.store import Place
 
 # What a page can cause that is broken, or built differently than last time.
@@ -59,6 +60,10 @@ def _download(place: Place) -> list[bytes]:
     return [*first, *map(fetch, place.more_pages)]
 
 
+def _at_pickup(dishes: Sequence[Dish], discount: int) -> list[Dish]:
+    return [replace(dish, price=round(dish.price * (100 - discount) / 100)) for dish in dishes]
+
+
 def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     """Read one copy, which can have several pages, and compare it with what is known.
 
@@ -69,8 +74,13 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     read = read_dishes(lines, place.layout)
     doubts: list[str] = []
     likely = [dish for dish in read if dish.price >= place.lowest_price]
+    if place.pickup_discount:
+        likely = _at_pickup(likely, place.pickup_discount)
+        if not any(f"{place.pickup_discount}%" in line.text for line in lines):
+            doubts.append(f"the menu does not mention {place.pickup_discount}% off for pickup")
     if place.script:
-        named, doubts = spell(likely, menu, place.names)
+        named, unclear = spell(likely, menu, place.names)
+        doubts += unclear
     else:
         named = name_in_full(likely, place.names)
     found = use_new_names(identify(named), place.renamed)

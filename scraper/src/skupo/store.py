@@ -28,6 +28,7 @@ class Place:
     `names` completes names that only make sense below the title of their section.
     `columns` tells where the columns of a PDF are, from left to right in percent of the page.
     `lowest_price` is the lowest one that is not taken for a misread one.
+    `pickup_discount` is what the menu of a place without dine-in takes off for pickup, in percent.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 
@@ -46,6 +47,7 @@ class Place:
     script: str | None = None
     areas: Sequence[Area] = ()
     lowest_price: int = LOWEST_PRICE
+    pickup_discount: int = 0
     names: Names = dataclass_field(default_factory=dict)
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
@@ -192,6 +194,7 @@ def load_places(data: Path) -> dict[str, Place]:
             script=_optional(row, "script"),
             areas=tuple(area for part in _list(row, "areas") for area in _areas(part)),
             lowest_price=_whole(row, "lowest_price") if "lowest_price" in row else LOWEST_PRICE,
+            pickup_discount=(_whole(row, "pickup_discount") if "pickup_discount" in row else 0),
             names=_names_by_section(row),
             renamed=_names(row, "renamed") or {},
         )

@@ -78,6 +78,7 @@ translation after " / ". "HLEB / BREAD" is `hleb`.
 | `names` | A name makes no sense without its section, such as `Mala` below `Pljeskavice` | By section: the name as the menu has it, in the spelling above, and the full one |
 | `names` with a list | Dishes have the same name, such as `Fokača` with three toppings | The names in the order of the menu, such as `"fokaca": ["Fokača", "Fokača sa parmezanom"]`. When the menu has another number of them or another order, it is held back until you correct the list. A portion can be part of the name: `Voda 0,33 l` |
 | `lowest_price` | The menu has real prices under 50 dinars, such as for a sauce | The lowest one. Look at every price under 50 first |
+| `pickup_discount` | The place has no dine-in, and its menu gives a discount for pickup | The percentage, such as `20`. The saved prices are lower by that much. When the menu no longer mentions it, it is held back |
 | `renamed` | The restaurant renamed a dish | The `id` of the old name and of the new one, from `data/menus/`. After a second renaming, both old names lead to the newest |
 | `dated` | The menu says truthfully when it was edited | `true`: price changes get that date. Compare two saved copies first |
 | `script`, `areas` | The menu is a picture | See [below](#menus-that-are-pictures) |

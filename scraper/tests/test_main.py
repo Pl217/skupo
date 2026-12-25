@@ -289,6 +289,20 @@ def test_a_dish_that_is_too_cheap_is_not_saved(data: Path, web: dict[str, bytes]
     assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
 
 
+def test_a_place_without_dine_in_gets_its_pickup_prices(
+    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str]
+) -> None:
+    _change_place(data, pickup_discount=20)
+    dish = "<p>Gulaš</p><p>655 rsd</p>"
+    web["https://a.rs/"] = f"{dish}<p>Popust za lično preuzimanje 20%</p>".encode()
+    assert _run(data, "check", "a") == 0
+    assert load_menu(data, "a").items[0].history[0].price == 524
+
+    web["https://a.rs/"] = dish.encode()
+    assert _run(data, "check", "a") == 1
+    assert "the menu does not mention 20% off for pickup" in capsys.readouterr().err
+
+
 def test_a_price_that_is_too_low_does_not_take_the_name_of_another_dish(
     data: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
