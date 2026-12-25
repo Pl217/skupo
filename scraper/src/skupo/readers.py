@@ -99,7 +99,7 @@ _PORTIONS_IN_ROW = re.compile(rf"(\S.*?)\s{{2,}}({_NUMBER}(?:/{_NUMBER})?) din")
 _TWO_WEIGHTS = re.compile(r"\s+(\d+)g?/(\d+)g$", re.IGNORECASE)
 _PRICES_THEN_CATEGORY = re.compile(rf"({_NUMBER}(?:/{_NUMBER})?) ?din")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
-_LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
+LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
 _LETTERS = ("M", "L", "XL")
 _BEER_SIZES = ("300 ml", "500 ml")
@@ -951,7 +951,7 @@ READERS: dict[str, Reader] = {
 }
 
 
-def _starts(lines: Sequence[Line], *, plain_titles: bool) -> Iterator[str | None]:
+def starts(lines: Sequence[Line], *, plain_titles: bool) -> Iterator[str | None]:
     """Tell which lines can start a part of the menu.
 
     Those are the headings; in a PDF, which has none, every line without a price. With
@@ -967,18 +967,21 @@ def _starts(lines: Sequence[Line], *, plain_titles: bool) -> Iterator[str | None
         yield key(line.text) if starts else None
 
 
-def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
-    """Read a menu, with the section of each dish and whether it is food or a drink.
+type _Part = tuple[Kind, str | None, list[Line]]
+
+
+def menu_parts(lines: Sequence[Line], layout: Layout) -> list[_Part]:
+    """Split a menu where a section, the food or the drinks start, and leave out what follows it.
 
     Returns:
-        The dishes in menu order.
+        The lines of each part, with their kind and section.
     """
     reader = READERS[layout.reader]
     sections = layout.sections
     kind = Kind.DRINK if layout.food_starts_at and not layout.drinks_start_at else Kind.FOOD
     section: str | None = None
-    parts: list[tuple[Kind, str | None, list[Line]]] = [(kind, section, [])]
-    for line, start in zip(lines, _starts(lines, plain_titles=layout.plain_titles), strict=True):
+    parts: list[_Part] = [(kind, section, [])]
+    for line, start in zip(lines, starts(lines, plain_titles=layout.plain_titles), strict=True):
         if start is not None:
             if start == layout.ends_at and any(any(reader(part[2])) for part in parts):
                 break
@@ -995,11 +998,20 @@ def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
             if (kind, section) != parts[-1][:2]:
                 parts.append((kind, section, []))
         parts[-1][2].append(line)
+    return parts
+
+
+def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
+    """Read a menu, with the section of each dish and whether it is food or a drink.
+
+    Returns:
+        The dishes in menu order, also those under `LOWEST_PRICE`.
+    """
+    reader = READERS[layout.reader]
     return [
         replace(dish, kind=Kind.DRINK if key(dish.section) in layout.drinks_start_at else part_kind)
         if dish.section
         else replace(dish, kind=part_kind, section=part_section)
-        for part_kind, part_section, part in parts
+        for part_kind, part_section, part in menu_parts(lines, layout)
         for dish in reader(part)
-        if dish.price >= _LOWEST_PRICE
     ]

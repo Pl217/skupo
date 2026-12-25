@@ -1,4 +1,4 @@
-"""The command line: check menus for new prices, or add a saved copy."""
+"""The command line: check menus for new prices, add a saved copy, or try the settings."""
 
 import argparse
 import datetime
@@ -23,14 +23,16 @@ from skupo.history import (
 )
 from skupo.model import Line, Origin
 from skupo.picture import picture_lines
-from skupo.readers import read_dishes
+from skupo.readers import LOWEST_PRICE, read_dishes
 from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
 from skupo.text import edited_on, menu_lines
+from skupo.trial import Look, describe
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from skupo.model import Menu
     from skupo.store import Place
 
 # What a page can cause that is broken, or built differently than last time.
@@ -56,6 +58,35 @@ def _download(place: Place) -> list[bytes]:
     return [*first, *map(fetch, place.more_pages)]
 
 
+def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
+    """Read one copy, which can have several pages, and compare it with what is known.
+
+    Returns:
+        What was read, and what looks wrong.
+    """
+    lines = _read(place, pages)
+    read = read_dishes(lines, place.layout)
+    doubts: list[str] = []
+    if place.script:
+        named, doubts = spell(read, menu, place.names)
+    else:
+        named = name_in_full(read, place.names)
+    likely = [dish for dish in named if dish.price >= LOWEST_PRICE]
+    found = use_new_names(identify(likely), place.renamed)
+    if place.script:
+        doubts += swapped(menu, found)
+    doubts += [f"price not read for sure: {line.text}" for line in lines if line.unsure]
+    days = [day for page in pages if place.dated and (day := edited_on(page))]
+    return Look(
+        lines=lines,
+        read=read,
+        named=named,
+        found=found,
+        wrong=problems(menu, found) + doubts,
+        edited=max(days, default=None),
+    )
+
+
 def _add(  # noqa: PLR0913 - all but the first three are named
     data: Path,
     place: Place,
@@ -66,32 +97,19 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     trust: bool,
     report: Report,
 ) -> list[str]:
-    """Read one copy, which can have several pages, and save it, unless it looks wrong.
+    """Read one copy and save it, unless it looks wrong.
 
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    lines = _read(place, pages)
-    dishes = read_dishes(lines, place.layout)
     menu = connect(load_menu(data, place.slug), place.renamed)
-    doubts: list[str] = []
-    if place.script:
-        dishes, doubts = spell(dishes, menu, place.names)
-    else:
-        dishes = name_in_full(dishes, place.names)
-    found = use_new_names(identify(dishes), place.renamed)
-    if place.script:
-        doubts += swapped(menu, found)
-    wrong = problems(menu, found) + doubts
-    wrong += [f"price not read for sure: {line.text}" for line in lines if line.unsure]
-    if wrong and not (trust and found):
-        report.held(place, wrong)
-        return wrong
-    days = [day for page in pages if place.dated and (day := edited_on(page))]
-    edited = max(days, default=None)
-    menu = add_copy(menu, found, date=date, origin=origin, edited=edited)
+    look = _look(place, menu, pages)
+    if look.wrong and not (trust and look.found):
+        report.held(place, look.wrong)
+        return list(look.wrong)
+    menu = add_copy(menu, look.found, date=date, origin=origin, edited=look.edited)
     save_menu(data, place.slug, menu)
-    print(f"{place.slug}: {len(found)} items on {date}")
+    print(f"{place.slug}: {len(look.found)} items on {date}")
     renamed = maybe_renamed(menu)
     report.saved(place, renamed)
     for old, new in renamed:
@@ -117,6 +135,18 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) 
     return 1 if held else 0
 
 
+def _try(data: Path, place: Place, files: Sequence[Path]) -> int:
+    try:
+        pages = [file.read_bytes() for file in files] or _download(place)
+        menu = connect(load_menu(data, place.slug), place.renamed)
+        look = _look(place, menu, pages)
+    except _BAD_PAGE as error:
+        print(f"{place.slug}: cannot be read: {error}", file=sys.stderr)
+        return 1
+    print(*describe(place, look), sep="\n")
+    return 1 if look.wrong else 0
+
+
 def main(arguments: Sequence[str] | None = None) -> int:
     """Run the command line.
 
@@ -135,6 +165,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     saved.add_argument("date", type=lambda text: datetime.date.fromisoformat(text).isoformat())
     saved.add_argument("file", type=Path, nargs="+", help="every page of the menu")
     saved.add_argument("--origin", type=Origin, choices=list(Origin), default=Origin.ARCHIVE)
+    trial = commands.add_parser("try", help="show how a menu is read, without saving it")
+    trial.add_argument("slug")
+    trial.add_argument("file", type=Path, nargs="*", help="saved pages; downloaded when left out")
     options = parser.parse_args(arguments)
 
     places = load_places(options.data)
@@ -145,6 +178,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         if options.report:
             report.write(options.report)
         return result
+    if options.command == "try":
+        return _try(options.data, places[options.slug], options.file)
     wrong = _add(
         options.data,
         places[options.slug],

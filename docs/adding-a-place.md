@@ -8,18 +8,34 @@ right settings.
 1. Look the place up in [places.md](places.md): it may have been left out for a reason.
 2. Choose the menu as [sources.md](sources.md) says, and make sure it has dine-in prices.
 3. Add the entry with the [basic settings](#basic-settings) and the [reader](#readers) that fits.
-4. Read the menu:
+4. Try the settings. This saves nothing, so repeat it until the result is right. Compare every dish,
+   price, portion and section with the menu, and what is food or drink. Then look at the
+   [warnings](#what-try-warns-about) at the end:
+
+   ```bash
+   docker compose run --rm tools-py python -m skupo try <place>
+   ```
+
+   To spare the website, save the menu's pages or files in `research/` once and add them to the
+   command, such as `../research/menu.html`.
+5. Add older copies if there are any, see [below](#older-copies).
+6. Save today's menu:
 
    ```bash
    docker compose run --rm tools-py python -m skupo check <place>
    ```
 
-5. Compare `data/menus/<place>.json` with the menu: every dish, price, portion and section, and
-   what is food or drink. If something is wrong, correct the settings, delete that file and go back
-   to step 4.
-6. Add older copies if there are any, see [below](#older-copies).
 7. Look at the place on the website (`README.md` has the command).
 8. Move its row in [places.md](places.md) to "On the site". A test fails if it is missing there.
+
+## What `try` warns about
+
+| Warning | What to do |
+| --- | --- |
+| Lines with a price that no dish has | Look for dishes that the reader misses. Phone numbers, years, offers and delivery fees are listed too, and are fine |
+| Left out | Dishes under 50 dinars, and those with the same name and portion as another one in their section. If the menu tells the second kind apart, for example by section, correct the settings |
+| Settings that do nothing here | Look for misspelled ones. Some are only needed for older copies |
+| Looks wrong | `check` would hold the menu back for this |
 
 ## Basic settings
 
@@ -165,7 +181,7 @@ Each of the `areas` has:
    docker compose run --rm tools-py python -m skupo import <place> 2024-04-05 ../research/file.pdf
    ```
 
-4. Run `check` again to add today's menu.
+4. Run `check` to add today's menu.
 5. Add rows to [older-copies.csv](older-copies.csv) for each older copy that the menu file now lists.
    Copies without a change are not listed. A test fails if a row is missing or left over.
 

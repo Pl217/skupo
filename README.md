@@ -48,6 +48,7 @@ git config core.hooksPath .githooks
 | See the website at <http://localhost:5173/> | `docker compose run --rm -p 127.0.0.1:5173:5173 tools-ts pnpm run dev` |
 | Check all menus for new prices | `docker compose run --rm tools-py python -m skupo check` |
 | Check one menu | `docker compose run --rm tools-py python -m skupo check izvor` |
+| See how a menu is read, without saving it | `docker compose run --rm tools-py python -m skupo try izvor` |
 | Test the scraper | `docker compose run --rm tools-py sh ../standards/python/check.sh` |
 | Test the website | `docker compose run --rm tools-ts pnpm run check` |
 | Build the website into `web/dist` | `docker compose run --rm tools-ts pnpm run build` |

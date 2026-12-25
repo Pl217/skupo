@@ -259,3 +259,31 @@ def test_a_price_that_is_not_sure_is_not_saved(
     assert _run(data, "check", "a") == 1
 
     assert "a: NOT SAVED, please look: price not read for sure: Riba 900" in capsys.readouterr().err
+
+
+def test_trying_a_menu_saves_nothing(
+    data: Path, web: dict[str, bytes], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p><p>Ajvar</p><p>30 rsd</p>".encode()
+
+    assert _run(data, "try", "a") == 0
+    shown = capsys.readouterr().out
+    assert "   650  Gulaš\n" in shown
+    assert "same name as another dish: 1\n      30  Ajvar\n" in shown
+    assert not (data / "menus" / "a.json").exists()
+
+    file = tmp_path / "copy"
+    file.write_text("<p>Zatvoreno</p>", "utf-8")
+    assert _run(data, "try", "a", str(file)) == 1
+    assert "it would not be saved: 1\n  no prices found\n" in capsys.readouterr().out
+
+    assert _run(data, "try", "b") == 1
+    assert "b: cannot be read: https://b.rs/: gone" in capsys.readouterr().err
+
+
+def test_a_dish_that_is_too_cheap_is_not_saved(data: Path, web: dict[str, bytes]) -> None:
+    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p><p>Ajvar</p><p>30 rsd</p>".encode()
+
+    assert _run(data, "check", "a") == 0
+
+    assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]

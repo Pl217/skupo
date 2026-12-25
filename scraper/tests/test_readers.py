@@ -54,6 +54,7 @@ def test_price_at_end_with_drinks_first() -> None:
     assert read_dishes(lines, Layout("price_at_end", food_starts_at=["hleb"])) == [
         Dish(name="Dunja", price=240, size="30 ml", kind=Kind.DRINK),
         Dish(name="Pohovana paprika sa sirom", price=1620),
+        Dish(name="Kajmak", price=40),
     ]
 
 
@@ -723,6 +724,7 @@ def test_price_in_heading() -> None:
     assert read_dishes(lines, Layout("price_in_heading", sections={})) == [
         Dish(name="Musaka", price=780, size="300 g"),
         Dish(name='Specijalitet "Galija"', price=3250),
+        Dish(name="Smuđ", price=0),
     ]
 
 

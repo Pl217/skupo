@@ -48,5 +48,6 @@ be. Use the columns and the fixed words that are there. Keep out names and conta
 
 - The checks for the scraper and the website pass, see [README.md](README.md#running-it). Coverage
   must stay at 100%.
+- `skupo try` shows no missed prices that you cannot explain.
 - Every new price was compared with the menu itself.
 - What you could not check is said openly.
