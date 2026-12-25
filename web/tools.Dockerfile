@@ -1,6 +1,6 @@
 # Tools image: Playwright's Node and browsers and pnpm, for format, lint, type checks, tests and build.
 # The `base` stage has the tools but no packages: the lock file is made with it.
-FROM mcr.microsoft.com/playwright:v1.65.2-resolute@sha256:c424a656aef80684464f8cf7d7b44317454ebe9899aeb231fc887767fcb28fab AS base
+FROM mcr.microsoft.com/playwright:v1.66.0-resolute@sha256:b12142793c89073ba625e38174cb5b5b3229b67ab03748cba8e304acf352029b AS base
 COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 # The store lives inside node_modules, on the same filesystem, so pnpm can hard-link
