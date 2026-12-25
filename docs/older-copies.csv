@@ -1,4 +1,5 @@
 place,copy_date,address,read_with_current_settings
+3m-food,2024-12-03,https://api.niskimeni.rs/storage/pricelists/1733266268.jpg,no
 bocconcino,2025-02-16,https://web.archive.org/web/20250216211342/https://bocconcino.rs/jelovnik/,yes
 bocconcino,2025-05-24,https://web.archive.org/web/20250524121935/https://bocconcino.rs/jelovnik/,yes
 bocconcino,2025-09-15,https://web.archive.org/web/20250915025444/https://bocconcino.rs/jelovnik/,yes
@@ -71,6 +72,8 @@ kluzzo,2021-09-26,https://web.archive.org/web/20210926171817/http://www.kluzzo.c
 kluzzo,2023-10-04,https://web.archive.org/web/20231004005729/http://www.kluzzo.com/ponuda,yes
 kluzzo,2024-07-16,https://web.archive.org/web/20240716090836/https://www.kluzzo.com/ponuda/,yes
 kluzzo,2026-04-19,https://web.archive.org/web/20260419043602/https://www.kluzzo.com/ponuda,yes
+knapp,2025-07-08,https://api.niskimeni.rs/storage/pricelists/1751986328.pdf,yes
+knapp,2025-09-25,https://api.niskimeni.rs/storage/pricelists/1758803908.pdf,yes
 lotos,2021-05-17,https://web.archive.org/web/20210517031511/https://hotellotos.rs/proizvodi/osvezenje/,yes
 lotos,2021-05-17,https://web.archive.org/web/20210517034527/https://hotellotos.rs/proizvodi/piletina/,yes
 lotos,2021-05-17,https://web.archive.org/web/20210517035036/https://hotellotos.rs/proizvodi/paste/,yes
@@ -188,6 +191,7 @@ ministarstvo,2026-04-13,https://web.archive.org/web/20260413023832/https://minis
 ministarstvo,2026-05-20,https://web.archive.org/web/20260520200327/https://ministarstvobeerbar.com/,yes
 ministarstvo,2026-07-10,https://web.archive.org/web/20260710144342/https://ministarstvobeerbar.com/,yes
 ministarstvo,2026-08-18,https://web.archive.org/web/20260818170808/https://ministarstvobeerbar.com/,yes
+na-cosku,2025-05-16,https://api.niskimeni.rs/storage/pricelists/1747405663.pdf,no
 nemir,2022-12-06,https://web.archive.org/web/20221206101041/https://pivnicanemir.com/hrana/burgeri/,yes
 nemir,2022-12-06,https://web.archive.org/web/20221206101822/https://pivnicanemir.com/hrana/daske-salate-prilozi/,yes
 nemir,2022-12-06,https://web.archive.org/web/20221206104757/https://pivnicanemir.com/hrana/jela-od-mesa/,yes
@@ -302,6 +306,7 @@ night-and-day,2026-07-21,https://web.archive.org/web/20260721035059/https://nigh
 night-and-day,2026-07-21,https://web.archive.org/web/20260721044237/https://nightandday.rs/Pice,yes
 nislijska-mehana,2026-07-09,https://kudanaklopu.com/nis/kafane/nislijska-mehana-2/jelovnik,no
 orac,2024-07-16,https://web.archive.org/web/20240716022444/https://restoranorac.rs/meni/,yes
+pause,2025-06-15,https://api.niskimeni.rs/storage/pricelists/1750024657.pdf,no
 pleasure,2024-05-18,https://web.archive.org/web/20240518131456/https://www.pleasure.rs/menu/,yes
 pleasure,2025-07-20,https://web.archive.org/web/20250720093206/https://www.pleasure.rs/menu/,yes
 pleasure,2026-03-13,https://web.archive.org/web/20260313014552/https://www.pleasure.rs/menu/,yes

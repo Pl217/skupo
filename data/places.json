@@ -3352,5 +3352,789 @@
         "tuti fruti": "Tuti Fruti smuti"
       }
     }
+  },
+  {
+    "slug": "forno-amore",
+    "name": "Forno Amore",
+    "address": "Božidarčeva 9",
+    "url": "https://www.niskimeni.rs/forno-amore",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "piece_and_whole",
+    "sections": {
+      "domace sukane pite": "Domaće sukane pite",
+      "pizza cm": "Pizza",
+      "pastrmajlija": "Pastrmajlija",
+      "palacinke slatke": "Slatke palačinke",
+      "palacinke slane": "Slane palačinke"
+    },
+    "ends_at": "popust za licno preuzimanje",
+    "names": {
+      "Slane palačinke": {
+        "pohovane palcinke sunk kackavalj pavlaka komad": "Pohovane palačinke (šunka, kačkavalj, pavlaka) (komad)",
+        "pohovane palcinke pecenica pavlaka kackavalj komad": "Pohovane palačinke (pečenica, pavlaka, kačkavalj) (komad)",
+        "pohovane palcinke sunk kackavalj pavlaka": "Pohovane palačinke (šunka, kačkavalj, pavlaka)",
+        "pohovane palcinke pecenica pavlaka kackavalj": "Pohovane palačinke (pečenica, pavlaka, kačkavalj)"
+      }
+    }
+  },
+  {
+    "slug": "knapp",
+    "name": "KNAPP!",
+    "address": "Branka Krsmanovića 19",
+    "url": "https://www.niskimeni.rs/knapp",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "price_over_name",
+    "lowest_price": 20,
+    "names": {
+      "Doručak": {
+        "knapp jutro": ["KNAPP! JUTRO 1 (Bavaria)", "KNAPP! JUTRO 2 (Domestik)", "KNAPP! JUTRO 3 (šunka i pečenica)", "KNAPP! JUTRO 4 (jaja na oko)"]
+      }
+    },
+    "renamed": {
+      "onion rings 5": "onion pocetnik rings",
+      "onion rings 10": "onion heroj rings",
+      "onion rings 15": "onion legenda rings"
+    },
+    "drinks_start_at": ["pica", "pice"],
+    "sections": {
+      "novo": "Novo",
+      "kobasice": "Kobasice",
+      "fil kobasice": "Fil kobasice",
+      "burger": "Burger",
+      "schlank fit": "Schlank & Fit",
+      "sendvici": "Sendviči",
+      "dorucak": "Doručak",
+      "slane palacinke": "Slane palačinke",
+      "slatke palacinke": "Slatke palačinke",
+      "tost": "Tost",
+      "pomfrit": "Pomfrit",
+      "onion rings": "Onion rings",
+      "obroci paketi": "Obroci i paketi",
+      "prilozi doplata": "Prilozi",
+      "pica": "Pića",
+      "pice": "Pića"
+    }
+  },
+  {
+    "slug": "3m-food",
+    "name": "3M Food Bulevar",
+    "address": "Trg Svetog Save 6",
+    "url": "https://www.niskimeni.rs/3m-food",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "price_over_name",
+    "names": {
+      "Piva": { "carslberg": "Carlsberg" },
+      "Extra": {
+        "kia": "Kifla"
+      },
+      "Pileće meso": {
+        "pileci wrap sa dimljenim leom": "Pileći Wrap sa dimljenim fileom"
+      }
+    },
+    "lowest_price": 40,
+    "renamed": {
+      "pileci batak": "pileci batak 1000 g",
+      "pivska": "pivska sa kackavaljem",
+      "pepsi": "pepsi 500 ml",
+      "pepsi max": "pepsi max 500 ml",
+      "mirinda": "mirinda 500 ml",
+      "up": "up 500 ml"
+    },
+    "drinks_start_at": ["pica"],
+    "sections": {
+      "rostilj": "Roštilj",
+      "pilece meso": "Pileće meso",
+      "svinjsko meso": "Svinjsko meso",
+      "kobasice": "Kobasice",
+      "rostilj na kg": "Roštilj na kg",
+      "salata": "Salata",
+      "extra": "Extra",
+      "sokovi": "Sokovi",
+      "vode": "Vode",
+      "energetska pica": "Energetska pića",
+      "piva": "Piva"
+    }
+  },
+  {
+    "slug": "pause",
+    "name": "Pause",
+    "address": "Ćirila i Metodija 3",
+    "url": "https://www.niskimeni.rs/pause",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "names": {
+      "Dodaci za kafu": {
+        "kroasan uz o kaficu e dih sjacfi": "Kroasan uz kaficu"
+      },
+      "Vino": {
+        "aleksic zuti cvet o": "Aleksić Žuti cvet"
+      },
+      "Dodaci": {
+        "domaca hot dog kifla kom": "Domaća hot dog kifla 1kom"
+      },
+      "Alkoholna pića": {
+        "gih": "Gin",
+        "gorki list o": "Gorki list"
+      },
+      "Specijalne kafe": {
+        "bailey s latte": "Bailey's latte"
+      },
+      "Vode": {
+        "knjaz miloslimun": "Knjaz Miloš limun"
+      }
+    },
+    "drinks_start_at": ["topli napici"],
+    "food_starts_at": ["fast food"],
+    "areas": [
+      {
+        "page": 2,
+        "title": "Topli napici",
+        "columns": [[5, 47]],
+        "rows": [[10.5, 46.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 2,
+        "title": "Dodaci za kafu",
+        "columns": [[51, 85]],
+        "rows": [[25, 35.3]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 2,
+        "title": "Dodaci za kafu",
+        "columns": [[58, 95]],
+        "rows": [[13.5, 23.8]],
+        "one_dish": true,
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 2,
+        "title": "Specijalne kafe",
+        "columns": [[53, 94]],
+        "rows": [[40, 47.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 2,
+        "title": "Bezalkoholni napici",
+        "columns": [[15, 75]],
+        "rows": [[50.5, 97.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Alkoholna pića",
+        "columns": [[8, 46]],
+        "rows": [[10.5, 46.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Vode",
+        "columns": [[50, 93]],
+        "rows": [[21.5, 32]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Rakije",
+        "columns": [[35, 88]],
+        "rows": [[51, 68]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Vino",
+        "columns": [[11, 56]],
+        "rows": [[73.3, 80.8]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Piva",
+        "columns": [[43, 84]],
+        "rows": [[88, 95.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 4,
+        "title": "Fast food",
+        "columns": [[4, 80]],
+        "rows": [[3, 46.2]],
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Fast food",
+        "columns": [[4, 80]],
+        "rows": [[48, 72.5]],
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Dodaci",
+        "columns": [[4, 80]],
+        "rows": [[77, 97.5]],
+        "large": true
+      }
+    ]
+  },
+  {
+    "slug": "na-cosku",
+    "name": "Na ćošku",
+    "address": "Kopitareva 1",
+    "url": "https://www.niskimeni.rs/na-cosku",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "names": {
+      "Dodaci za napitke": { "bailey s": "Bailey's (dodatak)" },
+      "Vode i sokovi": {
+        "rosa gazirana": ["Rosa gazirana 0,25 l", "Rosa gazirana 0,75 l"],
+        "rosa": ["Rosa 0,33 l", "Rosa 0,75 l"]
+      },
+      "Piva": {
+        "heineken": ["Heineken 0,25 l", "Heineken 0% 0,25 l"],
+        "toceni heineken": ["Točeni Heineken 0,25 l", "Točeni Heineken 0,5 l"],
+        "toceni amstel": ["Točeni Amstel 0,33 l", "Točeni Amstel 0,5 l"],
+        "toceno birra moretti": ["Točeno Birra Moretti 0,25 l", "Točeno Birra Moretti 0,5 l"]
+      },
+      "Rakije": {
+        "sljiva baraba": "Šljiva - Baraba",
+        "dunja baraba": "Dunja - Baraba",
+        "kajsija baraba": "Kajsija - Baraba",
+        "viljamovka baraba": "Viljamovka - Baraba",
+        "lozovaca baraba": "Lozovača - Baraba"
+      },
+      "Whiskey": {
+        "jack daniel": "Jack Daniel's",
+        "jack daniel s fire": "Jack Daniel's Fire",
+        "rare": "J&B Rare"
+      },
+      "Likeri i ostalo": {
+        "quzo": "Ouzo 12"
+      },
+      "Cognac i brandy": {
+        "remy martin": "Remy Martin V.S.O.P",
+        "meukow black panther": "Meukow black panther V.S",
+        "hennessy": "Hennessy V.S.",
+        "vinjak": "Vinjak 5"
+      },
+      "Vodka": {
+        "finlandia wildberry rose": "Finlandia Wildberry & Rose"
+      },
+      "Gin & Tonic": {
+        "pink gin tonic": "Pink Gin & Tonic",
+        "bombay saphire gin tonic": "Bombay Saphire Gin & Tonic",
+        "gin mare tonic": "Gin Mare & Tonic"
+      },
+      "Vodka & Tonic": {
+        "finlandia grapefruit tonic": "Finlandia Grapefruit & Tonic",
+        "finlandia redberry tonic": "Finlandia Redberry & Tonic",
+        "finlandia wildberry rose": "Finlandia Wildberry & Rose & Tonic"
+      },
+      "Voćna vina": {
+        "luna sangria crvena": "Di Luna Sangria crvena"
+      },
+      "Buteljna vina": {
+        "muscat hamburg": ["Varijanta - vinarija Aleksandrović 0,75 l"],
+        "cabernet sauvignon merlot": ["Regent - vinarija Aleksandrović 0,75 l"],
+        "tamjanika": ["Žuti cvet - vinarija Aleksić 0,75 l"]
+      },
+      "Kokteli": {
+        "blue frog": "Blue Frog",
+        "devil s ice tea": "Devil's Ice Tea"
+      },
+      "Torte i kolači": {
+        "cokoladna torta": "Čokoladna torta",
+        "choco cheese cake": "Choco orange cheese cake"
+      },
+      "Sendviči": {
+        "wrap sa pilclinom": "Wrap sa piletinom"
+      },
+      "Antipasti": {
+        "brusketi sa llimljcnim lososom": "Brusketi sa dimljenim lososom"
+      },
+      "Dodaci": {
+        "pomfrit sa cedar slanina prcli om": "Pomfrit sa čedar-slanina prelivom"
+      },
+      "Doručak": {
+        "coskin dorucak": "Ćoškin doručak",
+        "coskin club sendvic": "Ćoškin club sendvič",
+        "omler el klasik": "Omlet \"El Klasik\""
+      },
+      "Paste i rižoto": {
+        "pasta po modoro": "Pasta pomodoro",
+        "quattro formaggi": "Quattro formaggi pasta"
+      },
+      "Jela": {
+        "coskina piletina": "Ćoškina piletina"
+      },
+      "Daske": {
+        "coskina pivska daska": "Ćoškina pivska daska"
+      }
+    },
+    "drinks_start_at": ["topli i hladni napici"],
+    "food_starts_at": ["torte i kolaci"],
+    "areas": [
+      {
+        "page": 2,
+        "title": "Topli i hladni napici",
+        "columns": [[5, 97]],
+        "rows": [[15.3, 93]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Topli i hladni napici",
+        "columns": [[5, 97]],
+        "rows": [[4, 24]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Dodaci za napitke",
+        "columns": [[5, 97]],
+        "rows": [[32.5, 58]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 3,
+        "title": "Vode i sokovi",
+        "columns": [[5, 97]],
+        "rows": [[68, 96.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 4,
+        "title": "Vode i sokovi",
+        "columns": [[5, 97]],
+        "rows": [[4.5, 95.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 5,
+        "title": "Piva",
+        "columns": [[5, 97]],
+        "rows": [[15.5, 89]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 6,
+        "title": "Rakije",
+        "columns": [[5, 97]],
+        "rows": [[15, 47.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 6,
+        "title": "Whiskey",
+        "columns": [[5, 97]],
+        "rows": [[61, 93]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 7,
+        "title": "Whiskey",
+        "columns": [[5, 97]],
+        "rows": [[4.5, 36.8]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 7,
+        "title": "Bourbon",
+        "columns": [[5, 97]],
+        "rows": [[47, 52.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 7,
+        "title": "Likeri i ostalo",
+        "columns": [[5, 97]],
+        "rows": [[64, 96]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 8,
+        "title": "Likeri i ostalo",
+        "columns": [[5, 97]],
+        "rows": [[4, 17.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 8,
+        "title": "Tequila",
+        "columns": [[5, 97]],
+        "rows": [[29, 39]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 8,
+        "title": "Cognac i brandy",
+        "columns": [[5, 97]],
+        "rows": [[51, 74]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 8,
+        "title": "Rum",
+        "columns": [[5, 97]],
+        "rows": [[84.5, 94]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 9,
+        "title": "Vodka",
+        "columns": [[5, 97]],
+        "rows": [[13.5, 40.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 9,
+        "title": "Gin",
+        "columns": [[5, 97]],
+        "rows": [[53, 63]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 9,
+        "title": "Gin & Tonic",
+        "columns": [[5, 97]],
+        "rows": [[75.5, 93]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 10,
+        "title": "Vodka & Tonic",
+        "columns": [[5, 97]],
+        "rows": [[14, 31]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 10,
+        "title": "Vina, flašica",
+        "columns": [[5, 97]],
+        "rows": [[41.5, 60.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 10,
+        "title": "Voćna vina",
+        "columns": [[5, 97]],
+        "rows": [[68.3, 85]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 11,
+        "title": "Buteljna vina",
+        "columns": [[5, 97]],
+        "rows": [[14, 42]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 11,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[60, 96.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 12,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[3.5, 34]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 12,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[40.5, 66]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 12,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[72.5, 95.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 13,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[4, 26]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 13,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[32, 92.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 14,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[4, 26]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 14,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[32, 60]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 14,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[66, 96]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 15,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[4, 14.8]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 15,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[20.5, 36]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 15,
+        "title": "Kokteli",
+        "columns": [[5, 97]],
+        "rows": [[43, 75.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 15,
+        "title": "Bezalkoholni kokteli",
+        "columns": [[5, 97]],
+        "rows": [[82, 90.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 16,
+        "title": "Bezalkoholni kokteli",
+        "columns": [[5, 97]],
+        "rows": [[5, 24]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 16,
+        "title": "Torte i kolači",
+        "columns": [[5, 97]],
+        "rows": [[37.5, 93.5]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 17,
+        "title": "Torte i kolači",
+        "columns": [[5, 97]],
+        "rows": [[4.5, 96.8]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 18,
+        "title": "Torte i kolači",
+        "columns": [[5, 97]],
+        "rows": [[4.5, 22]],
+        "large": true,
+        "sizes": false
+      },
+      {
+        "page": 19,
+        "title": "Doručak",
+        "columns": [[5, 97]],
+        "rows": [[13, 94.5]],
+        "large": true
+      },
+      {
+        "page": 20,
+        "title": "Doručak",
+        "columns": [[5, 97]],
+        "rows": [[3.5, 19]],
+        "large": true
+      },
+      {
+        "page": 20,
+        "title": "Sendviči",
+        "columns": [[5, 97]],
+        "rows": [[29.5, 94.5]],
+        "large": true
+      },
+      {
+        "page": 21,
+        "title": "Sendviči",
+        "columns": [[5, 97]],
+        "rows": [[4, 33]],
+        "large": true
+      },
+      {
+        "page": 21,
+        "title": "Burgeri",
+        "columns": [[5, 97]],
+        "rows": [[45, 95]],
+        "large": true
+      },
+      {
+        "page": 22,
+        "title": "Burgeri",
+        "columns": [[5, 97]],
+        "rows": [[4, 35.5]],
+        "large": true
+      },
+      {
+        "page": 22,
+        "title": "Paste i rižoto",
+        "columns": [[5, 97]],
+        "rows": [[46.5, 89.5]],
+        "large": true
+      },
+      {
+        "page": 23,
+        "title": "Paste i rižoto",
+        "columns": [[5, 97]],
+        "rows": [[4, 59]],
+        "large": true
+      },
+      {
+        "page": 23,
+        "title": "Jela",
+        "columns": [[5, 97]],
+        "rows": [[70, 96]],
+        "large": true
+      },
+      {
+        "page": 24,
+        "title": "Jela",
+        "columns": [[5, 97]],
+        "rows": [[4, 74]],
+        "large": true
+      },
+      {
+        "page": 24,
+        "title": "Obrok salate",
+        "columns": [[5, 97]],
+        "rows": [[83.5, 96]],
+        "large": true
+      },
+      {
+        "page": 25,
+        "title": "Obrok salate",
+        "columns": [[5, 97]],
+        "rows": [[4, 31.5]],
+        "large": true
+      },
+      {
+        "page": 25,
+        "title": "Antipasti",
+        "columns": [[5, 97]],
+        "rows": [[43, 76]],
+        "large": true
+      },
+      {
+        "page": 25,
+        "title": "Pizza",
+        "columns": [[5, 97]],
+        "rows": [[84, 97]],
+        "large": true
+      },
+      {
+        "page": 26,
+        "title": "Pizza",
+        "columns": [[5, 97]],
+        "rows": [[4, 96]],
+        "large": true
+      },
+      {
+        "page": 27,
+        "title": "Daske",
+        "columns": [[5, 97]],
+        "rows": [[12, 27]],
+        "large": true
+      },
+      {
+        "page": 27,
+        "title": "Dodaci",
+        "columns": [[5, 97]],
+        "rows": [[35, 95.5]],
+        "large": true
+      }
+    ]
   }
 ]

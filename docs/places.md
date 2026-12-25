@@ -21,6 +21,7 @@ menu is read are in [data/places.json](../data/places.json).
 
 | Place | Menu from | Format | Notes |
 | --- | --- | --- | --- |
+| [3M Food Bulevar](https://pl217.github.io/skupo/?m=3m-food) | niskimeni.rs | PDF | The shop on Trg Svetog Save. kudanaklopu.com has higher prices for the shop in Nikole Pašića 2, and nothing says that they are for dine-in. In the older copy, a photo, six drinks and two dishes could not be read. |
 | [Aleksića tvrđava](https://pl217.github.io/skupo/?m=aleksica-tvrdjava) | Own site | Web page | |
 | [Atar](https://pl217.github.io/skupo/?m=atar) | Own site | Web page | In the place of Nacionalna klasa, which closed. |
 | [Bocconcino](https://pl217.github.io/skupo/?m=bocconcino) | Own site | Web page | Food only: drinks are on other pages. |
@@ -32,6 +33,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
 | [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. kudanaklopu.com has 25 to 30% higher prices, probably for delivery. |
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
+| [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | The menu gives a 20% discount for pickup, so its prices are taken as dine-in. The text of the PDF has some rows twice, with the prices one sees. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
 | [Gusar](https://pl217.github.io/skupo/?m=gusar) | kudanaklopu.com | Web page | The menu on its own site is broken. One older copy comes from niskimeni.rs, and its prices fit. |
 | [Helm](https://pl217.github.io/skupo/?m=helm) | Own site | Web page | |
@@ -41,6 +43,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Kafana Galija](https://pl217.github.io/skupo/?m=galija) | Own site | Web page | |
 | [Kafana Meze](https://pl217.github.io/skupo/?m=meze) | Own site | Picture | |
 | [Kluzzo](https://pl217.github.io/skupo/?m=kluzzo) | Own site | Web page | |
+| [KNAPP!](https://pl217.github.io/skupo/?m=knapp) | niskimeni.rs | PDF | kudanaklopu.com and a menu from March 2025 on niskimeni.rs have higher prices, probably for delivery, so neither is used. |
 | [Komitet Taproom](https://pl217.github.io/skupo/?m=komitet) | Own site | Web page | |
 | [Komuna gastro bar](https://pl217.github.io/skupo/?m=komuna) | Own site | Picture | The PDF has a hidden page with other prices, so the pictures are read. |
 | [La Strega](https://pl217.github.io/skupo/?m=la-strega) | Own site | Web page | niskimeni.rs has another address for it, Nikole Pašića 3. |
@@ -48,10 +51,12 @@ menu is read are in [data/places.json](../data/places.json).
 | [Mali podrum](https://pl217.github.io/skupo/?m=mali-podrum) | Own site | Web page | |
 | [Ministarstvo](https://pl217.github.io/skupo/?m=ministarstvo) | Own site | Web page | |
 | [Mrak](https://pl217.github.io/skupo/?m=mrak) | kudanaklopu.com | Web page | Its own site lists the same dishes without prices. |
+| [Na ćošku](https://pl217.github.io/skupo/?m=na-cosku) | niskimeni.rs | Picture | The older copy is a PDF with text. |
 | [Nemir](https://pl217.github.io/skupo/?m=nemir) | Own site | Web page | The beer pages are left out: the selection changes too often. |
 | [Night & Day](https://pl217.github.io/skupo/?m=night-and-day) | Own site | Web page | Has a web shop, whose prices are taken as dine-in. |
 | [Nišlijska mehana](https://pl217.github.io/skupo/?m=nislijska-mehana) | niskimeni.rs | Picture | Its own site shows every price as 0.00. One older copy comes from kudanaklopu.com. |
 | [Orač](https://pl217.github.io/skupo/?m=orac) | Own site | Web page | |
+| [Pause](https://pl217.github.io/skupo/?m=pause) | niskimeni.rs | Picture | Google Maps calls it Hush Cafe. The menu from June 2025 has other food, so only its drinks can be compared. |
 | [Pleasure](https://pl217.github.io/skupo/?m=pleasure) | Own site | Web page | Not to be confused with Pleasure Čair. |
 | [Pleasure Čair](https://pl217.github.io/skupo/?m=pleasure-cair) | Own site | Picture | Not to be confused with Pleasure in the center. |
 | [Ponoć](https://pl217.github.io/skupo/?m=ponoc) | niskimeni.rs | PDF | |
@@ -79,15 +84,10 @@ menu is read are in [data/places.json](../data/places.json).
 
 | Place | Menu from | Format | Menu date | What to settle first |
 | --- | --- | --- | --- | --- |
-| Na ćošku | niskimeni.rs | Picture | 2026-12-01 | Set up reading of the picture |
-| KNAPP! | niskimeni.rs | PDF | 2026-09-29 | Whether the PDF's text says the same as what one sees |
-| 3M Food | kudanaklopu.com | Web page | 2026-08-09 | Dine-in or delivery: compare with the PDF of November 2025 on niskimeni.rs |
 | Libra | kudanaklopu.com | Web page | 2026-08-09 | Dine-in or delivery |
 | Chairski | Own site | Web page | 2026-12-23 | Its web shop promises 15% lower prices, so dine-in may cost more |
-| Forno Amore | niskimeni.rs | PDF | 2026-06-01 | The PDF's text differs from what one sees, so the picture has to be read |
 | Saloon | niskimeni.rs | Picture | 2026-03-16 | Whether this bar serves more than drinks |
 | KUL BAR 2 MK | niskimeni.rs | PDF | 2026-02-17 | Whether it is a place to eat: over half of the menu is drinks |
-| Pause | niskimeni.rs | Picture | 2026-01-31 | Set up reading of the picture |
 | Kul pasta i rižoto bar | niskimeni.rs | PDF | 2025-12-26 | Whether it has seats |
 | Štab cafe | niskimeni.rs | Picture | 2025-06-09 | Whether this bar serves more than drinks |
 | Etno kuća | niskimeni.rs | Picture | 2025-05-16 | Still open. Look for a newer menu: this one would get the strong warning for old prices |

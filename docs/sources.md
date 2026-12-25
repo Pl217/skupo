@@ -30,6 +30,7 @@ has, so look for these signs:
 | --- | --- | --- |
 | The same prices as the restaurant's own dated menu | Dine-in | Gusar, Orač, Galija |
 | Prices higher than on the own menu by nearly the same percentage | Delivery | Dušanov konak, 25 to 30% |
+| A newer menu whose prices are lower than before | The older one was for delivery | KNAPP!, about 20% |
 | Sections such as "DEALS" or "BLACK FRIDAY" | Copied from a delivery service | Dva jarana, Riblja konoba |
 | Few dishes and smaller portions than on the printed menu | Delivery | Verige |
 | The site says that delivery is charged separately | Dine-in | XO Pizza |
@@ -58,7 +59,7 @@ archive.org.
 | --- | --- |
 | `place` | The `slug` in `data/places.json` |
 | `copy_date` | The `date` of the copy in `data/menus/`. The pages of one menu can be from other days, sometimes months apart |
-| `address` | The page. For the four rows on helper sites, the page may have changed since |
+| `address` | The page. For the nine rows on helper sites, the page may have changed since |
 | `read_with_current_settings` | `yes`: today's settings read the same prices from it. `no`: it was read with settings that are not kept |
 
 ## Addresses to leave alone
