@@ -17,6 +17,7 @@ from skupo.history import (
     maybe_renamed,
     problems,
     spell,
+    swapped,
     use_new_names,
 )
 from skupo.model import Line, Origin
@@ -76,6 +77,8 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     if place.script:
         dishes, doubts = spell(dishes, menu, place.names)
     found = use_new_names(identify(dishes), place.renamed)
+    if place.script:
+        doubts += swapped(menu, found)
     wrong = problems(menu, found) + doubts
     wrong += [f"price not read for sure: {line.text}" for line in lines if line.unsure]
     if wrong and not (trust and found):

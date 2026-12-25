@@ -1,6 +1,15 @@
 import pytest
 
-from skupo.history import add_copy, connect, identify, maybe_renamed, problems, spell, use_new_names
+from skupo.history import (
+    add_copy,
+    connect,
+    identify,
+    maybe_renamed,
+    problems,
+    spell,
+    swapped,
+    use_new_names,
+)
 from skupo.model import Copy, Dish, Item, Kind, Menu, Origin, PricePoint
 
 
@@ -56,6 +65,21 @@ def test_identify_tells_names_apart_by_their_number() -> None:
         "kraljica 14 sljiva 30 ml": old,
         "kraljica 14 sljiva 700 ml": old_bottle,
     }
+
+
+def test_identify_tells_brandies_apart_by_their_age_and_maker() -> None:
+    dishes = [
+        Dish(name=f"Šljiva {age}", price=price, size="30 ml", section=maker)
+        for age, price, maker in ((5, 300, "Zekić"), (12, 550, "Zekić"), (12, 440, "Dukat"))
+    ]
+
+    assert identify(dishes) == dict(
+        zip(
+            ("sljiva 5 30 ml (zekic)", "sljiva 12 30 ml (zekic)", "sljiva 12 30 ml (dukat)"),
+            dishes,
+            strict=True,
+        )
+    )
 
 
 def test_identify_keeps_the_order_of_the_menu() -> None:
@@ -364,3 +388,14 @@ def test_a_guessed_name_is_given_once_and_doubted_when_the_price_differs() -> No
     glasses = read(pilecacorda=400) * 2
     assert spell(glasses, menu, {}) == (read(pilecacorba=400) * 2, [])
     assert spell(read(corda=400), menu, {"": {"corba": "Čorba"}})[1] == []
+
+
+def test_a_new_dish_for_the_price_of_a_missing_one_may_be_misread() -> None:
+    menu = _menu(gulas=500, sarma=620, supa=250)
+    found = {
+        name: Dish(name=name, price=price)
+        for name, price in (("gulas", 500), ("komo", 620), ("corba", 300))
+    }
+
+    assert swapped(menu, found) == ["komo 620 may be sarma"]
+    assert swapped(add_copy(menu, found, date="2024-02-01", origin=Origin.SITE), found) == []

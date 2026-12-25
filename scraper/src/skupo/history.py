@@ -58,6 +58,13 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
             found |= {
                 f"{key(dish.name, numbers=True)} {dish.size or ''}".strip(): dish for dish in same
             }
+        else:
+            apart = {
+                f"{key(d.name, numbers=True)} {d.size or ''}".strip()
+                + f" ({key(d.section or '')})": d
+                for d in same
+            }
+            found |= apart if len(apart) == len(same) else {}
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
 
 
@@ -148,6 +155,23 @@ def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
         if not 1 / _BIGGEST_SINGLE_CHANGE < ratio < _BIGGEST_SINGLE_CHANGE
     ]
     return result
+
+
+def swapped(menu: Menu, found: dict[str, Dish]) -> list[str]:
+    """Look for dishes of a picture that may only have been read under another name.
+
+    Returns:
+        The missing dishes with a new one in the same section for the same price.
+    """
+    known = {item.id for item in menu.items}
+    new = {(d.section, d.price): d.name for id_, d in found.items() if id_ not in known}
+    return [
+        f"{name} {price} may be {item.name}"
+        for item in menu.items
+        if item.gone is None and item.id not in found
+        for price in [item.history[-1].price]
+        if (name := new.get((item.section, price)))
+    ]
 
 
 def _seen(item: Item, dish: Dish, date: str) -> Item:
