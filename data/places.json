@@ -3007,5 +3007,320 @@
       "prirodne vode": "Prirodne vode",
       "mineralne vode": "Mineralne vode"
     }
+  },
+  {
+    "slug": "bosfor",
+    "name": "Bosfor",
+    "address": "Železnička 1, Niška Banja",
+    "url": "https://www.niskimeni.rs/bosfor",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "last_number",
+    "drinks_start_at": ["kafe i cajevi"],
+    "food_starts_at": ["jelovnik"],
+    "sections": {
+      "kafe i cajevi": "Kafe i čajevi",
+      "vode": "Vode",
+      "negazirani sokovi": "Negazirani sokovi",
+      "gazirani sokovi": "Gazirani sokovi",
+      "alkoholna pica": "Alkoholna pića",
+      "pivo": "Pivo",
+      "vino": "Vino",
+      "salate i prilozi": "Salate i prilozi",
+      "rostilj": "Roštilj",
+      "gotova jela": "Gotova jela",
+      "slatko": "Slatko"
+    },
+    "names": {
+      "Negazirani sokovi": {
+        "naranda": "Narandža"
+      },
+      "Alkoholna pića": {
+        "din": "Džin"
+      },
+      "Vino": {
+        "uti cvet": "Žuti cvet"
+      },
+      "Salate i prilozi": {
+        "paprika kom": "Paprika (kom)",
+        "paprika ljuta kom": "Ljuta paprika (kom)",
+        "lepinja kom": "Lepinja (kom)"
+      },
+      "Roštilj": {
+        "svinjski ranjic": "Svinjski ražnjić",
+        "pileci ranjic": "Pileći ražnjić",
+        "digerica": "Džigerica",
+        "pastrmka na aru": "Pastrmka na žaru"
+      },
+      "Slatko": {
+        "baklava kom": "Baklava (kom)",
+        "palacinke porc": "Palačinke (porcija)"
+      }
+    }
+  },
+  {
+    "slug": "bravado",
+    "name": "Bravado",
+    "address": "Sremska 30",
+    "url": "https://www.niskimeni.rs/bravado",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "spaced_digits",
+    "drinks_start_at": ["karta pica", "karta vina"],
+    "food_starts_at": ["jelovnik"],
+    "sections": {
+      "kafa i topli napici": "Kafa i topli napici",
+      "vode": "Vode",
+      "gazirani sokovi": "Gazirani sokovi",
+      "negazirni sokovi": "Negazirani sokovi",
+      "ce eni sokovi": "Ceđeni sokovi",
+      "energetska pica": "Energetska pića",
+      "biter vermut liker": "Biter, vermut, liker",
+      "melodija nis": "Rakije: Melodija, Niš",
+      "uteha nasa prokuplje": "Rakije: Uteha naša, Prokuplje",
+      "stari hrast zirovnica": "Rakije: Stari hrast, Žirovnica",
+      "gorda gornji milanovac": "Rakije: Gorda, Gornji Milanovac",
+      "bojkovcanka vrcin": "Rakije: Bojkovčanka, Vrčin",
+      "jelicki dukat cacak": "Rakije: Jelički dukat, Čačak",
+      "stara sokolova uzice": "Rakije: Stara sokolova, Užice",
+      "viski i burbon": "Viski i burbon",
+      "single malt": "Single malt",
+      "japanski viski": "Japanski viski",
+      "konjak": "Konjak",
+      "gin": "Džin",
+      "vodka": "Votka",
+      "tekila": "Tekila",
+      "rum": "Rum",
+      "piva": "Piva",
+      "kokteli": "Kokteli",
+      "dorucak": "Doručak",
+      "nadevi za sendvic": "Nadevi za sendvič",
+      "hladna predjela": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "potazi supe i corbe": "Potaži, supe i čorbe",
+      "obrok salate": "Obrok salate",
+      "salate": "Salate",
+      "rizotto": "Rižoto",
+      "paste": "Paste",
+      "pice": "Pice",
+      "specijaliteti od teletine i junetine": "Specijaliteti od teletine i junetine",
+      "specijaliteti od pileceg fileta": "Specijaliteti od pilećeg filea",
+      "specijaliteti od curetine": "Specijaliteti od ćuretine",
+      "specijaliteti od svinjetine": "Specijaliteti od svinjetine",
+      "ribe": "Ribe",
+      "lignje": "Lignje",
+      "deciji meni": "Dečiji meni",
+      "dezerti": "Dezerti",
+      "nadev za palacinku": "Nadevi za palačinke",
+      "dodaci": "Dodaci",
+      "hleb i peciva": "Hleb i peciva",
+      "penusava vina": "Penušava vina",
+      "izba jovanovic nis srbija": "Vina: Izba Jovanović, Niš",
+      "vinarija zena nis srbija": "Vina: Vinarija 100 žena, Niš",
+      "vinarija matavulj negotin srbija": "Vina: Matalj, Negotin",
+      "vinarija manasir bukovo negotin srbija": "Vina: Manastir Bukovo, Negotin",
+      "vinarija tri oraha negotin srbija": "Vina: Tri oraha, Negotin",
+      "vinarij dojs blace srbija": "Vina: Dojs, Blace",
+      "vinarija aleksic vranje srbija": "Vina: Aleksić, Vranje",
+      "vinarija mitic zupa srbija": "Vina: Mitić, Župa",
+      "vinarija cokot zupa srbija": "Vina: Čokot, Župa",
+      "vinarija botunjac zupa srbija": "Vina: Botunjac, Župa",
+      "vinarija spasic zupa srbija": "Vina: Spasić, Župa",
+      "vinarija budimir zupa srbija": "Vina: Budimir, Župa",
+      "vinarija cilic jagodina srbija": "Vina: Cilić, Jagodina",
+      "vinarija temet jagodina srbija": "Vina: Temet, Jagodina",
+      "vinarija stari hrast kragujevac srbija": "Vina: Stari hrast, Kragujevac",
+      "vinarija radovanovic krnjevo srbija": "Vina: Radovanović, Krnjevo",
+      "vinarija despotika smederevska palanka srbija": "Vina: Despotika, Smederevska Palanka",
+      "vinarija aleksandrovic topola srbija": "Vina: Aleksandrović, Topola",
+      "vinarija kovacevic irig srbija": "Vina: Kovačević, Irig",
+      "vinarija erdevik erdevik srbija": "Vina: Erdevik, Erdevik",
+      "vinarija bjelica novi sad srbija": "Vina: Bjelica, Novi Sad",
+      "vinarija zvonko bogdan palic srbija": "Vina: Zvonko Bogdan, Palić",
+      "vinarija magaza velika drenova srbija": "Vina: Magaza, Velika Drenova",
+      "vinarija dzervin knjazevac srbija": "Vina: Džervin, Knjaževac",
+      "vinarija tikves makedonija": "Vina: Tikveš, Makedonija",
+      "vinarija bovin makedonija": "Vina: Bovin, Makedonija",
+      "hrvatska vina": "Hrvatska vina",
+      "italijanska vina": "Italijanska vina",
+      "francuska vina": "Francuska vina",
+      "spanska vina": "Španska vina",
+      "vina sa novog zelanda": "Vina sa Novog Zelanda",
+      "vinarija minic zupa srbija": "Mala vina",
+      "vino na casu": "Vino na čašu"
+    },
+    "names": {
+      "Rakije: Stara sokolova, Užice": {
+        "viljamovka": "Viljamovka Stara sokolova"
+      },
+      "Specijaliteti od pilećeg filea": {
+        "rolovani punjeni pileci le": "Rolovani punjeni pileći file",
+        "pileina saltimbocca": "Piletina Saltimbocca"
+      },
+      "Dezerti": {
+        "cokoladni sue": "Čokoladni sufle"
+      },
+      "Nadevi za palačinke": {
+        "eeurokrem i plazma": "Eurokrem i plazma"
+      },
+      "Dodaci": {
+        "slatka parika u ulju": "Slatka paprika u ulju"
+      },
+      "Vina: Erdevik, Erdevik": {
+        "grafti": "Grafiti"
+      },
+      "Vina: Bovin, Makedonija": {
+        "a gupka": "A'gupka"
+      }
+    }
+  },
+  {
+    "slug": "riblja-konoba",
+    "name": "Riblja konoba",
+    "address": "Kralja Stefana Prvovenčanog 5",
+    "url": "https://www.niskimeni.rs/riblja-konoba",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "name_and_translation",
+    "ends_at": "bezalkoholna p",
+    "sections": {
+      "hladna predje": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "salate od ribe obrok salate": "Salate od ribe",
+      "salate": "Salate",
+      "gotova jela": "Gotova jela",
+      "rizoto": "Rižoto",
+      "paste": "Paste",
+      "recna riba": "Rečna riba",
+      "morska riba": "Morska riba",
+      "hleb": "Hleb",
+      "hled dezert": "Hleb",
+      "dezert": "Dezert",
+      "jela od mesa": "Jela od mesa",
+      "prilozi": "Prilozi"
+    },
+    "names": {
+      "Salate": {
+        "vitamniska salata": "Vitaminska salata"
+      },
+      "Morska riba": {
+        "osli e fileti": "Fileti oslića"
+      },
+      "Jela od mesa": {
+        "povana piletina sa susamom": "Pohovana piletina sa susamom"
+      }
+    }
+  },
+  {
+    "slug": "ponoc",
+    "name": "Ponoć",
+    "address": "Svetozara Markovića 10",
+    "url": "https://www.niskimeni.rs/ponoc",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "portions_in_row",
+    "columns": [
+      [0, 50],
+      [50, 100]
+    ],
+    "drinks_start_at": ["bezalkoholna pica"],
+    "food_starts_at": ["jelovnik"],
+    "sections": {
+      "bezalkoholna pica": "Bezalkoholna pića",
+      "piva": "Piva",
+      "bela pica": "Bela pića",
+      "viski": "Viski",
+      "rakije": "Rakije",
+      "vina": "Vina",
+      "likeri": "Likeri",
+      "rostilj": "Roštilj",
+      "salate": "Salate",
+      "hleb": "Hleb",
+      "topla predjela": "Topla predjela",
+      "gotova jela": "Gotova jela",
+      "slatkisi": "Slatkiši"
+    }
+  },
+  {
+    "slug": "brka",
+    "name": "Brka",
+    "address": "Srpskih prosvetitelja bb, Jelašnica",
+    "url": "https://kudanaklopu.com/nis/kafane/brka/jelovnik",
+    "source": "kudanaklopu.com",
+    "dated": true,
+    "reader": "price_below"
+  },
+  {
+    "slug": "tuti-fruti",
+    "name": "Tuti Fruti",
+    "address": "Sinđelićev trg 15",
+    "url": "https://www.tutifruti.rs/meni",
+    "more_pages": [
+      "https://www.tutifruti.rs/meni?1c52ad70_page=2",
+      "https://www.tutifruti.rs/meni?1c52ad70_page=3",
+      "https://www.tutifruti.rs/meni?1c52ad70_page=4",
+      "https://www.tutifruti.rs/meni?1c52ad70_page=5"
+    ],
+    "reader": "category_below",
+    "drinks_start_at": ["kafe", "fresh juice", "smutiji"],
+    "sections": {},
+    "names": {
+      "Salate": {
+        "tuti fruti": "Tuti Fruti salata"
+      },
+      "Omleti": {
+        "omlet sa kojzim sirom": "Omlet sa kozjim sirom"
+      },
+      "Omleti u tortilji": {
+        "omlet povrce": "Omlet povrće u tortilji",
+        "omlet slanina": "Omlet slanina u tortilji",
+        "omlet piletina": "Omlet piletina u tortilji",
+        "omlet sa kojzim sirom": "Omlet sa kozjim sirom u tortilji",
+        "omlet mediteraneo": "Omlet mediteraneo u tortilji",
+        "omlet avokado": "Omlet avokado u tortilji",
+        "omlet sampinjoni": "Omlet šampinjoni u tortilji",
+        "omlet sa fetom i pancetom": "Omlet sa fetom i pančetom u tortilji"
+      },
+      "Rižoto": {
+        "piletina povrce": "Rižoto piletina povrće",
+        "povrce": "Rižoto povrće",
+        "morski plodovi": "Rižoto morski plodovi",
+        "sampinjoni": "Rižoto šampinjoni",
+        "curetina": "Rižoto ćuretina"
+      },
+      "Ovsene kaše": {
+        "tuti fruti": "Ovsena kaša Tuti Fruti"
+      },
+      "Ovseni pudinzi": {
+        "very berry": "Ovseni puding Very Berry",
+        "banana": "Ovseni puding banana",
+        "ananas": "Ovseni puding ananas",
+        "proteinski": "Proteinski ovseni puding",
+        "borovnica": "Ovseni puding borovnica"
+      },
+      "Fresh Juice": {
+        "ananas": "Ceđeni ananas",
+        "grejpfrut": "Ceđeni grejpfrut",
+        "limun": "Ceđeni limun",
+        "pomorandza": "Ceđena pomorandža",
+        "jabuka": "Ceđena jabuka"
+      },
+      "Smutiji": {
+        "protein": "Protein smuti",
+        "strawberry": "Strawberry smuti",
+        "very berry": "Very Berry smuti",
+        "coffee": "Coffee smuti",
+        "plazma": "Plazma smuti",
+        "tuti fruti": "Tuti Fruti smuti"
+      }
+    }
   }
 ]
