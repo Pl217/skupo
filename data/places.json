@@ -2942,7 +2942,24 @@
     "url": "https://kudanaklopu.com/nis/kafane/kafana-mrak/jelovnik",
     "source": "kudanaklopu.com",
     "dated": true,
-    "reader": "price_below"
+    "reader": "price_below",
+    "names": {
+      "Pljeskavice i ćevapi": {
+        "mala": "Mala pljeskavica",
+        "mala ovcija": "Mala ovčija pljeskavica",
+        "mala punjena": "Mala punjena pljeskavica",
+        "mala punjena ovcija": "Mala punjena ovčija pljeskavica",
+        "mala u skrami": "Mala pljeskavica u skrami",
+        "pikantna": "Pikantna pljeskavica",
+        "srednja": "Srednja pljeskavica",
+        "srednja ovcija": "Srednja ovčija pljeskavica",
+        "velika": "Velika pljeskavica",
+        "velika ovcija": "Velika ovčija pljeskavica",
+        "velika punjena": "Velika punjena pljeskavica",
+        "velika punjena ovcija": "Velika punjena ovčija pljeskavica",
+        "velika u skrami": "Velika pljeskavica u skrami"
+      }
+    }
   },
   {
     "slug": "verige",
