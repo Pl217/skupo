@@ -29,6 +29,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Boutique](https://pl217.github.io/skupo/?m=boutique) | Own site | Web page | |
 | [Bravado](https://pl217.github.io/skupo/?m=bravado) | niskimeni.rs | PDF | |
 | [Brka](https://pl217.github.io/skupo/?m=brka) | kudanaklopu.com | Web page | The only menu found. It is not on Wolt, nor among the places seen on Glovo, so it could not be compared. |
+| [ChaIRSKI](https://pl217.github.io/skupo/?m=chairski) | Own site | Web page | Its web shop promises prices 15% lower than elsewhere: Wolt is typically 15% higher, so these are taken as dine-in. |
 | [Čairska kafana](https://pl217.github.io/skupo/?m=cairska-kafana) | Own site | Picture | One older copy comes from niskimeni.rs. |
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
 | [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive, and kudanaklopu.com has Wolt's prices. |
