@@ -32,10 +32,10 @@ SIZE = re.compile(
 _LITRES = re.compile(r"(?<![\d.,])0[.,](?!0\b)\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 
 _PRICE = re.compile(
-    r"(?<![\d.,])([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
+    r"(?<![\d.,])([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?:[.,][0oоOО]{2})?(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
     re.IGNORECASE,
 )
-_CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdenoprs]{2,3})\b\.?)?", re.IGNORECASE)
+_CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdeinoprs]{2,3})\b\.?)?", re.IGNORECASE)
 _DINARS = re.compile(r"\s?(?:ди|[acdenoprs]{3}\b)", re.IGNORECASE)  # RSD in small print is a blur
 
 _PICTURES = re.compile(
@@ -52,7 +52,7 @@ def key(name: str, *, numbers: bool = False) -> str:
     """
     text = re.sub(r"^\d+\.\s*", "", name.lower().translate(_SPELLING))
     text = SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
-    word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o| años| osob)"
+    word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o|yo\b| años| osob)"
     return " ".join(hit[0] for hit in re.finditer(word, text))
 
 
@@ -68,7 +68,10 @@ def size_in(text: str) -> str | None:
         litres = _LITRES.search(text)
         return litres and f"{float(litres[0].replace(',', '.')) * 1000:g} ml"
     unit, factor = _UNITS[hit[2].lower()]
-    return f"{float(hit[1].replace(',', '.')) * factor:g} {unit}"
+    amount = float(hit[1].replace(",", "."))
+    if unit == "g" and amount < 1:
+        factor = 1000  # "0,400 g" is a slip for kilograms
+    return f"{amount * factor:g} {unit}"
 
 
 def price_in(text: str) -> re.Match[str] | None:
@@ -124,6 +127,7 @@ def clean(name: str) -> str:
     text = text.split(" / ", maxsplit=1)[0]
     text = re.sub(r"\([^)]*$", "", text)  # cut off by the site: "Dert (Kabernet..."
     text = _LITRES.sub(" ", SIZE.sub(" ", text))
+    text = re.sub(r"(\([^()]*\))\s*\1", r"\1", text)
     text = re.sub(r"\b\d{3,}\s*kom\b", "", text)  # a slip: nobody serves 100 flatbreads
     text = re.sub(r"(?<=\()\s+|\s+(?=\))", "", text)
     return " ".join(re.sub(r"\(\s*(?:circa\s*)?\)", " ", text).split()).strip(" .,-\u2013|")

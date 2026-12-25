@@ -120,6 +120,12 @@ def test_a_page_tells_the_day_it_was_edited_in_serbia() -> None:
     assert edited_on(_PAGE.encode()) is None
 
 
+def test_a_list_of_restaurants_tells_the_day_it_was_edited() -> None:
+    page = 'Datum poslednjeg ažuriranja:\n <span class="right"><b>09.07.2026.</b></span>'
+
+    assert edited_on(page.encode()) == "2026-07-09"
+
+
 def test_a_pdf_tells_the_day_it_was_edited() -> None:
     assert edited_on(_pdf(b"", b"/Info <</ModDate (D:20251114125408+01'00')>>")) == "2025-11-14"
     assert edited_on(_pdf(b"")) is None

@@ -71,8 +71,21 @@ _ALL_SIZES = re.compile(r"\d+ (?:k?g|gr)\b")
 _FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
 _DINARS = re.compile(r"\s?ди", re.IGNORECASE)
 _REAL = re.compile(r"[^\W\d_]{3}")
-_REAL_END = re.compile(r"[^\W\d_]{3}|^\d{2}$")  # an age can stand last: "Chivas Regal 12"
+_REAL_END = re.compile(  # an age can stand last: "Chivas Regal 12", "Aberlour 12YO"
+    r"[^\W\d_]{3}|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
+)
 _NO_SIZE = re.compile(r"[2-9]\d{3} ml|\d g")  # a lost comma ("0,7l") or digit
+_DINAR_PRICE = re.compile(r"(?<![\d.,])([1-9]\d?\.?\d{3}|[1-9]\d{1,2})\s*дин\b\.?")
+_FILLER = re.compile(r"_+|\.{2,}")
+_PORTION = re.compile(r"\s*\((?:порција|1? ?шољица|комад|ком\.?|[\d,]+ (?:g|kg|l))\)|\s*\.? ?\)?$")
+_PORTION_START = re.compile(
+    r"\s*(?:(?<!\S)[\d,]+\s?(?:кг|гр|л)|порција|(?:\d )?комада?|(?<!\S)ком)\s*$"  # noqa: RUF001
+)
+_PORTION_WORD = re.compile(
+    r"(?<!\d)[ .,]+(?:порција|комад|ком|kom|por|piece|шољица|šolja)\b\W*$", re.IGNORECASE
+)
+_LABEL = re.compile(r"\s*(\([^()]*\))$")
+_THIMBLE = re.compile(r"\(0,0(\d) l\)")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -428,6 +441,37 @@ def columns(lines: Sequence[Line]) -> Iterator[Dish]:
     yield from dishes
 
 
+def dinars_in_row(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Кајмак___490 дин." or "Лоза (0,03 l) 170 дин. (0,05 l) 200 дин.".
+
+    A label moves with the portion: "Српска (мала) (150 g) 400 дин. (велика) (300 g) 600 дин.".
+    Beer for 0,03 l is a slip for 0,3 l. A price for a service, such as music, is not a dish.
+
+    Yields:
+        One dish per price.
+    """
+    beer = False
+    for line in lines:
+        if "www." in line.text:
+            continue
+        first = ""
+        end = 0
+        for hit in _DINAR_PRICE.finditer(line.text):
+            part = _FILLER.sub(" ", line.text[end : hit.start()]).strip(" .")
+            end = hit.end()
+            if "(услуга)" in part:
+                continue
+            if beer:
+                part = _THIMBLE.sub(r"(0,\1 l)", part)
+            name = _PORTION_START.sub("", _PORTION.sub("", part)).strip(" .")
+            if first and (not name or _LABEL.fullmatch(name)):
+                name = f"{_LABEL.sub('', first)} {name}" if name else first
+            else:
+                first = name
+            yield Dish(name=clean(name), price=_number(hit[1]), size=size_in(part))
+        beer = key(line.text) == "piva" if not end else beer
+
+
 def variants(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, then "650 DIN" or one price for each kind of meat.
 
@@ -757,7 +801,7 @@ def from_picture(lines: Sequence[Line]) -> Iterator[Dish]:
             if size and _NO_SIZE.fullmatch(size):
                 size = None
             sized = size is not None
-            name = clean(names[0])
+            name = clean(_PORTION_WORD.sub("", names[0]))
             if larger and larger > price:  # else the price of a dish whose name was not read
                 yield Dish(name=name, price=larger)
                 name += " (manja)"
@@ -785,6 +829,7 @@ READERS: dict[str, Reader] = {
     "price_above": price_above,
     "price_glued": price_glued,
     "columns": columns,
+    "dinars_in_row": dinars_in_row,
     "variants": variants,
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,

@@ -26,6 +26,7 @@ _MAX_BYTES = 20_000_000
 _PDFTOTEXT = "/usr/bin/pdftotext"
 _PDFINFO = "/usr/bin/pdfinfo"
 _PAGE_EDITED = re.compile(r'<meta property="article:modified_time" content="([^"]+)"')
+_LISTING_EDITED = re.compile(r"Datum poslednjeg ažuriranja:(?:\s|<[^>]*>)*(\d\d)\.(\d\d)\.(\d{4})")
 _PDF_EDITED = re.compile(r"^ModDate:\s+(\S+)$", re.MULTILINE)
 
 
@@ -186,7 +187,10 @@ def edited_on(body: bytes) -> str | None:
     if body.startswith(b"%PDF-"):
         hit = _PDF_EDITED.search(_poppler(body, _PDFINFO, "-isodates", "-"))
     else:
-        hit = _PAGE_EDITED.search(_html(body))
+        page = _html(body)
+        if listing := _LISTING_EDITED.search(page):
+            return "-".join(reversed(listing.groups()))
+        hit = _PAGE_EDITED.search(page)
     if hit is None:
         return None
     moment = datetime.datetime.fromisoformat(hit[1])

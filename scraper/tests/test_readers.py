@@ -492,6 +492,37 @@ def test_columns() -> None:
     ]
 
 
+def test_dinars_in_row() -> None:
+    lines = _lines(
+        "Доручак",
+        "Кајмак   500гр___490 дин.",  # noqa: RUF001
+        "Предјело (150 g) (порција) 1.350 дин.",
+        "Српска (мала) (150 g) 400 дин. (велика) (300 g) 600 дин.",
+        "Палачинке 2 комада__300 дин.",
+        "Музика (услуга) 500 дин.",
+        "Пића",
+        "Лоза (0,03 l) 170 дин. (0,05 l) 200 дин.",
+        "Пива",
+        "Лав (0,03 l) 250 дин.",
+        "Вина",
+        "www.menu.example 100 дин.",
+        "Прокупац 0,70л___1800 дин.",
+    )
+    sections = {"dorucak": "Doručak", "pica": "Pića"}
+
+    assert read_dishes(lines, Layout("dinars_in_row", ["pica"], sections=sections)) == [
+        Dish(name="Кајмак", price=490, size="500 g", section="Doručak"),
+        Dish(name="Предјело", price=1350, size="150 g", section="Doručak"),
+        Dish(name="Српска (мала)", price=400, size="150 g", section="Doručak"),
+        Dish(name="Српска (велика)", price=600, size="300 g", section="Doručak"),
+        Dish(name="Палачинке", price=300, section="Doručak"),
+        Dish(name="Лоза", price=170, size="30 ml", kind=Kind.DRINK, section="Pića"),
+        Dish(name="Лоза", price=200, size="50 ml", kind=Kind.DRINK, section="Pića"),
+        Dish(name="Лав", price=250, size="300 ml", kind=Kind.DRINK, section="Pića"),
+        Dish(name="Прокупац", price=1800, size="700 ml", kind=Kind.DRINK, section="Pića"),
+    ]
+
+
 def test_variants() -> None:
     lines = _lines(
         "580",
@@ -846,6 +877,8 @@ def test_from_picture() -> None:
         "Chivas 18 940",
         "Tavče 4 g 500",
         "sa kobasicom",
+        "SARME por. 620 rsi",
+        "Vinjak XO xx 660",
     )
 
     assert read_dishes(lines, Layout("from_picture")) == [
@@ -855,6 +888,8 @@ def test_from_picture() -> None:
         Dish(name="Šopska salata", price=420, section="Salate"),
         Dish(name="Chivas 18", price=940, section="Salate"),
         Dish(name="Tavče", price=500, section="Salate"),
+        Dish(name="SARME", price=620, section="Salate"),
+        Dish(name="Vinjak XO", price=660, section="Salate"),
     ]
 
 

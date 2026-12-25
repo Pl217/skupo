@@ -15,6 +15,7 @@ from skupo.names import clean, key, price_in, section_name, size_in
         ("Bela daska za 2 osobe", "bela daska za 2 osobe"),
         ("Chivas 12 Y.O.", "chivas 12 y o"),
         ("Havana 7 años", "havana 7 a os"),
+        ("Vinjak 5YO", "vinjak 5 yo"),
     ],
 )
 def test_key_ignores_spelling_differences(name: str, expected: str) -> None:
@@ -25,6 +26,7 @@ def test_key_ignores_spelling_differences(name: str, expected: str) -> None:
     ("text", "expected"),
     [
         ("Biftek 0.25 kg", "250 g"),
+        ("Biftek 0,400 g", "400 g"),
         ("Rakija 0,03 l", "30 ml"),
         ("Pivo 33cl", "330 ml"),
         ("Кобасице 310 г", "310 g"),  # noqa: RUF001 - Cyrillic on purpose
@@ -60,6 +62,7 @@ def test_size_in(text: str, expected: str | None) -> None:
         ("Maj Vej alk 16% vol", "Maj Vej"),
         ("Alkoholni koktel", "Alkoholni koktel"),
         ("Heineken 0.0", "Heineken 0.0"),
+        ("Lav (točeno) 0,3 l (točeno)", "Lav (točeno)"),
         ("Domaća lepinja - 100kom", "Domaća lepinja"),
         ("Sarmice - 3kom", "Sarmice - 3kom"),
         ("Garden (POSNI / VEGAN) 380 grama", "Garden"),
@@ -87,3 +90,11 @@ def test_section_name(heading: str, expected: str) -> None:
 def test_a_price_does_not_start_with_nought() -> None:
     assert price_in("Krompir 00 2") is None
     assert price_in("Krompir 040") is None
+
+
+@pytest.mark.parametrize("text", ["Gulaš 400g 1.100,00 rsd", "Gulaš 1.100,oo", "Gulaš 1.100,00mi"])
+def test_a_price_can_end_in_hundredths(text: str) -> None:
+    hit = price_in(text)
+
+    assert hit is not None
+    assert hit[1] == "1.100"
