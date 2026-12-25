@@ -28,6 +28,10 @@ _PDFINFO = "/usr/bin/pdfinfo"
 _PAGE_EDITED = re.compile(r'<meta property="article:modified_time" content="([^"]+)"')
 _LISTING_EDITED = re.compile(r"Datum poslednjeg ažuriranja:(?:\s|<[^>]*>)*(\d\d)\.(\d\d)\.(\d{4})")
 _PDF_SIZE = re.compile(r"^Page +(\d+) size: +([\d.]+) x ([\d.]+) pts", re.MULTILINE)
+# What some PDFs have for a letter: its old Windows code, or two letters drawn as one.
+_PDF_LETTERS = str.maketrans(
+    {"\x8a": "Š", "\x8e": "Ž", "\x9a": "š", "\x9e": "ž", "\ufb01": "fi", "\ufb02": "fl"}
+)
 _PDF_EDITED = re.compile(r"^ModDate:\s+(\S+)$", re.MULTILINE)
 
 
@@ -182,7 +186,7 @@ def pdf_lines(body: bytes, columns: Sequence[tuple[float, float]] = ()) -> list[
         _poppler(body, _PDFTOTEXT, *part, "-layout", "-enc", "UTF-8", "-", "-")
         for part in (_parts(body, columns) if columns else [()])
     )
-    lines = text.replace("\f", "\n").splitlines()
+    lines = text.translate(_PDF_LETTERS).replace("\f", "\n").splitlines()
     return [Line(text=line.strip()) for line in lines if line.strip()]
 
 

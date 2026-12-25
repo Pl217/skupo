@@ -3034,25 +3034,10 @@
       "slatko": "Slatko"
     },
     "names": {
-      "Negazirani sokovi": {
-        "naranda": "Narandža"
-      },
-      "Alkoholna pića": {
-        "din": "Džin"
-      },
-      "Vino": {
-        "uti cvet": "Žuti cvet"
-      },
       "Salate i prilozi": {
         "paprika kom": "Paprika (kom)",
         "paprika ljuta kom": "Ljuta paprika (kom)",
         "lepinja kom": "Lepinja (kom)"
-      },
-      "Roštilj": {
-        "svinjski ranjic": "Svinjski ražnjić",
-        "pileci ranjic": "Pileći ražnjić",
-        "digerica": "Džigerica",
-        "pastrmka na aru": "Pastrmka na žaru"
       },
       "Slatko": {
         "baklava kom": "Baklava (kom)",
@@ -3086,7 +3071,7 @@
       "gorda gornji milanovac": "Rakije: Gorda, Gornji Milanovac",
       "bojkovcanka vrcin": "Rakije: Bojkovčanka, Vrčin",
       "jelicki dukat cacak": "Rakije: Jelički dukat, Čačak",
-      "stara sokolova uzice": "Rakije: Stara sokolova, Užice",
+      "stara sokolova uzice": "Rakije: Stara sokolova, Užice; Metaxa i Ouzo",
       "viski i burbon": "Viski i burbon",
       "single malt": "Single malt",
       "japanski viski": "Japanski viski",
@@ -3154,7 +3139,7 @@
       "vino na casu": "Vino na čašu"
     },
     "names": {
-      "Rakije: Stara sokolova, Užice": {
+      "Rakije: Stara sokolova, Užice; Metaxa i Ouzo": {
         "viljamovka": "Viljamovka Stara sokolova"
       },
       "Specijaliteti od pilećeg filea": {
@@ -3170,7 +3155,7 @@
       "Dodaci": {
         "slatka parika u ulju": "Slatka paprika u ulju"
       },
-      "Vina: Erdevik, Erdevik": {
+      "Vina: Bjelica, Novi Sad": {
         "grafti": "Grafiti"
       },
       "Vina: Bovin, Makedonija": {
@@ -3210,7 +3195,7 @@
         "vitamniska salata": "Vitaminska salata"
       },
       "Morska riba": {
-        "osli e fileti": "Fileti oslića"
+        "oslice fileti": "Fileti oslića"
       },
       "Jela od mesa": {
         "povana piletina sa susamom": "Pohovana piletina sa susamom"

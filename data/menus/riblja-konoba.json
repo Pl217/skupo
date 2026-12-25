@@ -99,7 +99,7 @@
 {"id": "dimljena skusa", "name": "Dimljena Skuša", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 2500, "size": "1000 g"}]},
 {"id": "skarpina", "name": "Škarpina", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 2500, "size": "1000 g"}]},
 {"id": "hama", "name": "Hama", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 3000, "size": "1000 g"}]},
-{"id": "oslice leti", "name": "Osliće ﬁleti", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 2500, "size": "1000 g"}]},
+{"id": "fileti oslica", "name": "Fileti oslića", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 2500, "size": "1000 g"}]},
 {"id": "ajkula oril", "name": "Ajkula (Oril)", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 2000, "size": "1000 g"}]},
 {"id": "pohovane dagnje", "name": "Pohovane dagnje", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 950, "size": "200 g"}]},
 {"id": "meso jastoga", "name": "Meso jastoga", "kind": "food", "section": "Morska riba", "history": [{"date": "2026-12-25", "price": 950, "size": "200 g"}]},
