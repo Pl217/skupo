@@ -58,6 +58,5 @@ rules were applied to are in [places.md](places.md).
 | --- | --- | --- |
 | Izvor | The scanned menu of October 2019 is not typed in by hand | Too much work for one copy |
 | Nemir | The beer pages stay out | The selection changes too often to compare |
-| Pause | Keeps this name, although Google Maps calls it Hush Cafe | It is the name on its menu |
 | Vidovdan | Both variants of the bean dish are kept | They are two dishes with two prices |
 | Sale Amfora | Stays, although its prices have not changed since 2023 | The warning tells visitors |

@@ -56,7 +56,6 @@ menu is read are in [data/places.json](../data/places.json).
 | [Night & Day](https://pl217.github.io/skupo/?m=night-and-day) | Own site | Web page | Has a web shop, whose prices are taken as dine-in. Over half of the compared prices are the same on Glovo: ask the restaurant whether guests at the table pay them too. |
 | [Nišlijska mehana](https://pl217.github.io/skupo/?m=nislijska-mehana) | niskimeni.rs | Picture | Its own site shows every price as 0.00. One older copy comes from kudanaklopu.com. |
 | [Orač](https://pl217.github.io/skupo/?m=orac) | Own site | Web page | |
-| [Pause](https://pl217.github.io/skupo/?m=pause) | niskimeni.rs | Picture | Google Maps and Wolt also call it Hush Cafe. Wolt is typically 24% dearer. The menu from June 2025 has other food, so only its drinks can be compared. |
 | [Pleasure](https://pl217.github.io/skupo/?m=pleasure) | Own site | Web page | Not to be confused with Pleasure Čair. |
 | [Pleasure Čair](https://pl217.github.io/skupo/?m=pleasure-cair) | Own site | Picture | Not to be confused with Pleasure in the center. |
 | [Ponoć](https://pl217.github.io/skupo/?m=ponoc) | niskimeni.rs | PDF | |
@@ -122,6 +121,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Gyros Heroes | Old prices | A picture from December 2024 |
 | Habitas | No prices | |
 | Homerov svet | Not a place to eat | Sweets |
+| Hush Cafe | No prices | Took the place of Pause. Only Wolt has its menu |
 | Ivan | No prices | |
 | Joca Amerikanac | No prices | On niskimeni.rs without a price list |
 | Kafana M&J | No prices | |
@@ -141,6 +141,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Nacionalna klasa | Closed | Atar is there now |
 | New Delhi | Owner's choice | |
 | Pandora | No prices | On niskimeni.rs without a price list |
+| Pause | Closed | Hush Cafe is there now |
 | Pelivan Marger | No prices | |
 | Porto Nuovo | No prices | Still open, but its own site is gone |
 | Red Wings | No prices | A chain, whose page for Niš has no prices |
