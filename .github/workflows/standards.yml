@@ -11,7 +11,7 @@ on:
   # The commits of reformat.yml and playwright-image.yml start no push run. This run waits for
   # an approval in the pull request (GitHub's rule for commits a workflow made).
   pull_request:
-    types: [synchronize]
+    types: [opened, synchronize] # opened: the commit can be there before the pull request
     paths: [.git-blame-ignore-revs, web/tools.Dockerfile]
 
 permissions:
