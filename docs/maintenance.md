@@ -1,0 +1,57 @@
+# Maintenance
+
+What runs by itself, and what a person has to do now and then.
+
+## What runs by itself
+
+| Workflow on GitHub | When | What it does |
+| --- | --- | --- |
+| `update` | Every Monday morning | Checks all menus, commits new prices to `master`, publishes the website and opens or closes issues |
+| `publish` | After every push to `master` | Builds the website and puts it on GitHub Pages |
+| `standards` | After every push | Runs the same checks as the pre-commit hook |
+| `reformat` | When Dependabot updates a formatter | Commits the new formatting to its pull request |
+| `playwright-image` | When Dependabot updates Playwright | Adds the matching Docker image to its pull request |
+
+`update` commits to `master`, so run `git pull` before working on the project.
+
+## When something needs a person
+
+| What happened | What to do |
+| --- | --- |
+| An issue says that a menu looks wrong | Open the menu and compare. If the new prices are right, run `update` by hand (Actions, "Run workflow") with the place and "trust". If they are not, correct the place's settings or its reader |
+| An issue says that a dish may only have a new name | If it is the same dish, add it to [`renamed`](adding-a-place.md#other-settings). The next check joins the two histories |
+| A menu's address is gone | Look for the new one. If there is none, move the place in [places.md](places.md) |
+| Dependabot opens a pull request | Wait for the checks and merge it, never with "squash" or "rebase" |
+| A Playwright pull request | Approve the waiting checks after `playwright-image` has added its commit, then merge |
+
+An issue about a menu closes by itself once the menu is saved again. On your own computer,
+`docker compose run --rm tools-py python -m skupo --trust check <place>` saves a held-back menu.
+
+## Menu files
+
+`data/menus/<place>.json` is written by the scraper. Do not edit it by hand.
+
+| Field | Meaning |
+| --- | --- |
+| `copies` | The copies of the menu that showed a change, oldest first |
+| `copies[].date` | The day of that copy |
+| `copies[].origin` | `site`: read by the weekly check. `archive`: an older copy, listed in [older-copies.csv](older-copies.csv) |
+| `copies[].edited` | The day the menu says it was changed, if that can be trusted |
+| `copies[].last_seen` | The last day the same version was still found. The next change happened after it |
+| `items` | The dishes and drinks |
+| `items[].id` | The name as the scraper compares it, with the portion if several have the same name |
+| `items[].name`, `section`, `kind` | What visitors see, and `food` or `drink` |
+| `items[].history` | Each `price` in dinars, with its portion (`size`) and the `date` it applies from |
+| `items[].gone` | The first copy that no longer had it |
+
+## Updating Playwright by hand
+
+Its npm package and Docker image must have the same version. After changing the version in
+`web/package.json`, run `.github/scripts/match-playwright-image.sh`.
+
+## Publishing from a new repository
+
+1. Create an empty public repository with SHA-256 object names. This cannot be changed later.
+2. In its settings, under Pages, choose "GitHub Actions" as the source.
+3. Push `master` and wait for `publish`.
+4. Run `update` by hand once, to see that every restaurant's website lets GitHub in.

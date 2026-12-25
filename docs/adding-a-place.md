@@ -1,0 +1,169 @@
+# Adding a place
+
+A place is one entry in [data/places.json](../data/places.json). Most need no new code, only the
+right settings.
+
+## Steps
+
+1. Look the place up in [places.md](places.md): it may have been left out for a reason.
+2. Choose the menu as [sources.md](sources.md) says, and make sure it has dine-in prices.
+3. Add the entry with the [basic settings](#basic-settings) and the [reader](#readers) that fits.
+4. Read the menu:
+
+   ```bash
+   docker compose run --rm tools-py python -m skupo check <place>
+   ```
+
+5. Compare `data/menus/<place>.json` with the menu: every dish, price, portion and section, and
+   what is food or drink. If something is wrong, correct the settings, delete that file and go back
+   to step 4.
+6. Add older copies if there are any, see [below](#older-copies).
+7. Look at the place on the website (`README.md` has the command).
+8. Move its row in [places.md](places.md) to "On the site". A test fails if it is missing there.
+
+## Basic settings
+
+| Setting | Needed | Meaning |
+| --- | --- | --- |
+| `slug` | Always | The name in links and file names |
+| `name`, `address` | Always | What visitors see |
+| `url` | Always | The menu's https address |
+| `reader` | Always | The [layout](#readers) of the menu |
+| `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
+
+## Finding the menu
+
+| Setting | Use it when | Meaning |
+| --- | --- | --- |
+| `more_pages` | The menu has several pages | The other addresses, read after `url` |
+| `page_titles` | Those pages do not say what they list | A title for each page, `url` first. It works like a heading above the page |
+| `links` | The addresses of the files change, such as a PDF with the year in its name | A list with a part of each address that stays the same. `url` is then the page that links to them |
+| `links_host` | Those files are on another site | The name of that site, such as `files.example` |
+| `shown_at` | `url` is a file that nobody would want to open | The page for visitors |
+
+## Sections and drinks
+
+Lines are written the way the scraper compares them: lowercase, Latin, without accents and without a
+translation after " / ". "HLEB / BREAD" is `hleb`.
+
+| Setting | Use it when | Meaning |
+| --- | --- | --- |
+| `drinks_start_at` | The menu has drinks | The lines where it switches to drinks |
+| `food_starts_at` | Food comes after drinks | The lines where it switches to food. A menu starts with food, unless only this setting is given |
+| `ends_at` | The page repeats the menu, or has an old one, further down | The line where that starts |
+| `sections` | The headings alone do not show the sections | The lines that open one, and the name to show |
+| `plain_titles` | The titles in `sections` are ordinary lines, not headings | `true` |
+| `columns` | A PDF has columns side by side with their own sections | Where each starts and ends in percent of the page, such as `[[0, 50], [50, 100]]` |
+
+## Other settings
+
+| Setting | Use it when | Meaning |
+| --- | --- | --- |
+| `names` | A name makes no sense without its section, such as `Mala` below `Pljeskavice` | By section: the name as the menu has it, in the spelling above, and the full one |
+| `renamed` | The restaurant renamed a dish | The `id` of the old name and of the new one, from `data/menus/`. After a second renaming, both old names lead to the newest |
+| `dated` | The menu says truthfully when it was edited | `true`: price changes get that date. Compare two saved copies first |
+| `script`, `areas` | The menu is a picture | See [below](#menus-that-are-pictures) |
+
+## Readers
+
+The groups show where each layout was found. A reader works for any menu with lines like these. `↵`
+starts a new line, and bold text is a heading.
+
+### Web pages
+
+| `reader` | What the menu looks like |
+| --- | --- |
+| `price_below` | `Lepinja` ↵ a line with the price |
+| `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
+| `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
+| `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
+| `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
+| `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
+| `after_dash` | `Lepinja - 120 din.` |
+| `one_line` | `Lepinja, 120 din` |
+| `last_number` | `Lepinja 200g 120` |
+| `with_code` | `703 Riba 880 RSD` |
+| `letter_sizes` | Pizzas in M, L and XL |
+| `named_sizes` | `Mala 26 · Srednja 36 · Porodična 46710 – 860 – 1350` |
+
+### Web pages with the dish as a heading
+
+| `reader` | What the menu looks like |
+| --- | --- |
+| `under_heading` | **Pivo** ↵ `0,3l 340,00` |
+| `price_above` | `580 RSD` ↵ **Lepinja** |
+| `price_in_heading` | **Lepinja** ↵ **560,00 din.**, maybe with a heading for each size |
+| `heading_or_line` | **Lepinja**, or an ordinary line ↵ `1130` |
+| `whole_and_half` | **Lepinja** ↵ `410 RSD`, or `280 RSD – 380 RSD` for half and a whole portion |
+| `standard_and_family` | **Kapričoza** ↵ `950 din 1.800 din` |
+| `variants` | **Lepinja** ↵ `650 DIN`, or a price for each kind of meat |
+| `portions_below` | **Ćevapi** ↵ `550/950` ↵ `200gr/400gr` |
+| `sizes_in_heading` | **Krilca 300/500g** ↵ `350 / 650 rsd` |
+| `category_below` | **Tuna 350/550g** ↵ `690/840 din` ↵ its section |
+
+### PDFs
+
+| `reader` | What the menu looks like |
+| --- | --- |
+| `price_at_end` | `Lepinja ... 120,00` |
+| `columns` | `LEPINJA   200 g   120rsd` |
+| `weight_then_price` | `Lepinja     250g`, with the price on one of the next lines |
+| `portions_in_row` | `Ćevapi   200/300g   430/650 din` |
+| `dinars_in_row` | `Качамак 500гр___490 дин.`, or `Лоза (0,03 l) 170 дин. (0,05 l) 200 дин.` |
+| `dots_between` | `Lepinja . . . . 200gr . . . . 120.00` |
+| `spaced_digits` | `Lepinja   1 2 0 , 00` |
+| `name_and_translation` | The dish, its translation, and `400 din.` below or to the right of that |
+
+### Pictures
+
+| `reader` | What the menu looks like |
+| --- | --- |
+| `from_picture` | A photo, a scan, or a PDF made of them |
+
+If none fits, write a new one in `scraper/src/skupo/readers.py`, with tests, and add it here.
+
+## Menus that are pictures
+
+The scraper reads a picture with Tesseract five times, at different sizes, and takes the price that
+most readings agree on. It holds the menu back when:
+
+- the readings do not agree, or a price does not end in 0;
+- a name is only nearly one that is known and has another price: that can be another dish;
+- a dish is missing and a new one in the same section has the same price: that can be one dish
+  whose name was misread.
+
+| Setting | Meaning |
+| --- | --- |
+| `script` | `cyrillic` or `latin`: how the menu is written |
+| `areas` | The parts to read, in the order of the menu. Leave out drawings and headings |
+| `names` | Corrects names that are misread or take two rows, by section: the name as it is read and the right one. A name that is nearly one of these, or one already in the menu, is corrected by itself |
+
+Each of the `areas` has:
+
+| Field | Meaning |
+| --- | --- |
+| `page` | The page, counted through all files |
+| `title` | The section |
+| `columns`, `rows` | Pairs of where they start and end, in percent of the page |
+| `one_dish` | `true` for a part with a single dish. Its name can take several rows, and a second, lower price is a small portion |
+| `dotted` | `true` for rows of dots between the dish and its price, which are read as words |
+| `sizes` | `false` to ignore portions that are printed too small to read |
+
+Compare every price with the picture before the first commit.
+
+## Older copies
+
+1. Look for copies of the menu's address on archive.org and save them in `research/`, which git
+   ignores.
+2. Add them from the oldest to the newest, before the first `check`. If the menu is already saved,
+   delete its file first and check it again at the end. For a place already on the site, that also
+   drops older copies that are not added again, so add all of them. A menu with several pages needs
+   all its files in one command:
+
+   ```bash
+   docker compose run --rm tools-py python -m skupo import <place> 2024-04-05 ../research/file.pdf
+   ```
+
+3. Add a row for each copy to [older-copies.csv](older-copies.csv). A test fails without it.
+
+Only copies with a change are kept, so not every copy you add appears in the menu file.
