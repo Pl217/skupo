@@ -46,6 +46,7 @@ class Area:
     box: Box = (0, 0, 100, 100)
     title: str | None = None
     one_dish: bool = False  # whose name can take several rows, and which can have two prices
+    dotted: bool = False  # whether rows of dots lead to the prices, which are read as words
     sizes: bool = True  # whether the portions are printed clearly enough to read
 
 

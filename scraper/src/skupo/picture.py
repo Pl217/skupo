@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from skupo.model import Line
-from skupo.names import price_in, size_in, without_price, without_sizes
+from skupo.names import key, price_in, size_in, without_price, without_sizes
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -46,7 +46,12 @@ _DIGITS = str.maketrans("ОOoоЗзlI|", "000033111")  # noqa: RUF001 - letters 
 _NEARLY_NUMBER = re.compile(
     r"(?=\S*\d|[ОOЗ]+(?:гр|gr|g)\b)([\dОOoоЗзlI|]{2,})(?=\.?$|(?:гр|тр|gr|g)\b)"  # noqa: RUF001
 )
-_LITRES = re.compile(r"\b[0OО]\s?[.,]?\s?(\d{1,3})\s?[LlЛл1I|]\b")  # noqa: RUF001 - "0.4 L"
+_LITRES = re.compile(r"\b[0OОoо]\s?[.,]?\s?([\dOОoоЗз]{1,3})\s?[LlЛл1I|]\b")  # noqa: RUF001 - "0.4 L"
+_BLURRED_GRAMS = re.compile(r"(?<!\S)([1-9SŠ])([05Oo])[0Oo][gGEBR](?!\S)")  # "SOOB" is "500g"
+_BLURRED_FOUR = re.compile(r"(?<!\S)[дАл](?=00\s?гр\b)")  # noqa: RUF001
+_BLURRED_FIVE = re.compile(r"(?<!\S)(?:S5?(?=YO\b)|5?[$sS](?=\d0,00))")  # "SYO", "$20,00"
+_BLURRED_YEARS = re.compile(r"(?<=\dY)0\b")
+_BLURRED_KILO = re.compile(r"(?<!\S)[Il|]kg\b")
 _GRAMS = re.compile(r"(?<=\d)\s?[гт][рp]\b")  # noqa: RUF001 - and read as "т"
 _ODD_PRICE = re.compile(  # menus round to tens, so it may be misread, but is no less a price
     r"[^\W\d_]{3}.*(?<![\d.,])[1-9]\d?[.,]?\d[1-9]\s?(?:RSD|din|дин)?\.?$", re.IGNORECASE
@@ -115,6 +120,11 @@ def _as_pdf(body: bytes, language: str) -> bytes:
     return _run((_TESSERACT, "stdin", "stdout", "-l", language, "--psm", "7", "pdf"), body)
 
 
+def _grams(hit: re.Match[str]) -> str:
+    first = "5" if hit[1] in "SŠ" else hit[1]
+    return f"{first}{hit[2].translate(_DIGITS)}0g"
+
+
 def _spelled(text: str) -> str:
     """Repair digits that were read as letters, and the unit of "300 g".
 
@@ -122,7 +132,10 @@ def _spelled(text: str) -> str:
         The text of a row, corrected.
     """
     text = _NEARLY_NUMBER.sub(lambda hit: hit[1].translate(_DIGITS), text)
-    return _LITRES.sub(r"0,\1l", _GRAMS.sub(" гр", text))  # noqa: RUF001
+    text = _BLURRED_FOUR.sub("4", _GRAMS.sub(" гр", text))  # noqa: RUF001
+    text = _BLURRED_FIVE.sub("5", _BLURRED_YEARS.sub("O", text))
+    text = _BLURRED_KILO.sub("1kg", _BLURRED_GRAMS.sub(_grams, text))
+    return _LITRES.sub(lambda hit: f"0,{hit[1].translate(_DIGITS)}l", text)
 
 
 def _rows(words: Iterable[_Word]) -> Iterator[_Row]:
@@ -199,7 +212,36 @@ def _letters(text: str) -> bool:
     return _LETTERS.search(_CURRENCY.sub("", text)) is not None
 
 
-def _agreed(readings: Sequence[Sequence[_Row]], *, sizes: bool) -> list[tuple[float, Line]]:
+def _words_in(text: str) -> set[str]:
+    return set(re.findall(r"[a-z]{3,}", key(text)))
+
+
+def _shared(text: str, words: Counter[str]) -> int:
+    """Count the words that other readings of the row have too, less the ones they do not have.
+
+    Returns:
+        The higher, the likelier the row is read right.
+    """
+    return sum(1 if words[word] >= _ENOUGH else -1 for word in _words_in(text))
+
+
+def _without_noise(text: str, words: Counter[str]) -> str:
+    """Drop the words only one reading has: a row of dots is read differently each time.
+
+    Returns:
+        The rest of the row, or all of it when no word would be left to name the dish.
+    """
+    rest = " ".join(
+        part
+        for part in text.split()
+        if not (found := _words_in(part))
+        or price_in(part)  # "3.400,00rsd"
+        or any(words[word] >= _ENOUGH for word in found)
+    )
+    return rest if _words_in(without_price(rest)) else text
+
+
+def _agreed(readings: Sequence[Sequence[_Row]], area: Area) -> list[tuple[float, Line]]:
     """Join the readings of one area row by row.
 
     Returns:
@@ -217,15 +259,20 @@ def _agreed(readings: Sequence[Sequence[_Row]], *, sizes: bool) -> list[tuple[fl
         if len(group) < _ENOUGH:
             continue
         price = _most(row.price for row in group)
-        size = _most((row.size for row in group), _ENOUGH_FOR_SIZE) if sizes else None
+        size = _most((row.size for row in group), _ENOUGH_FOR_SIZE) if area.sizes else None
+        words = Counter(word for row in group for word in _words_in(row.text))
         priced = [row for row in group if row.price]
         split = price is None and len(priced) > len(group) / 2  # fewer may be a portion
         odd = price is None and _most("odd" if _ODD_PRICE.search(r.text) else "no" for r in group)
         best = max(
             priced if split else group,
-            key=lambda r: (r.price == price, _letters(r.text), r.size == size, r.sure),
+            key=lambda r: (
+                *(r.price == price, _letters(r.text), _shared(r.text, words) if area.dotted else 0),
+                *(r.size == size, r.sure),
+            ),
         )
-        text = best.text if size else without_sizes(best.text)  # small print, seldom read well
+        text = _without_noise(best.text, words) if area.dotted else best.text
+        text = text if size else without_sizes(text)  # small print, seldom read well
         rows.append((best.y, Line(text=text, unsure=best.price != price or odd == "odd")))
     return rows
 
@@ -308,7 +355,7 @@ def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) ->
         lines: list[Line] = []
         for area, readings in zip(areas, jobs, strict=True):
             lines += [Line(text=area.title, heading=True)] if area.title else []
-            rows = _agreed([job.result() for job in readings], sizes=area.sizes)
+            rows = _agreed([job.result() for job in readings], area)
             lines += _one_dish([line for _, line in rows]) if area.one_dish else _lines(rows)
         return lines
     finally:

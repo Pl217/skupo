@@ -92,7 +92,11 @@ type _Rows = list[tuple[float, str]]
 
 
 def _read(
-    monkeypatch: pytest.MonkeyPatch, *readings: _Rows, sizes: bool = True, one_dish: bool = False
+    monkeypatch: pytest.MonkeyPatch,
+    *readings: _Rows,
+    sizes: bool = True,
+    one_dish: bool = False,
+    dotted: bool = False,
 ) -> list[Line]:
     """Let Tesseract read these rows, a list per reading, each with its place from the top.
 
@@ -106,7 +110,8 @@ def _read(
     monkeypatch.setattr(module, "_READINGS", module._READINGS[: len(left)])
     monkeypatch.setattr(module, "_AT_ONCE", 1)
     monkeypatch.setattr(module, "_read", lambda *_arguments: left.pop(0))
-    return picture_lines([_MENU], "latin", [Area(page=1, sizes=sizes, one_dish=one_dish)])
+    area = Area(page=1, sizes=sizes, one_dish=one_dish, dotted=dotted)
+    return picture_lines([_MENU], "latin", [area])
 
 
 def test_the_price_most_readings_have_is_taken(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -157,6 +162,23 @@ def test_the_rows_of_one_dish_are_joined(monkeypatch: pytest.MonkeyPatch) -> Non
     assert _read(monkeypatch, rows[2:], rows[2:], one_dish=True) == []
 
 
+def test_words_that_only_one_reading_sees_in_a_row_of_dots_are_dropped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rows: list[_Rows] = [
+        [(0.1, "Gula ooo eec 900,00rsd"), (0.2, "Sarme 620")],
+        [(0.1, "Gulaš nnego .. 900,00"), (0.2, "Sarma 620")],
+        [(0.1, "Gulaš .... 900,00"), (0.2, "Garme 620")],
+    ]
+
+    assert _read(monkeypatch, *rows, dotted=True) == [
+        Line(text="Gulaš .... 900,00"),
+        Line(text="Sarme 620"),
+    ]
+    rows = [[(0.1, "Gulaš čorba 900,00rsd")], [(0.1, "Gulaš čorba")]]
+    assert _read(monkeypatch, *rows, rows[0][:], dotted=True)[0].text == "Gulaš čorba 900,00rsd"
+
+
 def test_an_area_can_be_empty(monkeypatch: pytest.MonkeyPatch) -> None:
     assert _read(monkeypatch, [], []) == []
 
@@ -168,6 +190,13 @@ def test_an_area_can_be_empty(monkeypatch: pytest.MonkeyPatch) -> None:
         ("Ајвар 100тр", "Ајвар 100 гр"),  # noqa: RUF001
         ("Sok 0.25L 210", "Sok 0,25l 210"),
         ("Зимница 100 ЗОЗ", "Зимница 100 ЗОЗ"),  # noqa: RUF001
+        ("Вода о,ЗЗл 70", "Вода 0,33l 70"),  # noqa: RUF001
+        ("Сир д00гр 550", "Сир 400 гр 550"),  # noqa: RUF001
+        ("Gulaš SOOB 720", "Gulaš 500g 720"),
+        ("Pita 40og 700", "Pita 400g 700"),
+        ("Batak Ikg 1.400", "Batak 1kg 1.400"),
+        ("Vinjak S5YO 280,00", "Vinjak 5YO 280,00"),
+        ("Šljiva 12Y0 $20,00", "Šljiva 12YO 520,00"),
     ],
 )
 def test_digits_read_as_letters_are_corrected(read: str, meant: str) -> None:

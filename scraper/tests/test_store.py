@@ -29,7 +29,7 @@ def test_load_places(tmp_path: Path) -> None:
             "links_host": "b.rs",
             "script": "latin",
             "areas": [
-                {"page": 1, "one_dish": True},
+                {"page": 1, "one_dish": True, "dotted": True},
                 {"page": 2, "title": "Pice", "columns": [[5, 48.5], [52, 95]], "sizes": False},
             ],
             "names": {"Pice": {"margarila": "Margarita"}},
@@ -61,7 +61,7 @@ def test_load_places(tmp_path: Path) -> None:
             links_host="b.rs",
             script="latin",
             areas=(
-                Area(page=1, one_dish=True),
+                Area(page=1, one_dish=True, dotted=True),
                 Area(page=2, box=(5, 0, 48.5, 100), title="Pice", sizes=False),
                 Area(page=2, box=(52, 0, 95, 100), title="Pice", sizes=False),
             ),
