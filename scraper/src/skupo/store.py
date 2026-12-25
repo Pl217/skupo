@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from typing import TYPE_CHECKING
 
-from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Origin, PricePoint
+from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Names, Origin, PricePoint
+from skupo.readers import LOWEST_PRICE
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
@@ -26,6 +27,7 @@ class Place:
     then read one by one, and `names` corrects what is misread, by section. For other menus,
     `names` completes names that only make sense below the title of their section.
     `columns` tells where the columns of a PDF are, from left to right in percent of the page.
+    `lowest_price` is the lowest one that is not taken for a misread one.
     `dated` tells that the menu says truthfully when it was last edited.
     """
 
@@ -43,7 +45,8 @@ class Place:
     columns: Sequence[tuple[float, float]] = ()
     script: str | None = None
     areas: Sequence[Area] = ()
-    names: Mapping[str, Mapping[str, str]] = dataclass_field(default_factory=dict)
+    lowest_price: int = LOWEST_PRICE
+    names: Names = dataclass_field(default_factory=dict)
     renamed: Mapping[str, str] = dataclass_field(default_factory=dict)
 
 
@@ -143,11 +146,18 @@ def _areas(row: dict[object, object]) -> Iterator[Area]:
             )
 
 
-def _names_by_section(row: dict[object, object]) -> dict[str, dict[str, str]]:
-    if "names" not in row:
-        return {}
-    sections = _rows([row["names"]])[0]
-    return {str(section): _names(sections, str(section)) or {} for section in sections}
+def _names_by_section(row: dict[object, object]) -> Names:
+    sections = _rows([row.get("names", {})])[0]
+    return {
+        str(section): {
+            str(name): _texts(names, str(name))
+            if isinstance(right, list)
+            else _text(names, str(name))
+            for name, right in names.items()
+        }
+        for section, given in sections.items()
+        for names in _rows([given])
+    }
 
 
 def load_places(data: Path) -> dict[str, Place]:
@@ -180,6 +190,7 @@ def load_places(data: Path) -> dict[str, Place]:
             columns=_spans(row, "columns") if "columns" in row else (),
             script=_optional(row, "script"),
             areas=tuple(area for part in _list(row, "areas") for area in _areas(part)),
+            lowest_price=_whole(row, "lowest_price") if "lowest_price" in row else LOWEST_PRICE,
             names=_names_by_section(row),
             renamed=_names(row, "renamed") or {},
         )

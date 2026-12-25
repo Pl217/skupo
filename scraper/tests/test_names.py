@@ -90,6 +90,9 @@ def test_section_name(heading: str, expected: str) -> None:
 def test_a_price_does_not_start_with_nought() -> None:
     assert price_in("Krompir 00 2") is None
     assert price_in("Krompir 040") is None
+    assert price_in("Krompir 5.400") is not None
+    assert price_in("Viski 0,03l..2600") is not None, "dots that lead to the price"
+    assert price_in("Viski 0.2600") is None
 
 
 @pytest.mark.parametrize("text", ["Gulaš 400g 1.100,00 rsd", "Gulaš 1.100,oo", "Gulaš 1.100,00mi"])

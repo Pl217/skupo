@@ -32,7 +32,7 @@ SIZE = re.compile(
 _LITRES = re.compile(r"(?<![\d.,])0[.,](?!0\b)\d{1,3}(?!\s*[%\d.,])")  # "Vinjak 0,03"
 
 _PRICE = re.compile(
-    r"(?<![\d.,])([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?:[.,][0oоOО]{2})?(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
+    r"(?<![\d,])(?<![^.]\.)([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?:[.,][0oоOО]{2})?(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
     re.IGNORECASE,
 )
 _CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdenoprs]{2,3}|[cnrs]{1,2}i)\b\.?)?", re.IGNORECASE)

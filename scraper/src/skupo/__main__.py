@@ -23,7 +23,7 @@ from skupo.history import (
 )
 from skupo.model import Line, Origin
 from skupo.picture import picture_lines
-from skupo.readers import LOWEST_PRICE, read_dishes
+from skupo.readers import read_dishes
 from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
 from skupo.text import edited_on, menu_lines
@@ -71,7 +71,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
         named, doubts = spell(read, menu, place.names)
     else:
         named = name_in_full(read, place.names)
-    likely = [dish for dish in named if dish.price >= LOWEST_PRICE]
+    likely = [dish for dish in named if dish.price >= place.lowest_price]
     found = use_new_names(identify(likely), place.renamed)
     if place.script:
         doubts += swapped(menu, found)

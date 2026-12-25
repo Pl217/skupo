@@ -1,18 +1,18 @@
 """Look at how a menu is read, to find what the reader or its settings miss."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import chain
 from typing import TYPE_CHECKING
 
 from skupo.names import key, price_in, without_sizes
-from skupo.readers import LOWEST_PRICE, menu_parts, starts
+from skupo.readers import menu_parts, starts
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
-    from skupo.model import Dish, Layout, Line
+    from skupo.model import Dish, Line
     from skupo.store import Place
 
 _NUMBER = re.compile(
@@ -54,9 +54,9 @@ def _price(number: str, known: set[int]) -> int:
 
 
 def _numbers(
-    lines: Sequence[Line], dishes: Sequence[Dish], *, picture: bool
+    lines: Sequence[Line], dishes: Sequence[Dish], place: Place
 ) -> Iterator[tuple[int, int]]:
-    if picture:  # where a portion can look like a price, because its unit was misread
+    if place.script:  # where a portion can look like a price, because its unit was misread
         for at, line in enumerate(lines):
             if hit := price_in(line.text):
                 yield at, int(re.sub(r"\D", "", hit[1]))
@@ -69,11 +69,11 @@ def _numbers(
     ]
     marked = [number for number in found if number[2]]
     for at, price, _ in marked if len(marked) >= _MARKED * len(dishes) else found:
-        if price >= LOWEST_PRICE:
+        if price >= place.lowest_price:
             yield at, price
 
 
-def unread(lines: Sequence[Line], dishes: Sequence[Dish], layout: Layout) -> list[str]:
+def unread(lines: Sequence[Line], dishes: Sequence[Dish], place: Place) -> list[str]:
     """Find lines with something like a price that no dish has.
 
     Many dishes cost the same, so both are compared in the order of the menu: as many prices as
@@ -82,8 +82,8 @@ def unread(lines: Sequence[Line], dishes: Sequence[Dish], layout: Layout) -> lis
     Returns:
         The lines. Some are no prices, but a phone number or a year.
     """
-    lines = list(chain.from_iterable(part for _, _, part in menu_parts(lines, layout)))
-    numbers = list(_numbers(lines, dishes, picture=layout.reader == "from_picture"))
+    lines = list(chain.from_iterable(part for _, _, part in menu_parts(lines, place.layout)))
+    numbers = list(_numbers(lines, dishes, place))
     spelled = [key(line.text) for line in lines]
     names = [key(dish.name) for dish in dishes]
     # The best score from each number and each dish on.
@@ -117,7 +117,7 @@ def unread(lines: Sequence[Line], dishes: Sequence[Dish], layout: Layout) -> lis
     return list(dict.fromkeys(shown))
 
 
-def skipped(look: Look) -> list[Dish]:
+def skipped(place: Place, look: Look) -> list[Dish]:
     """Find the dishes that were read but would not be saved.
 
     Returns:
@@ -125,7 +125,11 @@ def skipped(look: Look) -> list[Dish]:
         nothing to tell them apart. A dish that the menu simply lists twice is not one of them.
     """
     names = {key(dish.name) for dish in look.found.values()}
-    return [dish for dish in look.named if dish.price < LOWEST_PRICE or key(dish.name) not in names]
+    return [
+        dish
+        for dish in look.named
+        if dish.price < place.lowest_price or key(dish.name) not in names
+    ]
 
 
 def unused(place: Place, look: Look) -> list[str]:
@@ -145,7 +149,7 @@ def unused(place: Place, look: Look) -> list[str]:
         "ends_at": [layout.ends_at] if layout.ends_at else [],
         "sections": layout.sections or {},
     }
-    read = {(dish.section or "", key(dish.name)) for dish in look.read}
+    read = Counter((dish.section or "", key(dish.name)) for dish in look.read)
     # In a picture, a name also corrects what is only nearly spelled like it.
     named = {(dish.section or "", dish.name) for dish in look.named} if place.script else set()
     return [
@@ -159,7 +163,11 @@ def unused(place: Place, look: Look) -> list[str]:
             f'names: "{wrong}" in "{section}"'
             for section, names in place.names.items()
             for wrong, right in names.items()
-            if (section, wrong) not in read and (section, right) not in named
+            if (
+                read[section, wrong] != len(right)
+                if isinstance(right, tuple)
+                else not read[section, wrong] and (section, right) not in named
+            )
         ),
         *(["dated: the menu does not say when it was edited"] * (place.dated and not look.edited)),
     ]
@@ -182,9 +190,9 @@ def describe(place: Place, look: Look) -> Iterator[str]:
             yield f"\n{dish.section or 'No section'} ({dish.kind})"
         yield _dish(dish)
     parts = {
-        "Lines with a price that no dish has": unread(look.lines, look.read, place.layout),
+        "Lines with a price that no dish has": unread(look.lines, look.read, place),
         "Left out: too cheap to be true, or the same name as another dish": [
-            _dish(dish) for dish in skipped(look)
+            _dish(dish) for dish in skipped(place, look)
         ],
         "Settings that do nothing here (older copies may need them)": unused(place, look),
         "Looks wrong, so it would not be saved": look.wrong,

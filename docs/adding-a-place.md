@@ -33,7 +33,7 @@ right settings.
 | Warning | What to do |
 | --- | --- |
 | Lines with a price that no dish has | Look for dishes that the reader misses. Phone numbers, years, offers and delivery fees are listed too, and are fine |
-| Left out | Dishes under 50 dinars, and those with the same name and portion as another one in their section. If the menu tells the second kind apart, for example by section, correct the settings |
+| Left out | Dishes under 50 dinars, and those with the same name and portion as another one in their section. If they are real, use `lowest_price` or a list in `names`, see [below](#other-settings) |
 | Settings that do nothing here | Look for misspelled ones. Some are only needed for older copies |
 | Looks wrong | `check` would hold the menu back for this |
 
@@ -76,6 +76,8 @@ translation after " / ". "HLEB / BREAD" is `hleb`.
 | Setting | Use it when | Meaning |
 | --- | --- | --- |
 | `names` | A name makes no sense without its section, such as `Mala` below `Pljeskavice` | By section: the name as the menu has it, in the spelling above, and the full one |
+| `names` with a list | Dishes have the same name, such as `Fokača` with three toppings | The names in the order of the menu, such as `"fokaca": ["Fokača", "Fokača sa parmezanom"]`. It works only while the menu has as many of them. A portion can be part of the name: `Voda 0,33 l` |
+| `lowest_price` | The menu has real prices under 50 dinars, such as for a sauce | The lowest one. Look at every price under 50 first |
 | `renamed` | The restaurant renamed a dish | The `id` of the old name and of the new one, from `data/menus/`. After a second renaming, both old names lead to the newest |
 | `dated` | The menu says truthfully when it was edited | `true`: price changes get that date. Compare two saved copies first |
 | `script`, `areas` | The menu is a picture | See [below](#menus-that-are-pictures) |

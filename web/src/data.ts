@@ -136,7 +136,13 @@ const Place = z.strictObject({
       }),
     )
     .optional(),
-  names: z.record(z.string(), z.record(z.string(), z.string())).optional(),
+  names: z
+    .record(
+      z.string(),
+      z.record(z.string(), z.union([z.string(), z.tuple([z.string()], z.string())])),
+    )
+    .optional(),
+  lowest_price: z.int().positive().optional(),
 });
 export type Place = z.infer<typeof Place>;
 

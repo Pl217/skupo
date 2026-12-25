@@ -28,7 +28,7 @@ def test_a_price_without_a_dish_is_found_among_equal_ones() -> None:
         Dish(name="Supa", price=550),
     ]
 
-    assert unread(lines, dishes, _ONE_LINE) == ["Od 15 do 19: 550 din", "Od 15 do 19: 450 din"]
+    assert unread(lines, dishes, _PLACE) == ["Od 15 do 19: 550 din", "Od 15 do 19: 450 din"]
 
 
 def test_without_currencies_every_number_can_be_a_price() -> None:
@@ -45,7 +45,7 @@ def test_without_currencies_every_number_can_be_a_price() -> None:
         "650",
     )
 
-    assert unread(lines, [Dish(name="Supa", price=200)], Layout("price_below")) == [
+    assert unread(lines, [Dish(name="Supa", price=200)], _PLACE) == [
         "450",
         "Riba 1.900,00",
         "Musaka | 650",
@@ -60,22 +60,22 @@ def test_a_price_glued_to_another_number_is_no_missed_one() -> None:
         Dish(name="Tuna", price=1080),
     ]
 
-    assert unread(lines, dishes, _ONE_LINE) == ["Riba 6 300 rsd"]
+    assert unread(lines, dishes, _PLACE) == ["Riba 6 300 rsd"]
 
 
 def test_only_the_last_number_of_a_row_in_a_picture_can_be_a_price() -> None:
     lines = _lines("Pihtije", "Sir 200 380", "Masline 100 250")
 
-    assert unread(lines, [Dish(name="Sir", price=380)], Layout("from_picture")) == [
-        "Masline 100 250"
-    ]
+    place = replace(_PLACE, layout=Layout("from_picture"), script="latin")
+
+    assert unread(lines, [Dish(name="Sir", price=380)], place) == ["Masline 100 250"]
 
 
 def test_what_follows_the_menu_is_not_searched() -> None:
     lines = _lines("# Jelovnik", "Supa, 200 din", "# Stari jelovnik", "Supa, 150 din")
-    layout = Layout("one_line", ends_at="stari jelovnik")
+    place = replace(_PLACE, layout=Layout("one_line", ends_at="stari jelovnik"))
 
-    assert unread(lines, [Dish(name="Supa", price=200)], layout) == []
+    assert unread(lines, [Dish(name="Supa", price=200)], place) == []
 
 
 def test_skipped_dishes() -> None:
@@ -84,7 +84,9 @@ def test_skipped_dishes() -> None:
     tonno = [Dish(name="Tonno", price=900), Dish(name="Tonno", price=700)]
     look = replace(_LOOK, named=[supa, supa_again, ajvar, *tonno], found={"supa": supa})
 
-    assert skipped(look) == [ajvar, *tonno]
+    assert skipped(_PLACE, look) == [ajvar, *tonno]
+    cheap = replace(look, found={"supa": supa, "ajvar": ajvar})
+    assert skipped(replace(_PLACE, lowest_price=30), cheap) == tonno
 
 
 def test_settings_that_do_nothing() -> None:
@@ -96,7 +98,13 @@ def test_settings_that_do_nothing() -> None:
         ends_at="kontakt",
         sections={"pljeskavice": "Pljeskavice", "supe": "Supe"},
     )
-    names = {"Pljeskavice": {"mala": "Mala pljeskavica", "velka": "Velika pljeskavica"}}
+    names = {
+        "Pljeskavice": {
+            "mala": "Mala pljeskavica",
+            "velka": "Velika pljeskavica",
+            "posna": ("Posna", "Posna mala"),
+        }
+    }
     read = [
         Dish(name="Kafa", price=150, kind=Kind.DRINK),
         Dish(name="Mala", price=300, section="Pljeskavice"),
@@ -111,6 +119,7 @@ def test_settings_that_do_nothing() -> None:
         'ends_at: "kontakt"',
         'sections: "supe"',
         'names: "velka" in "Pljeskavice"',
+        'names: "posna" in "Pljeskavice"',
         "dated: the menu does not say when it was edited",
     ]
     dated = replace(_PLACE, dated=True)

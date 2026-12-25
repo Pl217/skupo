@@ -32,6 +32,9 @@ class Line:
 
 
 type Box = tuple[float, float, float, float]
+# The right names of dishes, by section and by what the menu says. Several names are for as many
+# dishes that the menu calls the same, in its order.
+type Names = Mapping[str, Mapping[str, str | tuple[str, ...]]]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

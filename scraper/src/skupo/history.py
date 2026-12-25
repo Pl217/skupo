@@ -7,12 +7,12 @@ from difflib import SequenceMatcher, get_close_matches
 from typing import TYPE_CHECKING
 
 from skupo.model import Copy, Dish, Item, Menu, PricePoint
-from skupo.names import key
+from skupo.names import clean, key, size_in
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Iterable, Mapping, Sequence
 
-    from skupo.model import Origin
+    from skupo.model import Names, Origin
 
 _FEWEST_LEFT = 0.7  # share of the last copy's dishes that must still be there
 _FEWEST_SECTIONS_LEFT = 0.5
@@ -68,9 +68,29 @@ def identify(dishes: Iterable[Dish]) -> dict[str, Dish]:
     return dict(sorted(found.items(), key=lambda entry: places[entry[1]]))
 
 
-def spell(
-    dishes: Iterable[Dish], menu: Menu, names: Mapping[str, Mapping[str, str]]
-) -> tuple[list[Dish], list[str]]:
+def _tell_apart(dishes: Sequence[Dish], names: Names) -> dict[int, Dish]:
+    """Name the dishes that the menu calls the same but describes or prices differently.
+
+    Their names come from a list in `names`, in the order of the menu, and only when it has as many
+    of them. A portion in such a name is the dish's when none was read.
+
+    Returns:
+        These dishes by their place in `dishes`.
+    """
+    same: defaultdict[tuple[str, str], list[int]] = defaultdict(list)
+    for at, dish in enumerate(dishes):
+        same[dish.section or "", key(dish.name)].append(at)
+    result: dict[int, Dish] = {}
+    for (section, id_), places in same.items():
+        right = names.get(section, {}).get(id_, ())
+        if isinstance(right, tuple) and len(right) == len(places):
+            for at, name in zip(places, right, strict=True):
+                size = dishes[at].size or size_in(name)
+                result[at] = replace(dishes[at], name=clean(name), size=size)
+    return result
+
+
+def spell(dishes: Iterable[Dish], menu: Menu, names: Names) -> tuple[list[Dish], list[str]]:
     """Correct the names of dishes that were read from a picture.
 
     `names` has the right names by section, and there by the id of what is read. The names already
@@ -82,6 +102,7 @@ def spell(
         are only nearly the same and have another price.
     """
     dishes = list(dishes)
+    apart = _tell_apart(dishes, names)
     known: defaultdict[str, dict[str, str]] = defaultdict(dict)
     prices: defaultdict[tuple[str, str], set[int]] = defaultdict(set)
     for item in menu.items:
@@ -89,13 +110,16 @@ def spell(
             known[item.section or ""][key(item.name)] = item.name
             prices[item.section or "", item.name].add(item.history[-1].price)
     for section, right in names.items():
-        known[section] |= right
+        known[section] |= {id_: name for id_, name in right.items() if isinstance(name, str)}
     read = {(dish.section or "", key(dish.name)) for dish in dishes}
     taken = {(section, known[section].get(id_)) for section, id_ in read}
     guessed: dict[tuple[str, str], str] = {}
     result: list[Dish] = []
     doubts: list[str] = []
-    for dish in dishes:
+    for at, dish in enumerate(dishes):
+        if at in apart:
+            result.append(apart[at])
+            continue
         section, id_ = dish.section or "", key(dish.name)
         right = known[section]
         name = right.get(id_, guessed.get((section, id_)))
@@ -115,7 +139,7 @@ def spell(
     return result, doubts
 
 
-def name_in_full(dishes: Iterable[Dish], names: Mapping[str, Mapping[str, str]]) -> list[Dish]:
+def name_in_full(dishes: Iterable[Dish], names: Names) -> list[Dish]:
     """Give dishes the names in `names`, by section and by the id of what the menu says.
 
     Some menus have "Mala" and "Velika" below "Pljeskavice", which means nothing in a search.
@@ -123,10 +147,14 @@ def name_in_full(dishes: Iterable[Dish], names: Mapping[str, Mapping[str, str]])
     Returns:
         The dishes in the same order.
     """
-    return [
-        replace(dish, name=names.get(dish.section or "", {}).get(key(dish.name), dish.name))
-        for dish in dishes
-    ]
+    dishes = list(dishes)
+    apart = _tell_apart(dishes, names)
+    result: list[Dish] = []
+    for at, dish in enumerate(dishes):
+        name = names.get(dish.section or "", {}).get(key(dish.name))
+        named = replace(dish, name=name) if isinstance(name, str) else dish
+        result.append(apart.get(at, named))
+    return result
 
 
 def use_new_names(found: dict[str, Dish], renamed: Mapping[str, str]) -> dict[str, Dish]:

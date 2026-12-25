@@ -11,7 +11,7 @@ from skupo.history import (
     swapped,
     use_new_names,
 )
-from skupo.model import Copy, Dish, Item, Kind, Menu, Origin, PricePoint
+from skupo.model import Copy, Dish, Item, Kind, Menu, Names, Origin, PricePoint
 
 
 def _menu(**prices: int) -> Menu:
@@ -414,3 +414,21 @@ def test_names_that_lean_on_the_title_of_their_section_are_completed() -> None:
 
     assert [dish.name for dish in named] == ["Mala pljeskavica", "Punjeni ćevap", "Mala", "Mala"]
     assert named[0].size == "200 g"
+
+
+def test_dishes_with_the_same_name_can_be_named_in_the_order_of_the_menu() -> None:
+    names: Names = {"Voda": {"rosa": ("Rosa 1 l", "Rosa mala"), "heba": "Heba gazirana"}}
+    rosa = [Dish(name="ROSA", price=price, section="Voda") for price in (240, 150)]
+    heba = Dish(name="Heba", price=200, section="Voda")
+    named = [
+        Dish(name="Rosa", price=240, size="1000 ml", section="Voda"),
+        Dish(name="Heba gazirana", price=200, section="Voda"),
+        Dish(name="Rosa mala", price=150, section="Voda"),
+    ]
+
+    assert name_in_full([rosa[0], heba, rosa[1]], names) == named
+    assert spell([rosa[0], heba, rosa[1]], Menu(), names) == (named, [])
+
+    # With another number of them, nobody knows which is which.
+    assert name_in_full(rosa[:1], names) == rosa[:1]
+    assert spell([*rosa, *rosa], Menu(), names) == ([*rosa, *rosa], [])
