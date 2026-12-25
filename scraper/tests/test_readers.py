@@ -990,7 +990,7 @@ def test_spaced_digits() -> None:
 
 def test_portions_in_row() -> None:
     lines = _lines(
-        "ĆEVAPI                 200/300g     430/650 din",
+        "ĆEVAPI                 200/300g     930/1.250 din",
         "MORAVSKA SALATA 250g/350g           390/490 din",
         "PASULJ 400g                          400 din",
         "LJUTE PAPRIČICE kom                   50 din",
@@ -998,8 +998,8 @@ def test_portions_in_row() -> None:
     )
 
     assert read_dishes(lines, Layout("portions_in_row")) == [
-        Dish(name="ĆEVAPI", price=430, size="200 g"),
-        Dish(name="ĆEVAPI", price=650, size="300 g"),
+        Dish(name="ĆEVAPI", price=930, size="200 g"),
+        Dish(name="ĆEVAPI", price=1250, size="300 g"),
         Dish(name="MORAVSKA SALATA", price=390, size="250 g"),
         Dish(name="MORAVSKA SALATA", price=490, size="350 g"),
         Dish(name="PASULJ", price=400, size="400 g"),
@@ -1013,7 +1013,7 @@ def test_category_below() -> None:
         "500 din",
         "# Tuna 350/550G",
         "PARADAJZ, KOMADI TUNE",
-        "690/840din",
+        "890/1.050din",
         "Salate",
         "# Espresso",
         "150 din",
@@ -1025,8 +1025,8 @@ def test_category_below() -> None:
     layout = Layout("category_below", drinks_start_at=["kafe"], sections={})
 
     assert read_dishes(lines, layout) == [
-        Dish(name="Tuna", price=690, size="350 g", section="Salate"),
-        Dish(name="Tuna", price=840, size="550 g", section="Salate"),
+        Dish(name="Tuna", price=890, size="350 g", section="Salate"),
+        Dish(name="Tuna", price=1050, size="550 g", section="Salate"),
         Dish(name="Espresso", price=150, kind=Kind.DRINK, section="Kafe"),
         Dish(name="Čizkejk", price=320, section="Slatkiši"),
     ]

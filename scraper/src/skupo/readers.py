@@ -95,9 +95,9 @@ _PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
 _SPACED_PRICE = re.compile(
     r"([^\s/].*?)\s{2,}(?:0 )?([1-9](?:[ .]{0,3}\d){1,4}) ?, ?0 ?0(?:\s{2,}.*)?"
 )
-_PORTIONS_IN_ROW = re.compile(r"(\S.*?)\s{2,}(\d{2,4}(?:/\d{2,4})?) din")
+_PORTIONS_IN_ROW = re.compile(rf"(\S.*?)\s{{2,}}({_NUMBER}(?:/{_NUMBER})?) din")
 _TWO_WEIGHTS = re.compile(r"\s+(\d+)g?/(\d+)g$", re.IGNORECASE)
-_PRICES_THEN_CATEGORY = re.compile(r"(\d{2,4}(?:/\d{2,4})?) ?din")
+_PRICES_THEN_CATEGORY = re.compile(rf"({_NUMBER}(?:/{_NUMBER})?) ?din")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -551,7 +551,7 @@ def portions_in_row(lines: Sequence[Line]) -> Iterator[Dish]:
             name = clean(_PORTION_WORD.sub("", hit[1][: weights.start()] if weights else hit[1]))
             sizes = [f"{weight} g" for weight in weights.groups()] if weights else [size_in(hit[1])]
             for price, size in zip(hit[2].split("/"), sizes, strict=True):
-                yield Dish(name=name, price=int(price), size=size)
+                yield Dish(name=name, price=_number(price), size=size)
 
 
 def category_below(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -570,7 +570,7 @@ def category_below(lines: Sequence[Line]) -> Iterator[Dish]:
             for price, size in zip(hit[1].split("/"), sizes, strict=True):
                 yield Dish(
                     name=clean(name[: weights.start()] if weights else name),
-                    price=int(price),
+                    price=_number(price),
                     size=size,
                     section=following.text,
                 )
