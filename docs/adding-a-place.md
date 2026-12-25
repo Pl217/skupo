@@ -6,8 +6,8 @@ right settings.
 ## Steps
 
 1. Look the place up in [places.md](places.md): it may have been left out for a reason.
-2. Choose the menu as [sources.md](sources.md) says, and make sure it has dine-in prices. A menu from a helper
-   site has to be [compared with Wolt and Glovo](sources.md#comparing-with-a-delivery-service).
+2. Choose the menu as [sources.md](sources.md) says, and make sure it has dine-in prices.
+   A menu from a helper site has to be [compared with Wolt and Glovo](sources.md#comparing-with-a-delivery-service).
 3. Add the entry with the [basic settings](#basic-settings) and the [reader](#readers) that fits.
 4. Try the settings. This saves nothing, so repeat it until the result is right. Compare every dish,
    price, portion and section with the menu, and what is food or drink. Then look at the

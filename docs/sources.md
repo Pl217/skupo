@@ -42,8 +42,8 @@ What this showed in December 2026:
 
 | Site | Compared with Wolt and Glovo |
 | --- | --- |
-| niskimeni.rs | None of the seven menus in use is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Riblja konoba, 3M Food, Verige |
-| kudanaklopu.com | Copies: Dušanov konak, KNAPP!, Riblja konoba, 3M Food, Verige. Not copies: Chairski, Gusar, Libra |
+| niskimeni.rs | Seven menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Riblja konoba, 3M Food, Verige. Found on neither service, so not compared: Bosfor, Bravado, Na ćošku, Nišlijska mehana, Ponoć, Tri fenjera |
+| kudanaklopu.com | Copies: Dušanov konak, KNAPP!, Riblja konoba, 3M Food, Verige. Not copies: Chairski, Gusar, Libra. Not compared: Brka, Mrak |
 
 Wolt's list of places in Niš is in its sitemap, and Glovo's is on its pages by kind of food. The page
 of donesi.com does not open.
@@ -114,9 +114,8 @@ These are harmless but useless:
 
 ## Manners
 
-- Open only the sites in `data/places.json`, their copies on archive.org, and Wolt and Glovo to compare
-  prices. For any other, ask the
-  project's owner first, also when it is named in these pages.
+- Open only the sites in `data/places.json`, their copies on archive.org, and Wolt and Glovo to
+  compare prices. For any other, ask the project's owner first, also when it is named in these pages.
 - Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
 - Keep saved pages out of git, in `research/`: some have people's contact details.
