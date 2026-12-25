@@ -88,6 +88,9 @@ _PORTION_WORD = re.compile(
 )
 _LABEL = re.compile(r"\s*(\([^()]*\))$")
 _THIMBLE = re.compile(r"\(0,0(\d) l\)")
+_DOTS = re.compile(r"(?:\s*\.){2,}\s*|\s\.\s")  # between the columns, but not in "13. Juli"
+_DOTS_PRICE = re.compile(rf"{_NUMBER}[.,]00")
+_TWO_SIZES = re.compile(r"0[.,]\d+/0[.,]\d+")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 _LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -474,6 +477,26 @@ def dinars_in_row(lines: Sequence[Line]) -> Iterator[Dish]:
         beer = key(line.text) == "piva" if not end else beer
 
 
+def dots_between(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Kajmak . . . 150gr . . . 1.600.00", maybe with a description in between.
+
+    "1/1" is a litre. With "0.50/0.33" and one price, the size is unknown.
+
+    Yields:
+        The dishes in menu order.
+    """
+    for line in lines:
+        name, *others = _DOTS.split(line.text)
+        if others and (hit := _DOTS_PRICE.fullmatch(others[-1])):
+            amount = others[-2] if len(others) > 1 else ""
+            size = None if _TWO_SIZES.search(amount) else size_in(amount)
+            yield Dish(
+                name=clean(name),
+                price=_number(hit[1]),
+                size="1000 ml" if amount == "1/1" else size,
+            )
+
+
 def variants(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read a dish in a heading, then "650 DIN" or one price for each kind of meat.
 
@@ -832,6 +855,7 @@ READERS: dict[str, Reader] = {
     "price_glued": price_glued,
     "columns": columns,
     "dinars_in_row": dinars_in_row,
+    "dots_between": dots_between,
     "variants": variants,
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,

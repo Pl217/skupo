@@ -910,3 +910,33 @@ def test_from_picture_where_prices_say_the_currency() -> None:
         ("Гулаш", 900),
         ("Супа", 300),
     ]
+
+
+def test_dots_between() -> None:
+    lines = _lines(
+        "Prijatno",
+        "Ajvar. . . . . . 150gr . . . . . 480.00",
+        "Daska sirevi . . . . 500gr . . . . 1.500.00",
+        "File na žaru . . . . 300gr . . . 1100.00",
+        "Sarma . . . . 1kom 120gr . . . . 200.00",
+        "Lepinja . . . . kom. . . . . . 60.00",
+        "Cezar salata. . . . ____gr . . . . 750.00",
+        "Jagnjeće pečenje . . . . 1kg . . . . ______",
+        "Krstač, 13. Juli Podgorica . . . . suvo belo vino . 0,75 . 1.200,00",
+        "Tamno Nikšičko . . . . 0.50/0.33 . . . . 200.00",
+        "Rubin Rose. . . . 1/1. . . . 800,00",
+        "Domaća supa . . . . 250.00",
+    )
+
+    assert read_dishes(lines, Layout("dots_between")) == [
+        Dish(name="Ajvar", price=480, size="150 g"),
+        Dish(name="Daska sirevi", price=1500, size="500 g"),
+        Dish(name="File na žaru", price=1100, size="300 g"),
+        Dish(name="Sarma", price=200, size="120 g"),
+        Dish(name="Lepinja", price=60),
+        Dish(name="Cezar salata", price=750),
+        Dish(name="Krstač, 13. Juli Podgorica", price=1200, size="750 ml"),
+        Dish(name="Tamno Nikšičko", price=200),
+        Dish(name="Rubin Rose", price=800, size="1000 ml"),
+        Dish(name="Domaća supa", price=250),
+    ]
