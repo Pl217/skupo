@@ -13,8 +13,26 @@ export const itemChange = (item: Item): number => change(item.history[0], latest
 const whenText = ({ date, after }: PricePoint): string =>
   after === undefined ? dateText(date) : `između ${dateText(after)} i ${dateText(date)}`;
 
-/** One line of a menu; a price that has changed opens to its history. */
-export const dishRow = (item: Item, note = ''): HTMLLIElement => {
+/** How long a price has held, or how much it rose; up to `until` when the menu is old. */
+const sinceText = (item: Item, until?: string): string => {
+  const now = latest(item.history);
+  if (item.gone === undefined && now.date === until && item.history.length === 1) {
+    return `cena iz ${monthText(until)}`;
+  }
+  const end = item.gone === undefined && until !== undefined ? ` do ${monthText(until)}` : '';
+  return item.history.length > 1
+    ? `${percentText(itemChange(item))} od ${monthText(item.history[0].date)}${end}`
+    : `ista cena ${now.after === undefined ? '' : 'bar '}od ${monthText(now.date)}${end}`;
+};
+
+/**
+ * One line of a menu; a price that has changed opens to its history. `until` is the day of an
+ * old menu, after which its prices are not known.
+ */
+export const dishRow = (
+  item: Item,
+  { note = '', until }: { note?: string; until?: string | undefined } = {},
+): HTMLLIElement => {
   const now = latest(item.history);
   const line = el(
     'div',
@@ -24,11 +42,13 @@ export const dishRow = (item: Item, note = ''): HTMLLIElement => {
     el('span', { class: 'price' }, priceText(now.price)),
   );
   const changed = item.history.length > 1;
-  const since = changed
-    ? `${percentText(itemChange(item))} od ${monthText(item.history[0].date)}`
-    : `ista cena ${now.after === undefined ? '' : 'bar '}od ${monthText(now.date)}`;
   const gone = item.gone === undefined ? '' : `, skinuto do ${monthText(item.gone)}`;
-  const about = el('div', { class: 'about' }, el('span', {}, note), el('span', {}, since + gone));
+  const about = el(
+    'div',
+    { class: 'about' },
+    el('span', {}, note),
+    el('span', {}, sinceText(item, until) + gone),
+  );
   if (!changed) {
     return el('li', { class: 'dish' }, line, about);
   }

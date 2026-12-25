@@ -7,6 +7,8 @@
   --dots: light-dark(#a0a0a0, #666666);
   --series: light-dark(#257de0, #338ced);
   --link: light-dark(#1a5fb0, #7db8f5);
+  --warning: light-dark(#c77700, #e09a2b);
+  --warning-surface: light-dark(#fdf1dc, #35290f);
 }
 
 * {
@@ -284,4 +286,15 @@ footer {
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   font-size: 0.875rem;
+}
+
+.aging {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.outdated {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--warning);
+  background: var(--warning-surface);
 }

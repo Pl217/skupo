@@ -7,7 +7,8 @@ websites. The site shows how much each dish and the typical dish went up.
 - `scraper/`: Python program that downloads the menus and notes new prices. No AI: each kind of
   menu layout has its own reading rule.
 - `web/`: the website, a static site in TypeScript (for the latest stable Chrome, Firefox and
-  Safari).
+  Safari). It warns when a menu has not changed for over six months, and louder after a year;
+  its prices then count only up to that last change.
 
 ## Commands
 

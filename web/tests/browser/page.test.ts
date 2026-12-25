@@ -83,11 +83,11 @@ const files: Record<string, unknown> = {
 };
 const read: ReadJson = (path) => Promise.resolve(files[path]);
 
-const open = async (address = '', reader = read): Promise<HTMLElement> => {
+const open = async (address = '', reader = read, today = end): Promise<HTMLElement> => {
   const root = document.createElement('main');
   document.body.replaceChildren(root);
   const url = new URL(address, 'https://skupo.example/');
-  await renderPage(root, { url, read: reader, storage: localStorage });
+  await renderPage(root, { url, read: reader, storage: localStorage, today });
   return root;
 };
 
@@ -286,8 +286,10 @@ test('a yearly rate is not worked out from a few weeks', async () => {
   const menu = { ...izvor, copies: [{ ...izvor.copies[0], last_seen: '2020-03-01' }] };
   const items = [{ ...izvor.items[0], history: [{ date: start, price: 100 }] }];
 
-  const root = await open('?m=izvor', (path) =>
-    Promise.resolve(path === 'places.json' ? files[path] : { ...menu, items }),
+  const root = await open(
+    '?m=izvor',
+    (path) => Promise.resolve(path === 'places.json' ? files[path] : { ...menu, items }),
+    '2020-03-01',
   );
 
   expect(all(root, '.change')).toEqual(['Cene se prate od 1. januara 2020.']);
@@ -308,10 +310,74 @@ test('a failed download is told to the visitor and reported', async () => {
 test('drinks can be hidden when the browser blocks storage', async () => {
   const root = document.createElement('main');
   document.body.replaceChildren(root);
-  await renderPage(root, { url: new URL('https://skupo.example/?m=pivnica'), read, storage: null });
+  await renderPage(root, {
+    url: new URL('https://skupo.example/?m=pivnica'),
+    read,
+    storage: null,
+    today: end,
+  });
   expect(all(root, '.dish')).toHaveLength(120);
 
   get(root, 'input[type=checkbox]', HTMLInputElement).click();
 
   expect(all(root, '.dish')).toHaveLength(0);
+});
+
+test('a menu older than six months has a warning, louder after a year', async () => {
+  const fresh = await open('?m=izvor', read, '2024-07-01');
+  expect(all(fresh, '.aging, .outdated')).toEqual([]);
+
+  const aging = await open('?m=izvor', read, '2024-07-02');
+  expect(all(aging, '.aging')).toEqual([
+    'Jelovnik nije menjan od 1. januara 2024. Cene su možda veće.',
+  ]);
+  expect(all(aging, '.outdated')).toEqual([]);
+
+  const outdated = await open('?m=izvor', read, '2025-01-02');
+  expect(all(outdated, '.aging')).toEqual([]);
+  expect(all(outdated, '.outdated')).toEqual([
+    'Zastareo jelovnik: nije menjan od 1. januara 2024. Cene su verovatno veće.',
+  ]);
+});
+
+test('the list and the search say which menus are old', async () => {
+  const aging = await open('', read, '2024-08-01');
+  expect(all(aging, '.card .aging')).toHaveLength(2);
+  search(aging, 'cevapi');
+  expect(all(aging, '.dish .about')).toEqual([
+    'Izvor, jelovnik iz januara 2024.+100% od januara 2020. do januara 2024.',
+  ]);
+
+  const outdated = await open('', read, '2025-08-01');
+  expect(all(outdated, '.card .outdated')).toHaveLength(2);
+  search(outdated, 'cevapi');
+  expect(all(outdated, '.dish .about')).toEqual([
+    'Izvor, jelovnik iz januara 2024.+100% od januara 2020. do januara 2024.',
+  ]);
+});
+
+test('an old menu claims nothing about the time after it', async () => {
+  const [first, second] = izvor.copies;
+  const menu = { ...izvor, copies: [first, { ...second, last_seen: '2024-08-01' }] };
+  const root = await open(
+    '?m=izvor',
+    (path) => Promise.resolve(path === 'places.json' ? files[path] : menu),
+    '2024-08-01',
+  );
+
+  expect(all(root, '.change')[0]).toBe(
+    'Hrana +20% od januara 2020. do januara 2024., prosečno +5% godišnje',
+  );
+  expect(all(root, 'svg .point text')).toEqual(['0%, 1. januara 2020.', '+20%, 1. januara 2024.']);
+  expect(all(root, '.dish .about')).toEqual([
+    'ista cena od januara 2020. do januara 2024.',
+    '+20% od januara 2020. do januara 2024.',
+    '+100% od januara 2020. do januara 2024.',
+    '+70% od januara 2020. do januara 2024.',
+    'ista cena od januara 2020., skinuto do januara 2024.',
+  ]);
+
+  const single = await open('?m=pivnica', read, '2024-08-01');
+  expect(all(single, '.change')).toEqual(['Cene se prate od 1. januara 2024.']);
+  expect(all(single, '.dish .about')[0]).toBe('cena iz januara 2024.');
 });

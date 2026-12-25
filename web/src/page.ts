@@ -1,3 +1,4 @@
+import { ageOf } from './age.ts';
 import { trendChart } from './chart.ts';
 import { type Item, loadMenu, loadPlaces, type Menu, type Place, type ReadJson } from './data.ts';
 import { dishRow, itemChange } from './dish.ts';
@@ -12,7 +13,7 @@ const FEWEST_COMPARED = 3; // fewer dishes say little about a whole section
 const SHORTEST_TREND = 0.25; // years; a yearly rate from less than that would mislead
 const KIND_TITLES = { food: 'Hrana', drink: 'Piće' } as const;
 
-type Site = { url: URL; read: ReadJson; storage: Storage | null };
+type Site = { url: URL; read: ReadJson; storage: Storage | null; today: string };
 type Known = { place: Place; menu: Menu };
 
 const shown = (items: readonly Item[], hideDrinks: boolean): Item[] =>
@@ -29,51 +30,93 @@ const drinksSwitch = (storage: Storage | null, onChange: () => void) => {
   return { box, label: el('label', { class: 'switch' }, box, 'Sakrij pića') };
 };
 
-/** The days to show in a trend: each change, and the last check, when the prices still applied. */
-const trendDays = ({ copies, checked }: Menu): Menu['copies'] =>
-  copies.some(({ date }) => date === checked) ? copies : [...copies, { date: checked }];
+/** The day an old menu's prices are from; they say nothing about the time after it. */
+const oldSince = (menu: Menu, today: string): string | undefined =>
+  ageOf(menu, today) === 'fresh' ? undefined : menu.changed;
 
-const trendOf = (menu: Menu, kind: Item['kind']): TrendPoint[] =>
+/** Warns that a menu has not changed for over six months, and louder when for over a year. */
+const ageWarning = (menu: Menu, today: string): Node[] => {
+  const age = ageOf(menu, today);
+  if (age === 'fresh') {
+    return [];
+  }
+  const unchanged = `nije menjan od ${dateText(menu.changed)}`;
+  return age === 'aging'
+    ? [el('p', { class: 'aging' }, `Jelovnik ${unchanged} Cene su možda veće.`)]
+    : [
+        el(
+          'p',
+          { class: 'outdated' },
+          el('strong', {}, 'Zastareo jelovnik: '),
+          `${unchanged} Cene su verovatno veće.`,
+        ),
+      ];
+};
+
+/**
+ * The days to show in a trend: each change, and the last check, when the prices still applied.
+ * An old menu is still there at the last check, but maybe not its prices.
+ */
+const trendDays = (menu: Menu, today: string): Menu['copies'] =>
+  oldSince(menu, today) !== undefined || menu.copies.some(({ date }) => date === menu.checked)
+    ? menu.copies
+    : [...menu.copies, { date: menu.checked }];
+
+const trendOf = (menu: Menu, kind: Item['kind'], today: string): TrendPoint[] =>
   trend(
-    trendDays(menu),
+    trendDays(menu, today),
     menu.items.filter((item) => item.kind === kind),
   );
 
 /** "+106% od juna 2018., prosečno +9% godišnje" for food, and a smaller line for drinks. */
-const summary = (menu: Menu, hideDrinks: boolean): Node[] => {
+const summary = (menu: Menu, hideDrinks: boolean, today: string): Node[] => {
   const start = menu.copies[0].date;
-  const food = trendOf(menu, 'food').at(-1);
+  const food = trendOf(menu, 'food', today).at(-1);
   if (food === undefined || yearOf(food.date) - yearOf(start) < SHORTEST_TREND) {
     return [el('p', { class: 'change' }, `Cene se prate od ${dateText(start)}`)];
   }
   const rate = percentText(perYear(food.change, start, food.date));
+  const until = oldSince(menu, today);
+  const end = until === undefined ? '' : ` do ${monthText(until)}`;
   const main = el(
     'p',
     { class: 'change' },
     'Hrana ',
     el('b', {}, percentText(food.change)),
-    ` od ${monthText(start)}, prosečno ${rate} godišnje`,
+    ` od ${monthText(start)}${end}, prosečno ${rate} godišnje`,
   );
-  const drinks = trendOf(menu, 'drink').at(-1);
+  const drinks = trendOf(menu, 'drink', today).at(-1);
   return hideDrinks || drinks === undefined
     ? [main]
     : [main, el('p', { class: 'muted' }, `Pića ${percentText(drinks.change)}`)];
 };
 
-const card = ({ place, menu }: Known, hideDrinks: boolean): HTMLLIElement =>
+const card = ({ place, menu }: Known, hideDrinks: boolean, today: string): HTMLLIElement =>
   el(
     'li',
     { class: 'card' },
     el('h2', {}, el('a', { href: `?m=${place.slug}` }, place.name)),
     el('p', { class: 'muted' }, place.address),
-    ...summary(menu, hideDrinks),
+    ...summary(menu, hideDrinks, today),
+    ...ageWarning(menu, today),
   );
 
-const results = (known: readonly Known[], words: string, hideDrinks: boolean): Node[] => {
+/** Where a dish found by a search is served, and how old that menu is when that matters. */
+const foundAt = ({ place, menu }: Known, today: string): string =>
+  ageOf(menu, today) === 'fresh'
+    ? place.name
+    : `${place.name}, jelovnik iz ${monthText(menu.changed)}`;
+
+const results = (
+  known: readonly Known[],
+  words: string,
+  hideDrinks: boolean,
+  today: string,
+): Node[] => {
   const found = known.flatMap(({ place, menu }) =>
     shown(menu.items, hideDrinks)
       .filter((item) => item.gone === undefined && fold(item.name).includes(words))
-      .map((item) => ({ item, place })),
+      .map((item) => ({ item, place, menu })),
   );
   if (found.length === 0) {
     return [el('p', {}, 'Nema takvog jela.')];
@@ -82,7 +125,11 @@ const results = (known: readonly Known[], words: string, hideDrinks: boolean): N
     found.length > MOST_RESULTS
       ? `Prvih ${MOST_RESULTS} od ${found.length} rezultata`
       : `Rezultata: ${found.length}`;
-  const rows = found.slice(0, MOST_RESULTS).map(({ item, place }) => dishRow(item, place.name));
+  const rows = found
+    .slice(0, MOST_RESULTS)
+    .map(({ item, ...one }) =>
+      dishRow(item, { note: foundAt(one, today), until: oldSince(one.menu, today) }),
+    );
   return [el('p', { class: 'muted' }, count), el('ul', { class: 'dishes' }, ...rows)];
 };
 
@@ -96,8 +143,14 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
     const words = fold(search.value.trim());
     list.replaceChildren(
       ...(words.length < SHORTEST_SEARCH
-        ? [el('ul', { class: 'cards' }, ...known.map((one) => card(one, drinks.box.checked)))]
-        : results(known, words, drinks.box.checked)),
+        ? [
+            el(
+              'ul',
+              { class: 'cards' },
+              ...known.map((one) => card(one, drinks.box.checked, site.today)),
+            ),
+          ]
+        : results(known, words, drinks.box.checked, site.today)),
     );
   };
   const drinks = drinksSwitch(site.storage, draw);
@@ -133,7 +186,11 @@ const sectionsOf = (items: readonly Item[], kind: Item['kind']): Section[] =>
     ),
   ].map(([title, dishes]) => ({ title, items: dishes }));
 
-const sectionList = (sections: readonly Section[], copies: Menu['copies']): Node[] =>
+const sectionList = (
+  sections: readonly Section[],
+  copies: Menu['copies'],
+  until: string | undefined,
+): Node[] =>
   sections.flatMap(({ title, items }, at) => {
     const last = trend(copies, items).at(-1);
     const rise =
@@ -142,7 +199,7 @@ const sectionList = (sections: readonly Section[], copies: Menu['copies']): Node
         : ` ${percentText(last.change)} od ${monthText(copies[0].date)}`;
     return [
       el('h2', { id: `s${at}` }, title, el('small', {}, rise)),
-      el('ul', { class: 'dishes' }, ...items.map((item) => dishRow(item))),
+      el('ul', { class: 'dishes' }, ...items.map((item) => dishRow(item, { until }))),
     ];
   });
 
@@ -154,8 +211,8 @@ const contents = (sections: readonly Section[]): Node[] => {
   return [el('nav', { 'aria-label': 'Delovi jelovnika' }, el('ul', {}, ...links))];
 };
 
-const trendSection = (menu: Menu): Node[] => {
-  const points = trendOf(menu, 'food');
+const trendSection = (menu: Menu, today: string): Node[] => {
+  const points = trendOf(menu, 'food', today);
   const changes = points.filter(({ date }) => menu.copies.some((copy) => copy.date === date));
   if (changes.length < 2) {
     return [];
@@ -193,6 +250,7 @@ const trendSection = (menu: Menu): Node[] => {
 
 const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   const menu = await loadMenu(site.read, place.slug);
+  const until = oldSince(menu, site.today);
   const list = el('div');
   const order = el(
     'select',
@@ -213,15 +271,15 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
         : [...sectionsOf(current, 'food'), ...sectionsOf(current, 'drink')];
     const gone = items.filter((item) => item.gone !== undefined);
     list.replaceChildren(
-      ...summary(menu, drinks.box.checked),
-      ...trendSection(menu),
+      ...summary(menu, drinks.box.checked, site.today),
+      ...trendSection(menu, site.today),
       ...contents(sections),
-      ...sectionList(sections, menu.copies),
+      ...sectionList(sections, menu.copies, until),
       ...(gone.length === 0
         ? []
         : [
             el('h2', {}, 'Više nije na jelovniku'),
-            el('ul', { class: 'dishes' }, ...gone.map((item) => dishRow(item))),
+            el('ul', { class: 'dishes' }, ...gone.map((item) => dishRow(item, { until }))),
           ]),
     );
   };
@@ -244,6 +302,7 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
       place.source !== undefined && menu.edited !== undefined ? ` od ${dateText(menu.edited)}` : '',
       ` · provereno ${dateText(menu.checked)}`,
     ),
+    ...ageWarning(menu, site.today),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),
     list,
   ];

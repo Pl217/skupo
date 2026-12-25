@@ -88,6 +88,8 @@ const Menu = z
       checked: last.last_seen ?? last.date,
       /** The day the menu itself was last changed, where it says so. */
       edited: last.edited,
+      /** The day of the last known change. The menu may be older when it has only one copy. */
+      changed: when(last.date).date,
       copies,
       items: items.map(
         ({ history: [start, ...later], gone, ...item }): Item => ({
