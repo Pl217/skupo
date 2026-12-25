@@ -74,6 +74,18 @@ def _numbers(
             yield at, price
 
 
+def _shorten(text: str) -> str:
+    """Cut a paragraph down to its start and its prices.
+
+    Returns:
+        The text; empty for a paragraph without a currency, whose numbers are hardly prices.
+    """
+    if len(text) <= _LONGEST:
+        return text
+    prices = [hit[0] for hit in _NUMBER.finditer(text) if hit[2]]
+    return f"{text[:_LONGEST]} … {', '.join(prices)}" if prices else ""
+
+
 def unread(lines: Sequence[Line], dishes: Sequence[Dish], place: Place) -> list[str]:
     """Find lines with something like a price that no dish has.
 
@@ -106,16 +118,16 @@ def unread(lines: Sequence[Line], dishes: Sequence[Dish], place: Place) -> list[
         if d < len(dishes) and best[n][d] == pairs[n].get(d, -1) + best[n + 1][d + 1]:
             read.add(number)
             d += 1
+    # Some pages repeat a price on its line, so one dish is enough for all equal ones there.
     missed = sorted({at for at, _ in set(numbers) - read})
     texts = [_FILLER.sub(" ", line.text) for line in lines]
     shown = [
-        texts[at]
+        _shorten(texts[at])
         if at == 0 or _WORD.search(_NUMBER.sub("", texts[at]))
         else f"{texts[at - 1]} | {texts[at]}"
         for at in missed
-        if len(texts[at]) <= _LONGEST
     ]
-    return list(dict.fromkeys(shown))
+    return [text for text in dict.fromkeys(shown) if text]
 
 
 def skipped(place: Place, look: Look) -> list[Dish]:
@@ -165,12 +177,18 @@ def unused(place: Place, look: Look) -> list[str]:
         ),
         *(
             f'names: "{wrong}" in "{section}"'
+            + (
+                f" stands for {len(right)} dishes, but the menu has {count}"
+                if count and isinstance(right, tuple)
+                else ""
+            )
             for section, names in place.names.items()
             for wrong, right in names.items()
+            for count in [read[section, wrong]]
             if (
-                read[section, wrong] != len(right)
+                count != len(right)
                 if isinstance(right, tuple)
-                else not read[section, wrong] and (section, right) not in named
+                else not count and (section, right) not in named
             )
         ),
         *(["dated: the menu does not say when it was edited"] * (place.dated and not look.edited)),

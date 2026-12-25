@@ -63,6 +63,21 @@ def test_a_price_glued_to_another_number_is_no_missed_one() -> None:
     assert unread(lines, dishes, _PLACE) == ["Riba 6 300 rsd"]
 
 
+def test_a_price_that_its_line_repeats_is_no_missed_one() -> None:
+    lines = _lines("280 din - 380 dinRaspon cena: od 280 din do 380 din")
+    dishes = [Dish(name="Supa", price=280), Dish(name="Supa", price=380)]
+
+    assert unread(lines, dishes, _PLACE) == []
+    assert unread(lines, dishes[:1], _PLACE) == [line.text for line in lines]
+
+
+def test_a_missed_price_in_a_paragraph_is_shown_with_its_start() -> None:
+    text = "Riba " + "sa blitvom " * 12
+    lines = _lines(f"{text}1.250 din", f"{text}od 1950")
+
+    assert unread(lines, [], _PLACE) == [f"{text[:100]} … 1.250 din"]
+
+
 def test_only_the_last_number_of_a_row_in_a_picture_can_be_a_price() -> None:
     lines = _lines("Pihtije", "Sir 200 380", "Masline 100 250")
 
@@ -124,7 +139,7 @@ def test_settings_that_do_nothing() -> None:
         'sections: "supe"',
         'names: "velka" in "Pljeskavice"',
         'names: "posna" in "Pljeskavice"',
-        'names: "ljuta" in "Pljeskavice"',
+        'names: "ljuta" in "Pljeskavice" stands for 2 dishes, but the menu has 1',
         "dated: the menu does not say when it was edited",
     ]
     dated = replace(_PLACE, dated=True)
