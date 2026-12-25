@@ -66,8 +66,8 @@ has, so look for these signs:
 | A web shop on the restaurant's own site, without a word about prices | Taken as dine-in | Lotos, Night & Day |
 | The "Dostava" text on kudanaklopu.com | Nothing: the site shows it for every place | Mrak, Brka |
 
-A higher price alone proves nothing: the newer menu can simply be dearer. If the signs disagree, the
-place waits in [places.md](places.md#could-be-next) until somebody asks the restaurant.
+A higher price alone proves nothing: the newer menu can simply be more expensive. If the signs
+disagree, the place waits in [places.md](places.md#could-be-next) until somebody asks the restaurant.
 
 ## Before trusting a file
 

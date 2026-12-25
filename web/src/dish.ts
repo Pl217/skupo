@@ -6,7 +6,7 @@ import { dateText, monthText, percentText, priceText, sizeText } from './text.ts
 const sizeOf = (point: PricePoint): string =>
   point.size === undefined ? '' : ` ${sizeText(point.size)}`;
 
-/** How much dearer an item is than when it was first seen. */
+/** How much more expensive an item is than when it was first seen. */
 export const itemChange = (item: Item): number => change(item.history[0], latest(item.history));
 
 /** The day of a change, or the days between which it happened. */

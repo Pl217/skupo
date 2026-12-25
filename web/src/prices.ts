@@ -14,9 +14,9 @@ const pointOn = (history: History, date: string): PricePoint => {
 export const latest = (history: History): PricePoint => pointOn(history, '9999-12-31');
 
 /**
- * How much dearer `to` is than `from`: 0.5 is 50% more. Portions of different sizes are
- * compared per gram or millilitre, which weigh the same: menus list one soup now in grams,
- * now in millilitres.
+ * How much more expensive `to` is than `from`: 0.5 is 50% more. Portions of different sizes
+ * are compared per gram or millilitre, which weigh the same: menus list one soup now in
+ * grams, now in millilitres.
  */
 export const change = (from: PricePoint, to: PricePoint): number => {
   if (from.size === undefined || to.size === undefined) {

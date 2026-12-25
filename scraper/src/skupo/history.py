@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 _FEWEST_LEFT = 0.7  # share of the last copy's dishes that must still be there
 _FEWEST_SECTIONS_LEFT = 0.5
 _BIGGEST_TYPICAL_CHANGE = 0.35
-_BIGGEST_SINGLE_CHANGE = 2.5  # times dearer or cheaper
+_BIGGEST_SINGLE_CHANGE = 2.5  # times up or down
 _SAME_DISH = (0.5, 4)  # times the last price
 _SIMILAR_NAMES = 0.8
 
