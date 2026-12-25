@@ -18,7 +18,9 @@ rules were applied to are in [places.md](places.md).
 | Decision | Why |
 | --- | --- |
 | Dine-in prices; pickup prices only for a place without dine-in | They are what a guest pays |
+| When the menu gives a discount for pickup, and the place has no dine-in, the lower price counts (`pickup_discount`) | It is what one pays there, and the page says so |
 | No prices from Wolt, Glovo, Donesi or similar | They are higher than in the restaurant |
+| Wolt and Glovo may be opened to compare with | Helper sites copy their menus without saying so, and [a comparison shows it](sources.md#comparing-with-a-delivery-service) |
 | A web shop on a restaurant's own site counts as dine-in, unless it says otherwise | Nothing shows that they differ, and it is the restaurant's own word |
 | The restaurant's own site comes first, helper sites only fill gaps | Fewer hands between the menu and us |
 | Offers for certain hours are left out | They are not the regular price |

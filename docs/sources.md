@@ -10,7 +10,7 @@ came of each place is in [places.md](places.md).
 | 1 | The restaurant's own site | Yes | |
 | 2 | archive.org copies of that site | | Yes |
 | 3 | niskimeni.rs, kudanaklopu.com | Only without a usable menu on the restaurant's own site | Only for what archive.org does not have |
-| Never | Wolt, Glovo, Donesi and other delivery services | No | No |
+| Never | Wolt, Glovo, Donesi and other delivery services | No, only [to compare with](#comparing-with-a-delivery-service) | No |
 
 When a menu comes from a helper site, visitors see its name and the date of the menu.
 
@@ -19,7 +19,34 @@ When a menu comes from a helper site, visitors see its name and the date of the 
 | Site | What it has | Date of a menu | Watch out for |
 | --- | --- | --- | --- |
 | niskimeni.rs | Price lists that restaurants upload, as PDFs or pictures, on api.niskimeni.rs | From the file | Hidden text in a PDF that differs from what one sees. Its pages also hold the owners' contact details: never publish or commit them |
-| kudanaklopu.com | Menus typed in as text | "Datum poslednjeg ažuriranja" on the page | Some have delivery prices, and nothing says so |
+| kudanaklopu.com | Menus typed in as text | "Datum poslednjeg ažuriranja" on the page | Many menus are copies from Wolt or Glovo, with their higher prices, and nothing says so. Compare every one before using it |
+
+## Comparing with a delivery service
+
+Prices from Wolt and Glovo are never saved, because they are higher than in the restaurant. That is
+what makes them useful: they show whether a menu from somewhere else was copied from them. Compare
+when a menu is from a helper site, or when it is not clear whose prices it has.
+
+| Our menu against the delivery service | What it means |
+| --- | --- |
+| Nearly every price is the same | A copy of the delivery menu. Do not use it |
+| Lower by about the same share for most dishes | Not a copy, so taken as dine-in |
+| The same on the restaurant's own site | Not clear: the restaurant may charge the same everywhere. Ask |
+| The place is not on the service | It proves nothing. Look for other signs |
+
+Compare the same dishes with the same portions, take the price before any discount, and leave out
+bottled drinks, which often cost the same. A delivery service can also have older prices or smaller
+portions than the restaurant.
+
+What this showed in December 2026:
+
+| Site | Compared with Wolt and Glovo |
+| --- | --- |
+| niskimeni.rs | None of the eight menus in use is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Pause, Riblja konoba, 3M Food, Verige |
+| kudanaklopu.com | Copies: Dušanov konak, KNAPP!, Riblja konoba, 3M Food, Verige. Not copies: Chairski, Gusar, Libra |
+
+Wolt's list of places in Niš is in its sitemap, and Glovo's is on its pages by kind of food. The page
+of donesi.com does not open.
 
 ## Dine-in or delivery
 
@@ -35,6 +62,7 @@ has, so look for these signs:
 | Few dishes and smaller portions than on the printed menu | Delivery | Verige |
 | The site says that delivery is charged separately | Dine-in | XO Pizza |
 | The site says that its prices are from a delivery service | Delivery | Geppetto |
+| The same prices as on Wolt or Glovo | Delivery | Riblja konoba on kudanaklopu.com |
 | A web shop on the restaurant's own site, without a word about prices | Taken as dine-in | Lotos, Night & Day |
 | The "Dostava" text on kudanaklopu.com | Nothing: the site shows it for every place | Mrak, Brka |
 
@@ -86,7 +114,8 @@ These are harmless but useless:
 
 ## Manners
 
-- Open only the sites in `data/places.json` and their copies on archive.org. For any other, ask the
+- Open only the sites in `data/places.json`, their copies on archive.org, and Wolt and Glovo to compare
+  prices. For any other, ask the
   project's owner first, also when it is named in these pages.
 - Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
