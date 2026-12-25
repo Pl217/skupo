@@ -222,4 +222,6 @@ def describe(place: Place, look: Look) -> Iterator[str]:
     for title, lines in parts.items():
         yield f"\n{title}: {len(lines) or 'none'}"
         yield from (f"  {line}" for line in lines)
+    if place.pickup_discount:
+        yield f"\nThe prices above are {place.pickup_discount}% lower than on the menu, for pickup."
     yield f"\n{place.name}: {len(look.found)} dishes and drinks. Nothing was saved."

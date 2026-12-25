@@ -294,13 +294,19 @@ def test_a_place_without_dine_in_gets_its_pickup_prices(
 ) -> None:
     _change_place(data, pickup_discount=20)
     dish = "<p>Gulaš</p><p>655 rsd</p>"
-    web["https://a.rs/"] = f"{dish}<p>Popust za lično preuzimanje 20%</p>".encode()
+    web["https://a.rs/"] = f"{dish}<p>Popust za lično preuzimanje</p><p>20 %</p>".encode()
     assert _run(data, "check", "a") == 0
     assert load_menu(data, "a").items[0].history[0].price == 524
 
-    web["https://a.rs/"] = dish.encode()
-    assert _run(data, "check", "a") == 1
-    assert "the menu does not mention 20% off for pickup" in capsys.readouterr().err
+    for other in [
+        "",
+        "<p>20% popusta za studente</p>",
+        "<p>Lično preuzimanje</p>",
+        "<p>Lično preuzimanje</p><p>120%</p>",
+    ]:
+        web["https://a.rs/"] = f"{dish}{other}".encode()
+        assert _run(data, "check", "a") == 1
+        assert "the menu does not mention 20% off for pickup" in capsys.readouterr().err
 
 
 def test_a_price_that_is_too_low_does_not_take_the_name_of_another_dish(

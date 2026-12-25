@@ -2,6 +2,7 @@
 
 import argparse
 import datetime
+import re
 import subprocess
 import sys
 import zlib
@@ -24,6 +25,7 @@ from skupo.history import (
     use_new_names,
 )
 from skupo.model import Line, Origin
+from skupo.names import key
 from skupo.picture import picture_lines
 from skupo.readers import read_dishes
 from skupo.report import Report
@@ -64,6 +66,13 @@ def _at_pickup(dishes: Sequence[Dish], discount: int) -> list[Dish]:
     return [replace(dish, price=round(dish.price * (100 - discount) / 100)) for dish in dishes]
 
 
+def _offers_pickup(lines: Sequence[Line], discount: int) -> bool:
+    percent = re.compile(rf"(?<!\d){discount}\s?%")  # often on a line of its own
+    return any("preuzimanje" in key(line.text) for line in lines) and any(
+        percent.search(line.text) for line in lines
+    )
+
+
 def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     """Read one copy, which can have several pages, and compare it with what is known.
 
@@ -76,7 +85,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     likely = [dish for dish in read if dish.price >= place.lowest_price]
     if place.pickup_discount:
         likely = _at_pickup(likely, place.pickup_discount)
-        if not any(f"{place.pickup_discount}%" in line.text for line in lines):
+        if not _offers_pickup(lines, place.pickup_discount):
             doubts.append(f"the menu does not mention {place.pickup_discount}% off for pickup")
     if place.script:
         named, unclear = spell(likely, menu, place.names)

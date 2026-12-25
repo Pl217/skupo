@@ -194,3 +194,9 @@ Looks wrong, so it would not be saved: 1
 
 A: 3 dishes and drinks. Nothing was saved."""
     )
+
+
+def test_lowered_prices_are_explained() -> None:
+    text = "\n".join(describe(replace(_PLACE, pickup_discount=20), _LOOK))
+
+    assert "The prices above are 20% lower than on the menu, for pickup." in text
