@@ -90,7 +90,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Pause | niskimeni.rs | Picture | 2026-01-31 | Set up reading of the picture |
 | Kul pasta i rižoto bar | niskimeni.rs | PDF | 2025-12-26 | Whether it has seats |
 | Štab cafe | niskimeni.rs | Picture | 2025-06-09 | Whether this bar serves more than drinks |
-| Etno kuća | niskimeni.rs | Picture | 2025-05-16 | Look for a newer menu: this one would get the strong warning for old prices |
+| Etno kuća | niskimeni.rs | Picture | 2025-05-16 | Still open. Look for a newer menu: this one would get the strong warning for old prices |
 | New City Restaurant | niskimeni.rs | PDF | 2025-03-31 | Look for a newer menu, and for more food than its 38 dishes |
 
 ## Left out
@@ -142,7 +142,7 @@ menu is read are in [data/places.json](../data/places.json).
 | New Delhi | Owner's choice | |
 | Pandora | No prices | On niskimeni.rs without a price list |
 | Pelivan Marger | No prices | |
-| Porto Nuovo | No prices | Its own site is gone |
+| Porto Nuovo | No prices | Still open, but its own site is gone |
 | Red Wings | No prices | A chain, whose page for Niš has no prices |
 | Restoran Nikolić | No prices | |
 | Retro Bar | Not a place to eat | Two bars, only drinks |
@@ -152,7 +152,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Sphera | Not a place to eat | Same menu as Epic |
 | Stambolija | No prices | |
 | Stara Srbija | Closed | Since 2022 |
-| Svrljižanka | No prices | Hotel, whose site has no menu |
+| Svrljižanka | No prices | Still open. Hotel, whose site has no menu |
 | Tramvaj | Not a place to eat | Mostly sweets |
 | Tron | No prices | Its old address [must not be opened](sources.md#addresses-to-leave-alone) |
 | Trpeza | No prices | |
