@@ -1164,6 +1164,44 @@ def test_mistakes_in_the_menu() -> None:
     ]
 
 
+def test_with_allergens() -> None:
+    lines = _lines(
+        "2 jaja, somun           JOGURT                 95,00",
+        "Petica M          5 kom          595, 00",
+        "Desetka XL 10 kom                965, 00",
+        "Integralni somun    Kajmak",
+        "+ 50,00        + 220,00",
+        "PASULJ A, L           625,    00     BEČKI A, C     M/V       725,00 / 965,00",
+        "KOBASICA A, C, G M / V 745,00/ 995,00",
+        "Somun 150g / 300g A       95, 00 / 185, 00",
+        "Somun od integralnog      145, 00 / 285, 00",
+        "Tartar sos 40g M VEGE!    90, 00",
+        "1 ili 3 kugle sladoleda G      195,00 / 385,00",
+        "Doja, Roze 0,15/ 0,75       385, 00 / 1925, 00",
+        "Elegantno roze vino         645,00     645,00",
+    )
+
+    assert read_dishes(lines, Layout("with_allergens")) == [
+        Dish(name="JOGURT", price=95),
+        Dish(name="Petica M 5 kom", price=595),
+        Dish(name="Desetka XL 10 kom", price=965),
+        Dish(name="PASULJ", price=625),
+        Dish(name="BEČKI (mala)", price=725),
+        Dish(name="BEČKI (velika)", price=965),
+        Dish(name="KOBASICA (mala)", price=745),
+        Dish(name="KOBASICA (velika)", price=995),
+        Dish(name="Somun", price=95, size="150 g"),
+        Dish(name="Somun", price=185, size="300 g"),
+        Dish(name="Somun od integralnog (mala)", price=145),
+        Dish(name="Somun od integralnog (velika)", price=285),
+        Dish(name="Tartar sos", price=90, size="40 g"),
+        Dish(name="1 kugle sladoleda", price=195),
+        Dish(name="3 kugle sladoleda", price=385),
+        Dish(name="Doja, Roze", price=385, size="150 ml"),
+        Dish(name="Doja, Roze", price=1925, size="750 ml"),
+    ]
+
+
 def test_piece_and_whole() -> None:
     lines = _lines(
         "# Pite",

@@ -107,6 +107,12 @@ _NUMBERED_NAME = re.compile(r"\d+\.\s+(\S.*?)(?:\.{2,}|\s{3,}|$)")
 _ACROSS = re.compile(r"^[^\W\d_]+ (\d\d)cm\b")
 _DIN_PRICES = re.compile(r"\b(\d{3,4})(?=\s+din\b|$)")
 _WHOLE = 1.8  # times the price of a piece, at least
+_CENTS = r"([1-9]\d{1,3}),\s*00"
+_CENTS_PRICES = re.compile(rf"{_CENTS}(?:\s*/\s*{_CENTS})?")
+_SMALL_AND_LARGE = re.compile(r"\s+M ?/ ?V$")
+_ALLERGENS = re.compile(r"\s[A-Z](?:, ?[A-Z])*$")
+_ONE_PORTION = re.compile(r"\d+g|0,\d+")
+_ONE_OR_MORE = re.compile(r"\b(\d) ili (\d)\b")
 _PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
 _SPACED_PRICE = re.compile(
     r"([^\s/].*?)\s{2,}(?:0 )?([1-9](?:[ .]{0,3}\d){1,4}) ?, ?0 ?0(?:\s{2,}.*)?"
@@ -999,6 +1005,44 @@ def price_over_name(lines: Sequence[Line]) -> Iterator[Dish]:
             price = None
 
 
+def _with_allergens(text: str, prices: Sequence[str]) -> Iterator[Dish]:
+    name = _ALLERGENS.sub("", _SMALL_AND_LARGE.sub("", text.removesuffix(" VEGE!")))
+    name = re.sub(r"\s*/\s*", " / ", name)
+    if len(prices) == 1:
+        yield Dish(name=clean(name), price=_number(prices[0]), size=size_in(name))
+        return
+    portions = _ONE_PORTION.findall(name)
+    if len(portions) == len(prices):
+        options = [(name, size_in(portion)) for portion in portions]
+    elif _ONE_OR_MORE.search(name):
+        options = [(_ONE_OR_MORE.sub(rf"\{group}", name), None) for group in (1, 2)]
+    else:
+        options = [(f"{name} (mala)", None), (f"{name} (velika)", None)]
+    for (option, size), price in zip(options, prices, strict=True):
+        yield Dish(name=clean(option), price=_number(price), size=size)
+
+
+def with_allergens(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "PASULJ A, L   625, 00", where a row can have two dishes.
+
+    The letters are allergens, but not in "Petica M   5 kom   595, 00". Two prices are for the two
+    portions in the name, for "1 ili 2", or for a small and a large one, "M / V". A row where a
+    price has no name before it, "+ 50,00   + 220,00", lists extras or belongs to a picture.
+
+    Yields:
+        One dish per price.
+    """
+    for line in lines:
+        rest = _CENTS_PRICES.split(line.text)[::3]
+        names = [re.split(r"\s{2,}", text.strip()) for text in rest[:-1]]
+        if not all(re.search(r"[^\W\d_]|M ?/ ?V", name[-1]) for name in names):
+            continue
+        for name, hit in zip(names, _CENTS_PRICES.finditer(line.text), strict=True):
+            amount = re.fullmatch(r"\d+ kom|M ?/ ?V", name[-1])
+            text = " ".join(name[-2:] if amount else name[-1:])
+            yield from _with_allergens(text, [price for price in hit.groups() if price])
+
+
 def _piece_and_whole(prices: Iterable[int], *, repeated: bool) -> list[tuple[int | None, int]]:
     pairs: list[tuple[int | None, int]] = []
     last = 0
@@ -1066,6 +1110,7 @@ READERS: dict[str, Reader] = {
     "price_glued": price_glued,
     "columns": columns,
     "price_over_name": price_over_name,
+    "with_allergens": with_allergens,
     "piece_and_whole": piece_and_whole,
     "dinars_in_row": dinars_in_row,
     "dots_between": dots_between,
