@@ -165,7 +165,7 @@ def _menu(data: object) -> object:
 def _search_lines(page: str) -> Iterator[Line]:
     """Show the menu that a page has for search engines, without the descriptions.
 
-    Dishes without a price are left out, or they would get the price of the next one.
+    Dishes without a price, or with 0, are left out, or they would get the price of the next one.
 
     Yields:
         The headings, and for each dish its name and its price.
@@ -175,7 +175,8 @@ def _search_lines(page: str) -> Iterator[Line]:
             yield Line(text=str(section["name"]).strip(), heading=True)
             for dish in _rows(section, "hasMenuItem"):
                 offer = dish.get("offers")
-                if isinstance(offer, dict) and isinstance(price := offer.get("price"), float | int):
+                price = offer.get("price") if isinstance(offer, dict) else None
+                if isinstance(price, float | int) and price:
                     yield Line(text=" ".join(str(dish["name"]).split()))
                     yield Line(text=f"{price:.0f} RSD")
 

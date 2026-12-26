@@ -113,9 +113,11 @@ _SMALL_AND_LARGE = re.compile(r"\s+M ?/ ?V$")
 _ALLERGENS = re.compile(r"\s[A-Z](?:, ?[A-Z])*$")
 _ONE_PORTION = re.compile(r"\d+g|0,\d+")
 _ONE_OR_MORE = re.compile(r"\b(\d) ili (\d)\b")
-_LABELLED_PRICE = re.compile(r"(?:Price|Cena:\s*)([\d.,]+?)(?:[.,]00)?\s*RSD(?:\s+(\d+\s*g))?")
-_DIAMETER_PRICE = re.compile(r"(\d{3,4}) din")
-_GLUED_AT_END = re.compile(r"(.*\D)(\d{2,4}),00")
+_LABELLED_PRICE = re.compile(
+    r"(?:Price|Cena:\s*)(\d{1,2}[.,]\d{3}|\d+)(?:[.,]\d\d)?\s*RSD(?:\s+(\d+\s*g))?"
+)
+_DIAMETER_PRICE = re.compile(rf"{_NUMBER} din")
+_GLUED_AT_END = re.compile(r"(.*?\D)(\d{1,2}\.\d{3}|\d{2,4}),00")
 _STRENGTH = re.compile(r"\s*\(VOL\.[^)]*\)")
 _PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
 _SPACED_PRICE = re.compile(
@@ -1051,24 +1053,26 @@ def labelled_price(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "Price1,000.00 RSD" or "Cena: 180 RSD 100g" below a dish in a heading.
 
     What is in the dish, or its portion, stands between them, sometimes in more headings. So the
-    first heading after a price is the dish. At the start, a title without either is the section's.
+    first heading after a price is the dish. At the start, a title is the section's when a line
+    without a portion and then another heading follow it.
 
     Yields:
         The dishes in menu order.
     """
     name = ""
     portion: str | None = None
+    described = False
     for at, line in enumerate(lines):
         if hit := _LABELLED_PRICE.fullmatch(line.text):
             price = int(re.sub(r"[.,]", "", hit[1]))
             yield Dish(name=clean(name), price=price, size=size_in(hit[2] or "") or portion)
-            name, portion = "", None
+            name, portion, described = "", None, False
         elif line.heading:
-            name = name or line.text
+            name = line.text if described else name or line.text
+            described = False
         else:
             portion = portion or size_in(line.text)
-            if at == 1 and portion is None:
-                name = ""
+            described = described or (at == 1 and portion is None)
 
 
 def by_diameter(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -1083,7 +1087,7 @@ def by_diameter(lines: Sequence[Line]) -> Iterator[Dish]:
             name = line.text
         elif hit := _DIAMETER_PRICE.fullmatch(line.text):
             across = f" {lines[at - 2].text} cm" if lines[at - 1].text == "cm" else ""
-            yield Dish(name=f"{clean(name)}{across}", price=int(hit[1]))
+            yield Dish(name=f"{clean(name)}{across}", price=_number(hit[1]))
 
 
 def glued_at_end(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -1095,7 +1099,7 @@ def glued_at_end(lines: Sequence[Line]) -> Iterator[Dish]:
     for line in lines:
         if hit := _GLUED_AT_END.fullmatch(line.text):
             name = _STRENGTH.sub("", hit[1])
-            yield Dish(name=clean(name), price=int(hit[2]), size=size_in(name))
+            yield Dish(name=clean(name), price=_number(hit[2]), size=size_in(name))
 
 
 def _piece_and_whole(prices: Iterable[int], *, repeated: bool) -> list[tuple[int | None, int]]:

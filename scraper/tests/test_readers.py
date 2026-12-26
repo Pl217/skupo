@@ -1208,6 +1208,7 @@ def test_labelled_price() -> None:
     lines = _lines(
         "# Meni",
         "Samo kod nas",
+        "Svakog dana",
         "# Velika pljeskavica",
         "400g",
         "Price1,000.00 RSD",
@@ -1223,8 +1224,13 @@ def test_labelled_price() -> None:
         "0,33l",
         "Price100.00 RSD",
         "# Hvala",
+        "# Kafe",
+        "domaća",
+        "Price99.90 RSD",
+        "# Rakija",
+        "Price1,050.50 RSD",
     )
-    layout = Layout("labelled_price", sections={"meni": "Jela", "pivo": "Piće"})
+    layout = Layout("labelled_price", sections={"meni": "Jela", "pivo": "Piće", "kafe": "Kafa"})
 
     assert read_dishes(lines, layout) == [
         Dish(name="Velika pljeskavica", price=1000, size="400 g", section="Jela"),
@@ -1232,6 +1238,8 @@ def test_labelled_price() -> None:
         Dish(name="Butter Chicken", price=860, section="Jela"),
         Dish(name="Mysore Pak", price=180, size="100 g", section="Jela"),
         Dish(name="Pivo", price=100, size="330 ml", section="Piće"),
+        Dish(name="Kafe", price=99, section="Kafa"),
+        Dish(name="Rakija", price=1050, section="Kafa"),
     ]
 
 
@@ -1248,6 +1256,9 @@ def test_by_diameter() -> None:
         "33",
         "cm",
         "840 din",
+        "50",
+        "cm",
+        "1.290 din",
         "# Omleti",
         "1",
         "# Jaja L",
@@ -1259,6 +1270,7 @@ def test_by_diameter() -> None:
     assert read_dishes(lines, Layout("by_diameter", sections=sections)) == [
         Dish(name="Totti (Capricciosa) 25 cm", price=520, section="Pizza"),
         Dish(name="Totti (Capricciosa) 33 cm", price=840, section="Pizza"),
+        Dish(name="Totti (Capricciosa) 50 cm", price=1290, section="Pizza"),
         Dish(name="Jaja L", price=230, section="Omleti"),
     ]
 
@@ -1271,6 +1283,7 @@ def test_glued_at_end() -> None:
         "ASAHI DRY (VOL. 5,0%) 0,33L340,00",
         "AMONG OTHERS (VOL. 0.5%)440,00",
         "REBRA & PEKARSKI / RIBS AND POTATOES 300G & 150G 1460,00",
+        "KOLENICA / PORK KNUCKLE1.460,00",
         "ZEMIČKA / BREAD (komad)80,00",
     )
 
@@ -1280,6 +1293,7 @@ def test_glued_at_end() -> None:
         Dish(name="ASAHI DRY", price=340, size="330 ml"),
         Dish(name="AMONG OTHERS", price=440),
         Dish(name="REBRA & PEKARSKI", price=1460, size="300 g"),
+        Dish(name="KOLENICA", price=1460),
         Dish(name="ZEMIČKA", price=80),
     ]
 

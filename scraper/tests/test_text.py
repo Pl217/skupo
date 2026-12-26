@@ -78,6 +78,7 @@ def test_a_menu_for_search_engines_is_read_without_the_dishes_that_have_no_price
         {"name": "Pasulj  400ml ", "description": "domaći", "offers": {"price": 565.0}},
         {"name": "Sutlijaš", "offers": None},
         {"name": "Gulaš", "offers": {"price": None}},
+        {"name": "Čorba", "offers": {"price": 0}},
         {"name": "Somun", "offers": {"price": 95}},
     ]
     menu = {"hasMenuSection": [{"name": "NA KAŠIKU ", "hasMenuItem": dishes}, {"name": "KAFA"}]}
