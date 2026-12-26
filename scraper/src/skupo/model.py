@@ -36,6 +36,7 @@ class Line:
     text: str
     heading: bool = False
     unsure: bool = False  # its price was hard to read in a picture
+    odd_price: bool = False  # its price can end in another digit than 0, also in a picture
 
 
 type Box = tuple[float, float, float, float]
@@ -58,6 +59,7 @@ class Area:
     one_dish: bool = False  # whose name can take several rows, and which can have two prices
     dotted: bool = False  # whether rows of dots lead to the prices, which are read as words
     sizes: bool = True  # whether the portions are printed clearly enough to read
+    odd_prices: bool = False  # whether prices can end in another digit than 0, such as "989"
     large: bool = False  # whether the print is large, which is read better when shown smaller
 
 

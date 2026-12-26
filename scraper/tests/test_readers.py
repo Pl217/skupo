@@ -1359,3 +1359,151 @@ def test_a_price_missing_for_a_piece_or_whole_is_not_guessed() -> None:
 
     with pytest.raises(ValueError, match="2 names do not fit 1 prices: Pepsi, Fanta"):
         read_dishes(lines, Layout("piece_and_whole"))
+
+
+def test_price_columns() -> None:
+    lines = _lines(
+        "Kontakt",
+        "300 RSD",
+        "# Pice",
+        "Pizza Sastojci M L XL XXL",
+        "Margarita",
+        "Pelat, kačkavalj, origano",
+        "300 RSD",
+        "490 RSD",
+        "800 RSD",
+        "1090 RSD",
+        "Kalcona",
+        "Pelat, kačkavalj, pavlaka",
+        "—",
+        "600 RSD",
+        "1050 RSD",
+        "1500 RSD",
+        "Kraljica",
+        "Pelat, šunka, jaje",
+        "—",
+        "500 RSD",
+        "1000 RSD",
+        "1550 / 2500* RSD",
+        "# Sendviči",
+        "Sendvič Sastojci Cena L XL XXL",
+        "Pohovani kačkavalj u somunu / tortilji",
+        "Somun ili tortilja, kačkavalj",
+        "400 / 490 RSD",
+        "600 RSD",
+        "1050 RSD",
+        "1500 RSD",
+        "Riblji štapići u somunu / tortilji",
+        "Riblji štapići, tartar",
+        "450 RSD",
+        "600 RSD",
+        "Somun",
+        "—",
+        "40 RSD",
+        "—",
+        "# Porcije",
+        "Stavka Sastojci Cena",
+        "Pomfrit",
+        "200g",
+        "200 RSD",
+    )
+
+    assert read_dishes(lines, Layout("price_columns")) == [
+        Dish(name="Margarita M", price=300, section="Pice"),
+        Dish(name="Margarita L", price=490, section="Pice"),
+        Dish(name="Margarita XL", price=800, section="Pice"),
+        Dish(name="Margarita XXL", price=1090, section="Pice"),
+        Dish(name="Kalcona L", price=600, section="Pice"),
+        Dish(name="Kalcona XL", price=1050, section="Pice"),
+        Dish(name="Kalcona XXL", price=1500, section="Pice"),
+        Dish(name="Kraljica M", price=500, section="Pice"),
+        Dish(name="Kraljica L", price=1000, section="Pice"),
+        Dish(name="Kraljica XL", price=1550, section="Pice"),
+        Dish(name="Kraljica XXL", price=2500, section="Pice"),
+        Dish(name="Pohovani kačkavalj u somunu", price=400, section="Sendviči"),
+        Dish(name="Pohovani kačkavalj u tortilji", price=490, section="Sendviči"),
+        Dish(name="Riblji štapići u somunu/tortilji", price=450, section="Sendviči"),
+        Dish(name="Somun", price=40, section="Sendviči"),
+        Dish(name="Pomfrit", price=200, size="200 g", section="Porcije"),
+    ]
+
+
+def test_prices_in_headings() -> None:
+    lines = _lines(
+        "# Giros",
+        "#standard",
+        "# Svinjski giros",
+        "# 350g / 450g",
+        "svinjsko meso, tortilja, pomfrit",
+        "# 480 RSD / 680 RSD",
+        "# Tortilja",
+        "# 560 rsd",
+        "# Nuggetsi (6/9 kom)",
+        "# 350g / 450g",
+        "# 595 RSD / 690 RSD",
+        "# Pomfrit (Mali / veliki)",
+        "# 150g / 250g",
+        "# 220 rsd / 280 rsd",
+        "# Krilca (mala / velika)",
+        "# 390 RSD",
+    )
+
+    assert read_dishes(lines, Layout("prices_in_headings", sections={"giros": "Giros"})) == [
+        Dish(name="Svinjski giros", price=480, size="350 g", section="Giros"),
+        Dish(name="Svinjski giros", price=680, size="450 g", section="Giros"),
+        Dish(name="Tortilja", price=560, section="Giros"),
+        Dish(name="Nuggetsi (6 kom)", price=595, size="350 g", section="Giros"),
+        Dish(name="Nuggetsi (9 kom)", price=690, size="450 g", section="Giros"),
+        Dish(name="Pomfrit (mali)", price=220, size="150 g", section="Giros"),
+        Dish(name="Pomfrit (veliki)", price=280, size="250 g", section="Giros"),
+        Dish(name="Krilca (mala/velika)", price=390, section="Giros"),
+    ]
+
+
+def test_portion_headings() -> None:
+    lines = _lines(
+        "650.00дин",
+        "# Predjela",
+        "# Selekcija sireva",
+        "1,090.00дин",
+        "Kravlji sir / koziji sir",
+        "# 240g",
+        "# Daska",
+        "2,390.00дин",
+        "# velika (600g)2,390.00дин",
+        "# mala (300g)1,390.00дин",
+        "# Ćevapi",
+        "# 5kom/150g295.00дин",
+        "# 10kom/300g590.00дин",
+        "# Prebranac",
+        "400.00дин",
+        "# Baklava",
+        "350.00дин",
+    )
+
+    assert read_dishes(lines, Layout("portion_headings", sections={"predjela": "Predjela"})) == [
+        Dish(name="Selekcija sireva", price=1090, size="240 g", section="Predjela"),
+        Dish(name="Daska", price=2390, size="600 g", section="Predjela"),
+        Dish(name="Daska", price=1390, size="300 g", section="Predjela"),
+        Dish(name="Ćevapi", price=295, size="150 g", section="Predjela"),
+        Dish(name="Ćevapi", price=590, size="300 g", section="Predjela"),
+        Dish(name="Prebranac", price=400, section="Predjela"),
+        Dish(name="Baklava", price=350, section="Predjela"),
+    ]
+
+
+def test_from_picture_with_prices_that_do_not_end_in_0() -> None:
+    lines = [
+        Line(text="1549", odd_price=True),
+        Line(text="Capricciosa", odd_price=True),
+        Line(text="989", odd_price=True),
+        Line(text="Supa 400"),
+        Line(text="1 UP 0.25 250"),
+    ]
+
+    assert read_dishes(lines, Layout("from_picture")) == [
+        Dish(name="Capricciosa", price=1549),
+        Dish(name="Capricciosa (manja)", price=989),
+        Dish(name="Supa", price=400),
+        Dish(name="UP", price=250, size="250 ml"),
+    ]

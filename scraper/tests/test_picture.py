@@ -98,6 +98,7 @@ def _read(
     sizes: bool = True,
     one_dish: bool = False,
     dotted: bool = False,
+    odd_prices: bool = False,
     large: bool = False,
 ) -> list[Line]:
     """Let Tesseract read these rows, a list per reading, each with its place from the top.
@@ -106,13 +107,20 @@ def _read(
         What becomes of them.
     """
     left = [
-        [module._Row(y=y, text=text, sure=90 - place) for y, text in rows]
+        [module._Row(y=y, text=text, sure=90 - place, odd=odd_prices) for y, text in rows]
         for place, rows in enumerate(readings)
     ]
     monkeypatch.setattr(module, "_READINGS", module._READINGS[: len(left)])
     monkeypatch.setattr(module, "_AT_ONCE", 1)
     monkeypatch.setattr(module, "_read", lambda *_arguments: left.pop(0))
-    area = Area(page=1, sizes=sizes, one_dish=one_dish, dotted=dotted, large=large)
+    area = Area(
+        page=1,
+        sizes=sizes,
+        one_dish=one_dish,
+        dotted=dotted,
+        odd_prices=odd_prices,
+        large=large,
+    )
     return picture_lines([_MENU], "latin", [area])
 
 
@@ -120,6 +128,20 @@ def test_the_price_most_readings_have_is_taken(monkeypatch: pytest.MonkeyPatch) 
     assert _read(
         monkeypatch, [(0.1, "Gulaš 300")], [(0.101, "Gulaš 900")], [(0.102, "Gulas 900 din")]
     ) == [Line(text="Gulaš 900")]
+
+
+def test_a_price_can_end_in_another_digit_than_0(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows: _Rows = [(0.1, "Rižoto 619"), (0.2, "Pica . . 989"), (0.3, "Vege"), (0.31, "49")]
+    dish: _Rows = [(0.1, "SUPER KOMBO"), (0.13, "Parče + piće 369")]
+
+    assert _read(monkeypatch, rows, rows, dotted=True, odd_prices=True) == [
+        Line(text="Rižoto 619", odd_price=True),
+        Line(text="Pica . . 989", odd_price=True),
+        Line(text="Vege 49", odd_price=True),
+    ]
+    assert _read(monkeypatch, dish, dish, one_dish=True, odd_prices=True) == [
+        Line(text="SUPER KOMBO Parče + piće 369", odd_price=True)
+    ]
 
 
 def test_a_price_without_a_majority_is_not_sure(monkeypatch: pytest.MonkeyPatch) -> None:

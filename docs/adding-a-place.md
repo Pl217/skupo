@@ -106,6 +106,7 @@ starts a new line, and bold text is a heading.
 | `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
+| `price_columns` | A table with `Pizza Sastojci M L XL` above it: `Lepinja` ↵ what is in it ↵ `300 RSD` ↵ `490 RSD` ↵ `—`, or one price below `Cena`. When `Cena` and sizes stand together, only `Cena` is read |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
@@ -125,6 +126,8 @@ starts a new line, and bold text is a heading.
 | `price_above` | `580 RSD` ↵ **Lepinja** |
 | `labelled_price` | **Lepinja** ↵ `200g` ↵ `Price1,000.00 RSD`, or `Cena: 180 RSD 100g` |
 | `by_diameter` | `1` ↵ **Kapričoza** ↵ `33` ↵ `cm` ↵ `840 din`, for each size |
+| `portion_headings` | **Lepinja** ↵ `400.00дин` ↵ **300g**, or **150g295.00дин** for each portion |
+| `prices_in_headings` | **Lepinja** ↵ **350g / 450g** ↵ **480 RSD / 680 RSD**, or a name with a choice, such as **Pomfrit (mali / veliki)** |
 | `price_in_heading` | **Lepinja** ↵ **560,00 din.**, maybe with a heading for each size |
 | `heading_or_line` | **Lepinja**, or an ordinary line ↵ `1130` |
 | `whole_and_half` | **Lepinja** ↵ `410 RSD`, or `280 RSD – 380 RSD` for half and a whole portion |
@@ -165,7 +168,7 @@ If none fits, write a new one in `scraper/src/skupo/readers.py`, with tests, and
 The scraper reads a picture with Tesseract five times, at different sizes, and takes the price that
 most readings agree on. It holds the menu back when:
 
-- the readings do not agree, or a price does not end in 0;
+- the readings do not agree, or a price does not end in 0 where it should;
 - a name is only nearly one that is known and has another price: that can be another dish;
 - a dish is missing and a new one in the same section has the same price: that can be one dish
   whose name was misread.
@@ -189,6 +192,7 @@ Each of the `areas` has:
 | `columns`, `rows` | Pairs of where they start and end, in percent of the page. On a very long page, `rows` can go on in the next part, up to 200 |
 | `one_dish` | `true` for a part with a single dish. Its name can take several rows, and a second, lower price is a small portion |
 | `dotted` | `true` for rows of dots between the dish and its price, which are read as words |
+| `odd_prices` | `true` when prices can end in another digit than 0, such as `989`. Then a misread last digit is not noticed, so use it only where it is needed |
 | `large` | `true` when the letters are large, about 2% of the height of the page. They are read better when shown smaller |
 | `sizes` | `false` to ignore portions that are printed too small to read |
 

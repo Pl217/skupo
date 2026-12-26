@@ -59,7 +59,7 @@ def _numbers(
 ) -> Iterator[tuple[int, int]]:
     if place.script:  # where a portion can look like a price, because its unit was misread
         for at, line in enumerate(lines):
-            if hit := price_in(line.text):
+            if hit := price_in(line.text, odd=line.odd_price):
                 yield at, int(re.sub(r"\D", "", hit[1]))
         return
     known = {dish.price for dish in dishes}

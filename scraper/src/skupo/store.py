@@ -151,6 +151,7 @@ def _areas(row: dict[object, object]) -> Iterator[Area]:
                 dotted=row.get("dotted") is True,
                 large=row.get("large") is True,
                 sizes=row.get("sizes") is not False,
+                odd_prices=row.get("odd_prices") is True,
             )
 
 

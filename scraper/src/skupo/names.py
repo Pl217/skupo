@@ -36,6 +36,11 @@ _PRICE = re.compile(
     r"(?<![\d,])(?<![^.]\.)([1-9]\d?[.,]?\d{2}0|[1-9]\d?0)(?:[.,][0oоOО]{2})?(?![\d%]|[.,]\d|\s?(?:gr?|гр|ml|мл)\b)",  # noqa: RUF001
     re.IGNORECASE,
 )
+# The same where prices need not end in 0, such as "989".
+_ANY_PRICE = re.compile(
+    r"(?<![\d.,])([1-9]\d?[.,]?\d{3}|[1-9]\d{1,2})(?![\d%]|[.,]\d|\s?(?:gr?|cm|ml|l)\b)",
+    re.IGNORECASE,
+)
 _CURRENCY = re.compile(r"^\W*(?:(?:din|дин|[acdenoprs]{2,3}|[cnrs]{1,2}i)\b\.?)?", re.IGNORECASE)
 _DINARS = re.compile(r"\s?(?:ди|[acdenoprs]{3}\b)", re.IGNORECASE)  # RSD in small print is a blur
 
@@ -120,24 +125,24 @@ def size_in(text: str) -> str | None:
     return f"{amount * factor:g} {unit}"
 
 
-def price_in(text: str) -> re.Match[str] | None:
-    """Find the price in a row of a picture.
+def price_in(text: str, *, odd: bool = False) -> re.Match[str] | None:
+    """Find the price in a row of a picture. Only with `odd` can it end in another digit than 0.
 
     Returns:
         The last number that can be one, but rather one with its currency than one without.
     """
-    hits = [*_PRICE.finditer(text)]
+    hits = [*(_ANY_PRICE if odd else _PRICE).finditer(text)]
     marked = [hit for hit in hits if _DINARS.match(text, hit.end())]
     return next(reversed(marked or hits), None)
 
 
-def without_price(text: str) -> str:
+def without_price(text: str, *, odd: bool = False) -> str:
     """Take out the price that `price_in` finds, and its currency.
 
     Returns:
         The rest of the text.
     """
-    hit = price_in(text)
+    hit = price_in(text, odd=odd)
     return f"{text[: hit.start()]} {_CURRENCY.sub(' ', text[hit.end() :])}" if hit else text
 
 

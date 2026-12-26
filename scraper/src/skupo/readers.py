@@ -78,9 +78,9 @@ _GLUED_DRINK = re.compile(r"(\D.*?)\s?(0,0[35]|0,25|0,[2357]|1/1)?(\d{2,3})")
 _ALL_SIZES = re.compile(r"\d+ (?:k?g|gr)\b")
 _FILLING = re.compile(r"(?!dodatak)(\S.*?) - (\d{3,4}) din")
 _DINARS = re.compile(r"\s?ди", re.IGNORECASE)
-_REAL = re.compile(r"[^\W\d_]{3}|7 ?[Uu]p")
+_REAL = re.compile(r"[^\W\d_]{3}|7 ?[Uu]p|^UP$")
 _REAL_END = re.compile(  # an age can stand last: "Chivas Regal 12", "Aberlour 12YO"
-    r"[^\W\d_]{3}|7 ?[Uu]p$|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
+    r"[^\W\d_]{3}|7 ?[Uu]p$|^UP$|^\d{2}$|^(?:\d{1,2}YO|XO|VS)$"
 )
 _NO_SIZE = re.compile(r"[2-9]\d{3} ml|\d g")  # a lost comma ("0,7l") or digit
 _DINAR_PRICE = re.compile(r"(?<![\d.,])([1-9] \d{3}|[1-9]\d?\.?\d{3}|[1-9]\d{1,2})\s*дин\b\.?")
@@ -128,6 +128,13 @@ _SPACED_PRICE = re.compile(
 _PORTIONS_IN_ROW = re.compile(rf"(\S.*?)\s{{2,}}({_NUMBER}(?:/{_NUMBER})?) din")
 _TWO_WEIGHTS = re.compile(r"\s+(\d+)g?/(\d+)g$", re.IGNORECASE)
 _PRICES_THEN_CATEGORY = re.compile(rf"({_NUMBER}(?:/{_NUMBER})?) ?din")
+_SIZE_COLUMNS = re.compile(r"\S.*? (Cena(?=\s|$)|(?:(?:M|L|XL|XXL)(?:\s|$)){2,}).*")
+_COLUMN_PRICE = re.compile(r"\u2014|(\d+(?: / \d+)*)\*? RSD")
+_RSD_PRICES = re.compile(r"(\d+) RSD(?: / (\d+) RSD)?", re.IGNORECASE)
+_WEIGHTS_LINE = re.compile(r"(\d+ ?g)(?: / (\d+ ?g))?", re.IGNORECASE)
+_CHOICE = re.compile(r"(.+) \((\S+?) ?/ ?(\S+)( kom)?\)")
+_DINAR_LINE = re.compile(r"(.*?)(\d{1,2},\d{3}|\d{2,3})\.00дин")
+_AMOUNT_LINE = re.compile(r"\d+ ?(?:g|ml)\.?")
 _LONGEST_NAME = 100  # anything longer is a paragraph about the food
 LOWEST_PRICE = 50  # dinars; menus with less are nearly always missing a digit
 _PIZZA_SIZES = ("mala", "srednja", "velika")
@@ -739,6 +746,118 @@ def sizes_in_heading(lines: Sequence[Line]) -> Iterator[Dish]:
             yield Dish(name=name, price=int(price), size=size_in(f"{weight} g"))
 
 
+def price_columns(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read tables: "Pizza Sastojci M L XL", then a dish, what is in it, and "300 RSD" per column.
+
+    A dash stands for a size that there is not. "1550 / 2500* RSD" in the last column means that all
+    prices of the row belong one column further left. Below "Cena" only that column counts, also
+    when sizes follow, and two prices in it are the two dishes of a name with a choice.
+
+    Yields:
+        One dish per price.
+    """
+    labels: Sequence[str] = ()
+    about: list[str] = []
+    cells: list[Sequence[str]] = []
+    for line in [*lines, Line(text="", heading=True)]:
+        price = _COLUMN_PRICE.fullmatch(line.text)
+        if price and about and (len(about) > 1 or price[1]):
+            cells.append(price[1].split(" / ") if price[1] else ())
+            continue
+        if cells:
+            yield from _columns_of(about, labels, cells)
+            about = []
+            cells = []
+        if line.heading:
+            labels = ()
+            about = []
+        elif hit := _SIZE_COLUMNS.fullmatch(line.text):
+            labels = [str(label) for label in hit[1].split()]
+            about = []
+        elif labels:
+            about.append(line.text)
+
+
+def _columns_of(
+    about: Sequence[str], labels: Sequence[str], cells: Sequence[Sequence[str]]
+) -> Iterator[Dish]:
+    name, *rest = about
+    size = size_in(" ".join(rest))
+    if labels == ["Cena"]:
+        name = re.sub(r"\s*/\s*", "/", name)
+        choice = _split_name(name) if len(cells[0]) > 1 else []
+        for each, price in zip(choice or [name] * len(cells[0]), cells[0], strict=False):
+            yield Dish(name=clean(each), price=int(price), size=size)
+        return
+    prices = [price for cell in cells for price in cell or [""]]
+    if len(prices) > len(labels):
+        prices = [price for price in prices if price]
+    for label, price in zip(labels, prices, strict=False):
+        if price:
+            yield Dish(name=f"{clean(name)} {label}", price=int(price))
+
+
+def prices_in_headings(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read headings only: "Giros", "350g / 450g" and "480 RSD / 680 RSD".
+
+    A name can have a choice instead: "Pomfrit (mali / veliki)", "Nuggetsi (6/9 kom)".
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    weights: Sequence[str] = ()
+    for line in lines:
+        if not line.heading:
+            continue
+        if hit := _WEIGHTS_LINE.fullmatch(line.text):
+            weights = [str(weight) for weight in hit.groups() if weight]
+        elif hit := _RSD_PRICES.fullmatch(line.text):
+            choice = _CHOICE.fullmatch(name) if hit[2] else None
+            for at, price in enumerate(filter(None, hit.groups())):
+                each = (
+                    f"{choice[1]} ({choice[2 + at].strip().lower()}{choice[4] or ''})"
+                    if choice
+                    else re.sub(r"\s*/\s*", "/", name)
+                )
+                size = size_in(weights[at]) if weights else None
+                yield Dish(name=clean(each), price=int(price), size=size)
+        else:
+            name = line.text
+            weights = ()
+
+
+def portion_headings(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a dish in a heading, "650.00дин", and "300g" in a heading.
+
+    With several portions, each has a heading with its price: "10kom/300g590.00дин". A price above
+    them is that of one of them.
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    dish: Dish | None = None
+    for line in [*lines, Line(text="", heading=True)]:
+        hit = _DINAR_LINE.fullmatch(line.text)
+        if hit and name:
+            price = int(hit[2].replace(",", ""))
+            if line.heading:
+                dish = None
+                yield Dish(name=name, price=price, size=size_in(hit[1]))
+            else:
+                dish = Dish(name=name, price=price)
+        elif line.heading:
+            if dish:
+                yield (
+                    replace(dish, size=size_in(line.text))
+                    if _AMOUNT_LINE.fullmatch(line.text)
+                    else dish
+                )
+                dish = None
+            name = clean(line.text)
+
+
 def named_sizes(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read pizzas in a heading, with "Mala 26 · Srednja 36 · Porodična 46710 - 860 - 1350" below.
 
@@ -933,7 +1052,7 @@ def _prices(lines: Sequence[Line]) -> list[re.Match[str] | None]:
     Returns:
         One entry per line. Where most prices say "дин", other numbers are portions.
     """
-    hits = [None if line.heading else price_in(line.text) for line in lines]
+    hits = [None if line.heading else price_in(line.text, odd=line.odd_price) for line in lines]
     dinars = [
         hit if hit and _DINARS.match(line.text, hit.end()) else None
         for line, hit in zip(lines, hits, strict=True)
@@ -967,7 +1086,7 @@ def from_picture(lines: Sequence[Line]) -> Iterator[Dish]:
         if dish:
             yield dish
             dish = None
-        around = without_price(line.text)
+        around = without_price(line.text, odd=line.odd_price)
         rest = _words(around)
         names = (
             [rest]
@@ -1187,6 +1306,9 @@ READERS: dict[str, Reader] = {
     "variants": variants,
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,
+    "price_columns": price_columns,
+    "prices_in_headings": prices_in_headings,
+    "portion_headings": portion_headings,
     "named_sizes": named_sizes,
     "heading_or_line": heading_or_line,
     "price_in_heading": price_in_heading,

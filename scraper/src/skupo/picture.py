@@ -96,15 +96,16 @@ class _Row:
     y: float
     text: str
     sure: float
+    odd: bool = False  # whether its price can end in another digit than 0
 
     @property
     def price(self) -> str | None:
-        hit = price_in(self.text)
+        hit = price_in(self.text, odd=self.odd)
         return re.sub(r"[.,]", "", hit[1]) if hit else None
 
     @property
     def size(self) -> str | None:
-        return size_in(without_price(self.text))
+        return size_in(without_price(self.text, odd=self.odd))
 
 
 def _run(command: Sequence[str], body: bytes) -> bytes:
@@ -152,10 +153,10 @@ def _same_row(area: Area) -> float:
     return _SAME_LARGE_ROW if area.large else _SAME_ROW
 
 
-def _rows(words: Iterable[_Word], near: float) -> Iterator[_Row]:
+def _rows(words: Iterable[_Word], area: Area) -> Iterator[_Row]:
     rows: list[list[_Word]] = []
     for word in sorted(words, key=lambda word: word.y):
-        if rows and word.y - rows[-1][0].y < near:
+        if rows and word.y - rows[-1][0].y < _same_row(area):
             rows[-1].append(word)
         else:
             rows.append([word])
@@ -165,6 +166,7 @@ def _rows(words: Iterable[_Word], near: float) -> Iterator[_Row]:
             y=statistics.mean(word.y for word in row),
             text=_spelled(" ".join(word.text for word in row)),
             sure=statistics.mean(word.sure for word in row),
+            odd=area.odd_prices,
         )
 
 
@@ -209,7 +211,7 @@ def _read(page: _Page, area: Area, reading: tuple[float, str], language: str) ->
                 for word in found
                 if _WORD.search(word["text"] or "") and len(word["text"]) < _TOO_LONG
             ),
-            _same_row(area),
+            area,
         )
     )
 
@@ -242,7 +244,7 @@ def _shared(text: str, words: Counter[str]) -> int:
     return sum(1 if words[word] >= _ENOUGH else -1 for word in _words_in(text))
 
 
-def _without_noise(text: str, words: Counter[str]) -> str:
+def _without_noise(row: _Row, words: Counter[str]) -> str:
     """Drop the words only one reading has: a row of dots is read differently each time.
 
     Returns:
@@ -250,12 +252,12 @@ def _without_noise(text: str, words: Counter[str]) -> str:
     """
     rest = " ".join(
         part
-        for part in text.split()
+        for part in row.text.split()
         if not (found := _words_in(part))
-        or price_in(part)  # "3.400,00rsd"
+        or price_in(part, odd=row.odd)  # "3.400,00rsd"
         or any(words[word] >= _ENOUGH for word in found)
     )
-    return rest if _words_in(without_price(rest)) else text
+    return rest if _words_in(without_price(rest, odd=row.odd)) else row.text
 
 
 def _agreed(readings: Sequence[Sequence[_Row]], area: Area) -> list[tuple[float, Line]]:
@@ -288,9 +290,10 @@ def _agreed(readings: Sequence[Sequence[_Row]], area: Area) -> list[tuple[float,
                 *(r.size == size, r.sure),
             ),
         )
-        text = _without_noise(best.text, words) if area.dotted else best.text
+        text = _without_noise(best, words) if area.dotted else best.text
         text = text if size else without_sizes(text)  # small print, seldom read well
-        rows.append((best.y, Line(text=text, unsure=best.price != price or odd == "odd")))
+        unsure = best.price != price or odd == "odd"
+        rows.append((best.y, Line(text=text, unsure=unsure, odd_price=area.odd_prices)))
     return rows
 
 
@@ -340,9 +343,9 @@ def _lines(rows: Sequence[tuple[float, Line]]) -> Iterator[Line]:
             above = (y, line)
         elif (
             not _letters(line.text)
-            and price_in(line.text)
+            and price_in(line.text, odd=line.odd_price)
             and y - above[0] < _NEXT_ROW
-            and not price_in(above[1].text)
+            and not price_in(above[1].text, odd=line.odd_price)
         ):
             unsure = above[1].unsure or line.unsure
             yield replace(line, text=f"{above[1].text} {line.text}", unsure=unsure)
@@ -361,15 +364,16 @@ def _one_dish(rows: Sequence[Line]) -> Iterator[Line]:
         Its larger price alone, if there are two, then the whole name with the other price. Without
         a price, only the rows that may have one.
     """
-    priced = [(hit[1], line.unsure) for line in rows if (hit := price_in(line.text))]
+    odd = any(line.odd_price for line in rows)
+    priced = [(hit[1], line.unsure) for line in rows if (hit := price_in(line.text, odd=odd))]
     if not priced:
         yield from (line for line in rows if line.unsure)
         return
     *larger, (price, unsure) = priced
     for each, not_sure in larger:
-        yield Line(text=each, unsure=not_sure)
-    name = " ".join(" ".join(without_price(line.text) for line in rows).split())
-    yield Line(text=f"{name} {price}", unsure=unsure)
+        yield Line(text=each, unsure=not_sure, odd_price=odd)
+    name = " ".join(" ".join(without_price(line.text, odd=odd) for line in rows).split())
+    yield Line(text=f"{name} {price}", unsure=unsure, odd_price=odd)
 
 
 def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) -> list[Line]:
