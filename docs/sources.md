@@ -19,8 +19,9 @@ When a menu comes from a helper site, visitors see its name and the date of the 
 | Site | What it has | Date of a menu | Watch out for |
 | --- | --- | --- | --- |
 | niskimeni.rs | Price lists that restaurants upload, as PDFs or pictures, on api.niskimeni.rs | From the file | Hidden text in a PDF that differs from what one sees. Its pages also hold the owners' contact details: never publish or commit them |
-| app.emeni.rs | Menus that guests open with a QR code. The page's data has every dish and price, also without scripts | In its sitemap.xml, which lists only some of the menus | Offers, coupons and prices for delivery services can stand among the dishes. It has six menus from Niš: Walter Delta Planet, Walter Tempo Plus, Burrito Madre, Kafana Ponoć Galerija, The HUB and Rubikon. A menu here does not show that the place exists: Kafana Ponoć Galerija is not on Google Maps. For The HUB, its own site is better: this menu has no date and other prices. No older copies of the six are on archive.org |
+| app.emeni.rs | Menus that guests open with a QR code. The page's data has every dish and price, also without scripts | In its sitemap.xml, which lists only some of the menus | Offers, coupons and prices for delivery services can stand among the dishes. It has seven menus from Niš: Vinik, Walter Delta Planet, Walter Tempo Plus, Burrito Madre, Kafana Ponoć Galerija, The HUB and Rubikon. A menu here does not show that the place exists: Kafana Ponoć Galerija is not on Google Maps. For The HUB, its own site is better: this menu has no date and other prices. No older copies of them are on archive.org |
 | kudanaklopu.com | Menus typed in as text | "Datum poslednjeg ažuriranja" on the page | Many menus are copies from a delivery service, with its higher prices, and nothing says so. Compare every one before using it |
+| postopice.rs (PoštoPiće) | Menus that people type in from photos and restaurants' sites, for all of Serbia | Month of the menu, on the page | Do not use it. Its terms forbid programs that collect its prices, and building another database from them, unless its owners agree in writing |
 
 ## Comparing with a delivery service
 
@@ -103,6 +104,7 @@ Do not open these, by hand or by program.
 | brzahranatron.com | Tron's old address. Shows the files of unrelated sites |
 | beerbliotekameni.carrd.co | Looks suspicious, and Beerblioteka is closed |
 | flertkodsremca.rs | Probably hacked: its robots.txt lists five sitemaps with random numbers, as spam does, and the page is empty |
+| svajcarija.rs | Firefox warns that it is a deceptive site |
 | kafanagalija.com | Not Kafana Galija's site, which is kafanagalija.rs |
 | burrito.rs | Refuses programs in its robots.txt |
 | Biser's Cyrillic address, which starts with `xn--` | Cannot be checked by eye. Ask the restaurant first |

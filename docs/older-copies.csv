@@ -1,5 +1,7 @@
 place,copy_date,address,read_with_current_settings
 3m-food,2024-12-03,https://api.niskimeni.rs/storage/pricelists/1733266268.jpg,no
+azzurri,2023-08-20,https://web.archive.org/web/20230820163259/http://azzurri.rs/,yes
+azzurri,2024-11-22,https://web.archive.org/web/20241122033613/http://azzurri.rs/,yes
 bocconcino,2025-02-16,https://web.archive.org/web/20250216211342/https://bocconcino.rs/jelovnik/,yes
 bocconcino,2025-05-24,https://web.archive.org/web/20250524121935/https://bocconcino.rs/jelovnik/,yes
 bocconcino,2025-09-15,https://web.archive.org/web/20250915025444/https://bocconcino.rs/jelovnik/,yes
@@ -375,6 +377,8 @@ nemir,2026-09-18,https://web.archive.org/web/20260918184438/https://pivnicanemir
 nemir,2026-09-18,https://web.archive.org/web/20260918184442/https://pivnicanemir.com/hrana/predjela/,yes
 nemir,2026-09-18,https://web.archive.org/web/20260918184446/https://pivnicanemir.com/hrana/burgeri/,yes
 nemir,2026-09-18,https://web.archive.org/web/20260918184457/https://pivnicanemir.com/hrana/dorucak/,yes
+new-delhi,2026-07-29,https://web.archive.org/web/20260729085248/https://newdelhi.rs/jelovnik/hrana/,yes
+new-delhi,2026-07-29,https://web.archive.org/web/20260729085304/https://newdelhi.rs/jelovnik/pice/,yes
 night-and-day,2018-07-21,https://web.archive.org/web/20180630085414/http://nightandday.rs:80/Pice,yes
 night-and-day,2018-07-21,https://web.archive.org/web/20180717072437/http://nightandday.rs:80/Salate,yes
 night-and-day,2018-07-21,https://web.archive.org/web/20180717072442/http://nightandday.rs:80/Slatke%20pala%C4%8Dinke,yes
@@ -508,6 +512,13 @@ riva,2026-01-13,https://web.archive.org/web/20260113130353/https://riva.rs/meni/
 roberto,2023-03-26,https://web.archive.org/web/20230326065156/https://trattoriadaroberto.rs/menu/,yes
 roberto,2024-11-10,https://web.archive.org/web/20241110160521/https://trattoriadaroberto.rs/menu/,yes
 roberto,2026-08-19,https://web.archive.org/web/20260819213511/https://trattoriadaroberto.rs/menu/,yes
+rostiljko,2018-11-14,https://web.archive.org/web/20181114111533/http://www.rostiljko.rs:80/,yes
+rostiljko,2019-07-20,https://web.archive.org/web/20190720032711/http://www.rostiljko.rs/,yes
+rostiljko,2020-04-27,https://web.archive.org/web/20200427081534/http://rostiljko.rs:80/,yes
+rostiljko,2022-06-25,https://web.archive.org/web/20220625211718/https://rostiljko.rs/,yes
+rostiljko,2023-06-06,https://web.archive.org/web/20230606074034/https://rostiljko.rs/,yes
+rostiljko,2024-08-04,https://web.archive.org/web/20240804053547/https://www.rostiljko.rs/,yes
+rostiljko,2026-04-19,https://web.archive.org/web/20260419022845/https://www.rostiljko.rs/,yes
 sale-amfora,2017-07-23,https://web.archive.org/web/20170723231949/http://www.saleamfora.rs:80/meni,yes
 sale-amfora,2022-12-01,https://web.archive.org/web/20221201233137/https://www.saleamfora.rs/meni,yes
 sale-amfora,2023-09-25,https://web.archive.org/web/20230925194947/https://www.saleamfora.rs/meni,yes

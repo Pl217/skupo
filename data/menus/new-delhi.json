@@ -1,0 +1,19 @@
+{"copies": [{"date": "2026-07-29", "origin": "archive", "last_seen": "2026-12-26"}],
+"items": [
+{"id": "butter chicken", "name": "Butter Chicken", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 860}]},
+{"id": "chicken curry", "name": "Chicken Curry", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 700}]},
+{"id": "kerala parotta", "name": "Kerala Parotta", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 80}]},
+{"id": "chicken kothu parotta", "name": "Chicken Kothu Parotta", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 700}]},
+{"id": "chicken biriyani", "name": "Chicken Biriyani", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 890}]},
+{"id": "vegetable biriyani", "name": "Vegetable Biriyani", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 890}]},
+{"id": "samosa", "name": "Samosa", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 500}]},
+{"id": "mysore pak", "name": "Mysore Pak", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 180, "size": "100 g"}]},
+{"id": "carrot halwa", "name": "Carrot Halwa", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 300, "size": "100 g"}]},
+{"id": "indijski caj", "name": "Indijski Čaj", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 100}]},
+{"id": "mint lime", "name": "Mint Lime", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 190}]},
+{"id": "sweet lassi", "name": "Sweet Lassi", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 300}]},
+{"id": "mango lassi", "name": "Mango Lassi", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 360}]},
+{"id": "cokoladni sejk", "name": "Čokoladni Šejk", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 300}]},
+{"id": "date delight", "name": "Date Delight", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 300}]},
+{"id": "avocado chill", "name": "Avocado Chill", "kind": "drink", "section": "Piće", "history": [{"date": "2026-07-29", "price": 300}]}
+]}

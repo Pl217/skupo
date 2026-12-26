@@ -1,0 +1,12 @@
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2026-03-25"}],
+"items": [
+{"id": "margherita", "name": "Margherita", "kind": "food", "section": "Crvene pice", "history": [{"date": "2026-12-26", "price": 650}]},
+{"id": "margherita con aglio e peperoni nislijka", "name": "Margherita con Aglio e peperoni - Nišlijka", "kind": "food", "section": "Crvene pice", "history": [{"date": "2026-12-26", "price": 650}]},
+{"id": "prosciutto e funghi kapri", "name": "Prosciutto e Funghi - Kapri", "kind": "food", "section": "Crvene pice", "history": [{"date": "2026-12-26", "price": 750}]},
+{"id": "bresaola rukola i govedji prsut", "name": "Bresaola - Rukola i goveđi pršut", "kind": "food", "section": "Crvene pice", "history": [{"date": "2026-12-26", "price": 1250}]},
+{"id": "rucola e crudo mario rukola i prsut", "name": "Rucola e Crudo - Mario (rukola i pršut)", "kind": "food", "section": "Crvene pice", "history": [{"date": "2026-12-26", "price": 1050}]},
+{"id": "marinara con tonno posna tunjevina", "name": "Marinara con Tonno - Posna tunjevina", "kind": "food", "section": "Pice sa ribom", "history": [{"date": "2026-12-26", "price": 690}]},
+{"id": "napoli par te no pea", "name": "Napoli - Par-te-no-pea", "kind": "food", "section": "Pice sa ribom", "history": [{"date": "2026-12-26", "price": 910}]},
+{"id": "salamino", "name": "Salamino", "kind": "food", "section": "Bele pice", "history": [{"date": "2026-12-26", "price": 1050}]},
+{"id": "speck e fontina tri sira prsuta", "name": "Speck e Fontina - Tri sira pršuta", "kind": "food", "section": "Bele pice", "history": [{"date": "2026-12-26", "price": 1050}]}
+]}

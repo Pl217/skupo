@@ -4692,5 +4692,224 @@
       "Salate": "prices",
       "Dodaci": "portions"
     }
+  },
+  {
+    "slug": "azzurri",
+    "name": "Azzurri",
+    "address": "Bulevar Nemanjića 5",
+    "url": "https://azzurri.rs/",
+    "reader": "by_diameter",
+    "sections": {
+      "pizza": "Pice",
+      "pasta penne rigate": "Paste",
+      "sendvic": "Sendviči",
+      "tortilja": "Tortilje",
+      "dorucak tortilja": "Doručak tortilja",
+      "omleti": "Omleti",
+      "palacinke": "Slane palačinke",
+      "dezerti": "Dezerti",
+      "dodaci": "Dodaci"
+    },
+    "renamed": {
+      "bari": "bari sendvic",
+      "brescia (sendvici)": "brescia",
+      "cheese cake": "cheesecake"
+    }
+  },
+  {
+    "slug": "pizza-mario",
+    "name": "Pizza Mario",
+    "address": "Dragutina Mitića 7, Gornje Međurovo",
+    "url": "https://www.pizzamarionis.com/meni/jelovnik.pdf",
+    "shown_at": "https://www.pizzamarionis.com/",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "areas": [
+      {
+        "page": 1,
+        "title": "Crvene pice",
+        "rows": [
+          [
+            16,
+            33.5
+          ]
+        ],
+        "columns": [
+          [
+            8,
+            97
+          ]
+        ]
+      },
+      {
+        "page": 1,
+        "title": "Crvene pice",
+        "rows": [
+          [
+            39,
+            49.5
+          ]
+        ],
+        "columns": [
+          [
+            8,
+            97
+          ]
+        ]
+      },
+      {
+        "page": 1,
+        "title": "Pice sa ribom",
+        "rows": [
+          [
+            54,
+            63.8
+          ]
+        ],
+        "columns": [
+          [
+            8,
+            97
+          ]
+        ]
+      },
+      {
+        "page": 1,
+        "title": "Bele pice",
+        "rows": [
+          [
+            67.8,
+            78
+          ]
+        ],
+        "columns": [
+          [
+            8,
+            97
+          ]
+        ]
+      }
+    ],
+    "names": {
+      "Crvene pice": {
+        "margherita con aglio e peperoni nislijka": "Margherita con Aglio e peperoni - Nišlijka",
+        "prosciutto e funghi kapri": "Prosciutto e Funghi - Kapri",
+        "bresaola rukola govedji prsut": "Bresaola - Rukola i goveđi pršut",
+        "rucola e crudo mario rukola prsut": "Rucola e Crudo - Mario (rukola i pršut)"
+      },
+      "Pice sa ribom": {
+        "marinara con tonno posna tunjevina": "Marinara con Tonno - Posna tunjevina",
+        "napoli par te no pea": "Napoli - Par-te-no-pea"
+      },
+      "Bele pice": {
+        "speck e fontina tri sira prsuta": "Speck e Fontina - Tri sira pršuta"
+      }
+    }
+  },
+  {
+    "slug": "rostiljko",
+    "name": "Roštiljko",
+    "address": "Uroša Predića 15",
+    "url": "https://www.rostiljko.rs/",
+    "reader": "labelled_price",
+    "sections": {
+      "meni": "Jela",
+      "nisko pivo": "Piće"
+    },
+    "drinks_start_at": [
+      "nisko pivo"
+    ],
+    "lowest_price": 30
+  },
+  {
+    "slug": "kolektiv",
+    "name": "Kolektiv Brewery",
+    "address": "Milorada Veljkovića Špaje 1",
+    "url": "https://kolektivbrewery.rs/",
+    "reader": "glued_at_end",
+    "drinks_start_at": [
+      "topli napici"
+    ],
+    "food_starts_at": [
+      "hrana"
+    ],
+    "sections": {
+      "topli napici": "Topli napici",
+      "sokovi": "Sokovi",
+      "vode": "Voda",
+      "energetska pica": "Energetska pića",
+      "zestoka pica": "Žestoka pića",
+      "vina": "Vino i sajder",
+      "flasirana i piva u limenci": "Pivo u flaši i limenci",
+      "tocena piva": "Točeno pivo",
+      "hrana": "Hrana"
+    }
+  },
+  {
+    "slug": "new-delhi",
+    "name": "New Delhi",
+    "address": "Milentijeva 2",
+    "url": "https://newdelhi.rs/jelovnik/hrana/",
+    "more_pages": [
+      "https://newdelhi.rs/jelovnik/pice/"
+    ],
+    "reader": "labelled_price",
+    "drinks_start_at": [
+      "pica"
+    ],
+    "sections": {
+      "hrana": "Hrana",
+      "pica": "Piće"
+    }
+  },
+  {
+    "slug": "vinik",
+    "name": "Vinik",
+    "address": "Borska 128",
+    "url": "https://app.emeni.rs/1756",
+    "source": "app.emeni.rs",
+    "reader": "price_below",
+    "drinks_start_at": [
+      "kafe",
+      "trivanovic vina"
+    ],
+    "food_starts_at": [
+      "hladna predjela"
+    ],
+    "sections": {
+      "kafe": "Kafa",
+      "vode": "Voda",
+      "sokovi": "Sokovi",
+      "prirodni sokovi": "Prirodni sokovi",
+      "rakije": "Rakija",
+      "zestoka pica": "Žestoka pića",
+      "viski": "Viski",
+      "konjak": "Konjak",
+      "piva": "Pivo",
+      "cideri": "Sajder",
+      "vina bovin": "Vina Bovin",
+      "vina tikves": "Vina Tikveš",
+      "vina aleksic": "Vina Aleksić",
+      "vina": "Vina",
+      "sampanjci i prosseco": "Šampanjac i proseko",
+      "hladna predjela": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "salate": "Salate",
+      "jela po porud": "Jela po porudžbini",
+      "dry age specijali": "Odležano meso",
+      "speci sa rostilja": "Roštilj",
+      "kolaci": "Kolači",
+      "prilozi": "Prilozi",
+      "corbe": "Čorbe",
+      "dorucak": "Doručak",
+      "vinik specijali": "Specijaliteti",
+      "riba": "Riba",
+      "obrok salate": "Obrok salate",
+      "hleb": "Hleb",
+      "trivanovic vina": "Vina Trivanović",
+      "zvonko bogdan": "Zvonko Bogdan",
+      "aleksandrovic vina": "Vina Aleksandrović"
+    }
   }
 ]
