@@ -132,6 +132,9 @@ _SIZE_COLUMNS = re.compile(r"\S.*? (Cena(?=\s|$)|(?:(?:M|L|XL|XXL)(?:\s|$)){2,})
 _COLUMN_PRICE = re.compile(r"\u2014|(\d+(?: / \d+)*)\*? RSD")
 _RSD_PRICES = re.compile(r"(\d+) RSD(?: / (\d+) RSD)?", re.IGNORECASE)
 _WEIGHTS_LINE = re.compile(r"(\d+ ?g)(?: / (\d+ ?g))?", re.IGNORECASE)
+_GLUED_RSD = re.compile(r"(\S.*?)([1-9]\d?\.\d{3}|[1-9]\d{1,2}) RSD\b.*")
+_PATTIES = re.compile(r"(\D+)\d×\d+ g")  # noqa: RUF001 - the sign as on the site
+_BADGE = re.compile(r"\s+(?:Bestseller|Signature|Novo)$")
 _CHOICE = re.compile(r"(.+) \((\S+?) ?/ ?(\S+)( kom)?\)")
 _DINAR_LINE = re.compile(r"(.*?)(\d{1,2},\d{3}|\d{2,3})\.00дин")
 _AMOUNT_LINE = re.compile(r"\d+ ?(?:g|ml)\.?")
@@ -797,6 +800,29 @@ def _columns_of(
             yield Dish(name=f"{clean(name)} {label}", price=int(price))
 
 
+def price_after_size(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Sweet Potato 250g410 RSD", and "Double2×70 g710 RSD" below a burger in a heading.
+
+    The heading can end in a badge, such as "Bestseller". The lowest price, "Od570 RSD", is there
+    twice.
+
+    Yields:
+        One dish per price.
+    """  # noqa: RUF002 - the sign as on the site
+    burger = ""
+    for line in lines:
+        if line.heading:
+            burger = _BADGE.sub("", line.text)
+        elif (hit := _GLUED_RSD.fullmatch(line.text)) and hit[1] != "Od":
+            patties = _PATTIES.fullmatch(hit[1])
+            name = f"{burger} {patties[1].lower()}" if patties else hit[1]
+            yield Dish(
+                name=clean(name),
+                price=_number(hit[2]),
+                size=None if patties else size_in(hit[1]),
+            )
+
+
 def prices_in_headings(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read headings only: "Giros", "350g / 450g" and "480 RSD / 680 RSD".
 
@@ -1307,6 +1333,7 @@ READERS: dict[str, Reader] = {
     "portions_below": portions_below,
     "sizes_in_heading": sizes_in_heading,
     "price_columns": price_columns,
+    "price_after_size": price_after_size,
     "prices_in_headings": prices_in_headings,
     "portion_headings": portion_headings,
     "named_sizes": named_sizes,

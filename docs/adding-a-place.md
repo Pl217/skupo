@@ -107,6 +107,7 @@ starts a new line, and bold text is a heading.
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `price_columns` | A table with `Pizza Sastojci M L XL` above it: `Lepinja` ↵ what is in it ↵ `300 RSD` ↵ `490 RSD` ↵ `—`, or one price below `Cena`. When `Cena` and sizes stand together, only `Cena` is read |
+| `price_after_size` | `Lepinja 250g410 RSD`, or **Burger** ↵ `Double2×70 g710 RSD` for each size |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |

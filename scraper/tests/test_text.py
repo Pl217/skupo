@@ -51,6 +51,27 @@ def test_codes_of_a_menu_plugin_that_is_off_are_read_as_its_lines() -> None:
     ]
 
 
+def test_the_title_of_a_tab_can_be_on_a_button() -> None:
+    page = """<button data-tab="pice"><span>05</span> Piće</button><button>Meni</button>
+        <div id="panel-pice"><div>Rosa</div></div><div id="panel-x">Niš</div>"""
+
+    assert menu_lines(page.encode())[1:] == [
+        Line(text="05 Piće", heading=True),
+        Line(text="Rosa"),
+        Line(text="Niš"),
+    ]
+
+
+def test_a_link_to_a_tab_goes_by_its_address_and_ends_with_the_link() -> None:
+    page = """<a href="#panel-1" data-tab="x"><button>01</button> Piće</a>
+        <div class="tab" id="panel-1">Rosa</div>"""
+
+    assert menu_lines(page.encode())[1:] == [
+        Line(text="01 Piće", heading=True),
+        Line(text="Rosa"),
+    ]
+
+
 def test_the_title_of_a_tab_is_a_heading_above_what_it_holds() -> None:
     page = """<a href="#t1"><b>01.</b>Doručak</a><a data-w-tab="Tab 2">PIĆE</a>
         <a href="#t3">Mapa</a><a href="#t4"></a><div class="tab-content" id="t1">Omlet</div>

@@ -1428,6 +1428,39 @@ def test_price_columns() -> None:
     ]
 
 
+def test_price_after_size() -> None:
+    lines = _lines(
+        "Od nas za vas",
+        "# 01 Burgeri",
+        "# Classic Burger Bestseller",
+        "Od570 RSD",
+        "Single1×70 g570 RSD",  # noqa: RUF001
+        "Double-Double4×70 g1.040 RSD",  # noqa: RUF001
+        "# 02 Prilozi",
+        "Sweet Potato 250g410 RSD",
+        "Nuggets 12 kom (BBQ / Cezar sos)680 RSD",
+        "Dimljeni sir 15g60 RSD",
+        "# 05 Piće",
+        "Coca-Cola 0.25120 RSD",
+        "# 06 Dezert",
+        "Pistachio Mousse550 RSD Nađi nas",
+    )
+    sections = {"burgeri": "Burgeri", "prilozi": "Prilozi", "pice": "Piće", "dezert": "Dezert"}
+    layout = Layout(
+        "price_after_size", sections=sections, drinks_start_at=["pice"], food_starts_at=["dezert"]
+    )
+
+    assert read_dishes(lines, layout) == [
+        Dish(name="Classic Burger single", price=570, section="Burgeri"),
+        Dish(name="Classic Burger double-double", price=1040, section="Burgeri"),
+        Dish(name="Sweet Potato", price=410, size="250 g", section="Prilozi"),
+        Dish(name="Nuggets 12 kom", price=680, section="Prilozi"),
+        Dish(name="Dimljeni sir", price=60, size="15 g", section="Prilozi"),
+        Dish(name="Coca-Cola", price=120, size="250 ml", kind=Kind.DRINK, section="Piće"),
+        Dish(name="Pistachio Mousse", price=550, section="Dezert"),
+    ]
+
+
 def test_prices_in_headings() -> None:
     lines = _lines(
         "# Giros",

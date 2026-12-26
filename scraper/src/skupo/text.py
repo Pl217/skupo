@@ -80,6 +80,7 @@ class _Page(HTMLParser):
         self._heading = False
         self._tabs: dict[str, str] = {}
         self._tab: str | None = None
+        self._tab_tag = ""
 
     def flush(self) -> None:
         """End the current line."""
@@ -100,18 +101,23 @@ class _Page(HTMLParser):
 
     def _note_tab(self, tag: str, attrs: dict[str, str | None]) -> None:
         """Show the title of a tab above what the tab holds, as a heading."""
-        if tag == "a":
-            target = attrs.get("data-w-tab") or (attrs.get("href") or "").removeprefix("#")
+        opened = attrs.get("id") or ""
+        if tag == "a" or (tag == "button" and "data-tab" in attrs):
+            if tag == "a":
+                target = attrs.get("data-w-tab") or (attrs.get("href") or "").removeprefix("#")
+            else:
+                target = f"panel-{attrs['data-tab']}"
             self._tab = target or None
+            self._tab_tag = tag
             self._tabs[target] = ""
-        elif "tab" in (attrs.get("class") or ""):
-            title = self._tabs.get(attrs.get("data-w-tab") or attrs.get("id") or "", "")
+        elif "tab" in (attrs.get("class") or "") or opened.startswith("panel-"):
+            title = self._tabs.get(attrs.get("data-w-tab") or opened, "")
             if title:
                 self.lines.append(Line(text=" ".join(title.split()), heading=True))
 
     @override
     def handle_endtag(self, tag: str) -> None:
-        if tag == "a":
+        if tag == self._tab_tag:
             self._tab = None
         if tag in _HIDDEN and self._hidden:
             self._hidden -= 1
