@@ -113,6 +113,10 @@ _SMALL_AND_LARGE = re.compile(r"\s+M ?/ ?V$")
 _ALLERGENS = re.compile(r"\s[A-Z](?:, ?[A-Z])*$")
 _ONE_PORTION = re.compile(r"\d+g|0,\d+")
 _ONE_OR_MORE = re.compile(r"\b(\d) ili (\d)\b")
+_LABELLED_PRICE = re.compile(r"(?:Price|Cena:\s*)([\d.,]+?)(?:[.,]00)?\s*RSD(?:\s+(\d+\s*g))?")
+_DIAMETER_PRICE = re.compile(r"(\d{3,4}) din")
+_GLUED_AT_END = re.compile(r"(.*\D)(\d{2,4}),00")
+_STRENGTH = re.compile(r"\s*\(VOL\.[^)]*\)")
 _PRICE_AT_RIGHT = re.compile(rf"(?:(\S.*?)\s{{3,}})?{_NUMBER} din\.")
 _SPACED_PRICE = re.compile(
     r"([^\s/].*?)\s{2,}(?:0 )?([1-9](?:[ .]{0,3}\d){1,4}) ?, ?0 ?0(?:\s{2,}.*)?"
@@ -1043,6 +1047,57 @@ def with_allergens(lines: Sequence[Line]) -> Iterator[Dish]:
             yield from _with_allergens(text, [price for price in hit.groups() if price])
 
 
+def labelled_price(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Price1,000.00 RSD" or "Cena: 180 RSD 100g" below a dish in a heading.
+
+    What is in the dish, or its portion, stands between them, sometimes in more headings. So the
+    first heading after a price is the dish. At the start, a title without either is the section's.
+
+    Yields:
+        The dishes in menu order.
+    """
+    name = ""
+    portion: str | None = None
+    for at, line in enumerate(lines):
+        if hit := _LABELLED_PRICE.fullmatch(line.text):
+            price = int(re.sub(r"[.,]", "", hit[1]))
+            yield Dish(name=clean(name), price=price, size=size_in(hit[2] or "") or portion)
+            name, portion = "", None
+        elif line.heading:
+            name = name or line.text
+        else:
+            portion = portion or size_in(line.text)
+            if at == 1 and portion is None:
+                name = ""
+
+
+def by_diameter(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a number, a dish in a heading, and "840 din", for pizzas below "33" and "cm".
+
+    Yields:
+        One dish per price.
+    """
+    name = ""
+    for at, line in enumerate(lines):
+        if line.heading and at and re.fullmatch(r"\d{1,2}", lines[at - 1].text):
+            name = line.text
+        elif hit := _DIAMETER_PRICE.fullmatch(line.text):
+            across = f" {lines[at - 2].text} cm" if lines[at - 1].text == "cm" else ""
+            yield Dish(name=f"{clean(name)}{across}", price=int(hit[1]))
+
+
+def glued_at_end(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "ČAJ / TEA180,00", with a portion or the strength of a beer before the price.
+
+    Yields:
+        The dishes in menu order.
+    """
+    for line in lines:
+        if hit := _GLUED_AT_END.fullmatch(line.text):
+            name = _STRENGTH.sub("", hit[1])
+            yield Dish(name=clean(name), price=int(hit[2]), size=size_in(name))
+
+
 def _piece_and_whole(prices: Iterable[int], *, repeated: bool) -> list[tuple[int | None, int]]:
     pairs: list[tuple[int | None, int]] = []
     last = 0
@@ -1111,6 +1166,9 @@ READERS: dict[str, Reader] = {
     "columns": columns,
     "price_over_name": price_over_name,
     "with_allergens": with_allergens,
+    "labelled_price": labelled_price,
+    "by_diameter": by_diameter,
+    "glued_at_end": glued_at_end,
     "piece_and_whole": piece_and_whole,
     "dinars_in_row": dinars_in_row,
     "dots_between": dots_between,

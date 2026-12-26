@@ -19,6 +19,9 @@ _CODE = re.compile(r"\[(vc_custom_heading|woodmart_menu_price)\s([^\]]*)\]")
 _CODE_VALUE = re.compile(r"(\w+)=[“”″\"]([^“”″\"]*)[“”″\"]")
 # A menu kept as data in a script, which builds the page from it.
 _DATA = re.compile(r"^const DATA=(\[.*\]);", re.MULTILINE)
+# The menu that app.emeni.rs describes for search engines, in the words of schema.org. Other sites
+# have such data too, but their pages show the same dishes, and more about them.
+_FOR_SEARCH = re.compile(r'<script[^>]* id="menu-structured-data">(.*?)</script>', re.DOTALL)
 _HIDDEN = frozenset({"script", "style", "noscript", "svg", "template"})
 _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
@@ -155,6 +158,28 @@ def _data_lines(groups: object) -> Iterator[Line]:
                 yield Line(text=f"{note['price']} RSD")
 
 
+def _menu(data: object) -> object:
+    return data.get("hasMenu") if isinstance(data, dict) else None
+
+
+def _search_lines(page: str) -> Iterator[Line]:
+    """Show the menu that a page has for search engines, without the descriptions.
+
+    Dishes without a price are left out, or they would get the price of the next one.
+
+    Yields:
+        The headings, and for each dish its name and its price.
+    """
+    for data in _FOR_SEARCH.findall(page):
+        for section in _rows(_menu(json.loads(data)), "hasMenuSection"):
+            yield Line(text=str(section["name"]).strip(), heading=True)
+            for dish in _rows(section, "hasMenuItem"):
+                offer = dish.get("offers")
+                if isinstance(offer, dict) and isinstance(price := offer.get("price"), float | int):
+                    yield Line(text=" ".join(str(dish["name"]).split()))
+                    yield Line(text=f"{price:.0f} RSD")
+
+
 def html_lines(body: bytes) -> list[Line]:
     """Read the visible lines of a web page.
 
@@ -164,6 +189,8 @@ def html_lines(body: bytes) -> list[Line]:
     text = _html(body)
     if data := _DATA.search(text):
         return list(_data_lines(json.loads(data[1])))
+    if lines := list(_search_lines(text)):
+        return lines
     page = _Page()
     page.feed(text)
     page.close()

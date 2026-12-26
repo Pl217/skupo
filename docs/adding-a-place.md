@@ -102,13 +102,14 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_below` | `Lepinja` ↵ a line with the price |
+| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price are left out |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
 | `after_dash` | `Lepinja - 120 din.` |
+| `glued_at_end` | `LEPINJA / FLATBREAD 200g80,00` |
 | `one_line` | `Lepinja, 120 din`, or `Lepinja ... 500g /250g 200/120 din` for two portions |
 | `last_number` | `Lepinja 200g 120` |
 | `with_code` | `703 Riba 880 RSD` |
@@ -121,6 +122,8 @@ starts a new line, and bold text is a heading.
 | --- | --- |
 | `under_heading` | **Pivo** ↵ `0,3l 340,00` |
 | `price_above` | `580 RSD` ↵ **Lepinja** |
+| `labelled_price` | **Lepinja** ↵ `200g` ↵ `Price1,000.00 RSD`, or `Cena: 180 RSD 100g` |
+| `by_diameter` | `1` ↵ **Kapričoza** ↵ `33` ↵ `cm` ↵ `840 din`, for each size |
 | `price_in_heading` | **Lepinja** ↵ **560,00 din.**, maybe with a heading for each size |
 | `heading_or_line` | **Lepinja**, or an ordinary line ↵ `1130` |
 | `whole_and_half` | **Lepinja** ↵ `410 RSD`, or `280 RSD – 380 RSD` for half and a whole portion |

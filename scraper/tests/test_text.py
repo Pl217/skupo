@@ -73,6 +73,34 @@ def test_the_title_of_a_tab_is_a_heading_above_what_it_holds() -> None:
     ]
 
 
+def test_a_menu_for_search_engines_is_read_without_the_dishes_that_have_no_price() -> None:
+    dishes = [
+        {"name": "Pasulj  400ml ", "description": "domaći", "offers": {"price": 565.0}},
+        {"name": "Sutlijaš", "offers": None},
+        {"name": "Gulaš", "offers": {"price": None}},
+        {"name": "Somun", "offers": {"price": 95}},
+    ]
+    menu = {"hasMenuSection": [{"name": "NA KAŠIKU ", "hasMenuItem": dishes}, {"name": "KAFA"}]}
+    data = json.dumps({"@type": "Restaurant", "hasMenu": menu})
+    page = f'<p>Učitava se</p><script type="application/ld+json" id="menu-structured-data">{data}'
+
+    assert menu_lines(f"{page}</script>".encode()) == [
+        Line(text="NA KAŠIKU", heading=True),
+        Line(text="Pasulj 400ml"),
+        Line(text="565 RSD"),
+        Line(text="Somun"),
+        Line(text="95 RSD"),
+        Line(text="KAFA", heading=True),
+    ]
+
+
+@pytest.mark.parametrize("data", ["[]", "{}"])
+def test_data_for_search_engines_without_a_menu_leaves_the_page_as_it_is(data: str) -> None:
+    page = f'<p>Omlet</p><script id="menu-structured-data">{data}</script>'
+
+    assert menu_lines(page.encode()) == [Line(text="Omlet")]
+
+
 def test_a_menu_kept_as_data_is_shown_like_on_its_page() -> None:
     beers = {
         "sr": "PIVA",
