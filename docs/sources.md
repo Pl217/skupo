@@ -19,6 +19,7 @@ When a menu comes from a helper site, visitors see its name and the date of the 
 | Site | What it has | Date of a menu | Watch out for |
 | --- | --- | --- | --- |
 | niskimeni.rs | Price lists that restaurants upload, as PDFs or pictures, on api.niskimeni.rs | From the file | Hidden text in a PDF that differs from what one sees. Its pages also hold the owners' contact details: never publish or commit them |
+| app.emeni.rs | Menus that guests open with a QR code. The page's data has every dish and price, also without scripts | In its sitemap.xml, which lists only some of the menus | Offers, coupons and prices for delivery services can stand among the dishes. It has six menus from Niš: Walter Delta Planet, Walter Tempo Plus, Burrito Madre, Kafana Ponoć Galerija, The HUB and Rubikon. A menu here does not show that the place exists: Kafana Ponoć Galerija is not on Google Maps. For The HUB, its own site is better: this menu has no date and other prices. No older copies of the six are on archive.org |
 | kudanaklopu.com | Menus typed in as text | "Datum poslednjeg ažuriranja" on the page | Many menus are copies from a delivery service, with its higher prices, and nothing says so. Compare every one before using it |
 
 ## Comparing with a delivery service
@@ -44,8 +45,8 @@ What this showed in December 2026:
 
 | Site | Compared with the delivery services |
 | --- | --- |
-| niskimeni.rs | Nine menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, KUL BAR 2 MK, Riblja konoba, 3M Food, Verige. Only MisterD's list for Kabak was lower, because it is older. Pozornica has the same food prices on Wolt, but its menu on niskimeni.rs is the full one, with a wine card. Gusar has its menu here from before the copy on kudanaklopu.com. On none of the services, so not compared: Bosfor, Bravado, Etno kuća, Na ćošku, New City Restaurant, Nišlijska mehana, Ponoć, Tri fenjera |
-| kudanaklopu.com | Copies: Bosiljak, Dominus, Dr. Food, Grand Kafana, KNAPP!, 3M Food (Wolt), Libra (MisterD), Dušanov konak, Riblja konoba, Verige (the same on several services). Copies of Wolt by their descriptions, with other prices: Chester British Pub, Fast Food Buy and Bye, Gusar, Noto Gastrobar, Pica kod Čarapana, Pizzeria Uno. Coda has a section "Wolt Specials". Not a copy: La Vie, as Wolt is 20 to 45% higher. Not clear, as only one dish could be compared: Da Mu Zhi. Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
+| niskimeni.rs | Ten menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, KUL BAR 2 MK, Riblja konoba, 3M Food, Verige. Only MisterD's list for Kabak was lower, because it is older. Of Kul pasta i rižoto bar only the extras could be compared, and Wolt is mostly 13 to 31% higher. Pozornica has the same food prices on Wolt, but its menu on niskimeni.rs is the full one, with a wine card. Gusar has its menu here from before the copy on kudanaklopu.com. On none of the services, so not compared: Bosfor, Bravado, Etno kuća, Na ćošku, New City Restaurant, Nišlijska mehana, Ponoć, Tri fenjera |
+| kudanaklopu.com | Copies: Beermingham, Bombay, Bosiljak, Dominus, Dr. Food, Goldys Giros, Grand Kafana, Hotel Aloha, Klopa na dlanu, Klub Ypsilon, KNAPP!, NN Chicken, Papa Lui, Pastara, Picerija Azzurri, Pizza Petica, Ragazzi Pizzeria, 3M Food (Wolt), Libra (MisterD), Dušanov konak, Riblja konoba, Verige (the same on several services). Copies of Wolt by their descriptions, with other prices: Agapi, Barbollini, Chester British Pub, Distrikt Kafe, Fast Food Buy and Bye, Gusar, Kod Stevanovića, Noto Gastrobar, Pica kod Čarapana, Pizzeria Uno, President Lux, Salad bar, Viljuškica Rajkova, Zlatković. Coda has a section "Wolt Specials". Not a copy: La Vie, as Wolt is 20 to 45% higher. Not clear: Da Mu Zhi (only one dish could be compared), Domaćin (nearly the same names as on Glovo, which is mostly 30 dinars more expensive). Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
 
 Wolt and MisterD list their places in their sitemaps, and Glovo on its pages by kind of food. MisterD
 shows a menu only in a browser. Donesi is now part of Glovo, and its page does not open.
@@ -100,9 +101,9 @@ Do not open these, by hand or by program.
 | --- | --- |
 | kafanakabak.rs, kafanakabak.com | Kabak's old addresses. The first was hacked in 2022 |
 | brzahranatron.com | Tron's old address. Shows the files of unrelated sites |
-| kafanagalija.com | Not Kafana Galija's site, which is kafanagalija.rs |
 | beerbliotekameni.carrd.co | Looks suspicious, and Beerblioteka is closed |
 | flertkodsremca.rs | Probably hacked: its robots.txt lists five sitemaps with random numbers, as spam does, and the page is empty |
+| kafanagalija.com | Not Kafana Galija's site, which is kafanagalija.rs |
 | burrito.rs | Refuses programs in its robots.txt |
 | Biser's Cyrillic address, which starts with `xn--` | Cannot be checked by eye. Ask the restaurant first |
 
@@ -112,24 +113,24 @@ These are harmless but useless:
 | --- | --- |
 | belibagrem.rs, vidovdan.rs | Unrelated blogs |
 | dusanovkonak.com | Another Dušanov konak, near Leskovac |
-| etnorestoran.co.rs | Another Čardak, near Šabac |
 | restoranflert.rs | Flert in Belgrade, not Flert kod Sremca in Niš |
+| etnorestoran.co.rs | Another Čardak, near Šabac |
 | pricelisto.com, restaurantguru.com, suggesteat.com | Collected prices without dates |
 | Facebook, Instagram, Google reviews | Need a sign-in, which is not used here |
 
 ## Manners
 
-- Open only the sites in `data/places.json`, their copies on archive.org, and Wolt, Glovo and
 The own sites of restaurants are the greatest risk: many were abandoned, hacked, or their address ran
 out and somebody else took it. Delivery services are safer.
 
+- Open only the sites in `data/places.json`, their copies on archive.org, and Wolt, Glovo and
   MisterD to compare prices. For any other, ask the project's owner first, also when it is named in
   these pages.
-- Load a handful of pages at a time and respect robots.txt.
 - Open a page safely: download it as a plain file over https and read the text. Do not open it in a
   browser and do not run its scripts. Do not follow a redirect to another site. The scraper works
   this way.
 - Read PDFs and pictures only inside the Docker container. Do not open them on the computer itself.
 - If a page shows nothing without its scripts, as on MisterD, stop and ask the project's owner.
+- Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
 - Keep saved pages out of git, in `research/`: some have people's contact details.

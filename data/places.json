@@ -4523,5 +4523,176 @@
         "dimljeno svinjsko meso": ["Dimljeno svinjsko meso sa grila", "Dimljeno svinjsko meso sa kajmakom"]
       }
     }
+  },
+  {
+    "slug": "walter-delta",
+    "name": "Walter Delta Planet",
+    "address": "Bulevar Nemanjića 11b",
+    "url": "https://walter.rs/menu-2-2/",
+    "links": [
+      "CENTRALNI_Srpski"
+    ],
+    "links_host": "srbija-meni.walter.rs",
+    "dated": true,
+    "reader": "with_allergens",
+    "lowest_price": 40,
+    "drinks_start_at": [
+      "sokovi"
+    ],
+    "sections": {
+      "jutarnja kolekcija do h": "Doručak",
+      "specijali": "Ćevapi",
+      "na kasiku pileci specijali": "Kuvana jela i piletina",
+      "premijum specijali": "Roštilj, meso i riba",
+      "specijali u sosu": "Jela u sosu",
+      "gozba specijali": "Gozbe",
+      "obrok specijali": "Obrok salata",
+      "somuni prilozi": "Somuni i prilozi",
+      "sosovi": "Sosovi",
+      "salate": "Salate",
+      "slatka strana": "Slatkiši",
+      "sokovi": "Kafa, čaj i sokovi",
+      "vode": "Voda",
+      "vino": "Vino",
+      "pivo aperitivi": "Pivo i žestoka pića"
+    },
+    "names": {
+      "Roštilj, meso i riba": {
+        "biftek krpice u aromaticnom": "BIFTEK KRPICE U AROMATIČNOM SOSU OD MASLINOVOG ULJA"
+      },
+      "Jela u sosu": {
+        "petica m 5 kom": "Ćevapi u krem sosu, Petica M 5 kom",
+        "osmica l 8 kom": "Ćevapi u krem sosu, Osmica L 8 kom",
+        "desetka xl 10 kom": "Ćevapi u krem sosu, Desetka XL 10 kom"
+      },
+      "Somuni i prilozi": {
+        "somun od integralnog mala": "Mali somun od integralnog brašna",
+        "somun od integralnog velika": "Veliki somun od integralnog brašna",
+        "pikantni somun sa": "Pikantni somun sa kajmakom"
+      },
+      "Slatkiši": {
+        "kugle sladoleda": [
+          "1 kugla sladoleda",
+          "3 kugle sladoleda"
+        ],
+        "domaca palacinka": [
+          "Domaća palačinka, 1 kom",
+          "Domaća palačinka, 2 kom"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "walter-tempo",
+    "name": "Walter Tempo Plus",
+    "address": "Bulevar 12. februara 80",
+    "url": "https://walter.rs/menu-2-2/",
+    "links": [
+      "TRGOVACKI_Srpski"
+    ],
+    "links_host": "srbija-meni.walter.rs",
+    "dated": true,
+    "reader": "with_allergens",
+    "lowest_price": 40,
+    "drinks_start_at": [
+      "sokovi"
+    ],
+    "sections": {
+      "jutarnja kolekcija do h": "Doručak",
+      "specijali": "Ćevapi",
+      "na kasiku pileci specijali": "Kuvana jela i piletina",
+      "premijum specijali": "Roštilj, meso i riba",
+      "specijali u sosu": "Jela u sosu",
+      "gozba specijali": "Gozbe",
+      "obrok specijali": "Obrok salata",
+      "somuni prilozi": "Somuni i prilozi",
+      "sosovi": "Sosovi",
+      "salate": "Salate",
+      "slatka strana": "Slatkiši",
+      "sokovi": "Kafa, čaj i sokovi",
+      "vode": "Voda",
+      "vino": "Vino",
+      "pivo aperitivi": "Pivo i žestoka pića"
+    },
+    "names": {
+      "Roštilj, meso i riba": {
+        "biftek krpice u aromaticnom": "BIFTEK KRPICE U AROMATIČNOM SOSU OD MASLINOVOG ULJA"
+      },
+      "Jela u sosu": {
+        "petica m 5 kom": "Ćevapi u krem sosu, Petica M 5 kom",
+        "osmica l 8 kom": "Ćevapi u krem sosu, Osmica L 8 kom",
+        "desetka xl 10 kom": "Ćevapi u krem sosu, Desetka XL 10 kom"
+      },
+      "Somuni i prilozi": {
+        "somun od integralnog mala": "Mali somun od integralnog brašna",
+        "somun od integralnog velika": "Veliki somun od integralnog brašna",
+        "pikantni somun sa": "Pikantni somun sa kajmakom"
+      },
+      "Slatkiši": {
+        "kugle sladoleda": [
+          "1 kugla sladoleda",
+          "3 kugle sladoleda"
+        ],
+        "domaca palacinka": [
+          "Domaća palačinka, 1 kom",
+          "Domaća palačinka, 2 kom"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "domacin",
+    "name": "Domaćin",
+    "address": "Knjaževačka 21a",
+    "url": "https://www.niskimeni.rs/domacin-2",
+    "source": "niskimeni.rs",
+    "links": [
+      "/storage/pricelists/"
+    ],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "price_over_name",
+    "names": {
+      "Piće": {
+        "zajecarsko": [
+          "Zaječarsko 0,33 l",
+          "Zaječarsko 0,5 l"
+        ]
+      }
+    },
+    "drinks_start_at": [
+      "pice"
+    ],
+    "sections": {
+      "rostilj": "Roštilj",
+      "pice": "Piće"
+    }
+  },
+  {
+    "slug": "kul-pasta",
+    "name": "Kul pasta i rižoto bar",
+    "address": "Pariske komune 1a",
+    "url": "https://www.niskimeni.rs/cool-pasta-bar",
+    "source": "niskimeni.rs",
+    "links": [
+      "/storage/pricelists/"
+    ],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "price_over_name",
+    "drinks_start_at": [
+      "pice"
+    ],
+    "sections": {
+      "meni": "Paste",
+      "rizoto": "Rižoto",
+      "salte": "Salate",
+      "dodaci": "Dodaci",
+      "pice": "Piće"
+    },
+    "mistakes": {
+      "Salate": "prices",
+      "Dodaci": "portions"
+    }
   }
 ]
