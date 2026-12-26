@@ -84,6 +84,14 @@ translation after " / ". "HLEB / BREAD" is `hleb`.
 | `dated` | The menu says truthfully when it was edited | `true`: price changes get that date. Compare two saved copies first |
 | `script`, `areas` | The menu is a picture | See [below](#menus-that-are-pictures) |
 
+To keep something off the site at every place, add the fingerprint of its name to `_LEFT_OUT` in
+[names.py](../scraper/src/skupo/names.py). The next check also removes its older prices. Each spelling
+needs its own, but capitals, accents and spaces do not matter. This prints one:
+
+```sh
+docker compose run --rm tools-py python -c "from skupo.names import fingerprint; print(fingerprint('Lepinja'))"
+```
+
 ## Readers
 
 The groups show where each layout was found. A reader works for any menu with lines like these. `↵`

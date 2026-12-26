@@ -87,8 +87,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     lines = _read(place, pages)
     read = read_dishes(lines, place.layout)
     doubts: list[str] = []
-    read = [dish for dish in read if not left_out(dish.name)]
-    likely = [dish for dish in read if dish.price >= place.lowest_price]
+    likely = [d for d in read if d.price >= place.lowest_price and not left_out(d.name)]
     if place.pickup_discount:
         likely = _at_pickup(likely, place.pickup_discount)
         if not _offers_pickup(lines, place.pickup_discount):
@@ -98,6 +97,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
         doubts += unclear
     else:
         named = name_in_full(likely, place.names)
+    named = [dish for dish in named if not left_out(dish.name)]
     found = use_new_names(identify(named), place.renamed)
     if place.script:
         doubts += swapped(menu, found)

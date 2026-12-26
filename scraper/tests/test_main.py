@@ -291,7 +291,10 @@ def test_a_dish_that_is_too_cheap_is_not_saved(data: Path, web: dict[str, bytes]
 
 
 def test_a_name_on_the_list_is_left_out_with_its_older_prices(
-    data: Path, web: dict[str, bytes], monkeypatch: pytest.MonkeyPatch
+    data: Path,
+    web: dict[str, bytes],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     page = "<p>Gulaš</p><p>650 rsd</p><p>Riblja čorba</p><p>900 rsd</p>"
     web["https://a.rs/"] = page.encode()
@@ -301,6 +304,14 @@ def test_a_name_on_the_list_is_left_out_with_its_older_prices(
 
     assert _run(data, "check", "a") == 0
 
+    assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
+    capsys.readouterr()
+    assert _run(data, "try", "a") == 0
+    assert "Lines with a price that no dish has: none" in capsys.readouterr().out
+
+    web["https://a.rs/"] = page.replace("Riblja", "Ribla").encode()
+    _change_place(data, names={"": {"ribla corba": "Riblja čorba"}})
+    assert _run(data, "check", "a") == 0
     assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
 
 
