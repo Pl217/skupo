@@ -144,6 +144,21 @@ def skipped(place: Place, look: Look) -> list[Dish]:
     ]
 
 
+def merged(look: Look) -> list[Dish]:
+    """Find the dishes that are saved only once, although several sections have them.
+
+    Returns:
+        Those with the same name, portion and price as one in an earlier section. They can be two
+        dishes, such as the quince brandies of two distilleries.
+    """
+    first: dict[tuple[str, str | None, int], str | None] = {}
+    return [
+        dish
+        for dish in look.named
+        if first.setdefault((key(dish.name), dish.size, dish.price), dish.section) != dish.section
+    ]
+
+
 def unused(place: Place, look: Look) -> list[str]:
     """Find settings that do nothing for this copy of the menu, such as misspelled ones.
 
@@ -218,6 +233,9 @@ def describe(place: Place, look: Look) -> Iterator[str]:
         "Lines with a price that no dish has": unread(look.lines, look.read, place),
         "Left out: too cheap to be true, or the same name as another dish": [
             _dish(dish) for dish in skipped(place, look)
+        ],
+        "Saved once, although several sections have it": [
+            f"{_dish(dish)} ({dish.section or 'no section'})" for dish in merged(look)
         ],
         "Settings that do nothing here (older copies may need them)": unused(place, look),
         "Looks wrong, so it would not be saved": look.wrong,

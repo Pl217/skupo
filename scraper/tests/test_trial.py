@@ -2,7 +2,7 @@ from dataclasses import replace
 
 from skupo.model import Dish, Kind, Layout, Line, Mistake
 from skupo.store import Place
-from skupo.trial import Look, describe, skipped, unread, unused
+from skupo.trial import Look, describe, merged, skipped, unread, unused
 
 _ONE_LINE = Layout("one_line")
 _PLACE = Place(slug="a", name="A", address="Ulica 1", url="https://a.rs", layout=_ONE_LINE)
@@ -105,6 +105,14 @@ def test_skipped_dishes() -> None:
     assert skipped(replace(_PLACE, lowest_price=30), cheap) == tonno
 
 
+def test_dishes_that_several_sections_have() -> None:
+    first = Dish(name="Dunja", price=360, size="30 ml", section="Sokolova")
+    again = replace(first, name="DUNJA", section="Baraba")
+    others = [replace(first, name="Loza"), replace(again, price=310), replace(again, size="50 ml")]
+
+    assert merged(replace(_LOOK, named=[first, first, *others, again])) == [again]
+
+
 def test_settings_that_do_nothing() -> None:
     lines = _lines("# Pića", "Kafa, 150 din", "# Pljeskavice", "Mala, 300 din")
     layout = Layout(
@@ -188,6 +196,8 @@ Lines with a price that no dish has: 1
   Čaj: 120 din
 
 Left out: too cheap to be true, or the same name as another dish: none
+
+Saved once, although several sections have it: none
 
 Settings that do nothing here (older copies may need them): none
 

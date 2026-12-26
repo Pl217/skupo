@@ -35,6 +35,7 @@ right settings.
 | --- | --- |
 | Lines with a price that no dish has | Look for dishes that the reader misses. Phone numbers, years, offers and delivery fees are listed too, and are fine |
 | Left out | Dishes under 50 dinars, and those with the same name and portion as another one in their section. If they are real, use `lowest_price` or a list in `names`, see [below](#other-settings) |
+| Saved once, although several sections have it | If they are two dishes, such as the quince brandies of two distilleries, name them apart with `names`. A dish that the menu simply repeats is fine |
 | Settings that do nothing here | Look for misspelled ones. Some are only needed for older copies |
 | Looks wrong | `check` would hold the menu back for this |
 
@@ -102,7 +103,7 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out |
+| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |

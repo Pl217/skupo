@@ -4985,19 +4985,37 @@
     },
     "mistakes": { "Supe i čorbe": "portions" },
     "names": {
-      "Rakija Monogram": { "sljiva": "Šljiva Monogram" },
+      "Rakija Monogram": {
+        "sljiva": "Šljiva Monogram",
+        "kajsija": "Kajsija Monogram",
+        "viljamovka": "Viljamovka Monogram"
+      },
       "Rakija Uteha naša": { "sljiva": "Šljiva Uteha naša" },
-      "Rakija Zekić": { "sljiva": ["Šljiva Zekić 63/4", "Šljiva Zekić"] },
-      "Rakija Dremina": { "sljiva": ["Šljiva Dremina (540)", "Šljiva Dremina (290)"] },
+      "Rakija Zekić": {
+        "sljiva": ["Šljiva Zekić 63/4", "Šljiva Zekić"],
+        "dunja": "Dunja Zekić",
+        "viljamovka": "Viljamovka Zekić",
+        "kajsija": "Kajsija Zekić"
+      },
+      "Rakija Dremina": {
+        "sljiva": ["Šljiva Dremina (540)", "Šljiva Dremina (290)"],
+        "viljamovka": "Viljamovka Dremina",
+        "kajsija": "Kajsija Dremina"
+      },
       "Rakija Zavet": { "sljiva": "Šljiva Zavet 15 y.o." },
       "Rakija Tok": { "sljiva": "Šljiva Tok 15 y.o." },
       "Rakija Jelički dukat": { "sljiva": "Šljiva Jelički dukat 12 y.o." },
       "Rakija Stara sokolova": {
-        "sljiva": ["Šljiva Stara sokolova 5 y.o.", "Šljiva Stara sokolova 12 y.o."]
+        "sljiva": ["Šljiva Stara sokolova 5 y.o.", "Šljiva Stara sokolova 12 y.o."],
+        "dunja": "Dunja Stara sokolova",
+        "viljamovka": "Viljamovka Stara sokolova",
+        "kajsija": "Kajsija Stara sokolova"
       },
       "Rakija Stara pesma": {
-        "sljiva": ["Šljiva Stara pesma 7 y.o.", "Šljiva Stara pesma 12 y.o."]
+        "sljiva": ["Šljiva Stara pesma 7 y.o.", "Šljiva Stara pesma 12 y.o."],
+        "jabuka": "Jabuka Stara pesma"
       },
+      "Rakija Baraba": { "dunja": "Dunja Baraba", "viljamovka": "Viljamovka Baraba" },
       "Obrok salate": {
         "rukola sa cerijem parmezanom": "Rukola sa čerijem, parmezanom i pinjolima"
       },
@@ -5452,9 +5470,9 @@
         "kalfa": "Kalfa"
       },
       "Vino": {
-        "roze plantaze": "Roze Plantaže 1 l",
-        "krstac plantaze": "Krstač Plantaže 1 l",
-        "vranac plantaze": "Vranac Plantaže 1 l",
+        "roze plantaze": ["Roze Plantaže 1 l"],
+        "krstac plantaze": ["Krstač Plantaže 1 l"],
+        "vranac plantaze": ["Vranac Plantaže 1 l"],
         "kuvano vino": "Kuvano vino",
         "sardone drask": "Šardone Drašković"
       },
@@ -5494,7 +5512,7 @@
       "Pivsko meze": {
         "pomfrit": "Pomfrit",
         "kobasica miks": "Kobasica miks",
-        "krilca coog": "Krilca",
+        "krilca coog": ["Krilca 500 g"],
         "kackavalj": "Kačkavalj",
         "kikiriki": "Kikiriki",
         "pica slaninica": "Pica slaninica",
