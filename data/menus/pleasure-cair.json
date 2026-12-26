@@ -1,4 +1,4 @@
-{"copies": [{"date": "2018-11-07", "origin": "archive"}, {"date": "2020-09-20", "origin": "archive"}, {"date": "2022-05-21", "origin": "archive", "edited": "2022-04-03"}, {"date": "2023-10-03", "origin": "archive", "edited": "2023-06-10"}, {"date": "2024-08-05", "origin": "archive", "edited": "2024-02-03", "last_seen": "2025-02-15"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-25"}],
+{"copies": [{"date": "2018-11-07", "origin": "archive"}, {"date": "2020-09-20", "origin": "archive"}, {"date": "2022-05-21", "origin": "archive", "edited": "2022-04-03"}, {"date": "2023-10-03", "origin": "archive", "edited": "2023-06-10"}, {"date": "2024-08-05", "origin": "archive", "edited": "2024-02-03", "last_seen": "2025-02-15"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-26"}],
 "items": [
 {"id": "espresso", "name": "espresso", "kind": "drink", "section": "Topli napici", "history": [{"date": "2026-12-24", "price": 210, "size": "50 ml"}]},
 {"id": "espresso bez kofeina", "name": "espresso bez kofeina", "kind": "drink", "section": "Topli napici", "history": [{"date": "2026-12-24", "price": 290, "size": "50 ml"}]},
@@ -181,7 +181,6 @@
 {"id": "godfather", "name": "godfather", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 740}]},
 {"id": "long island iced tea", "name": "Long Island iced tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 740}]},
 {"id": "pleasure", "name": "pleasure", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 740}]},
-{"id": "devil s ice tea", "name": "devil's ice tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 740}]},
 {"id": "blue frog", "name": "blue frog", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 740}]},
 {"id": "old fashioned", "name": "old fashioned", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 770}]},
 {"id": "black sabbath", "name": "black sabbath", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-24", "price": 670}]},

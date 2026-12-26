@@ -120,7 +120,6 @@
 {"id": "long island ice tea", "name": "Long Island Ice Tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 760}, {"date": "2026-12-26", "price": 800}]},
 {"id": "sex on the beach", "name": "Sex On The Beach", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 580}, {"date": "2026-12-26", "price": 640}]},
 {"id": "tequila sunrise", "name": "Tequila Sunrise", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 590}, {"date": "2026-12-26", "price": 870}]},
-{"id": "devils ice tea", "name": "Devils Ice Tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 780}, {"date": "2026-12-26", "price": 670}]},
 {"id": "cosmopolitan", "name": "Cosmopolitan", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 570}, {"date": "2026-12-26", "price": 650}]},
 {"id": "margarita", "name": "Margarita", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 510}, {"date": "2026-12-26", "price": 620}]},
 {"id": "black sabbath", "name": "Black Sabbath", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-12", "price": 640}, {"date": "2026-12-26", "price": 780}]},

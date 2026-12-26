@@ -1,6 +1,7 @@
 """Dish names and portion sizes: cleaning them up and matching them over time."""
 
 import re
+from hashlib import sha256
 
 _SPELLING = str.maketrans(
     {
@@ -43,6 +44,12 @@ _PICTURES = re.compile(
 )  # emoji, bullets
 
 
+# Fingerprints of the names of what the project's owner does not want on the site.
+_LEFT_OUT = frozenset(
+    {"4681eb5499ade9f1", "8aa1906bc82f8dc4", "a55e73c6c6f39209", "aff87f637a2bd196"}
+)
+
+
 def key(name: str, *, numbers: bool = False) -> str:
     """Spell a name so that small differences between copies do not matter.
 
@@ -54,6 +61,24 @@ def key(name: str, *, numbers: bool = False) -> str:
     text = SIZE.sub(" ", text).split(" / ", maxsplit=1)[0]
     word = r"[a-z]+|\d+" if numbers else r"[a-z]+|\d+(?=\)? kom| y\.o|yo\b| años| osob)"
     return " ".join(hit[0] for hit in re.finditer(word, text))
+
+
+def fingerprint(name: str) -> str:
+    """Turn a name into something that does not show it, however it is spaced.
+
+    Returns:
+        The start of its SHA-256.
+    """
+    return sha256(key(name).replace(" ", "").encode()).hexdigest()[:16]
+
+
+def left_out(name: str) -> bool:
+    """Tell whether something on a menu must not be on the site.
+
+    Returns:
+        True for those whose fingerprint is on the list.
+    """
+    return fingerprint(name) in _LEFT_OUT
 
 
 def size_in(text: str) -> str | None:

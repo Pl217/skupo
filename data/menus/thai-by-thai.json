@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-26"}],
 "items": [
 {"id": "thai by thai", "name": "Thai by thai", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-23", "price": 650}]},
 {"id": "thai quesadillas", "name": "Thai quesadillas", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-23", "price": 460}]},
@@ -265,7 +265,6 @@
 {"id": "old fashion", "name": "Old fashion", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 540, "size": "200 ml"}]},
 {"id": "margarita", "name": "Margarita", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 520, "size": "200 ml"}]},
 {"id": "daiquiri sa ukusima", "name": "Daiquiri sa ukusima", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 520, "size": "200 ml"}]},
-{"id": "devil s ice tea", "name": "Devil's ice tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 740, "size": "200 ml"}]},
 {"id": "aperol spritz", "name": "Aperol spritz", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 550, "size": "200 ml"}]},
 {"id": "bitter challenge", "name": "Bitter challenge", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 540, "size": "200 ml"}]},
 {"id": "red love", "name": "Red love", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-23", "price": 560, "size": "200 ml"}]},

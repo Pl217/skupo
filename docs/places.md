@@ -50,7 +50,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Komuna gastro bar](https://pl217.github.io/skupo/?m=komuna) | Own site | Picture | The PDF has a hidden page with other prices, so the pictures are read. |
 | [KUL BAR 2 MK](https://pl217.github.io/skupo/?m=kul-bar) | niskimeni.rs | PDF | Glovo is typically 16% more expensive. Left out for having two prices without a difference: Smirnoff. |
 | [La Strega](https://pl217.github.io/skupo/?m=la-strega) | Own site | Web page | niskimeni.rs has another address for it, Nikole Pašića 3. |
-| [La Vie](https://pl217.github.io/skupo/?m=la-vie) | Own site | Web page | Wolt is typically 18% more expensive. One older copy, a PDF of pictures, comes from niskimeni.rs. The sandwiches cost more on the breakfast menu than on the main one, so both are listed. The menu gives Tequila Sunrise 870 and Devils Ice Tea 670 dinars, probably swapped by mistake. |
+| [La Vie](https://pl217.github.io/skupo/?m=la-vie) | Own site | Web page | Wolt is typically 18% more expensive. One older copy, a PDF of pictures, comes from niskimeni.rs. The sandwiches cost more on the breakfast menu than on the main one, so both are listed. |
 | [Lotos](https://pl217.github.io/skupo/?m=lotos) | Own site | Web page | Hotel restaurant with a web shop, whose prices are taken as dine-in. |
 | [Mali podrum](https://pl217.github.io/skupo/?m=mali-podrum) | Own site | Web page | |
 | [Ministarstvo](https://pl217.github.io/skupo/?m=ministarstvo) | Own site | Web page | |

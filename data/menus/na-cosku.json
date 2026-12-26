@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-05-16", "origin": "archive", "edited": "2025-05-16"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-11-30"}],
+{"copies": [{"date": "2025-05-16", "origin": "archive", "edited": "2025-05-16"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-11-30", "last_seen": "2026-12-26"}],
 "items": [
 {"id": "espresso", "name": "Espresso", "kind": "drink", "section": "Topli i hladni napici", "history": [{"date": "2025-05-16", "price": 180, "size": "15 ml"}, {"date": "2026-12-25", "price": 230, "size": "15 ml"}]},
 {"id": "espresso sa mlekom", "name": "Espresso sa mlekom", "kind": "drink", "section": "Topli i hladni napici", "history": [{"date": "2025-05-16", "price": 195, "size": "100 ml"}, {"date": "2026-12-25", "price": 250, "size": "100 ml"}]},
@@ -133,7 +133,6 @@
 {"id": "varijanta vinarija aleksandrovic", "name": "Varijanta - vinarija Aleksandrović", "kind": "drink", "section": "Buteljna vina", "history": [{"date": "2025-05-16", "price": 2500, "size": "750 ml"}, {"date": "2026-12-25", "price": 2900, "size": "750 ml"}]},
 {"id": "regent vinarija aleksandrovic", "name": "Regent - vinarija Aleksandrović", "kind": "drink", "section": "Buteljna vina", "history": [{"date": "2025-05-16", "price": 3800, "size": "750 ml"}, {"date": "2026-12-25", "price": 4100, "size": "750 ml"}]},
 {"id": "zuti cvet vinarija aleksic", "name": "Žuti cvet - vinarija Aleksić", "kind": "drink", "section": "Buteljna vina", "history": [{"date": "2025-05-16", "price": 2300, "size": "750 ml"}, {"date": "2026-12-25", "price": 2550, "size": "750 ml"}]},
-{"id": "devil s ice tea", "name": "Devil's Ice Tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-16", "price": 710, "size": "250 ml"}, {"date": "2026-12-25", "price": 790, "size": "250 ml"}]},
 {"id": "long island ice tea", "name": "Long Island Ice Tea", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-16", "price": 710, "size": "250 ml"}, {"date": "2026-12-25", "price": 790, "size": "250 ml"}]},
 {"id": "zombie", "name": "Zombie", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-16", "price": 710, "size": "250 ml"}, {"date": "2026-12-25", "price": 790, "size": "250 ml"}]},
 {"id": "blue frog", "name": "Blue Frog", "kind": "drink", "section": "Kokteli", "history": [{"date": "2025-05-16", "price": 710, "size": "250 ml"}, {"date": "2026-12-25", "price": 790, "size": "250 ml"}]},

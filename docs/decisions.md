@@ -33,6 +33,7 @@ rules were applied to are in [places.md](places.md).
 | No AI in the scraper: only rules and text recognition (Tesseract) | The same menu must always give the same prices, and every rule can be tested |
 | A menu that looks wrong is not saved; it opens a GitHub issue | A person has to look, and the other menus go on |
 | Drinks are read too | It is easier than leaving them out, and visitors can hide them |
+| What the project's owner does not want on the site is left out everywhere, by a fingerprint of its name in [names.py](../scraper/src/skupo/names.py) | Otherwise the next check would add it again. The fingerprint does not show what it is |
 | Prices under 50 dinars are ignored, unless somebody checked them (`lowest_price`) | Mostly a digit is missing, but some sauces and slices of bread do cost 30 or 40 |
 | Dishes with the same name are left out, unless somebody named them apart (`names`) | Following the wrong one would invent a price change |
 | Only copies where something changed are recorded, from the earliest day they were seen | Otherwise the data would grow every week without saying anything new |

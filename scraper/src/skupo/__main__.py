@@ -25,7 +25,7 @@ from skupo.history import (
     use_new_names,
 )
 from skupo.model import Line, Origin
-from skupo.names import key
+from skupo.names import key, left_out
 from skupo.picture import picture_lines
 from skupo.readers import read_dishes
 from skupo.report import Report
@@ -73,6 +73,11 @@ def _offers_pickup(lines: Sequence[Line], discount: int) -> bool:
     )
 
 
+def _known(data: Path, place: Place) -> Menu:
+    menu = connect(load_menu(data, place.slug), place.renamed)
+    return replace(menu, items=tuple(item for item in menu.items if not left_out(item.name)))
+
+
 def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     """Read one copy, which can have several pages, and compare it with what is known.
 
@@ -82,6 +87,7 @@ def _look(place: Place, menu: Menu, pages: Sequence[bytes]) -> Look:
     lines = _read(place, pages)
     read = read_dishes(lines, place.layout)
     doubts: list[str] = []
+    read = [dish for dish in read if not left_out(dish.name)]
     likely = [dish for dish in read if dish.price >= place.lowest_price]
     if place.pickup_discount:
         likely = _at_pickup(likely, place.pickup_discount)
@@ -123,7 +129,7 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     Returns:
         What looks wrong; empty when the copy was saved.
     """
-    menu = connect(load_menu(data, place.slug), place.renamed)
+    menu = _known(data, place)
     look = _look(place, menu, pages)
     if look.wrong and not (trust and look.found):
         report.held(place, look.wrong)
@@ -159,7 +165,7 @@ def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) 
 def _try(data: Path, place: Place, files: Sequence[Path]) -> int:
     try:
         pages = [file.read_bytes() for file in files] or _download(place)
-        menu = connect(load_menu(data, place.slug), place.renamed)
+        menu = _known(data, place)
         look = _look(place, menu, pages)
     except _BAD_PAGE as error:
         print(f"{place.slug}: cannot be read: {error}", file=sys.stderr)

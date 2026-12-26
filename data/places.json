@@ -14,7 +14,6 @@
     "food_starts_at": ["dezerti"],
     "renamed": {
       "brauni": "brownie",
-      "devil s iced tea": "devil s ice tea",
       "flavor mojito": "mojito flavour",
       "long island iced tea": "long island",
       "mocha karamel": "mocha karamela",
@@ -3576,8 +3575,7 @@
         "tamjanika": ["Žuti cvet - vinarija Aleksić 0,75 l"]
       },
       "Kokteli": {
-        "blue frog": "Blue Frog",
-        "devil s ice tea": "Devil's Ice Tea"
+        "blue frog": "Blue Frog"
       },
       "Torte i kolači": {
         "cokoladna torta": "Čokoladna torta",

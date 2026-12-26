@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-03-15"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-03-15", "last_seen": "2026-12-26"}],
 "items": [
 {"id": "domaca kafa", "name": "Domaća kafa", "kind": "drink", "section": "Kafa i topli napici", "history": [{"date": "2026-12-25", "price": 160}]},
 {"id": "espresso", "name": "Espresso", "kind": "drink", "section": "Kafa i topli napici", "history": [{"date": "2026-12-25", "price": 180}]},
@@ -112,7 +112,6 @@
 {"id": "erdinger", "name": "Erdinger", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-25", "price": 390, "size": "330 ml"}]},
 {"id": "budweiser tamni", "name": "Budweiser tamni", "kind": "drink", "section": "Piva", "history": [{"date": "2026-12-25", "price": 380, "size": "330 ml"}]},
 {"id": "bravado (kokteli)", "name": "Bravado", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-25", "price": 700}]},
-{"id": "devil s ice taa", "name": "Devil s Ice Taa", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-25", "price": 700}]},
 {"id": "negroni", "name": "Negroni", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-25", "price": 650}]},
 {"id": "mojito", "name": "Mojito", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-25", "price": 650}]},
 {"id": "bezalkoholni mojito", "name": "Bezalkoholni Mojito", "kind": "drink", "section": "Kokteli", "history": [{"date": "2026-12-25", "price": 500}]},

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from skupo import __main__ as program
+from skupo import names
 from skupo.fetch import FetchError
 from skupo.model import Area, Line, Origin
 from skupo.store import load_menu
@@ -283,6 +284,20 @@ def test_trying_a_menu_saves_nothing(
 
 def test_a_dish_that_is_too_cheap_is_not_saved(data: Path, web: dict[str, bytes]) -> None:
     web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p><p>Ajvar</p><p>30 rsd</p>".encode()
+
+    assert _run(data, "check", "a") == 0
+
+    assert [item.name for item in load_menu(data, "a").items] == ["Gulaš"]
+
+
+def test_a_name_on_the_list_is_left_out_with_its_older_prices(
+    data: Path, web: dict[str, bytes], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = "<p>Gulaš</p><p>650 rsd</p><p>Riblja čorba</p><p>900 rsd</p>"
+    web["https://a.rs/"] = page.encode()
+    assert _run(data, "check", "a") == 0
+    assert len(load_menu(data, "a").items) == 2
+    monkeypatch.setattr(names, "_LEFT_OUT", {names.fingerprint("RIBLJA-ČORBA")})
 
     assert _run(data, "check", "a") == 0
 
