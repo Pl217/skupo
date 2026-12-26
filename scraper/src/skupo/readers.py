@@ -107,7 +107,7 @@ _NUMBERED_NAME = re.compile(r"\d+\.\s+(\S.*?)(?:\.{2,}|\s{3,}|$)")
 _ACROSS = re.compile(r"^[^\W\d_]+ (\d\d)cm\b")
 _DIN_PRICES = re.compile(r"\b(\d{3,4})(?=\s+din\b|$)")
 _WHOLE = 1.8  # times the price of a piece, at least
-_CENTS = r"([1-9]\d{1,3}),\s*00"
+_CENTS = r"(?<![\d.])([1-9]\d{0,2}\.\d{3}|[1-9]\d{1,3}),\s*00"
 _CENTS_PRICES = re.compile(rf"{_CENTS}(?:\s*/\s*{_CENTS})?")
 _SMALL_AND_LARGE = re.compile(r"\s+M ?/ ?V$")
 _ALLERGENS = re.compile(r"\s[A-Z](?:, ?[A-Z])*$")

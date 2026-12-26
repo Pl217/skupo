@@ -175,7 +175,8 @@ def unused(place: Place, look: Look) -> list[str]:
             f'{setting}: "{line}"'
             for setting, given in settings.items()
             for line in given
-            if line not in known and not (setting == "mistakes" and line in opened)
+            if line not in known
+            and not (setting == "mistakes" and (line in opened or key(line) in known))
         ),
         *(
             f'names: "{wrong}" in "{section}"'

@@ -113,7 +113,7 @@ def test_settings_that_do_nothing() -> None:
         food_starts_at=["pljeskavice", "hrana"],
         ends_at="kontakt",
         sections={"pljeskavice": "Pljeskavice", "supe": "Supe"},
-        mistakes={"Pljeskavice": Mistake.PORTIONS, "Riba": Mistake.PRICES},
+        mistakes={"Pljeskavice": Mistake.PORTIONS, "Pića": Mistake.PRICES, "Riba": Mistake.PRICES},
     )
     names = {
         "Pljeskavice": {
