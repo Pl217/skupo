@@ -1,7 +1,7 @@
 # Tools image: Playwright's Node and browsers and pnpm, for format, lint, type checks, tests and build.
 # The `base` stage has the tools but no packages: the lock file is made with it.
 FROM mcr.microsoft.com/playwright:v1.66.1-resolute@sha256:07fc423d482c7c7f6d901f2f0ed3b1c8d091210f10d413a4ea03d8d3a24ec8d7 AS base
-COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm /opt/pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.30.1@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 # The store lives inside node_modules, on the same filesystem, so pnpm can hard-link
 # from it at build time and again when compose mounts a volume over node_modules.

@@ -76,3 +76,26 @@ jobs:
           persist-credentials: false
       - name: Check
         run: docker compose run --rm --build shellcheck sh standards/shell/check.sh
+
+  recorded-commits:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for the commits git blame leaves out
+        run: |
+          if [ ! -f .git-blame-ignore-revs ]; then exit 0; fi
+          lost=0
+          while read -r commit; do
+            if ! git merge-base --is-ancestor "$commit" HEAD 2>/dev/null; then
+              echo "::error file=.git-blame-ignore-revs::$commit is not in this branch's history. After a rebase, \
+          write the commit's new hash (the reformat workflow does it on Dependabot's branches); after \
+          a squash, remove the entry."
+              lost=1
+            fi
+          done < <(grep -oE '^[0-9a-f]{40,64}$' .git-blame-ignore-revs)
+          exit "$lost"
