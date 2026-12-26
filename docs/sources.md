@@ -101,6 +101,8 @@ Do not open these, by hand or by program.
 | kafanakabak.rs, kafanakabak.com | Kabak's old addresses. The first was hacked in 2022 |
 | brzahranatron.com | Tron's old address. Shows the files of unrelated sites |
 | kafanagalija.com | Not Kafana Galija's site, which is kafanagalija.rs |
+| beerbliotekameni.carrd.co | Looks suspicious, and Beerblioteka is closed |
+| flertkodsremca.rs | Probably hacked: its robots.txt lists five sitemaps with random numbers, as spam does, and the page is empty |
 | burrito.rs | Refuses programs in its robots.txt |
 | Biser's Cyrillic address, which starts with `xn--` | Cannot be checked by eye. Ask the restaurant first |
 
@@ -111,14 +113,23 @@ These are harmless but useless:
 | belibagrem.rs, vidovdan.rs | Unrelated blogs |
 | dusanovkonak.com | Another Dušanov konak, near Leskovac |
 | etnorestoran.co.rs | Another Čardak, near Šabac |
+| restoranflert.rs | Flert in Belgrade, not Flert kod Sremca in Niš |
 | pricelisto.com, restaurantguru.com, suggesteat.com | Collected prices without dates |
 | Facebook, Instagram, Google reviews | Need a sign-in, which is not used here |
 
 ## Manners
 
 - Open only the sites in `data/places.json`, their copies on archive.org, and Wolt, Glovo and
+The own sites of restaurants are the greatest risk: many were abandoned, hacked, or their address ran
+out and somebody else took it. Delivery services are safer.
+
   MisterD to compare prices. For any other, ask the project's owner first, also when it is named in
   these pages.
 - Load a handful of pages at a time and respect robots.txt.
+- Open a page safely: download it as a plain file over https and read the text. Do not open it in a
+  browser and do not run its scripts. Do not follow a redirect to another site. The scraper works
+  this way.
+- Read PDFs and pictures only inside the Docker container. Do not open them on the computer itself.
+- If a page shows nothing without its scripts, as on MisterD, stop and ask the project's owner.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
 - Keep saved pages out of git, in `research/`: some have people's contact details.
