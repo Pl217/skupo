@@ -320,7 +320,6 @@
 {"id": "rizoto forest", "name": "Rižoto \"Forest\"", "kind": "food", "section": "Paste i rižoto", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 690, "size": "400 g"}]},
 {"id": "rizoto sa biftekom", "name": "Rižoto sa biftekom", "kind": "food", "section": "Paste i rižoto", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 980, "size": "400 g"}]},
 {"id": "say cheese", "name": "Say Cheese", "kind": "food", "section": "Pizza", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 860, "size": "450 g"}]},
-{"id": "diavola", "name": "Diavola", "kind": "food", "section": "Pizza", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 860, "size": "450 g"}]},
 {"id": "fungi pizza", "name": "Fungi pizza", "kind": "food", "section": "Pizza", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 680, "size": "450 g"}]},
 {"id": "coskina premium pizza", "name": "Ćoškina premium pizza", "kind": "food", "section": "Pizza", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 1180, "size": "650 g"}]},
 {"id": "biftek salata", "name": "Biftek salata", "kind": "food", "section": "Obrok salate", "gone": "2026-12-25", "history": [{"date": "2025-05-16", "price": 890, "size": "400 g"}]},

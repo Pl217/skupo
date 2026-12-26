@@ -46,7 +46,26 @@ _PICTURES = re.compile(
 
 # Fingerprints of the names of what the project's owner does not want on the site.
 _LEFT_OUT = frozenset(
-    {"4681eb5499ade9f1", "8aa1906bc82f8dc4", "a55e73c6c6f39209", "aff87f637a2bd196"}
+    {
+        "039d225a0bc58278",
+        "0ec7230ac0446fc5",
+        "12fb704aeeed0797",
+        "25ec06cb9af5ec78",
+        "27f0bbd98bcaa8cc",
+        "30f97acfec539152",
+        "4681eb5499ade9f1",
+        "5ccf2c47a1f12cfc",
+        "5d4c8fc20df2410a",
+        "6fc56aff69c0c24f",
+        "7af30378246782d3",
+        "8aa1906bc82f8dc4",
+        "9cfac3ecccb47aa1",
+        "a55e73c6c6f39209",
+        "aff87f637a2bd196",
+        "f791f5d836906cae",
+        "fb08eb9eff13fdce",
+        "ffa77887a19a8be7",
+    }
 )
 
 

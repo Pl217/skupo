@@ -84,7 +84,6 @@
 {"id": "prosciutto", "name": "Prosciutto", "kind": "food", "section": "Pice", "history": [{"date": "2025-05-12", "price": 1370}]},
 {"id": "mortadella", "name": "Mortadella", "kind": "food", "section": "Pice", "history": [{"date": "2026-05-10", "price": 1550}]},
 {"id": "capricciosa", "name": "Capricciosa", "kind": "food", "section": "Pice", "history": [{"date": "2025-05-12", "price": 1080}, {"date": "2026-12-26", "price": 1180}]},
-{"id": "diavolo", "name": "Diavolo", "kind": "food", "section": "Pice", "history": [{"date": "2025-05-12", "price": 1060}, {"date": "2026-12-26", "price": 1160}]},
 {"id": "la vie margherita", "name": "La vie Margherita", "kind": "food", "section": "Pice", "history": [{"date": "2025-05-12", "price": 890}, {"date": "2026-05-10", "price": 1020}, {"date": "2026-12-26", "price": 1120}]},
 {"id": "pistaci palacinke sa sumskim vocem", "name": "Pistaći palačinke sa šumskim voćem", "kind": "food", "section": "Deserti", "history": [{"date": "2026-05-10", "price": 940}]},
 {"id": "nutella palacinke sa sumskim vocem", "name": "Nutella palačinke sa šumskim voćem", "kind": "food", "section": "Deserti", "history": [{"date": "2025-05-12", "price": 810}, {"date": "2026-05-10", "price": 890}]},

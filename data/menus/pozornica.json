@@ -55,8 +55,6 @@
 {"id": "porodicna pizza quattro stagioni", "name": "Porodična pizza Quattro Stagioni", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 2150, "size": "1280 g"}]},
 {"id": "pizza quattro formaggi", "name": "Pizza Quattro Formaggi", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 1200, "size": "608 g"}]},
 {"id": "porodicna pizza quattro formaggi", "name": "Porodična pizza Quattro Formaggi", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 2270, "size": "1210 g"}]},
-{"id": "pizza diavolo", "name": "Pizza Diavolo", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 1300, "size": "610 g"}]},
-{"id": "porodicna pizza diavolo", "name": "Porodična pizza Diavolo", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 2490, "size": "1310 g"}]},
 {"id": "pizza prosciutto e pomodoro", "name": "Pizza Prosciutto e pomodoro", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 1300, "size": "605 g"}]},
 {"id": "porodicna pizza prosciutto e pomodoro", "name": "Porodična pizza Prosciutto e pomodoro", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 2490, "size": "1260 g"}]},
 {"id": "pizza vegeteriana", "name": "Pizza Vegeteriana", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-26", "price": 1080, "size": "620 g"}]},

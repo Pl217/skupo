@@ -370,7 +370,6 @@
 {"id": "plazma shake", "name": "PLAZMA SHAKE", "kind": "food", "section": "Boutique kupovi", "history": [{"date": "2023-12-08", "price": 390}, {"date": "2024-04-22", "price": 460}, {"date": "2024-09-17", "price": 485}]},
 {"id": "banana split", "name": "BANANA SPLIT", "kind": "food", "section": "Boutique kupovi", "history": [{"date": "2023-12-08", "price": 430}, {"date": "2024-04-22", "price": 510}, {"date": "2024-09-17", "price": 535}, {"date": "2026-12-23", "price": 575}]},
 {"id": "plazma kup", "name": "PLAZMA KUP", "kind": "food", "section": "Boutique kupovi", "history": [{"date": "2023-12-08", "price": 520}, {"date": "2024-04-22", "price": 610}, {"date": "2024-09-17", "price": 640}]},
-{"id": "diavola", "name": "DIAVOLA", "kind": "food", "section": "Pizzeria", "gone": "2026-12-23", "history": [{"date": "2023-12-08", "price": 940}, {"date": "2024-04-22", "price": 1105}, {"date": "2024-09-17", "price": 1160}]},
 {"id": "pesto di manzo", "name": "PESTO DI MANZO", "kind": "food", "section": "Pizzeria", "gone": "2026-12-23", "history": [{"date": "2023-12-08", "price": 1040}, {"date": "2024-04-22", "price": 1225}, {"date": "2024-09-17", "price": 1285}]},
 {"id": "bisque gambori", "name": "BISQUE GAMBORI", "kind": "food", "section": "Starters", "gone": "2026-12-23", "history": [{"date": "2025-06-20", "price": 545}]},
 {"id": "cureca salata", "name": "ĆUREĆA SALATA", "kind": "food", "section": "Insalata", "gone": "2026-12-23", "history": [{"date": "2023-12-08", "price": 1055}, {"date": "2024-04-22", "price": 1240}, {"date": "2024-09-17", "price": 1300}]},

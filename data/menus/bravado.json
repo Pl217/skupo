@@ -198,7 +198,6 @@
 {"id": "quattro stagioni", "name": "Quattro Stagioni", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1230}]},
 {"id": "margherita", "name": "Margherita", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1000}]},
 {"id": "pica sa morskim plodovima", "name": "Pica sa morskim plodovima", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1300}]},
-{"id": "diavolo", "name": "Diavolo", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1200}]},
 {"id": "prosciutto", "name": "Prosciutto", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1250}]},
 {"id": "vegetariana", "name": "Vegetariana", "kind": "food", "section": "Pice", "history": [{"date": "2026-12-25", "price": 1080}]},
 {"id": "bravado tagliata", "name": "Bravado Tagliata", "kind": "food", "section": "Specijaliteti od teletine i junetine", "history": [{"date": "2026-12-25", "price": 2950}]},
