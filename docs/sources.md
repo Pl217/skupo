@@ -33,7 +33,7 @@ a menu can be a copy of only one of them.
 | Nearly every price is the same | A copy of the delivery menu. Do not use it |
 | The same descriptions word for word, with the same typing errors | A copy, also when the prices differ: the service has raised its prices since. Do not use it |
 | Lower by about the same share for most dishes, and described in other words | Not a copy, so taken as dine-in |
-| The same on the restaurant's own site | Not clear: the restaurant may charge the same everywhere. Ask |
+| The same on the restaurant's own site or on its full printed menu | Not clear: the restaurant may charge the same everywhere. Ask |
 | The place is not on the service | It proves nothing. Look for other signs |
 
 Compare the same dishes with the same portions, take the price before any discount, and leave out
@@ -44,8 +44,8 @@ What this showed in December 2026:
 
 | Site | Compared with the delivery services |
 | --- | --- |
-| niskimeni.rs | Seven menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, Riblja konoba, 3M Food, Verige. Only MisterD's list for Kabak was lower, because it is older. Gusar has its menu here from before the copy on kudanaklopu.com. On none of the services, so not compared: Bosfor, Bravado, Na ćošku, Nišlijska mehana, Ponoć, Tri fenjera |
-| kudanaklopu.com | Copies: KNAPP!, 3M Food (Wolt), Libra (MisterD), Dušanov konak, Riblja konoba, Verige (the same on several services). Probably a copy of Wolt, by its descriptions: Gusar. Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
+| niskimeni.rs | Nine menus in use compared, none is a copy. The delivery prices were 9 to 32% higher: Dušanov konak, Forno Amore, Kabak, KNAPP!, KUL BAR 2 MK, Riblja konoba, 3M Food, Verige. Only MisterD's list for Kabak was lower, because it is older. Pozornica has the same food prices on Wolt, but this is its full menu, with a wine card. Gusar has its menu here from before the copy on kudanaklopu.com. On none of the services, so not compared: Bosfor, Bravado, Etno kuća, Na ćošku, New City Restaurant, Nišlijska mehana, Ponoć, Tri fenjera |
+| kudanaklopu.com | Copies: Bosiljak, Dominus, Dr. Food, Grand Kafana, KNAPP!, 3M Food (Wolt), Libra (MisterD), Dušanov konak, Riblja konoba, Verige (the same on several services). Copies of Wolt by their descriptions, with other prices: Chester British Pub, Fast Food Buy and Bye, Gusar, Noto Gastrobar, Pica kod Čarapana, Pizzeria Uno. Coda has a section "Wolt Specials". Not a copy: La Vie, as Wolt is 20 to 45% higher. Not clear, as only one dish could be compared: Da Mu Zhi. Has the prices of the restaurant's own web shop: ChaIRSKI. On none of the services: Brka, Mrak. Their round prices are not those of a delivery service |
 
 Wolt and MisterD list their places in their sitemaps, and Glovo on its pages by kind of food. MisterD
 shows a menu only in a browser. Donesi is now part of Glovo, and its page does not open.

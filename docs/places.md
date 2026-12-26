@@ -74,7 +74,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Shanghai](https://pl217.github.io/skupo/?m=shanghai) | Own site | Web page | |
 | [Stambolijski](https://pl217.github.io/skupo/?m=stambolijski) | Own site | Web page | |
 | [Thai by Thai](https://pl217.github.io/skupo/?m=thai-by-thai) | Own site | Web page | |
-| [The HUB](https://pl217.github.io/skupo/?m=the-hub) | Own site | PDF | |
+| [The HUB](https://pl217.github.io/skupo/?m=the-hub) | Own site | PDF | Listed on kudanaklopu.com as The Pub. |
 | [Trattoria da Roberto](https://pl217.github.io/skupo/?m=roberto) | Own site | Web page | |
 | [Tri fenjera](https://pl217.github.io/skupo/?m=tri-fenjera) | niskimeni.rs | PDF | One older copy comes from kudanaklopu.com, and its prices fit. |
 | [Tuti Fruti](https://pl217.github.io/skupo/?m=tuti-fruti) | Own site | Web page | The menu has five pages. A sixth would have to be added to the settings. |
@@ -89,9 +89,8 @@ menu is read are in [data/places.json](../data/places.json).
 
 | Place | Menu from | Format | Menu date | What to settle first |
 | --- | --- | --- | --- | --- |
-| Saloon | niskimeni.rs | Picture | 2026-03-16 | Whether this bar serves more than drinks |
 | Kul pasta i rižoto bar | niskimeni.rs | PDF | 2025-12-26 | Whether it has seats |
-| Štab cafe | niskimeni.rs | Picture | 2025-06-09 | Whether this bar serves more than drinks |
+| Pomodoro | niskimeni.rs | PDF | 2025-03-19 | Compare it with the delivery services, and look for a newer menu |
 
 ## Left out
 
@@ -99,6 +98,7 @@ menu is read are in [data/places.json](../data/places.json).
 | --- | --- |
 | Closed | The place no longer exists |
 | Delivery only | It has no dine-in prices |
+| Delivery prices | The only menu found has the prices of a delivery service. A menu of its own would do |
 | Not a place to eat | It serves only drinks, or drinks and sweets |
 | No prices | No menu with prices was found. Without details: no site of its own either |
 | Old prices | The newest prices are too old to show as today's |
@@ -108,30 +108,40 @@ menu is read are in [data/places.json](../data/places.json).
 | Place | Reason | Details |
 | --- | --- | --- |
 | Beli bagrem | No prices | belibagrem.rs is an unrelated blog |
+| Berta | No prices | On niskimeni.rs without a price list |
 | Biser | No prices | Two places with this name on kudanaklopu.com, both without prices |
+| Bosiljak | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Čardak | No prices | etnorestoran.co.rs is another Čardak, near Šabac |
+| Chester British Pub | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Čiča Diča | No prices | |
+| Coda | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials" |
 | Dagi Plus | Old prices | Its own site names dishes without prices. An archived copy from 2019 has them |
 | Dijalog | Old prices | A picture from November 2024. Not known whether it is still open |
+| Dominus | Delivery prices | kudanaklopu.com has the prices of Wolt |
+| Dr. Food | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Dva jarana | Delivery only | No dine-in since August 2026, and its list on kudanaklopu.com has the prices of a delivery service. Pickup prices would do, if they turn up |
 | Dva puta dva | No prices | Its own site has a broken certificate |
 | Ečka Fish Market | Old prices | Its own site has no prices, kudanaklopu.com has those of July 2024 |
 | Epic | Not a place to eat | Drinks and a few cakes |
+| Fast Food Buy and Bye | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Garavi sokak | No prices | |
 | Geppetto | Delivery only | Its own site says that the prices are from a delivery service |
+| Gostionica na basamaci | No prices | On niskimeni.rs without a price list |
+| Grand Kafana | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Gyros Heroes | Old prices | A picture from December 2024 |
 | Habitas | No prices | |
 | Homerov svet | Not a place to eat | Sweets |
-| Hush Cafe | No prices | Took the place of Pause. Only Wolt has its menu |
+| Hush Cafe | Delivery prices | Took the place of Pause. Only Wolt has its menu |
 | Ivan | No prices | |
 | Joca Amerikanac | No prices | On niskimeni.rs without a price list |
+| Jorgovan mala | Old prices | Pictures from November 2024 |
 | Kafana M&J | No prices | |
 | Kafana Naša kuća | No prices | |
 | King Bo | Owner's choice | Hotel restaurant |
 | Kod Rajka | No prices | Its own site is gone |
 | Koi sushi | No prices | |
 | La casa del Burrito | Not allowed | Probably closed too |
-| Libra | No prices | Its own site has no menu. kudanaklopu.com has the prices of MisterD, a delivery service |
+| Libra | Delivery prices | Its own site has no menu. kudanaklopu.com has the prices of MisterD, a delivery service |
 | Majdan | No prices | |
 | Marger | No prices | School restaurant, Obrenovićeva 57 |
 | Maša Bistro Bar | No prices | Its own site refuses secure connections |
@@ -142,17 +152,22 @@ menu is read are in [data/places.json](../data/places.json).
 | Mozart Caffe | Not a place to eat | Cake café |
 | Nacionalna klasa | Closed | Atar is there now |
 | New Delhi | Owner's choice | |
+| Noto Gastrobar | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Pandora | No prices | On niskimeni.rs without a price list |
 | Pause | Closed | Hush Cafe is there now |
 | Pelivan Marger | No prices | |
+| Pica kod Čarapana | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
+| Pizzeria Uno | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Porto Nuovo | No prices | Still open, but its own site is gone |
 | Red Wings | No prices | A chain, whose page for Niš has no prices |
 | Restoran Nikolić | No prices | |
 | Retro Bar | Not a place to eat | Two bars, only drinks |
 | Richard Gyros | Old prices | The last prices on its own site are from December 2021 |
 | Romansa | No prices | |
+| Saloon | Not a place to eat | Bar, only drinks on its menu |
 | Smash House | No prices | Directories give it the old address of Tron |
 | Sphera | Not a place to eat | Same menu as Epic |
+| Štab cafe | Not a place to eat | Bar, only drinks on its menu |
 | Stambolija | No prices | |
 | Stara Srbija | Closed | Since 2022 |
 | Svrljižanka | No prices | Still open. Hotel, whose site has no menu |
@@ -168,16 +183,15 @@ menu is read are in [data/places.json](../data/places.json).
 
 ## Not looked at yet
 
-Places with prices on kudanaklopu.com, newest menu first. Many of these menus are
-copies from a delivery service. Before adding one,
+Places with prices on kudanaklopu.com, newest menu first. Many of the menus there
+are copies from a delivery service, and the places where that is known are under
+[Left out](#left-out). Before adding one of these,
 [compare it with the delivery services](sources.md#comparing-with-a-delivery-service) and find
 out whether the restaurant has a menu of its own.
 
 | Place | Kind | Menu date | Dishes |
 | --- | --- | --- | --- |
-| [Noto Gastrobar](https://kudanaklopu.com/nis/restorani/noto-gastrobar/jelovnik) | Restaurant | 2026-08-13 | 112 |
 | [Frida Gyros](https://kudanaklopu.com/nis/brza-hrana/frida-gyros/jelovnik) | Fast food | 2026-08-12 | 15 |
-| [Grand Kafana](https://kudanaklopu.com/nis/kafane/grand-kafana/jelovnik) | Kafana | 2026-08-12 | 30 |
 | [Gyradiko Gyros](https://kudanaklopu.com/nis/brza-hrana/gyradiko-gyros/jelovnik) | Fast food | 2026-08-12 | 15 |
 | [Gyros Fani](https://kudanaklopu.com/nis/brza-hrana/gyros-fani/jelovnik) | Fast food | 2026-08-12 | 23 |
 | [Viljuškica Rajkova](https://kudanaklopu.com/nis/restorani/viljuskica-rajkova/jelovnik) | Restaurant | 2026-08-12 | 33 |
@@ -191,24 +205,17 @@ out whether the restaurant has a menu of its own.
 | [Pizza Petica](https://kudanaklopu.com/nis/picerije/pizza-petica/jelovnik) | Pizzeria | 2026-08-09 | 76 |
 | [Beermingham](https://kudanaklopu.com/nis/brza-hrana/beermingham/jelovnik) | Fast food | 2026-08-07 | 88 |
 | [Bombay](https://kudanaklopu.com/nis/restorani/bombay/jelovnik) | Restaurant | 2026-08-07 | 37 |
-| [Bosiljak](https://kudanaklopu.com/nis/picerije/bosiljak/jelovnik) | Pizzeria | 2026-08-07 | 44 |
-| [Dr. Food](https://kudanaklopu.com/nis/restorani/dr-food/jelovnik) | Restaurant | 2026-08-07 | 49 |
 | [Hotel Aloha](https://kudanaklopu.com/nis/picerije/hotel-aloha/jelovnik) | Pizzeria | 2026-08-07 | 41 |
 | [NN Chicken](https://kudanaklopu.com/nis/restorani/nn-chicken/jelovnik) | Restaurant | 2026-08-07 | 31 |
-| [Pizzeria Uno](https://kudanaklopu.com/nis/picerije/pizzeria-uno/jelovnik) | Pizzeria | 2026-08-07 | 74 |
 | [SoulFood Boutique by Gaga](https://kudanaklopu.com/nis/brza-hrana/soulfood-boutique-by-gaga/jelovnik) | Fast food | 2026-08-07 | 75 |
 | [Agapa Fast Food](https://kudanaklopu.com/nis/brza-hrana/agapa-fast-food/jelovnik) | Fast food | 2026-08-06 | 14 |
 | [Barbollini](https://kudanaklopu.com/nis/restorani/barbollini/jelovnik) | Restaurant | 2026-08-06 | 37 |
-| [Chester British Pub](https://kudanaklopu.com/nis/brza-hrana/chester-british-pub/jelovnik) | Fast food | 2026-08-06 | 35 |
 | [Distrikt Kafe](https://kudanaklopu.com/nis/restorani/distrikt-kafe/jelovnik) | Restaurant | 2026-08-06 | 156 |
-| [Dominus](https://kudanaklopu.com/nis/picerije/dominus/jelovnik) | Pizzeria | 2026-08-06 | 50 |
-| [Fast Food Buy and Bye](https://kudanaklopu.com/nis/picerije/fast-food-buy-and-bye/jelovnik) | Pizzeria | 2026-08-06 | 37 |
 | [Mixer Urban Food](https://kudanaklopu.com/nis/brza-hrana/mixer-urban-food/jelovnik) | Fast food | 2026-08-06 | 89 |
 | [Papa Lui](https://kudanaklopu.com/nis/brza-hrana/papa-lui/jelovnik) | Fast food | 2026-08-06 | 51 |
 | [Prima Donna Nuovo](https://kudanaklopu.com/nis/poslastice/prima-donna-nuovo/jelovnik) | Sweets | 2026-08-06 | 47 |
 | [Salad bar](https://kudanaklopu.com/nis/restorani/salad-bar/jelovnik) | Restaurant | 2026-08-06 | 102 |
 | [Šandu](https://kudanaklopu.com/nis/brza-hrana/sandu/jelovnik) | Fast food | 2026-08-06 | 30 |
-| [The Pub](https://kudanaklopu.com/nis/restorani/the-pub/jelovnik) | Restaurant | 2026-08-06 | 78 |
 | [Guda iz huda](https://kudanaklopu.com/nis/picerije/guda-iz-huda/jelovnik) | Pizzeria | 2026-08-05 | 23 |
 | [Klub Ypsilon](https://kudanaklopu.com/nis/brza-hrana/klub-ypsilon/jelovnik) | Fast food | 2026-08-05 | 89 |
 | [Picerija Azzurri](https://kudanaklopu.com/nis/picerije/picerija-azzurri/jelovnik) | Pizzeria | 2026-08-05 | 119 |
@@ -217,7 +224,6 @@ out whether the restaurant has a menu of its own.
 | [Agapi](https://kudanaklopu.com/nis/picerije/agapi/jelovnik) | Pizzeria | 2026-08-04 | 40 |
 | [Caribic Pizza](https://kudanaklopu.com/nis/picerije/caribic-pizza/jelovnik) | Pizzeria | 2026-08-04 | 39 |
 | [Pampour](https://kudanaklopu.com/nis/picerije/pampour-not-an-ordinary-pizza/jelovnik) | Pizzeria | 2026-08-04 | 55 |
-| [Pica kod Čarapana](https://kudanaklopu.com/nis/picerije/pica-kod-carapana/jelovnik) | Pizzeria | 2026-08-04 | 24 |
 | [Big Mama](https://kudanaklopu.com/nis/brza-hrana/big-mama/jelovnik) | Fast food | 2026-07-10 | 45 |
 | [Gyros 4U](https://kudanaklopu.com/nis/brza-hrana/gyros-4u/jelovnik) | Fast food | 2026-07-10 | 43 |
 | [Bruka](https://kudanaklopu.com/nis/brza-hrana/bruka/jelovnik) | Fast food | 2026-07-08 | 14 |
@@ -233,10 +239,8 @@ out whether the restaurant has a menu of its own.
 | [Pečenjara Šumadinci](https://kudanaklopu.com/nis/restorani/pecenjara-sumadinci/jelovnik) | Restaurant | 2024-07-15 | 21 |
 | [Njoka Bar](https://kudanaklopu.com/nis/restorani/njoka-bar/jelovnik) | Restaurant | 2024-07-14 | 33 |
 | [Tortilja bar Žabac](https://kudanaklopu.com/nis/brza-hrana/tortilja-bar-zabac/jelovnik) | Fast food | 2024-07-14 | 25 |
-| [Coda](https://kudanaklopu.com/nis/brza-hrana/coda/jelovnik) | Fast food | 2024-07-13 | 55 |
 | [Dumpling Club](https://kudanaklopu.com/nis/restorani/dumpling-club/jelovnik) | Restaurant | 2024-07-13 | 29 |
 | [Has Za Čas](https://kudanaklopu.com/nis/brza-hrana/has-za-cas/jelovnik) | Fast food | 2024-07-13 | 27 |
-| [Jorgovan mala](https://kudanaklopu.com/nis/restorani/jorgovan-mala/jelovnik) | Restaurant | 2024-07-13 | 23 |
 | [Amper](https://kudanaklopu.com/nis/brza-hrana/amper/jelovnik) | Fast food | 2024-07-12 | 34 |
 | [Grof](https://kudanaklopu.com/nis/brza-hrana/grof/jelovnik) | Fast food | 2024-07-12 | 50 |
 | [Party Plus](https://kudanaklopu.com/nis/brza-hrana/party-plus/jelovnik) | Fast food | 2024-07-12 | 37 |
