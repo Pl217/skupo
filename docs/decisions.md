@@ -51,6 +51,7 @@ rules were applied to are in [places.md](places.md).
 | Everything is in Latin script | One script to search in, whichever the menu uses |
 | The restaurant's own sections are kept | Guests know them from the menu |
 | A menu unchanged for six months gets a warning, after a year a stronger one | The prices are then probably higher |
+| A menu about two years old may be shown when nothing newer is found and the place is open | The warning tells visitors, and the next price rise can be seen |
 | The percentages of an old menu count only up to its last change | Nobody knows what its prices did after that |
 | No yearly percentage in the first three months | It would blow up small changes |
 | The site is made for the latest stable Chrome, Firefox and Safari | Less code than with support for old browsers |

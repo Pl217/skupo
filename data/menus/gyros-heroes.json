@@ -1,0 +1,16 @@
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-12-13"}],
+"items": [
+{"id": "classic hero", "name": "Classic Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 480, "size": "120 g"}]},
+{"id": "veliki hero", "name": "Veliki Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 530, "size": "150 g"}]},
+{"id": "bas veliki hero", "name": "Baš veliki Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 590, "size": "180 g"}]},
+{"id": "kids hero", "name": "Kids Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 390, "size": "70 g"}]},
+{"id": "vege hero", "name": "Vege Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 250}]},
+{"id": "hero tortilla", "name": "Hero tortilla", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 480}]},
+{"id": "super hero", "name": "Super Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 820}]},
+{"id": "chicken hero nuggets", "name": "Chicken Hero nuggets", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 390}]},
+{"id": "hero full obrok", "name": "Hero full obrok", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 820, "size": "250 g"}]},
+{"id": "cezar salata", "name": "Cezar salata", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 640}]},
+{"id": "niski hero dorucak", "name": "Niški Hero doručak", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 360}]},
+{"id": "pohovani hero", "name": "Pohovani Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 420}]},
+{"id": "chicken hero wrap", "name": "Chicken Hero wrap", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 450}]}
+]}

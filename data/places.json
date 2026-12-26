@@ -4911,5 +4911,597 @@
       "zvonko bogdan": "Zvonko Bogdan",
       "aleksandrovic vina": "Vina Aleksandrović"
     }
+  },
+  {
+    "slug": "burrito-madre",
+    "name": "Burrito Madre",
+    "address": "Bulevar Nemanjića 11b, Delta Planet",
+    "url": "https://app.emeni.rs/2321",
+    "source": "app.emeni.rs",
+    "reader": "price_below",
+    "drinks_start_at": ["limunade"],
+    "food_starts_at": ["kafa combo"],
+    "names": {
+      "Madre Obrok": {
+        "madre nachos sa pikantnom piletinom obro": "Madre Nachos sa Pikantnom piletinom Obrok"
+      },
+      "Topli Napici": { "caj": "Čaj" }
+    }
+  },
+  {
+    "slug": "vidin-kapija",
+    "name": "Vidin Kapija",
+    "address": "Bulevar Nikole Tesle 1",
+    "url": "https://www.restoranvidinkapijanis.rs/",
+    "links": ["MENI - ZA STAMPU", "VINSKA KARTA"],
+    "reader": "price_at_end",
+    "drinks_start_at": ["rakije", "vinska karta"],
+    "food_starts_at": ["hladna predjela"],
+    "sections": {
+      "rakije": "Rakija",
+      "monogram krusik b i h rsd": "Rakija Monogram",
+      "uteha nasa prokuplje srbija": "Rakija Uteha naša",
+      "zekic prokuplje srbija": "Rakija Zekić",
+      "dremina drenovac srbija": "Rakija Dremina",
+      "emperus djursevo srbija": "Rakija Emperus",
+      "zavet cumic srbija": "Rakija Zavet",
+      "tok goc srbija": "Rakija Tok",
+      "jelicki dukat cacak srbija": "Rakija Jelički dukat",
+      "stara sokolova uzice srbija": "Rakija Stara sokolova",
+      "stara pesma bajina basta srbija": "Rakija Stara pesma",
+      "baraba palic srbija": "Rakija Baraba",
+      "jul crna gora": "Rakija 13. jul",
+      "tikves makedonija": "Rakija Tikveš",
+      "viski": "Viski",
+      "burboni": "Burbon",
+      "single malt": "Single malt",
+      "konjak": "Konjak",
+      "uzo dzin": "Uzo, džin i votka",
+      "tekila": "Tekila",
+      "rum": "Rum",
+      "biter vermut liker": "Biter, vermut i liker",
+      "vocna vina": "Voćna vina",
+      "piva": "Pivo",
+      "vode": "Voda",
+      "bezalkoholna pica": "Bezalkoholna pića",
+      "topli napici": "Topli napici",
+      "hladna predjela": "Hladna predjela",
+      "obrok sala te": "Obrok salate",
+      "supe i corbe": "Supe i čorbe",
+      "topla predjela": "Topla predjela",
+      "rizoto i paste": "Rižoto i paste",
+      "ribe i morski specijaliteti": "Riba i morski plodovi",
+      "nacionalni specijaliteti": "Nacionalni specijaliteti",
+      "jela po narudzbini": "Jela po narudžbini",
+      "jela sa rostilja": "Roštilj",
+      "variva prilozi": "Prilozi",
+      "salate": "Salate",
+      "sirevi": "Sirevi",
+      "dorucak": "Doručak",
+      "hleb i pecivo": "Hleb i pecivo",
+      "desert": "Dezert",
+      "vinska karta": "Vino",
+      "vino na casu": "Vino na čašu"
+    },
+    "mistakes": { "Supe i čorbe": "portions" },
+    "names": {
+      "Rakija Monogram": { "sljiva": "Šljiva Monogram" },
+      "Rakija Uteha naša": { "sljiva": "Šljiva Uteha naša" },
+      "Rakija Zekić": { "sljiva": ["Šljiva Zekić 63/4", "Šljiva Zekić"] },
+      "Rakija Dremina": { "sljiva": ["Šljiva Dremina (540)", "Šljiva Dremina (290)"] },
+      "Rakija Zavet": { "sljiva": "Šljiva Zavet 15 y.o." },
+      "Rakija Tok": { "sljiva": "Šljiva Tok 15 y.o." },
+      "Rakija Jelički dukat": { "sljiva": "Šljiva Jelički dukat 12 y.o." },
+      "Rakija Stara sokolova": {
+        "sljiva": ["Šljiva Stara sokolova 5 y.o.", "Šljiva Stara sokolova 12 y.o."]
+      },
+      "Rakija Stara pesma": {
+        "sljiva": ["Šljiva Stara pesma 7 y.o.", "Šljiva Stara pesma 12 y.o."]
+      },
+      "Obrok salate": {
+        "rukola sa cerijem parmezanom": "Rukola sa čerijem, parmezanom i pinjolima"
+      },
+      "Salate": {
+        "vitaminska salata sa limunovim": "Vitaminska salata sa limunovim sokom i maslinovim uljem"
+      },
+      "Riba i morski plodovi": { "brancin orada plus": "Brancin - Orada (preko 1 kg)" },
+      "Nacionalni specijaliteti": { "spza sa paprikom": "Sprža sa paprikom" },
+      "Sirevi": { "premium sir na upit": "Premium sir" },
+      "Vino": {
+        "merlot": "Merlot (Izba Jovanović)",
+        "tamjanika": ["Tamjanika (100 žena)", "Tamjanika (Dremina)"],
+        "rizling": "Rizling (Jović)",
+        "cabernet sauvignon": [
+          "Cabernet Sauvignon (Dremina)",
+          "Cabernet Sauvignon (Radovanović)",
+          "Cabernet Sauvignon (Bovin)"
+        ],
+        "chardonnay": ["Chardonnay (Radovanović)", "Chardonnay (Kovačević)"],
+        "sauvignon blanc": ["Sauvignon Blanc (Kovačević)", "Sauvignon Blanc (Zvonko Bogdan)"],
+        "graf iti": "Graffiti",
+        "sti ler s mom": "Stiffler’s Mom",
+        "rose": ["Rose (100 žena)", "Rose (Marko)"],
+        "muscat tamjanika": "Muscat Tamjanika",
+        "a gupka": "A’gupka"
+      }
+    },
+    "dated": true
+  },
+  {
+    "slug": "gyros-heroes",
+    "name": "Gyros Heroes",
+    "address": "Nikole Pašića 39",
+    "url": "https://www.niskimeni.rs/gyros-heroes",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "source": "niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "areas": [
+      {
+        "page": 1,
+        "title": "Giros",
+        "rows": [[33.5, 41.4]],
+        "columns": [[8, 68]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Giros",
+        "rows": [[55.5, 63.4]],
+        "columns": [[8, 68]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Giros",
+        "rows": [[78, 85.8]],
+        "columns": [[8, 68]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Giros",
+        "rows": [[0, 7.8]],
+        "columns": [[8, 64]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Giros",
+        "rows": [[25.6, 33.2]],
+        "columns": [[8, 64]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Giros",
+        "rows": [[79.2, 86.8]],
+        "columns": [[8, 60]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Giros",
+        "rows": [[1.4, 9.3]],
+        "columns": [[8, 63]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Giros",
+        "rows": [[27, 34.8]],
+        "columns": [[8, 60]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Giros",
+        "rows": [[48.6, 56.2]],
+        "columns": [[8, 76]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Giros",
+        "rows": [[21.8, 29]],
+        "columns": [[8, 65]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Giros",
+        "rows": [[46.6, 54.4]],
+        "columns": [[8, 79]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Giros",
+        "rows": [[75, 82.4]],
+        "columns": [[8, 60]],
+        "one_dish": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Giros",
+        "rows": [[94.2, 102]],
+        "columns": [[8, 60]],
+        "one_dish": true,
+        "large": true
+      }
+    ],
+    "names": {
+      "Giros": {
+        "classic mesa hero": "Classic Hero",
+        "veliki mesa hero": "Veliki Hero",
+        "bas mesa veliki hero": "Baš veliki Hero",
+        "kids mesa hero": "Kids Hero",
+        "vege hero": "Vege Hero",
+        "hero tortilla": "Hero tortilla",
+        "super": "Super Hero",
+        "chicken hero nuggets": "Chicken Hero nuggets",
+        "hero mesa full obrok": "Hero full obrok",
+        "cezar": "Cezar salata",
+        "niski gehed hero dorucak": "Niški Hero doručak",
+        "pohovani hero": "Pohovani Hero",
+        "chicken hero wrap": "Chicken Hero wrap"
+      }
+    }
+  },
+  {
+    "slug": "jorgovan-mala",
+    "name": "Jorgovan mala",
+    "address": "Svetozara Markovića 20",
+    "url": "https://www.niskimeni.rs/jorgovan-mala",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "source": "niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "lowest_price": 20,
+    "drinks_start_at": ["kafe i topli napici"],
+    "food_starts_at": ["dorucak"],
+    "areas": [
+      { "page": 2, "title": "Kafe i topli napici", "rows": [[16.6, 69.4]], "columns": [[2.5, 45]] },
+      { "page": 2, "title": "Voda", "rows": [[73.2, 80.8]], "columns": [[2.5, 45]] },
+      { "page": 2, "title": "Sveže ceđeni sokovi", "rows": [[84.4, 95.6]], "columns": [[2.5, 45]] },
+      { "page": 2, "title": "Sokovi", "rows": [[7.6, 38.6]], "columns": [[48, 93]] },
+      { "page": 2, "title": "Cedevita", "rows": [[42, 51.2]], "columns": [[48, 93]] },
+      { "page": 2, "title": "Energetski napici", "rows": [[55.3, 61]], "columns": [[48, 93]] },
+      { "page": 2, "title": "Dodaci za napitke", "rows": [[64.3, 68.3]], "columns": [[48, 93]] },
+      { "page": 3, "title": "Sajder", "rows": [[7.6, 15.4]], "columns": [[8, 51]] },
+      { "page": 3, "title": "Pivo", "rows": [[18.9, 22.2]], "columns": [[8.6, 50.4]] },
+      { "page": 3, "title": "Pivo", "rows": [[22.2, 33.5]], "columns": [[8, 51]] },
+      { "page": 3, "title": "Vino", "rows": [[37.3, 55.7]], "columns": [[8, 51]] },
+      { "page": 3, "title": "Kokteli", "rows": [[59.5, 94]], "columns": [[8, 51]] },
+      { "page": 3, "title": "Točeno pivo", "rows": [[7.6, 15]], "columns": [[53.5, 96.5]] },
+      { "page": 3, "title": "Žestoka pića", "rows": [[19, 66.3]], "columns": [[53.5, 96.5]] },
+      { "page": 3, "title": "Žestoka pića", "rows": [[67.8, 69.8]], "columns": [[53.5, 96.5]] },
+      {
+        "page": 3,
+        "title": "Žestoka pića",
+        "rows": [[69.8, 71.7]],
+        "columns": [[53.5, 96.5]],
+        "sizes": false
+      },
+      { "page": 3, "title": "Žestoka pića", "rows": [[71.7, 86.4]], "columns": [[53.5, 96.5]] },
+      {
+        "page": 4,
+        "title": "Doručak",
+        "rows": [
+          [14.2, 17.1],
+          [18.6, 21.5],
+          [23.1, 26],
+          [27.5, 30.5],
+          [32, 34.9],
+          [38.3, 41.2],
+          [42.9, 45.8],
+          [49.2, 52.2],
+          [53.7, 56.6]
+        ],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      {
+        "page": 4,
+        "title": "Prilozi",
+        "rows": [[59.2, 62.2], [63.4, 66.3], [67.4, 70.3]],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      {
+        "page": 4,
+        "title": "Daske",
+        "rows": [[74.5, 77.4], [80.3, 83.2]],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      {
+        "page": 5,
+        "title": "Sendviči",
+        "rows": [[6.5, 9.4], [12.8, 15.7], [17.4, 20.3], [21.8, 24.8], [26.2, 29.1], [32.6, 35.5]],
+        "columns": [[13, 95]],
+        "one_dish": true
+      },
+      {
+        "page": 5,
+        "title": "Burgeri",
+        "rows": [[46.6, 49.5], [52.8, 55.7], [58.9, 61.8], [64.9, 67.8], [70.9, 73.8], [77.1, 80]],
+        "columns": [[13, 95]],
+        "one_dish": true
+      },
+      {
+        "page": 6,
+        "title": "Slane palačinke",
+        "rows": [[7.1, 10], [11.5, 14.5]],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      {
+        "page": 6,
+        "title": "Obroci",
+        "rows": [[22.9, 25.8], [30.8, 33.7], [36.2, 39.1]],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      {
+        "page": 6,
+        "title": "Salate",
+        "rows": [[44.5, 47.4], [50.8, 53.7]],
+        "columns": [[8, 90]],
+        "one_dish": true
+      },
+      { "page": 6, "title": "Dodaci", "rows": [[63.4, 86.6]], "columns": [[6, 45]] },
+      { "page": 6, "title": "Dezerti", "rows": [[63.4, 79]], "columns": [[48, 91]] }
+    ],
+    "names": {
+      "Kafe i topli napici": {
+        "nescafe topli hladni": "Nescafé topli / hladni",
+        "business kafa": "Business kafa (09h-11h)",
+        "topla cokolada": "Topla čokolada (šlag, plazma)",
+        "slag plazma": "Milkshake"
+      },
+      "Sveže ceđeni sokovi": { "limunada sa kuglom": "Limunada sa kuglom sladoleda" },
+      "Sokovi": { "next reskva": "Next breskva" },
+      "Cedevita": { "cedevita ananas": "Cedevita ananas i mango" },
+      "Sajder": { "somersb": "Somersby", "somersby": "Somersby bezalkoholni" },
+      "Pivo": { "tugorg": "Tuborg", "tuaoroa ice": "Tuborg ICE", "carlsber": "Carlsberg" },
+      "Kokteli": { "spritz": "Aperol Spritz", "blue": "Blue Lagoon", "blue fro": "Blue Frog" },
+      "Točeno pivo": { "tubor": "Tuborg" },
+      "Žestoka pića": {
+        "pero": "Aperol",
+        "jameson": ["Jameson", "Jameson (flaša)"],
+        "sljiva": "Šljiva"
+      },
+      "Doručak": {
+        "ell l s ae o l a k ze sce ee i ree ki i omlet": "Omlet 2 (feta sir)",
+        "oatoa toa a o pe i to aiii oko": "Jaja na oko 1 (kobasica)",
+        "ndi u ee eeee a l i as o ds eee iai oko ja a na oko": "Jaja na oko 2 (slanina)",
+        "rre i tt mto ii ai nasarrve tortilja tortilja": "Tortilja",
+        "dele stvde m s s ovsene pahuliice": "Ovsene pahuljice",
+        "oas to oo totti tt slane punjene przenice slane punjene": "Slane punjene prženice",
+        "iii slatke punjene przenice przemce": "Slatke punjene prženice",
+        "omlet": "Omlet 1 (šunka)"
+      },
+      "Prilozi": {
+        "pomfrit pomfrit": "Pomfrit",
+        "iai uui uui pomfrit sa parmezan sirom": "Pomfrit sa parmezan sirom",
+        "out sme dte o e grilovano povrce": "Grilovano povrće"
+      },
+      "Daske": {
+        "daska": "Daska 1 (krilca, kobasica)",
+        "lllu ul ice oi ot c daska": "Daska 2 (pečenica, kulen)"
+      },
+      "Sendviči": {
+        "fri ui gmekc srpsk sendvic": "Srpski sendvič",
+        "uni sendv c sa pllehnom": "Sendvič sa piletinom",
+        "nnaevpaeoa a o rre rre rre sendv c sunkom": "Sendvič sa šunkom",
+        "rre uy svhrtr a nfi uu d sendv c": "Sendvič sa pršutom i kačkavaljem",
+        "iai se m m moci ro uuui u sendv c mala c jorgovan mala": "Sendvič „Jorgovan mala“"
+      },
+      "Burgeri": {
+        "tme zo d ra j j w thunderstruck": "Thunderstruck",
+        "pderreiiv dv rs da iti dt paradise city paradise": "Paradise city",
+        "daad aa d d se": "Thunder Road",
+        "iai u ki z dear prudence vegeterian": "Dear Prudence (vegeterijanski)",
+        "oioomgi u dii i jc z hotel california": "Hotel California",
+        "jmj ina ui u ijmi jiu jijl ori hni pna ju ulu ki a l rider": "Midnight Rider"
+      },
+      "Slane palačinke": {
+        "slane palacinke kom": "Slane palačinke 1",
+        "eei slane palacinke 2 kom": "Slane palačinke 2"
+      },
+      "Obroci": {
+        "pileci": "Pileći štapići - panirani",
+        "deciji obrok pileci stapici sa pomfritom i kecapom": "Dečiji obrok"
+      },
+      "Salate": {
+        "rre iiii ni u tia tt tt ni imniimnit grcka salata grcka salata": "Grčka salata"
+      },
+      "Dodaci": { "karemelizovani luk": "Karamelizovani luk" },
+      "Dezerti": {
+        "med i orasi kom": "Palačinke med i orasi",
+        "dzem sljiva kajsija kom": "Palačinke džem šljiva/kajsija",
+        "krem i plazma kom": "Palačinke krem i plazma"
+      },
+      "Vino": { "aleksic zuti cvet": "Aleksić Žuti cvet", "coka sangrija": "Čoka Sangrija" }
+    }
+  },
+  {
+    "slug": "usporavanje",
+    "name": "Usporavanje",
+    "address": "Zelengorska 14",
+    "url": "https://www.niskimeni.rs/usporavanje",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "source": "niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "drinks_start_at": ["pivo"],
+    "food_starts_at": ["pivsko meze"],
+    "areas": [
+      { "page": 2, "title": "Pivo", "rows": [[4.5, 104]], "columns": [[4, 80]], "large": true },
+      { "page": 3, "title": "Vino", "rows": [[31, 68.6]], "columns": [[4, 80]], "large": true },
+      {
+        "page": 3,
+        "title": "Žestoka pića",
+        "rows": [[86.5, 194.5]],
+        "columns": [[4, 80]],
+        "large": true
+      },
+      { "page": 5, "title": "Sokovi", "rows": [[20.8, 73.6]], "columns": [[4, 80]], "large": true },
+      {
+        "page": 6,
+        "title": "Topli napici",
+        "rows": [[7.8, 44.6]],
+        "columns": [[4, 80]],
+        "large": true
+      },
+      { "page": 6, "title": "Voda", "rows": [[71.2, 84.6]], "columns": [[4, 80]], "large": true },
+      {
+        "page": 7,
+        "title": "Pivsko meze",
+        "rows": [[88.8, 94.8]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 8,
+        "title": "Pivsko meze",
+        "rows": [[43, 48.4]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 9,
+        "title": "Pivsko meze",
+        "rows": [[5.8, 11]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 9,
+        "title": "Pivsko meze",
+        "rows": [[61.6, 67]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 10,
+        "title": "Pivsko meze",
+        "rows": [[11.6, 16.8]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 10,
+        "title": "Pivsko meze",
+        "rows": [[70.8, 76]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 11,
+        "title": "Pivsko meze",
+        "rows": [[29.6, 35]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 11,
+        "title": "Pivsko meze",
+        "rows": [[98, 103.4]],
+        "columns": [[4, 85]],
+        "large": true
+      },
+      {
+        "page": 12,
+        "title": "Pivsko meze",
+        "rows": [[50.5, 58.5]],
+        "columns": [[4, 85]],
+        "large": true
+      }
+    ],
+    "names": {
+      "Pivo": {
+        "kalzberg": "Kalzberg",
+        "niksicko tamno": "Nikšićko tamno",
+        "nisko toceno": "Niško točeno",
+        "tuborg": "Tuborg",
+        "lasko toceno": ["Laško točeno 0,5 l", "Laško točeno 0,3 l"],
+        "lasko": "Laško",
+        "zajecarsko": "Zaječarsko",
+        "nisko": ["Niško 0,5 l", "Niško 0,3 l"],
+        "hajneken": "Hajneken",
+        "kalfa": "Kalfa"
+      },
+      "Vino": {
+        "roze plantaze": "Roze Plantaže 1 l",
+        "krstac plantaze": "Krstač Plantaže 1 l",
+        "vranac plantaze": "Vranac Plantaže 1 l",
+        "kuvano vino": "Kuvano vino",
+        "sardone drask": "Šardone Drašković"
+      },
+      "Žestoka pića": {
+        "balantajn viski": "Balantajn viski",
+        "smirnof vodka": "Smirnof vodka",
+        "atlantis vodka": "Atlantis vodka",
+        "loza": "Loza",
+        "sljivovica": "Šljivovica",
+        "dunja": "Dunja",
+        "viljamovka": "Viljamovka",
+        "stomaklija": "Stomaklija",
+        "gorki list": "Gorki list",
+        "vinjak rubin": "Vinjak Rubin",
+        "vermut": "Vermut",
+        "uzo": "Uzo",
+        "dzin": "Džin",
+        "grejana rakija": "Grejana rakija"
+      },
+      "Sokovi": {
+        "narandza": "Narandža",
+        "mesano voce": "Mešano voće",
+        "shvepes b lemon": "Shvepes b. lemon",
+        "shvepes tonic": "Shvepes tonic",
+        "coca colla": "Coca Colla",
+        "cedevita kesica": "Cedevita kesica",
+        "limunada cedjena": "Limunada ceđena"
+      },
+      "Topli napici": {
+        "domaca kafa": "Domaća kafa",
+        "espresso": "Espresso",
+        "nes kafa": "Nes kafa",
+        "caj": "Čaj",
+        "kakao": "Kakao"
+      },
+      "Voda": { "kisela voda heba": ["Kisela voda Heba 1 l", "Kisela voda Heba 0,5 l"] },
+      "Pivsko meze": {
+        "pomfrit": "Pomfrit",
+        "kobasica miks": "Kobasica miks",
+        "krilca coog": "Krilca",
+        "kackavalj": "Kačkavalj",
+        "kikiriki": "Kikiriki",
+        "pica slaninica": "Pica slaninica",
+        "cevap miks": "Ćevap miks",
+        "pileci pohovani stapici": "Pileći pohovani štapići",
+        "przeni badem": "Prženi badem"
+      }
+    }
   }
 ]
