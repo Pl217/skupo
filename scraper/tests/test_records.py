@@ -54,7 +54,7 @@ def test_every_place_on_the_site_has_a_row() -> None:
 
 
 def test_a_place_is_in_one_list_only() -> None:
-    titles = ["On the site", "Could be next", "Left out", "Not looked at yet"]
+    titles = ["On the site", "Left out", "Not looked at yet"]
     reasons = {row[0] for row in _rows(_part("places.md", "Left out")) if len(row) == 2}
     names = [
         re.sub(r"\[(.+)\]\(.+\)", r"\1", row[0])

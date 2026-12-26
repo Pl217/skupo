@@ -7,8 +7,7 @@ they are is in [decisions.md](decisions.md), and what to know about each source 
 | List | What it means |
 | --- | --- |
 | [On the site](#on-the-site) | The menu is checked every week |
-| [Could be next](#could-be-next) | There is a menu, and at most one thing has to be settled first |
-| [Left out](#left-out) | Looked at, and there is a reason not to add it |
+| [Left out](#left-out) | Looked at, and there is a reason not to add it, or not to add it yet |
 | [Not looked at yet](#not-looked-at-yet) | There is a menu, but nobody has checked whose prices it has |
 
 Last reviewed in December 2026. When something changes, correct the row or move it to another list:
@@ -107,13 +106,6 @@ menu is read are in [data/places.json](../data/places.json).
 | [XO Pizza](https://pl217.github.io/skupo/?m=xo-pizza) | Own site | Web page | Delivery is charged separately, so the prices are the same for dine-in. |
 | [Zvrk](https://pl217.github.io/skupo/?m=zvrk) | Own site | Web page | |
 
-## Could be next
-
-| Place | Menu from | Format | Menu date | What to settle first |
-| --- | --- | --- | --- | --- |
-| Pod sač | podsac.rs | Web page | 2025-09-17 on archive.org | Wait until its site works again: its hosting is suspended. Prices were lower than on Wolt, such as 950 dinars for a box with lamb. kudanaklopu.com has older prices of Wolt |
-| Pomodoro | niskimeni.rs | PDF | 2025-03-19 | Look for a better menu. This one gives most 45 cm pizzas the price of the small ones, and one of 800 dinars stands among others of 1400 to 1600. Google Maps shows the place as open |
-
 ## Left out
 
 | Reason | What it means |
@@ -121,11 +113,13 @@ menu is read are in [data/places.json](../data/places.json).
 | Closed | The place no longer exists |
 | Delivery only | It has no dine-in prices |
 | Delivery prices | The only menu found has the prices of a delivery service. A menu of its own would do |
+| Doubtful prices | The menu contradicts itself, or it is not clear whose prices it has. A better menu would do, or an answer from the restaurant |
 | Not found | A menu exists, but there is no such place on Google Maps, neither by name nor at the address |
 | Not a place to eat | It serves only drinks, or drinks and sweets, or it is a shop for prepared food |
 | No prices | No menu with prices was found. Without details: no site of its own either |
 | Old prices | The newest prices are more than two years old, or nobody knows whether the place is still open |
 | Not allowed | The site refuses programs |
+| Site does not work | Its own site has a menu with prices, but does not open now. Try again later |
 | Owner's choice | The project's owner does not want it |
 
 | Place | Reason | Details |
@@ -193,7 +187,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Libra | Delivery prices | Its own site has no menu. kudanaklopu.com has the prices of MisterD, a delivery service |
 | Majdan | No prices | |
 | Marger | No prices | School restaurant, Obrenovićeva 57 |
-| Maša Bistro Bar | No prices | Its own site, masabistrobar.com, refuses secure connections. A search engine shows that its menu has prices, about 100 dinars below those on Wolt, so try again later |
+| Maša Bistro Bar | Site does not work | masabistrobar.com refuses secure connections. A search engine shows that its menu has prices, about 100 dinars below those on Wolt |
 | Mig Mig | Delivery only | A delivery service, not a restaurant |
 | Mikele | No prices | |
 | Milin Izvor | No prices | Same owner as Izvor. Their site has one menu and does not say that it is for both |
@@ -215,6 +209,8 @@ menu is read are in [data/places.json](../data/places.json).
 | Pica kod Čarapana | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Pizza Petica | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Pizzeria Uno | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
+| Pod sač | Site does not work | The hosting of podsac.rs is suspended. A copy on archive.org from 2025-09-17 has the menu, with lower prices than on Wolt, such as 950 dinars for a box with lamb. kudanaklopu.com has older prices of Wolt |
+| Pomodoro | Doubtful prices | The PDF on niskimeni.rs from 2025-03-19 gives most 45 cm pizzas the price of the small ones, and one of 800 dinars stands among others of 1400 to 1600. Google Maps shows the place as open |
 | Porto Nuovo | No prices | Still open, but its own site is gone |
 | President Lux | Delivery prices | Takeaway only. kudanaklopu.com has a copy from Wolt |
 | Red Wings | No prices | A chain, whose page for Niš has no prices |

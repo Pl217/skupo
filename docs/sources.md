@@ -72,7 +72,7 @@ has, so look for these signs:
 | The "Dostava" text on kudanaklopu.com | Nothing: the site shows it for every place | Mrak, Brka |
 
 A higher price alone proves nothing: the newer menu can simply be more expensive. If the signs
-disagree, the place waits in [places.md](places.md#could-be-next) until somebody asks the restaurant.
+disagree, the place waits in [places.md](places.md#left-out) until somebody asks the restaurant.
 
 ## Before trusting a file
 
