@@ -5,6 +5,7 @@ of a menu is read at several sizes, and a price is sure once most readings that 
 """
 
 import csv
+import math
 import os
 import re
 import statistics
@@ -45,6 +46,8 @@ _HALF_PAGE = 0.5  # share of the height of the page; smaller pictures are only d
 _SAME_ROW = 0.0045  # of the height of the page
 _SAME_LARGE_ROW = 0.013
 _NEXT_ROW = 0.0125
+_LONGEST = 5  # times as high as wide; a longer page is one only for a phone
+_PART = 1.5
 _CURRENCY = re.compile(r"\b(?:RSD|ди[нм])\b", re.IGNORECASE)
 _LETTERS = re.compile(r"[^\W\d_]{3}")
 _DIGITS = str.maketrans("ОOoоЗзlI|", "000033111")  # noqa: RUF001 - letters that look like digits
@@ -74,6 +77,7 @@ class _Page:
     width: float
     height: float
     best_height: float  # in pixels, to read it
+    top: float = 0  # where it starts, when it is a part of a very long page
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -175,7 +179,7 @@ def _read(page: _Page, area: Area, reading: tuple[float, str], language: str) ->
     left, top, right, bottom = area.box
     place = {
         "-x": width * left,
-        "-y": height * top,
+        "-y": height * (top + 100 * page.top / page.height),
         "-W": width * (right - left),
         "-H": height * (bottom - top),
     }
@@ -290,22 +294,35 @@ def _agreed(readings: Sequence[Sequence[_Row]], area: Area) -> list[tuple[float,
 
 
 def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
+    """Find the pages of the files. A very long one is cut into parts of 2:3, which count as pages.
+
+    Yields:
+        The pages in order.
+    """
     for pdf in pdfs:
         text = _run((_PDFINFO, "-l", "-1", "-"), pdf).decode("utf-8", "replace")
         table = _run((_PDFIMAGES, "-list", "-"), pdf).decode("utf-8", "replace")
         pictures: defaultdict[int, list[tuple[int, int]]] = defaultdict(list)
         for page, pixels, per_inch in _PICTURE_SIZE.findall(table):
             pictures[int(page)].append((int(pixels), int(per_inch)))
-        for number, (width, height) in enumerate(_PAGE_SIZE.findall(text), start=1):
+        for number, size in enumerate(_PAGE_SIZE.findall(text), start=1):
+            width, whole = map(float, size)
+            height = width * _PART if whole > width * _LONGEST else whole
             large = [
                 pixels
                 for pixels, per_inch in pictures[number]
-                if pixels * _POINTS > _HALF_PAGE * float(height) * per_inch
+                if pixels * _POINTS > _HALF_PAGE * height * per_inch
             ]
             best = min(_BEST_HEIGHT, max(large, default=0) * _BEST_ENLARGED or _BEST_HEIGHT)
-            yield _Page(
-                pdf=pdf, number=number, width=float(width), height=float(height), best_height=best
-            )
+            for part in range(math.ceil(whole / height)):
+                yield _Page(
+                    pdf=pdf,
+                    number=number,
+                    width=width,
+                    height=height,
+                    best_height=best,
+                    top=part * height,
+                )
 
 
 def _lines(rows: Sequence[tuple[float, Line]]) -> Iterator[Line]:

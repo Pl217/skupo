@@ -189,6 +189,30 @@ def test_a_page_is_shown_as_large_as_its_main_picture_allows(
     assert [page.best_height for page in module._pages([_MENU])] == [pytest.approx(height)]
 
 
+def test_a_very_long_page_counts_as_several(monkeypatch: pytest.MonkeyPatch) -> None:
+    size = b"Page    1 size:      200 x 1001 pts"
+    monkeypatch.setattr(module, "_run", lambda command, _given: b"" if "-list" in command else size)
+
+    pages = list(module._pages([_MENU]))
+
+    assert [(page.number, page.height, page.top) for page in pages] == [
+        (1, 300, 0),
+        (1, 300, 300),
+        (1, 300, 600),
+        (1, 300, 900),
+    ]
+    shown: list[str] = []
+
+    def run(command: Sequence[str], _given: bytes) -> bytes:
+        shown.extend(command[command.index("-y") + 1 :][:1] if "-y" in command else ())
+        return b""
+
+    monkeypatch.setattr(module, "_run", run)
+    area = Area(page=3, box=(0, 10, 100, 110))
+    assert module._read(pages[2], area, (1.0, "11"), "hrv") == []
+    assert shown == ["6300"]  # two parts of 3000, and a tenth of the third
+
+
 def test_large_print_is_shown_smaller(monkeypatch: pytest.MonkeyPatch) -> None:
     page = module._Page(pdf=_MENU, number=1, width=400, height=600, best_height=3000)
     shown: list[str] = []

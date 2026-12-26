@@ -131,7 +131,8 @@ starts a new line, and bold text is a heading.
 | `weight_then_price` | `Lepinja     250g`, with the price on one of the next lines |
 | `portions_in_row` | `Ćevapi   200/300g   430/650 din` |
 | `dinars_in_row` | `Качамак 500гр___490 дин.`, or `Лоза (0,03 l) 170 дин. (0,05 l) 200 дин.` |
-| `dots_between` | `Lepinja . . . . 200gr . . . . 120.00` |
+| `dots_between` | `Lepinja . . . . 200gr . . . . 120.00`, or `Lepinja......200g......120 din.` |
+| `side_by_side` | `Lepinja 200g   120`, or `Lepinja - 200g/400g   120/200`, without a currency. A row can have two dishes |
 | `spaced_digits` | `Lepinja   1 2 0 , 00` |
 | `name_and_translation` | The dish, its translation, and `400 din.` below or to the right of that |
 | `price_over_name` | `350 RSD` ↵ `Lepinja 250g`. What is in it can stand right of the price, and then the name is in capitals |
@@ -169,9 +170,9 @@ Each of the `areas` has:
 
 | Field | Meaning |
 | --- | --- |
-| `page` | The page, counted through all files |
+| `page` | The page, counted through all files. A page over five times as high as wide counts as several: each part is 1.5 times as high as wide |
 | `title` | The section |
-| `columns`, `rows` | Pairs of where they start and end, in percent of the page |
+| `columns`, `rows` | Pairs of where they start and end, in percent of the page. On a very long page, `rows` can go on in the next part, up to 200 |
 | `one_dish` | `true` for a part with a single dish. Its name can take several rows, and a second, lower price is a small portion |
 | `dotted` | `true` for rows of dots between the dish and its price, which are read as words |
 | `large` | `true` when the letters are large, about 2% of the height of the page. They are read better when shown smaller |

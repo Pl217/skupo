@@ -13,6 +13,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+_LAST_ROW = 200  # percent
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Place:
     """A restaurant and how to read its menu.
@@ -103,7 +106,8 @@ def _spans(row: dict[object, object], field: str) -> list[tuple[float, float]]:
     """Read pairs such as [[5, 48], [52, 95]]: from where to where, in percent.
 
     Returns:
-        The pairs; the whole page when the field is missing.
+        The pairs; the whole page when the field is missing. In a part of a very long page, rows
+        can go on in the next part.
 
     Raises:
         TypeError: If the field is not a list.
@@ -112,12 +116,13 @@ def _spans(row: dict[object, object], field: str) -> list[tuple[float, float]]:
     if field not in row:
         return [(0, 100)]
     spans = row[field]
+    last = _LAST_ROW if field == "rows" else 100
     if not isinstance(spans, list):
         raise TypeError(f"{field} must be a list in {row}")
     result: list[tuple[float, float]] = []
     for span in spans:
         match span:
-            case [int() | float() as start, int() | float() as end] if 0 <= start < end <= 100:
+            case [int() | float() as start, int() | float() as end] if 0 <= start < end <= last:
                 result.append((start, end))
             case _:
                 raise ValueError(f"{span} in {field} is not a start and an end in percent")

@@ -94,8 +94,11 @@ _PORTION_WORD = re.compile(
 )
 _LABEL = re.compile(r"\s*(\([^()]*\))$")
 _THIMBLE = re.compile(r"\(0,0(\d) l\)")
+_SIDE_BY_SIDE = re.compile(  # with one space, only after a size: "0,2 390"
+    r"(\S+(?: \S+)*)(?: {2,}|(?<= 0,\d) )([1-9]\d{1,3}(?:/[1-9]\d{1,3})*)(?= {2,}|$)"
+)
 _DOTS = re.compile(r"(?:\s*\.){2,}\s*|\s\.\s")  # between the columns, but not in "13. Juli"
-_DOTS_PRICE = re.compile(rf"{_NUMBER}[.,]00")
+_DOTS_PRICE = re.compile(rf"{_NUMBER}(?:[.,]00| ?din\.)")
 _TWO_SIZES = re.compile(r"0[.,]\d+/0[.,]\d+")
 _PRICE_LEFT = re.compile(rf"{_NUMBER} (?:RSD|RDS)(?:\s{{3,}}(\S.*))?")  # "RDS" is a slip
 _PRICE_FAR_RIGHT = re.compile(rf"(\S.*?)\s{{3,}}{_NUMBER} RSD")
@@ -232,7 +235,7 @@ def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
                 yield Dish(name=clean(both[1]), price=_number(cost), size=size_in(size))
             continue
         hit = _ONE_LINE.fullmatch(line.text)
-        if hit is None or len(line.text) > _LONGEST_NAME or _SENTENCE.search(line.text):
+        if hit is None or len(clean(hit[1])) > _LONGEST_NAME or _SENTENCE.search(line.text):
             continue
         below = following.text if following else ""
         amount = _SIZE_FIRST.match(below) or _SIZE_LAST.search(below)
@@ -520,6 +523,31 @@ def dots_between(lines: Sequence[Line]) -> Iterator[Dish]:
                 price=_number(hit[1]),
                 size="1000 ml" if amount == "1/1" else size,
             )
+
+
+def side_by_side(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read a PDF with "Čaj   210", without a currency, where a row can have two dishes.
+
+    One dish can have several portions, "Krilca - 500g/1kg   730/1350", or kinds:
+    "Omlet šunka/pančeta   340/360".
+
+    Yields:
+        One dish per price.
+    """
+    for line in lines:
+        for hit in _SIDE_BY_SIDE.finditer(line.text):
+            name, prices = hit[1].replace("/ ", "/"), hit[2].split("/")
+            if len(prices) == 1:
+                yield Dish(name=clean(name), price=_number(prices[0]), size=size_in(name))
+                continue
+            start, _, last = name.rpartition(" ")
+            options = last.split("/")
+            if len(options) != len(prices):
+                continue  # whose price is which is not clear
+            for option, price in zip(options, prices, strict=True):
+                size = size_in(option)
+                full = start if size else f"{start} {option}"
+                yield Dish(name=clean(full), price=_number(price), size=size)
 
 
 def name_and_translation(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -1041,6 +1069,7 @@ READERS: dict[str, Reader] = {
     "piece_and_whole": piece_and_whole,
     "dinars_in_row": dinars_in_row,
     "dots_between": dots_between,
+    "side_by_side": side_by_side,
     "name_and_translation": name_and_translation,
     "spaced_digits": spaced_digits,
     "portions_in_row": portions_in_row,

@@ -697,6 +697,14 @@ def test_heading_or_line() -> None:
     ]
 
 
+def test_one_line_with_a_wide_gap_before_the_price() -> None:
+    lines = _lines("Kajgana sa dimljenim lososom," + " " * 100 + "1300 rsd")
+
+    assert read_dishes(lines, Layout("one_line")) == [
+        Dish(name="Kajgana sa dimljenim lososom", price=1300)
+    ]
+
+
 def test_one_line_in_the_older_layout() -> None:
     lines = _lines("Irska čorba", "280 RSD", "# Irska čorba", "junetina", "Bez jela", "300 RSD")
 
@@ -937,6 +945,10 @@ def test_dots_between() -> None:
         "Tamno Nikšičko . . . . 0.50/0.33 . . . . 200.00",
         "Rubin Rose. . . . 1/1. . . . 800,00",
         "Domaća supa . . . . 250.00",
+        "Pihtije..........................400g..............520din.",
+        "Bela veшалca.......,0,03l......1000 din.",  # noqa: RUF001 - Cyrillic on purpose
+        "Nes kafe.......................200 din.",
+        "Etno pica.........porcija..............____ din.",
     )
 
     assert read_dishes(lines, Layout("dots_between")) == [
@@ -950,6 +962,47 @@ def test_dots_between() -> None:
         Dish(name="Tamno Nikšičko", price=200),
         Dish(name="Rubin Rose", price=800, size="1000 ml"),
         Dish(name="Domaća supa", price=250),
+        Dish(name="Pihtije", price=520, size="400 g"),
+        Dish(name="Bela veшалca", price=1000, size="30 ml"),  # noqa: RUF001
+        Dish(name="Nes kafe", price=200),
+    ]
+
+
+def test_side_by_side() -> None:
+    lines = _lines(
+        "SOKOVI                             PRIRODNI SOKOVI",
+        "Cockta 0,275                 220   Ceđena narandža 0,2                        330",
+        "Cedevita zova 0,25          190   Ceđeni mix (narandža, grejp) 0,2 390",
+        "Coca Cola Zero 0,25          230   DODACI",
+        "TOČENO PIVO                    Tequila 0,03                230",
+        "Tamjanika 0,7           1850   Ouzo 0,03                   190",
+        "KROMPIRIĆI",
+        "Pomfrit - 150g/300g                                                        220/370",
+        "KRILCA KLASIK - 500g/ 1kg                                                 730/1350",
+        "PILETINA U SUSAMU - 150g/300g/500g                                      290/550/890",
+        "Omlet šunka/pančeta                                                        340/360",
+        "3 jaja, šunka/pančeta, kačkavalj, hleb",
+        "Omlet sa šunkom                                                            340/360",
+    )
+
+    assert read_dishes(lines, Layout("side_by_side")) == [
+        Dish(name="Cockta", price=220, size="275 ml"),
+        Dish(name="Ceđena narandža", price=330, size="200 ml"),
+        Dish(name="Cedevita zova", price=190, size="250 ml"),
+        Dish(name="Ceđeni mix (narandža, grejp)", price=390, size="200 ml"),
+        Dish(name="Coca Cola Zero", price=230, size="250 ml"),
+        Dish(name="Tequila", price=230, size="30 ml"),
+        Dish(name="Tamjanika", price=1850, size="700 ml"),
+        Dish(name="Ouzo", price=190, size="30 ml"),
+        Dish(name="Pomfrit", price=220, size="150 g"),
+        Dish(name="Pomfrit", price=370, size="300 g"),
+        Dish(name="KRILCA KLASIK", price=730, size="500 g"),
+        Dish(name="KRILCA KLASIK", price=1350, size="1000 g"),
+        Dish(name="PILETINA U SUSAMU", price=290, size="150 g"),
+        Dish(name="PILETINA U SUSAMU", price=550, size="300 g"),
+        Dish(name="PILETINA U SUSAMU", price=890, size="500 g"),
+        Dish(name="Omlet šunka", price=340),
+        Dish(name="Omlet pančeta", price=360),
     ]
 
 

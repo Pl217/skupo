@@ -108,11 +108,13 @@ def test_a_pdf_keeps_the_price_on_the_line_of_its_dish() -> None:
 
 
 def test_a_pdf_can_have_letters_under_their_old_codes(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("skupo.text._poppler", lambda *_: "D\x9eigerica\n\x8euti cvet\n\ufb01le")
+    monkeypatch.setattr(
+        "skupo.text._poppler", lambda *_: "D\x9eigerica\n\x8euti cvet\n\ufb01le\nKa\ufb00a"
+    )
 
     lines = menu_lines(b"%PDF-1.4")
 
-    assert [line.text for line in lines] == ["Džigerica", "Žuti cvet", "file"]
+    assert [line.text for line in lines] == ["Džigerica", "Žuti cvet", "file", "Kaffa"]
 
 
 def test_a_pdf_with_two_columns_is_read_column_by_column() -> None:

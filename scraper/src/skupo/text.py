@@ -30,7 +30,15 @@ _LISTING_EDITED = re.compile(r"Datum poslednjeg ažuriranja:(?:\s|<[^>]*>)*(\d\d
 _PDF_SIZE = re.compile(r"^Page +(\d+) size: +([\d.]+) x ([\d.]+) pts", re.MULTILINE)
 # What some PDFs have for a letter: its old Windows code, or two letters drawn as one.
 _PDF_LETTERS = str.maketrans(
-    {"\x8a": "Š", "\x8e": "Ž", "\x9a": "š", "\x9e": "ž", "\ufb01": "fi", "\ufb02": "fl"}
+    {
+        "\x8a": "Š",
+        "\x8e": "Ž",
+        "\x9a": "š",
+        "\x9e": "ž",
+        "\ufb00": "ff",
+        "\ufb01": "fi",
+        "\ufb02": "fl",
+    }
 )
 _PDF_EDITED = re.compile(r"^ModDate:\s+(\S+)$", re.MULTILINE)
 

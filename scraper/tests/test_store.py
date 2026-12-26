@@ -97,7 +97,7 @@ def test_a_mistake_in_the_places_is_an_error(tmp_path: Path, content: object, me
         load_places(tmp_path)
 
 
-@pytest.mark.parametrize("span", [[5], [50, 5], [5, 101], ["5", 50]])
+@pytest.mark.parametrize("span", [[5], [50, 5], [5, 201], ["5", 50]])
 def test_an_area_must_be_on_the_page(tmp_path: Path, span: object) -> None:
     rows = [{**_PLACE, "areas": [{"page": 1, "rows": [span]}]}]
     (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
