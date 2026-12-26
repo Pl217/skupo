@@ -89,7 +89,7 @@ archive.org.
 | --- | --- |
 | `place` | The `slug` in `data/places.json` |
 | `copy_date` | The `date` of the copy in `data/menus/`. The pages of one menu can be from other days, sometimes months apart |
-| `address` | The page. For the nine rows on helper sites, the page may have changed since |
+| `address` | The page. For the eight rows on helper sites, the page may have changed since |
 | `read_with_current_settings` | `yes`: today's settings read the same prices from it. `no`: it was read with settings that are not kept |
 
 ## Addresses to leave alone

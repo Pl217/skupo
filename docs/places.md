@@ -48,6 +48,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Komitet Taproom](https://pl217.github.io/skupo/?m=komitet) | Own site | Web page | |
 | [Komuna gastro bar](https://pl217.github.io/skupo/?m=komuna) | Own site | Picture | The PDF has a hidden page with other prices, so the pictures are read. |
 | [La Strega](https://pl217.github.io/skupo/?m=la-strega) | Own site | Web page | niskimeni.rs has another address for it, Nikole Pašića 3. |
+| [La Vie](https://pl217.github.io/skupo/?m=la-vie) | Own site | Web page | Wolt is typically 18% more expensive. One older copy, a PDF of pictures, comes from niskimeni.rs. The sandwiches cost more on the breakfast menu than on the main one, so both are listed. |
 | [Lotos](https://pl217.github.io/skupo/?m=lotos) | Own site | Web page | Hotel restaurant with a web shop, whose prices are taken as dine-in. |
 | [Mali podrum](https://pl217.github.io/skupo/?m=mali-podrum) | Own site | Web page | |
 | [Ministarstvo](https://pl217.github.io/skupo/?m=ministarstvo) | Own site | Web page | |
@@ -183,7 +184,6 @@ out whether the restaurant has a menu of its own.
 | [Domaćin](https://kudanaklopu.com/nis/brza-hrana/domacin/jelovnik) | Fast food | 2026-08-09 | 27 |
 | [Goldys Giros](https://kudanaklopu.com/nis/restorani/goldys-giros/jelovnik) | Restaurant | 2026-08-09 | 21 |
 | [Klopa na dlanu](https://kudanaklopu.com/nis/restorani/klopa-na-dlanu/jelovnik) | Restaurant | 2026-08-09 | 47 |
-| [La Vie](https://kudanaklopu.com/nis/restorani/la-vie/jelovnik) | Restaurant | 2026-08-09 | 96 |
 | [Orada fresh food](https://kudanaklopu.com/nis/restorani/orada-fresh-food/jelovnik) | Restaurant | 2026-08-09 | 63 |
 | [Pastara](https://kudanaklopu.com/nis/restorani/pastara/jelovnik) | Restaurant | 2026-08-09 | 56 |
 | [Pastini Pasta Fresca](https://kudanaklopu.com/nis/restorani/pastini-pasta-fresca/jelovnik) | Restaurant | 2026-08-09 | 30 |

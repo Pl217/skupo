@@ -4181,5 +4181,91 @@
       "mala vina": "Mala vina"
     },
     "drinks_start_at": ["kafe i topli napici"]
+  },
+  {
+    "slug": "la-vie",
+    "name": "La Vie",
+    "address": "7. juli 5",
+    "url": "https://www.laviecafferestaurant.com/dorucak/",
+    "shown_at": "https://www.laviecafferestaurant.com/meni/",
+    "more_pages": [
+      "https://www.laviecafferestaurant.com/meni/",
+      "https://www.laviecafferestaurant.com/kokteli/",
+      "https://www.laviecafferestaurant.com/karta-pica/"
+    ],
+    "reader": "under_heading",
+    "sections": {
+      "dorucak do h": "Doručak",
+      "hladna predjela": "Hladna predjela",
+      "brusketi": "Brusketi",
+      "topla predjela": "Topla predjela",
+      "potazi": "Potaži",
+      "obrok salate": "Obrok salate",
+      "ribe i plodovi mora": "Ribe i plodovi mora",
+      "topla jela": "Topla jela",
+      "finger food": "Finger food",
+      "burgeri": "Burgeri",
+      "paste la molisana": "Paste",
+      "risotto": "Rižoto",
+      "pice": "Pice",
+      "deserti": "Deserti",
+      "dodaci": "Dodaci",
+      "signature nine": "Kokteli",
+      "kokteli": "Kokteli",
+      "bezalkoholni kokteli": "Bezalkoholni kokteli",
+      "shooters": "Šotovi",
+      "penusava vina": "Penušava vina",
+      "bela vina": "Bela vina",
+      "rose vina": "Roze vina",
+      "crvena vina": "Crvena vina",
+      "vina na casu": "Vina na čašu",
+      "topli napici": "Topli napici",
+      "sveze cedjeni sokovi i sejkovi": "Sveže ceđeni sokovi i šejkovi",
+      "gazirani i negazirani sokovi": "Gazirani i negazirani sokovi",
+      "vode": "Vode",
+      "energetski napici": "Energetski napici",
+      "cideri": "Cideri",
+      "piva": "Piva",
+      "viski i burbon": "Viski i burbon",
+      "konjak vinjak brandy": "Konjak, vinjak i brendi",
+      "tekila": "Tekila",
+      "gin": "Gin",
+      "vodka": "Vodka",
+      "likeri": "Likeri",
+      "rum": "Rum",
+      "rakije": "Rakije",
+      "vermut": "Vermut"
+    },
+    "names": {
+      "Doručak": {
+        "cezar sendvic": "Cezar sendvič, do 12.30",
+        "tuna sendvic": "Tuna sendvič, do 12.30",
+        "mortadela sendvic": "Mortadela sendvič, do 12.30",
+        "prosciutto sendvic": "Prosciutto sendvič, do 12.30"
+      },
+      "Kokteli": {
+        "new pornstar martini": "Pornstar Martini",
+        "new moscow mule": "Moscow Mule"
+      },
+      "Bela vina": {
+        "zuti cvet tamjanika aleksic": ["Žuti Cvet tamjanika, Aleksić, flaša", "Žuti Cvet tamjanika, Aleksić, čaša"]
+      },
+      "Topli napici": {
+        "espresso": ["Espresso", "Espresso sa mlekom", "Espresso sa ukusom"],
+        "caffe latte": ["Caffe Latte", "Caffe Latte sa ukusom"],
+        "cold brew": ["Cold Brew", "Cold Brew sa mlekom"],
+        "nescafe": ["Nescafe", "Nescafe sa ukusom"]
+      },
+      "Vode": {
+        "rosa negazirana": ["Rosa negazirana, manja", "Rosa negazirana, veća"],
+        "rosa gazirana": ["Rosa gazirana, manja", "Rosa gazirana, veća"]
+      },
+      "Piva": {
+        "carlsberg toceno": ["Carlsberg točeno, manje", "Carlsberg točeno, veće"],
+        "kronenbourg blanc toceno": ["Kronenbourg Blanc točeno, manje", "Kronenbourg Blanc točeno, veće"]
+      }
+    },
+    "drinks_start_at": ["signature nine"],
+    "ends_at": "tompusi"
   }
 ]
