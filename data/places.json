@@ -6430,5 +6430,23 @@
     "source": "kudanaklopu.com",
     "reader": "price_below",
     "dated": true
+  },
+  {
+    "slug": "roux",
+    "name": "Roux Smash Burger",
+    "address": "Obilićev venac 16",
+    "url": "https://rouxburger.com/",
+    "reader": "price_after_size",
+    "sections": {
+      "burgeri": "Burgeri",
+      "prilozi": "Prilozi",
+      "dressing": "Dresinzi",
+      "dodaci": "Dodaci",
+      "combo double box": "Kombo",
+      "pice": "Piće",
+      "dezert": "Dezert"
+    },
+    "drinks_start_at": ["pice"],
+    "food_starts_at": ["dezert"]
   }
 ]
