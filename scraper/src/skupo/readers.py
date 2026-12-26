@@ -5,7 +5,7 @@ from dataclasses import replace
 from itertools import pairwise, zip_longest
 from typing import TYPE_CHECKING
 
-from skupo.model import Dish, Kind, Line
+from skupo.model import Dish, Kind, Line, Mistake
 from skupo.names import clean, key, price_in, section_name, size_in, without_price
 
 if TYPE_CHECKING:
@@ -1141,13 +1141,19 @@ def read_dishes(lines: Sequence[Line], layout: Layout) -> list[Dish]:
     """Read a menu, with the section of each dish and whether it is food or a drink.
 
     Returns:
-        The dishes in menu order, also those under `LOWEST_PRICE`.
+        The dishes in menu order, also those under `LOWEST_PRICE`, without those in `mistakes`.
     """
     reader = READERS[layout.reader]
-    return [
+    dishes = [
         replace(dish, kind=Kind.DRINK if key(dish.section) in layout.drinks_start_at else part_kind)
         if dish.section
         else replace(dish, kind=part_kind, section=part_section)
         for part_kind, part_section, part in menu_parts(lines, layout)
         for dish in reader(part)
+    ]
+    mistakes = [(dish, layout.mistakes.get(dish.section or "")) for dish in dishes]
+    return [
+        replace(dish, size=None) if mistake is Mistake.PORTIONS else dish
+        for dish, mistake in mistakes
+        if mistake is not Mistake.PRICES
     ]

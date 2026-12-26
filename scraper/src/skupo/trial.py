@@ -155,11 +155,13 @@ def unused(place: Place, look: Look) -> list[str]:
         *starts(look.lines, plain_titles=layout.plain_titles),
         *(key(dish.section or "") for dish in look.read),
     }
+    opened = {title for line, title in (layout.sections or {}).items() if line in known}
     settings: dict[str, Collection[str]] = {
         "drinks_start_at": layout.drinks_start_at,
         "food_starts_at": layout.food_starts_at,
         "ends_at": [layout.ends_at] if layout.ends_at else [],
         "sections": layout.sections or {},
+        "mistakes": layout.mistakes,
     }
     read = Counter(
         (dish.section or "", key(dish.name))
@@ -173,7 +175,7 @@ def unused(place: Place, look: Look) -> list[str]:
             f'{setting}: "{line}"'
             for setting, given in settings.items()
             for line in given
-            if line not in known
+            if line not in known and not (setting == "mistakes" and line in opened)
         ),
         *(
             f'names: "{wrong}" in "{section}"'

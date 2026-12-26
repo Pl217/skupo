@@ -39,6 +39,7 @@ rules were applied to are in [places.md](places.md).
 | Only copies where something changed are recorded, from the earliest day they were seen | Otherwise the data would grow every week without saying anything new |
 | A price change gets the date of the menu when the menu says it truthfully | It is closer to the day of the change than the day of our visit |
 | Dishes that a restaurant renamed keep their history | The price rise is what matters, not the name |
+| A section that a menu clearly gets wrong is left out, or only its portions (`mistakes`) | The rest of the menu is still good |
 | Clear typos in portions are corrected | "100kom" of flatbread is a slip |
 
 ## Showing them

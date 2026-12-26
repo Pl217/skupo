@@ -1,6 +1,6 @@
 """The data the scraper works with."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
@@ -13,6 +13,13 @@ class Kind(StrEnum):
 
     FOOD = "food"
     DRINK = "drink"
+
+
+class Mistake(StrEnum):
+    """What the restaurant got wrong in a section of its menu."""
+
+    PRICES = "prices"
+    PORTIONS = "portions"
 
 
 class Origin(StrEnum):
@@ -68,6 +75,8 @@ class Layout:
         sections: The lines that open a section, with the name to show. Left out when every
             heading of the menu opens a section.
         plain_titles: Whether the page shows titles of sections as ordinary lines.
+        mistakes: What is wrong in a section, by the name shown for it. A section with wrong prices
+            is left out, and wrong portions are dropped.
     """
 
     reader: str
@@ -76,6 +85,7 @@ class Layout:
     ends_at: str | None = None
     sections: Mapping[str, str] | None = None
     plain_titles: bool = False
+    mistakes: Mapping[str, Mistake] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

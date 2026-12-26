@@ -121,6 +121,7 @@ const Place = z.strictObject({
   dated: z.literal(true).optional(),
   columns: z.array(z.tuple([z.number(), z.number()])).optional(),
   sections: z.record(z.string(), z.string()).optional(),
+  mistakes: z.record(z.string(), z.enum(['prices', 'portions'])).optional(),
   renamed: z.record(z.string(), z.string()).optional(),
   script: z.enum(['cyrillic', 'latin']).optional(),
   areas: z

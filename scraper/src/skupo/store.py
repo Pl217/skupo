@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from typing import TYPE_CHECKING
 
-from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Names, Origin, PricePoint
+from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Mistake, Names, Origin, PricePoint
 from skupo.readers import LOWEST_PRICE
 
 if TYPE_CHECKING:
@@ -188,6 +188,10 @@ def load_places(data: Path) -> dict[str, Place]:
                 ends_at=_optional(row, "ends_at"),
                 sections=_names(row, "sections"),
                 plain_titles=row.get("plain_titles") is True,
+                mistakes={
+                    section: Mistake(wrong)
+                    for section, wrong in (_names(row, "mistakes") or {}).items()
+                },
             ),
             shown_at=_optional(row, "shown_at"),
             links=_texts(row, "links"),

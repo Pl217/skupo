@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from skupo.model import Dish, Kind, Layout, Line
+from skupo.model import Dish, Kind, Layout, Line, Mistake
 from skupo.store import Place
 from skupo.trial import Look, describe, skipped, unread, unused
 
@@ -113,6 +113,7 @@ def test_settings_that_do_nothing() -> None:
         food_starts_at=["pljeskavice", "hrana"],
         ends_at="kontakt",
         sections={"pljeskavice": "Pljeskavice", "supe": "Supe"},
+        mistakes={"Pljeskavice": Mistake.PORTIONS, "Riba": Mistake.PRICES},
     )
     names = {
         "Pljeskavice": {
@@ -137,6 +138,7 @@ def test_settings_that_do_nothing() -> None:
         'food_starts_at: "hrana"',
         'ends_at: "kontakt"',
         'sections: "supe"',
+        'mistakes: "Riba"',
         'names: "velka" in "Pljeskavice"',
         'names: "posna" in "Pljeskavice"',
         'names: "ljuta" in "Pljeskavice" stands for 2 dishes, but the menu has 1',

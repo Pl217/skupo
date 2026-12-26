@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Origin, PricePoint
+from skupo.model import Area, Copy, Item, Kind, Layout, Menu, Mistake, Origin, PricePoint
 from skupo.store import Place, load_menu, load_places, save_menu
 
 if TYPE_CHECKING:
@@ -23,6 +23,7 @@ def test_load_places(tmp_path: Path) -> None:
             "ends_at": "kontakt",
             "sections": {"hleb": "Hleb"},
             "plain_titles": True,
+            "mistakes": {"Hleb": "prices"},
             "renamed": {"pica": "bela pica"},
             "dated": True,
             "columns": [[0, 50], [50, 100]],
@@ -57,6 +58,7 @@ def test_load_places(tmp_path: Path) -> None:
                 ends_at="kontakt",
                 sections={"hleb": "Hleb"},
                 plain_titles=True,
+                mistakes={"Hleb": Mistake.PRICES},
             ),
             renamed={"pica": "bela pica"},
             dated=True,

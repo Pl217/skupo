@@ -1,6 +1,6 @@
 import pytest
 
-from skupo.model import Dish, Kind, Layout, Line
+from skupo.model import Dish, Kind, Layout, Line, Mistake
 from skupo.readers import read_dishes
 
 
@@ -1144,6 +1144,23 @@ def test_price_over_name() -> None:
         Dish(name="KNAPP! PIVSKI WRAP", price=640, size="300 g", section="Roštilj"),
         Dish(name="slanina", price=50, section="Roštilj"),
         Dish(name="Kifla sa svime", price=1200, section="Roštilj"),
+    ]
+
+
+def test_mistakes_in_the_menu() -> None:
+    lines = _lines(
+        "# Paste",
+        "Pesto 400g, 490 din",
+        "# Salate",
+        "Cezar, 150 din",
+        "# Dodaci",
+        "Kulen 450g, 180 din",
+    )
+    mistakes = {"Salate": Mistake.PRICES, "Dodaci": Mistake.PORTIONS}
+
+    assert read_dishes(lines, Layout("one_line", mistakes=mistakes)) == [
+        Dish(name="Pesto", price=490, size="400 g", section="Paste"),
+        Dish(name="Kulen", price=180, section="Dodaci"),
     ]
 
 
