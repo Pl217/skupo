@@ -102,7 +102,7 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price are left out |
+| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
@@ -138,7 +138,7 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_at_end` | `Lepinja ... 120,00` |
+| `price_at_end` | `Lepinja ... 120,00`, also with a portion and a currency: `Lepinja   200 g   130,00 RSD` |
 | `columns` | `LEPINJA   200 g   120rsd` |
 | `weight_then_price` | `Lepinja     250g`, with the price on one of the next lines |
 | `portions_in_row` | `Ćevapi   200/300g   430/650 din` |

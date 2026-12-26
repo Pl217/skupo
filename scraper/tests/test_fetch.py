@@ -106,6 +106,17 @@ def test_menus_with_a_changing_address_are_found_by_their_links(serve: _Serve) -
     assert fetch_linked(_MENU, ["/meni-", "/pice-"]) == [b"menu", b"drinks"]
 
 
+def test_the_address_of_a_file_can_have_spaces(serve: _Serve) -> None:
+    pages = {
+        _ROBOTS: b"",
+        _MENU: b'<a href="media/VINO - KARTA%281%29(2).pdf">Vino</a>',
+        "https://a.rs/media/VINO%20-%20KARTA%281%29(2).pdf": b"menu",
+    }
+    serve({**pages})
+
+    assert fetch_linked(_MENU, ["VINO - "]) == [b"menu"]
+
+
 def test_a_menu_can_be_on_another_site_that_is_known(serve: _Serve) -> None:
     pages = {
         _ROBOTS: b"",

@@ -46,7 +46,9 @@ _SENTENCE = re.compile(r"\b(?:je|је)\b")  # noqa: RUF001 - Latin and Cyrillic
 _SIZE_FIRST = re.compile(r"\(?\d[\d.,]*\s?\w{1,2}\b")
 _SIZE_LAST = re.compile(r"[-\u2013]\s*(\d[\d.,]*\s?\w{1,2})$")
 _SLASH_PRICES = re.compile(r"\d{2,4}(?:\s*/\s*\d{2,4})*")
-_ROW = re.compile(rf"(\S.*?)\s+{_NUMBER}[.,]00")
+_ROW = re.compile(
+    rf"(\S.*?)(?:\s{{2,}}(?:porcija|komad|kugla|šolja))?\s+{_NUMBER}[.,]00(?: RSD)?", re.IGNORECASE
+)
 _DASH = re.compile(rf"(.+?) - {_NUMBER} ?дин[.,]?(?: / {_NUMBER}(?: ?дин\.?)?)?")
 _BARE_PRICE = re.compile(rf"{_NUMBER}(?:,00)?")
 _WEIGHT_AT_EDGE = re.compile(r"^\(?\d[\d.,]*\s?k?g\b|\d[\d.,]*\s?k?g$")

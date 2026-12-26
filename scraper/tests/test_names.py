@@ -27,6 +27,7 @@ def test_key_ignores_spelling_differences(name: str, expected: str) -> None:
     [
         ("Biftek 0.25 kg", "250 g"),
         ("Biftek 0,400 g", "400 g"),
+        ("Tuna stek 300 kg", "300 g"),
         ("Rakija 0,03 l", "30 ml"),
         ("Pivo 33cl", "330 ml"),
         ("Кобасице 310 г", "310 g"),  # noqa: RUF001 - Cyrillic on purpose

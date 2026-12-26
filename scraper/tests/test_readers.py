@@ -52,6 +52,8 @@ def test_price_at_end_with_drinks_first() -> None:
         "Slatko 5,00",
         "Kajmak 40,00",
         "Prebranac 450g 390.00",
+        "Dimljena butkica                400 g     1.600,00 RSD",
+        "Norma                           komad       720,00 RSD",
     )
 
     assert read_dishes(lines, Layout("price_at_end", food_starts_at=["hleb"])) == [
@@ -59,6 +61,8 @@ def test_price_at_end_with_drinks_first() -> None:
         Dish(name="Pohovana paprika sa sirom", price=1620),
         Dish(name="Kajmak", price=40),
         Dish(name="Prebranac", price=390, size="450 g"),
+        Dish(name="Dimljena butkica", price=1600, size="400 g"),
+        Dish(name="Norma", price=720),
     ]
 
 

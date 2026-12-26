@@ -7,7 +7,7 @@ from http import HTTPStatus
 from http.client import HTTPException
 from typing import TYPE_CHECKING, override
 from urllib.error import HTTPError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
@@ -84,7 +84,7 @@ def _linked(page: bytes, url: str, link: str, host: str | None) -> str:
         if link in target:
             if _host(target) != (host or _host(url)):
                 raise FetchError(f"{url} links to a menu on another site: {target}")
-            return target
+            return quote(target, safe="%/:?&=#+,;@!$~*()'[]")  # some have spaces
     raise FetchError(f"{url} has no link with {link!r}")
 
 

@@ -22,6 +22,11 @@ _DATA = re.compile(r"^const DATA=(\[.*\]);", re.MULTILINE)
 # The menu that app.emeni.rs describes for search engines, in the words of schema.org. Other sites
 # have such data too, but their pages show the same dishes, and more about them.
 _FOR_SEARCH = re.compile(r'<script[^>]* id="menu-structured-data">(.*?)</script>', re.DOTALL)
+# What such a menu also has, but not for guests at a table: "Burrito Glovo 20%", "Tacos - FLAJER".
+# The names there end after 40 characters, so a word can be cut off.
+_NOT_FOR_GUESTS = re.compile(
+    r"\b(?:glovo|wolt)\b|\s2[05]%$|\s- ?(?:group )?(?:kupon|flaj\w*|nagr\w*)$", re.IGNORECASE
+)
 _HIDDEN = frozenset({"script", "style", "noscript", "svg", "template"})
 _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
@@ -166,6 +171,7 @@ def _search_lines(page: str) -> Iterator[Line]:
     """Show the menu that a page has for search engines, without the descriptions.
 
     Dishes without a price, or with 0, are left out, or they would get the price of the next one.
+    So are coupons, rewards and offers for delivery services.
 
     Yields:
         The headings, and for each dish its name and its price.
@@ -174,10 +180,11 @@ def _search_lines(page: str) -> Iterator[Line]:
         for section in _rows(_menu(json.loads(data)), "hasMenuSection"):
             yield Line(text=str(section["name"]).strip(), heading=True)
             for dish in _rows(section, "hasMenuItem"):
+                name = " ".join(str(dish["name"]).split())
                 offer = dish.get("offers")
                 price = offer.get("price") if isinstance(offer, dict) else None
-                if isinstance(price, float | int) and price:
-                    yield Line(text=" ".join(str(dish["name"]).split()))
+                if isinstance(price, float | int) and price and not _NOT_FOR_GUESTS.search(name):
+                    yield Line(text=name)
                     yield Line(text=f"{price:.0f} RSD")
 
 

@@ -115,6 +115,8 @@ def size_in(text: str) -> str | None:
     amount = float(hit[1].replace(",", "."))
     if unit == "g" and amount < 1:
         factor = 1000  # "0,400 g" is a slip for kilograms
+    if factor == 1000 and unit == "g" and amount >= 100:  # "300 kg" of tuna is one too
+        factor = 1
     return f"{amount * factor:g} {unit}"
 
 
