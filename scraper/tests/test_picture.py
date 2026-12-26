@@ -191,16 +191,20 @@ def test_a_page_is_shown_as_large_as_its_main_picture_allows(
 
 def test_a_very_long_page_counts_as_several(monkeypatch: pytest.MonkeyPatch) -> None:
     size = b"Page    1 size:      200 x 1001 pts"
-    monkeypatch.setattr(module, "_run", lambda command, _given: b"" if "-list" in command else size)
+    table = b"   1     0 image     200   1001  rgb  3  8  jpeg   no   9  0  72  72 9K 5%"
+    monkeypatch.setattr(
+        module, "_run", lambda command, _given: table if "-list" in command else size
+    )
 
     pages = list(module._pages([_MENU]))
 
-    assert [(page.number, page.height, page.top) for page in pages] == [
-        (1, 300, 0),
-        (1, 300, 300),
-        (1, 300, 600),
-        (1, 300, 900),
+    assert [(page.number, page.height, page.top, page.goes_on) for page in pages] == [
+        (1, 300, 0, True),
+        (1, 300, 300, True),
+        (1, 300, 600, True),
+        (1, 300, 900, False),
     ]
+    assert pages[0].best_height == pytest.approx(990)  # 3.3 times the 300 pixels in a part
     shown: list[str] = []
 
     def run(command: Sequence[str], _given: bytes) -> bytes:
@@ -210,7 +214,12 @@ def test_a_very_long_page_counts_as_several(monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setattr(module, "_run", run)
     area = Area(page=3, box=(0, 10, 100, 110))
     assert module._read(pages[2], area, (1.0, "11"), "hrv") == []
-    assert shown == ["6300"]  # two parts of 3000, and a tenth of the third
+    assert shown == ["2079"]  # two parts of 990, and a tenth of the third
+
+
+def test_an_area_cannot_go_past_the_end_of_a_normal_page() -> None:
+    with pytest.raises(ValueError, match="past the end of page 1"):
+        picture_lines([_MENU], "latin", [Area(page=1, box=(0, 10, 100, 110))])
 
 
 def test_large_print_is_shown_smaller(monkeypatch: pytest.MonkeyPatch) -> None:

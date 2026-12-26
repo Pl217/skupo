@@ -542,10 +542,10 @@ def side_by_side(lines: Sequence[Line]) -> Iterator[Dish]:
                 continue
             start, _, last = name.rpartition(" ")
             options = last.split("/")
-            if len(options) != len(prices):
-                continue  # whose price is which is not clear
-            for option, price in zip(options, prices, strict=True):
-                size = size_in(option)
+            sizes = [size_in(option) for option in options]
+            if len(options) != len(prices) or (any(sizes) and not all(sizes)):
+                continue  # whose price is which is not clear, or "150/300g"
+            for option, size, price in zip(options, sizes, prices, strict=True):
                 full = start if size else f"{start} {option}"
                 yield Dish(name=clean(full), price=_number(price), size=size)
 

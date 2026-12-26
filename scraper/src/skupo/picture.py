@@ -78,6 +78,7 @@ class _Page:
     height: float
     best_height: float  # in pixels, to read it
     top: float = 0  # where it starts, when it is a part of a very long page
+    goes_on: bool = False  # in the next part
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -309,12 +310,13 @@ def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
             width, whole = map(float, size)
             height = width * _PART if whole > width * _LONGEST else whole
             large = [
-                pixels
+                min(pixels, height * per_inch / _POINTS) if whole > height else pixels
                 for pixels, per_inch in pictures[number]
                 if pixels * _POINTS > _HALF_PAGE * height * per_inch
             ]
             best = min(_BEST_HEIGHT, max(large, default=0) * _BEST_ENLARGED or _BEST_HEIGHT)
-            for part in range(math.ceil(whole / height)):
+            parts = math.ceil(whole / height)
+            for part in range(parts):
                 yield _Page(
                     pdf=pdf,
                     number=number,
@@ -322,6 +324,7 @@ def _pages(pdfs: Iterable[bytes]) -> Iterator[_Page]:
                     height=height,
                     best_height=best,
                     top=part * height,
+                    goes_on=part + 1 < parts,
                 )
 
 
@@ -374,11 +377,17 @@ def picture_lines(files: Iterable[bytes], script: str, areas: Sequence[Area]) ->
 
     Returns:
         The lines area by area, each area below its title.
+
+    Raises:
+        ValueError: If an area goes past the end of its page.
     """
     language = _LANGUAGES[script]
     pool = ThreadPoolExecutor(_AT_ONCE)
     try:
         pages = list(_pages(pool.map(lambda body: _as_pdf(body, language), files)))
+        for area in areas:
+            if area.box[3] > 100 and not pages[area.page - 1].goes_on:
+                raise ValueError(f"an area goes past the end of page {area.page}")
         jobs = [
             [
                 pool.submit(_read, pages[area.page - 1], area, reading, language)

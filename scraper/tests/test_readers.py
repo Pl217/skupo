@@ -983,6 +983,7 @@ def test_side_by_side() -> None:
         "Omlet šunka/pančeta                                                        340/360",
         "3 jaja, šunka/pančeta, kačkavalj, hleb",
         "Omlet sa šunkom                                                            340/360",
+        "Pekarski krompir - 150/300g                                                220/370",
     )
 
     assert read_dishes(lines, Layout("side_by_side")) == [
