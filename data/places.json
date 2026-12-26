@@ -5635,6 +5635,794 @@
     "drinks_start_at": ["sokovi"]
   },
   {
+    "slug": "cezar",
+    "name": "Cezar",
+    "address": "Nikole Pašića 13, Vožda Karađorđa 78, Trg kralja Milana 11, Pariske komune 1, Delta Planet",
+    "url": "https://cezar.rs/desktop-gallery/cezar-desktop-1.jpg",
+    "more_pages": [
+      "https://cezar.rs/desktop-gallery/cezar-desktop-2.jpg",
+      "https://cezar.rs/desktop-gallery/cezar-desktop-3.jpg",
+      "https://cezar.rs/desktop-gallery/cezar-desktop-4.jpg",
+      "https://cezar.rs/desktop-gallery/cezar-desktop-5.jpg",
+      "https://cezar.rs/desktop-gallery/cezar-desktop-6.jpg"
+    ],
+    "shown_at": "https://cezar.rs/",
+    "reader": "from_picture",
+    "script": "latin",
+    "lowest_price": 40,
+    "drinks_start_at": ["pepsi uz picu", "kafa"],
+    "food_starts_at": ["paste"],
+    "areas": [
+      {
+        "page": 1,
+        "title": "Pica parče",
+        "rows": [[34.1, 40.9]],
+        "columns": [[4.2, 18.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "rows": [[42, 46.6]],
+        "columns": [[4.2, 9.1]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Pica parče",
+        "rows": [[33.1, 40.4]],
+        "columns": [[41.8, 64.9]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "rows": [[40.8, 46.5]],
+        "columns": [[60, 64.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Pica parče",
+        "rows": [[76.5, 85]],
+        "columns": [[15, 36]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "rows": [[85.9, 90.4]],
+        "columns": [[15.2, 20]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Pica parče",
+        "rows": [[7, 34]],
+        "columns": [[71.5, 94]],
+        "one_dish": true,
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Sosovi",
+        "rows": [[59.2, 66.8]],
+        "columns": [[50.5, 55], [62.5, 70], [77, 86.5], [93, 98]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 1,
+        "title": "Cele pice",
+        "rows": [[70, 74.8], [79.4, 84.2], [88.8, 93.8]],
+        "columns": [[69, 98]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[17.2, 22]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[17.2, 22]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[17.2, 22]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[27.2, 32]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[27.2, 32]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[27.2, 32]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[38.8, 43.6]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[38.8, 43.6]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[38.8, 43.6]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[49.4, 54.4]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[49.4, 54.4]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[49.4, 54.4]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[60.4, 65.3]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[60.4, 65.3]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[60.4, 65.3]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[73.1, 78]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[73.1, 78]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[73.1, 78]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Klasici",
+        "rows": [[85.5, 90]],
+        "columns": [[91, 97]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[85.5, 90]],
+        "columns": [[61.7, 72.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[85.5, 90]],
+        "columns": [[83, 88.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Pepsi uz picu",
+        "rows": [[89.3, 94.3]],
+        "columns": [[11.2, 20.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[89.3, 94.3]],
+        "columns": [[20.9, 25.9]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "title": "Pepsi uz picu",
+        "rows": [[89.2, 94]],
+        "columns": [[39.5, 47]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 2,
+        "rows": [[89.2, 94]],
+        "columns": [[47.9, 53]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[12.3, 17]],
+        "columns": [[51.5, 83]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[17, 21.8]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[23.5, 28.6]],
+        "columns": [[46.8, 57.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[23.5, 28.6]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[29, 33.8]],
+        "columns": [[46.8, 57.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[29, 33.8]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[34.3, 39]],
+        "columns": [[46.8, 59.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[34.3, 39]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[39.5, 44.3]],
+        "columns": [[46.8, 56.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[39.5, 44.3]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Paste",
+        "rows": [[44.6, 49.6]],
+        "columns": [[46.8, 53]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[44.6, 49.6]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Rižoto",
+        "rows": [[73.2, 78.6]],
+        "columns": [[47, 58.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[73.2, 78.6]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Rižoto",
+        "rows": [[79, 84.3]],
+        "columns": [[47, 60.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[79, 84.3]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Rižoto",
+        "rows": [[84.6, 89.8]],
+        "columns": [[47, 65]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[84.6, 89.8]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Rižoto",
+        "rows": [[90.2, 95.3]],
+        "columns": [[47, 52.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[90.2, 95.3]],
+        "columns": [[90.5, 95.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "title": "Salate",
+        "rows": [[87, 93]],
+        "columns": [[19.5, 32.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 3,
+        "rows": [[88, 91.4]],
+        "columns": [[35.6, 39.4]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Jaja iz pica peći",
+        "rows": [[26.2, 31]],
+        "columns": [[4.2, 16.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[26.2, 31]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Jaja iz pica peći",
+        "rows": [[31.4, 36.2]],
+        "columns": [[4.2, 16.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[31.4, 36.2]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Jaja iz pica peći",
+        "rows": [[36.6, 41.3]],
+        "columns": [[4.2, 18.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[36.6, 41.3]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Jaja iz pica peći",
+        "rows": [[41.5, 46.5]],
+        "columns": [[4.2, 17.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[41.5, 46.5]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[26.5, 31.8]],
+        "columns": [[53.4, 64.7]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[26.5, 31.8]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[32, 37]],
+        "columns": [[53.4, 60]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[32, 37]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[37.8, 43]],
+        "columns": [[53.4, 72.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[37.8, 43]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[43.6, 48.4]],
+        "columns": [[53.4, 59.4]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[43.6, 48.4]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[49.6, 54.4]],
+        "columns": [[53.4, 58.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[49.6, 54.4]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "title": "Hrskavi preklop",
+        "rows": [[55.3, 60.3]],
+        "columns": [[53.4, 68.2]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 4,
+        "rows": [[55.3, 60.3]],
+        "columns": [[92.3, 96.3]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slatke palačinke",
+        "rows": [[26.9, 31.6]],
+        "columns": [[4.2, 10.6]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[26.9, 31.6]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slatke palačinke",
+        "rows": [[32, 36.6]],
+        "columns": [[4.2, 10.7]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[32, 36.6]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slatke palačinke",
+        "rows": [[37, 41.6]],
+        "columns": [[4.2, 17.5]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[37, 41.6]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slatke palačinke",
+        "rows": [[41.8, 46.4]],
+        "columns": [[4.2, 21.9]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[41.8, 46.4]],
+        "columns": [[42.8, 46.8]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slane palačinke",
+        "rows": [[26.6, 31.6]],
+        "columns": [[53.2, 65.1]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[26.6, 31.6]],
+        "columns": [[91.5, 95.7]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Slane palačinke",
+        "rows": [[32, 37]],
+        "columns": [[53.2, 63]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "rows": [[32, 37]],
+        "columns": [[91.5, 95.7]],
+        "odd_prices": true,
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Dodaci za palačinke",
+        "rows": [[81, 96]],
+        "columns": [[9.5, 24.8]],
+        "large": true
+      },
+      {
+        "page": 5,
+        "title": "Dodaci za palačinke",
+        "rows": [[81, 91]],
+        "columns": [[32.5, 47]],
+        "large": true
+      },
+      { "page": 6, "title": "Kafa", "rows": [[12, 57.8]], "columns": [[4, 33]], "large": true },
+      { "page": 6, "title": "Sokovi", "rows": [[66, 83]], "columns": [[4, 33]], "large": true },
+      {
+        "page": 6,
+        "title": "Mlečni proizvodi",
+        "rows": [[89.5, 94.5]],
+        "columns": [[4, 33]],
+        "large": true
+      },
+      {
+        "page": 6,
+        "title": "Ceđeni sokovi",
+        "rows": [[11.5, 29]],
+        "columns": [[35, 65]],
+        "large": true
+      },
+      {
+        "page": 6,
+        "title": "Bezalkoholna pića",
+        "rows": [[36.8, 69.2]],
+        "columns": [[35, 65]],
+        "large": true
+      },
+      {
+        "page": 6,
+        "title": "Energetska pića",
+        "rows": [[76, 85]],
+        "columns": [[35, 65]],
+        "large": true
+      },
+      { "page": 6, "title": "Shake", "rows": [[91.3, 96.5]], "columns": [[35, 65]], "large": true },
+      {
+        "page": 6,
+        "title": "Voda",
+        "rows": [[11.7, 42.5]],
+        "columns": [[67, 96.5]],
+        "large": true
+      },
+      { "page": 6, "title": "Vino", "rows": [[50, 55]], "columns": [[67, 96.5]], "large": true },
+      { "page": 6, "title": "Pivo", "rows": [[62, 97.5]], "columns": [[67, 96.5]], "large": true }
+    ],
+    "names": {
+      "Pica parče": {
+        "bakina": "Bakina, parče",
+        "capricciosa": "Capricciosa, parče",
+        "pepperoni": "Pepperoni, parče",
+        "super koinbo bilo koje parce pice g pepsi": "Super kombo (bilo koje parče i piće)"
+      },
+      "Sosovi": {
+        "pelat": "Pelat",
+        "garlic mayo": "Garlic mayo",
+        "sriracha mayo": "Sriracha mayo",
+        "ranch": "Ranch"
+      },
+      "Klasici": {
+        "capricciosa": "Capricciosa XXL",
+        "capricciosa manja": "Capricciosa standard",
+        "cezar pica": "Cezar pica XXL",
+        "cezar pica manja": "Cezar pica standard",
+        "margarita": "Margarita XXL",
+        "margarita manja": "Margarita standard",
+        "prsuta pica": "Pršuta pica XXL",
+        "prsuta pica manja": "Pršuta pica standard",
+        "pica sira": "Pica 4 sira XXL",
+        "pica sira manja": "Pica 4 sira standard",
+        "tonno pica": "Tonno pica XXL",
+        "tonno pica manja": "Tonno pica standard",
+        "pepperoni": "Pepperoni XXL",
+        "pepperoni manja": "Pepperoni standard"
+      },
+      "Pepsi uz picu": { "pepsi": ["Pepsi 1,5 l", "Pepsi 2 l"] },
+      "Salate": { "cezar salata": "Cezar salata" },
+      "Paste": {
+        "kremasta piletina pecurke": "Kremasta piletina i pečurke",
+        "vrste sira": "4 vrste sira"
+      },
+      "Jaja iz pica peći": {
+        "prsuta jaja": "Pršuta i jaja",
+        "sunka jaja": "Šunka i jaja",
+        "pecenica jaja": "Pečenica i jaja",
+        "slanina jaja": "Slanina i jaja"
+      },
+      "Hrskavi preklop": {
+        "sendvic": "3XL sendvič",
+        "sunka": "Šunka",
+        "pecenica mocarela": "Pečenica i mocarela",
+        "prsuta rukola": "Pršuta i rukola"
+      },
+      "Slatke palačinke": { "eurokrem plazma": "Eurokrem i plazma" },
+      "Slane palačinke": { "sunka roll": "Šunka roll" },
+      "Dodaci za palačinke": { "slag": "Šlag", "lag": "Šlag" },
+      "Kafa": { "irish coffe": "Irish coffee" },
+      "Ceđeni sokovi": { "mix": "Mix" },
+      "Bezalkoholna pića": { "up": "7 UP" }
+    }
+  },
+  {
     "slug": "kod-ujce",
     "name": "Kod Ujče",
     "address": "Đuke Dinić bb",
