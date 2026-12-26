@@ -5521,5 +5521,126 @@
         "przeni badem": "Prženi badem"
       }
     }
+  },
+  {
+    "slug": "insomnia",
+    "name": "Insomnia",
+    "address": "Ktitor 41",
+    "url": "https://insomnia58.rs/our-menus/",
+    "reader": "portion_headings",
+    "sections": {
+      "dorucak": "Doručak",
+      "sendvici": "Sendviči",
+      "pizza": "Pice",
+      "obrok salata": "Obrok salate",
+      "daske i brusketi": "Daske i brusketi",
+      "pasta": "Paste i rižota",
+      "glavna jela": "Glavna jela",
+      "hladno predjelo": "Hladna predjela",
+      "toplo predjelo": "Topla predjela",
+      "supe i corbe": "Supe i čorbe",
+      "jela sa rostilja": "Roštilj",
+      "jela po porudzbini": "Jela po porudžbini",
+      "specijaliteti kuce": "Specijaliteti kuće",
+      "salate": "Salate",
+      "paste rizota": "Paste i rižota",
+      "prilozi": "Prilozi",
+      "hleb peciva": "Hleb i peciva",
+      "deciji meni": "Dečiji meni",
+      "dezerti": "Dezerti"
+    },
+    "names": {
+      "Doručak": {
+        "palensta sa sirom i mrvljenom slaninom": "Palenta sa sirom i mrvljenom slaninom",
+        "palenta sa sirom i mrvljenom hrskavom slaninicom": "Palenta sa sirom i mrvljenom slaninom",
+        "frittata sa pancetom": "Fritata sa pančetom",
+        "frittata sa gorgonzolom i prsutom": "Fritata sa gorgonzolom i pršutom"
+      },
+      "Topla predjela": {
+        "topla daska cevapi pohovani kackavalj pohovana piletina krompir pomfrit": "Topla daska (ćevapi, kačkavalj, piletina, pomfrit)",
+        "pohovana domaca paprika kom": "Pohovana domaća paprika"
+      },
+      "Supe i čorbe": { "potaz od paradajeza blago ljut": "Potaž od paradajza, blago ljut" },
+      "Glavna jela": { "potaz od paradajza blago ljut": "Potaž od paradajza, blago ljut" },
+      "Roštilj": {
+        "gurmanska pljeskavica insomnia": "Gurmanska pljeskavica Insomnia",
+        "pileca djigerica u slanini raznjic": "Pileća džigerica u slanini, ražnjić"
+      },
+      "Jela po porudžbini": {
+        "hrskava piletina sa taljatelama blago ljuta": "Hrskava piletina sa taljatelama, blago ljuta"
+      },
+      "Salate": { "paradajez sa rendanim sirom": "Paradajz sa rendanim sirom" },
+      "Paste i rižota": { "pasta quattro formagie": "Pasta quattro formaggio" },
+      "Dečiji meni": {
+        "pasta bolognese": "Pasta bolognese, dečija",
+        "pohovana piletina sa pomfritom": "Pohovana piletina sa pomfritom, dečija"
+      },
+      "Dezerti": {
+        "palacinke nutela": "Palačinka Nutella",
+        "domaca baklava": "Domaća baklava sa makom"
+      }
+    },
+    "dated": true
+  },
+  {
+    "slug": "goldys-gyros",
+    "name": "Goldy’s Gyros",
+    "address": "Kopitareva 25",
+    "url": "https://www.goldysgyros.com/meni",
+    "reader": "prices_in_headings",
+    "sections": {
+      "giros": "Giros",
+      "specijaliteti": "Specijaliteti",
+      "box obroci": "Box obroci",
+      "dodaci i mali zalogaji": "Dodaci i mali zalogaji"
+    },
+    "names": {
+      "Giros": {
+        "svisnjski gyros": "Svinjski giros",
+        "pileci gyros": "Pileći giros",
+        "gyros porcija": "Giros porcija",
+        "vege gyros": "Vege giros"
+      },
+      "Specijaliteti": {
+        "kiro bifteki": "Kiro bifteki",
+        "pohovani kackavalj": "Pohovani kačkavalj",
+        "goldy s tortilla": "Goldy’s tortilla"
+      },
+      "Box obroci": { "goldy s meal": "Goldy’s meal" },
+      "Dodaci i mali zalogaji": {
+        "pomfrit mali": "Pomfrit (mali)",
+        "pomfrit veliki": "Pomfrit (veliki)"
+      }
+    }
+  },
+  {
+    "slug": "ragazzi",
+    "name": "Ragazzi Pizzeria",
+    "address": "Trg Pavla Stojkovića 12",
+    "url": "https://pizzeria-ragazzi.com/",
+    "reader": "price_columns",
+    "lowest_price": 10,
+    "names": {
+      "Palačinke": { "nugat krem": ["Nugat krem (1 kom)", "Nugat krem (2 kom)"] }
+    }
+  },
+  {
+    "slug": "stari-amerikanac",
+    "name": "Stari Amerikanac",
+    "address": "Kovanlučka 10",
+    "url": "https://kudanaklopu.com/nis/restorani/stari-amerikanac/jelovnik",
+    "source": "kudanaklopu.com",
+    "reader": "price_below",
+    "dated": true,
+    "drinks_start_at": ["sokovi"]
+  },
+  {
+    "slug": "kod-ujce",
+    "name": "Kod Ujče",
+    "address": "Đuke Dinić bb",
+    "url": "https://kudanaklopu.com/nis/brza-hrana/kod-ujce/jelovnik",
+    "source": "kudanaklopu.com",
+    "reader": "price_below",
+    "dated": true
   }
 ]

@@ -1,0 +1,21 @@
+{"copies": [{"date": "2026-12-26", "origin": "site"}],
+"items": [
+{"id": "svinjski giros 350 g", "name": "Svinjski giros", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 480, "size": "350 g"}]},
+{"id": "svinjski giros 450 g", "name": "Svinjski giros", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 680, "size": "450 g"}]},
+{"id": "pileci giros 350 g", "name": "Pileći giros", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 480, "size": "350 g"}]},
+{"id": "pileci giros 450 g", "name": "Pileći giros", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 680, "size": "450 g"}]},
+{"id": "giros porcija", "name": "Giros porcija", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 980, "size": "700 g"}]},
+{"id": "vege giros", "name": "Vege giros", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 300, "size": "250 g"}]},
+{"id": "kiro bifteki", "name": "Kiro bifteki", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2026-12-26", "price": 440, "size": "350 g"}]},
+{"id": "pileca snicla", "name": "Pileća šnicla", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2026-12-26", "price": 440, "size": "350 g"}]},
+{"id": "pohovani kackavalj", "name": "Pohovani kačkavalj", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2026-12-26", "price": 400, "size": "350 g"}]},
+{"id": "goldy s tortilla", "name": "Goldy’s tortilla", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2026-12-26", "price": 560}]},
+{"id": "goldy s meal", "name": "Goldy’s meal", "kind": "food", "section": "Box obroci", "history": [{"date": "2026-12-26", "price": 890}]},
+{"id": "nuggetsi 6 kom", "name": "Nuggetsi (6 kom)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 595, "size": "350 g"}]},
+{"id": "nuggetsi 9 kom", "name": "Nuggetsi (9 kom)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 690, "size": "450 g"}]},
+{"id": "pomfrit sa topljenim cedarom", "name": "Pomfrit sa topljenim čedarom", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 340}]},
+{"id": "mozzarella sticks 4 kom", "name": "Mozzarella sticks (4 kom)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 595}]},
+{"id": "mozzarella sticks 8 kom", "name": "Mozzarella sticks (8 kom)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 690}]},
+{"id": "pomfrit mali", "name": "Pomfrit (mali)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 220, "size": "150 g"}]},
+{"id": "pomfrit veliki", "name": "Pomfrit (veliki)", "kind": "food", "section": "Dodaci i mali zalogaji", "history": [{"date": "2026-12-26", "price": 280, "size": "250 g"}]}
+]}
