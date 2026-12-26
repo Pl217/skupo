@@ -1,4 +1,4 @@
-# Shell standards 0.1.0
+# Shell standards 0.1.2
 
 Rules for shell scripts in any project: the hook, CI helpers, tooling scripts. ShellCheck
 checks every script, in its own pinned image, with every default check and the optional

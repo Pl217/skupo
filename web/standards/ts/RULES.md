@@ -1,4 +1,4 @@
-# TypeScript standards 0.8.3
+# TypeScript standards 0.8.4
 
 Strict TypeScript, Biome format and lint with eight custom GritQL plugins, and the project
 check scripts. `/standards` sets a project up and keeps this copy in `standards/ts/` (in the
@@ -100,7 +100,7 @@ Vitest runs the tests (`pnpm run test`, part of `check`); the settings are in
   (Baseline "newly available" or better). Say in the project's README which versions that
   means when you start it.
 - Node projects set `engines.node` to the exact LTS line used in the image.
-- Biome rules (2.6.10): `preset: "recommended"` turns on the rules Biome marks recommended
+- Biome rules (2.6.11): `preset: "recommended"` turns on the rules Biome marks recommended
   outside the nursery (`noThenProperty`, `useIndexOf`, `useMathMinMax`, ...), so those are not
   repeated. Nursery rules stay off in the preset even when `biome explain` says "recommended",
   so every nursery rule used is listed. Check the lists again after an upgrade (a rule can

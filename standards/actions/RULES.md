@@ -1,4 +1,4 @@
-# GitHub Actions standards 0.1.0
+# GitHub Actions standards 0.1.2
 
 Rules for GitHub Actions workflows, actions and the Dependabot config. zizmor audits them,
 offline, in its own pinned image, with every action required to be pinned to a full commit

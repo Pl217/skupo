@@ -1,4 +1,4 @@
-# Dockerfile standards 0.1.0
+# Dockerfile standards 0.1.2
 
 Rules for every Dockerfile in a project, tools images and the project's own images alike.
 hadolint checks them, in its own pinned image, with every rule on and every finding failing

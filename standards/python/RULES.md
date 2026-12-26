@@ -1,4 +1,4 @@
-# Python standards 0.7.1
+# Python standards 0.7.2
 
 Standards for Python projects: strictly typed code, one formatter and linter, tests that cover
 every line and branch, every tool in Docker, and the newest stable Python. A project copies
