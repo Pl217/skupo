@@ -34,6 +34,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
 | [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive and MisterD 23%, and kudanaklopu.com has Wolt's prices. |
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
+| [Etno kuća](https://pl217.github.io/skupo/?m=etno-kuca) | niskimeni.rs | PDF | The menu is from May 2025. Eight dishes and two beers have no price on it. On none of the delivery services, so it could not be compared. Left out for having two prices without a difference: Kabernet Sovinjon Bovin. Some small bottles of wine cost more than large ones because the menu says so. |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
 | [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. The beers have a Johnnie Walker Black because the menu does. |
@@ -47,6 +48,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [KNAPP!](https://pl217.github.io/skupo/?m=knapp) | niskimeni.rs | PDF | Wolt is typically 32% more expensive. kudanaklopu.com has Wolt's prices, and a menu from March 2025 on niskimeni.rs has higher ones too, so neither is used. |
 | [Komitet Taproom](https://pl217.github.io/skupo/?m=komitet) | Own site | Web page | |
 | [Komuna gastro bar](https://pl217.github.io/skupo/?m=komuna) | Own site | Picture | The PDF has a hidden page with other prices, so the pictures are read. |
+| [KUL BAR 2 MK](https://pl217.github.io/skupo/?m=kul-bar) | niskimeni.rs | PDF | Glovo is typically 16% more expensive. Left out for having two prices without a difference: Smirnoff. |
 | [La Strega](https://pl217.github.io/skupo/?m=la-strega) | Own site | Web page | niskimeni.rs has another address for it, Nikole Pašića 3. |
 | [La Vie](https://pl217.github.io/skupo/?m=la-vie) | Own site | Web page | Wolt is typically 18% more expensive. One older copy, a PDF of pictures, comes from niskimeni.rs. The sandwiches cost more on the breakfast menu than on the main one, so both are listed. |
 | [Lotos](https://pl217.github.io/skupo/?m=lotos) | Own site | Web page | Hotel restaurant with a web shop, whose prices are taken as dine-in. |
@@ -55,6 +57,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Mrak](https://pl217.github.io/skupo/?m=mrak) | kudanaklopu.com | Web page | Its own site lists the same dishes without prices. It is not on Wolt, nor among the places seen on Glovo, so it could not be compared. |
 | [Na ćošku](https://pl217.github.io/skupo/?m=na-cosku) | niskimeni.rs | Picture | The older copy is a PDF with text. |
 | [Nemir](https://pl217.github.io/skupo/?m=nemir) | Own site | Web page | The beer pages are left out: the selection changes too often. |
+| [New City Restaurant](https://pl217.github.io/skupo/?m=new-city) | niskimeni.rs | PDF | The menu is from March 2025. Food only: the prices of the drinks are not next to their names. On none of the delivery services, so it could not be compared. The apple pie is left out, as its price is on a line of its own. |
 | [Night & Day](https://pl217.github.io/skupo/?m=night-and-day) | Own site | Web page | Has a web shop, whose prices are taken as dine-in. Over half of the compared prices are the same on Glovo: ask the restaurant whether guests at the table pay them too. |
 | [Nišlijska mehana](https://pl217.github.io/skupo/?m=nislijska-mehana) | niskimeni.rs | Picture | Its own site shows every price as 0.00. One older copy comes from kudanaklopu.com. |
 | [Orač](https://pl217.github.io/skupo/?m=orac) | Own site | Web page | |
@@ -63,6 +66,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Ponoć](https://pl217.github.io/skupo/?m=ponoc) | niskimeni.rs | PDF | |
 | [Porta Crveni Pevac](https://pl217.github.io/skupo/?m=porta-crveni-pevac) | Own site | Web page | Listed elsewhere as Porta or as Crveni Pevac. |
 | [Portirnica](https://pl217.github.io/skupo/?m=portirnica) | Own site | Web page | The cheaper afternoon offers are left out. |
+| [Pozornica](https://pl217.github.io/skupo/?m=pozornica) | niskimeni.rs | Picture | The menu is from May 2025. Food only: the names of the drinks take several rows and cannot be read reliably. Wolt and the menu on kudanaklopu.com have the same food prices. It is still the restaurant's full menu, with a wine card and meat by the kilogram, so it is taken as dine-in: ask the restaurant whether these prices are today's. |
 | [Riblja konoba](https://pl217.github.io/skupo/?m=riblja-konoba) | niskimeni.rs | PDF | Drinks are left out: their pages cannot be read reliably. Wolt, Glovo and MisterD are typically 20% more expensive, and the newer menu on kudanaklopu.com has Glovo's prices. |
 | [Riva](https://pl217.github.io/skupo/?m=riva) | Own site | Web page | |
 | [Sale Amfora](https://pl217.github.io/skupo/?m=sale-amfora) | Own site | Web page | |
@@ -86,11 +90,8 @@ menu is read are in [data/places.json](../data/places.json).
 | Place | Menu from | Format | Menu date | What to settle first |
 | --- | --- | --- | --- | --- |
 | Saloon | niskimeni.rs | Picture | 2026-03-16 | Whether this bar serves more than drinks |
-| KUL BAR 2 MK | niskimeni.rs | PDF | 2026-02-17 | Whether it is a place to eat: over half of the menu is drinks |
 | Kul pasta i rižoto bar | niskimeni.rs | PDF | 2025-12-26 | Whether it has seats |
 | Štab cafe | niskimeni.rs | Picture | 2025-06-09 | Whether this bar serves more than drinks |
-| Etno kuća | niskimeni.rs | Picture | 2025-05-16 | Still open. Look for a newer menu: this one would get the strong warning for old prices |
-| New City Restaurant | niskimeni.rs | PDF | 2025-03-31 | Look for a newer menu, and for more food than its 38 dishes |
 
 ## Left out
 
@@ -230,7 +231,6 @@ out whether the restaurant has a menu of its own.
 | [Kod Stevanovića](https://kudanaklopu.com/nis/restorani/kod-stevanovica/jelovnik) | Restaurant | 2024-07-15 | 68 |
 | [Ognjište](https://kudanaklopu.com/nis/restorani/ognjiste/jelovnik) | Restaurant | 2024-07-15 | 38 |
 | [Pečenjara Šumadinci](https://kudanaklopu.com/nis/restorani/pecenjara-sumadinci/jelovnik) | Restaurant | 2024-07-15 | 21 |
-| [Pozornica](https://kudanaklopu.com/nis/restorani/pozornica/jelovnik) | Restaurant | 2024-07-15 | 54 |
 | [Njoka Bar](https://kudanaklopu.com/nis/restorani/njoka-bar/jelovnik) | Restaurant | 2024-07-14 | 33 |
 | [Tortilja bar Žabac](https://kudanaklopu.com/nis/brza-hrana/tortilja-bar-zabac/jelovnik) | Fast food | 2024-07-14 | 25 |
 | [Coda](https://kudanaklopu.com/nis/brza-hrana/coda/jelovnik) | Fast food | 2024-07-13 | 55 |

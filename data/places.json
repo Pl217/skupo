@@ -4267,5 +4267,263 @@
     },
     "drinks_start_at": ["signature nine"],
     "ends_at": "tompusi"
+  },
+  {
+    "slug": "kul-bar",
+    "name": "KUL BAR 2 MK",
+    "address": "Trg Svetog Save 25l",
+    "url": "https://www.niskimeni.rs/71-kul-bar",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "side_by_side",
+    "drinks_start_at": ["topli napici i voda"],
+    "food_starts_at": ["hrana"],
+    "sections": {
+      "akcija": "Kafa u kompletu",
+      "kafa i topli napici": "Kafa i topli napici",
+      "sladoled": "Sladoled",
+      "sokovi i energetski napici": "Sokovi, voda i energetski napici",
+      "pivo vino i zestina": "Pivo, vino i žestina",
+      "bocka": "Bocka",
+      "krompirici": "Krompirići",
+      "krilca": "Krilca",
+      "dodaci": "Dodaci",
+      "promo dorucak do h": "Doručak",
+      "dorucak do h": "Doručak",
+      "tostevi": "Tostevi",
+      "burgeri": "Burgeri",
+      "paste": "Paste"
+    },
+    "names": {
+      "Kafa i topli napici": {
+        "barcaffe cappiccino": "Barcaffe Cappuccino",
+        "barcaffe caffe late": "Barcaffe Caffe latte",
+        "barcaffe espresso": "Barcaffe Espresso",
+        "barcaffe espresso sa slagom": "Barcaffe Espresso sa šlagom",
+        "barcaffe double espresso": "Barcaffe Double Espresso"
+      },
+      "Sladoled": {
+        "vanila": "Sladoled od vanile",
+        "cokolada": "Sladoled od čokolade",
+        "plazma": "Sladoled od plazme",
+        "jagoda": "Sladoled od jagode",
+        "mango": "Sladoled od manga"
+      },
+      "Pivo, vino i žestina": {
+        "tuborg": ["Tuborg", "Tuborg točeno", "Tuborg točeno"],
+        "budweiser": ["Budweiser", "Budweiser točeno", "Budweiser točeno"],
+        "carlsberg": ["Carlsberg", "Carlsberg točeno", "Carlsberg točeno"],
+        "kronenbourg": ["Kronenbourg", "Kronenbourg točeno", "Kronenbourg točeno"],
+        "johnnie walker bleck": "Johnnie Walker Black"
+      },
+      "Bocka": {
+        "kul bocka kobasica sa sirom cevapcici piletina u susamu sos": "KUL bocka",
+        "kul rolnice 8 kom piletina zacini tortilja prilog pomfrit": "KUL rolnice",
+        "piletina u susamu": "Piletina u susamu",
+        "cevapcici": "Ćevapčići",
+        "kobasica sa sirom": "Kobasica sa sirom",
+        "onion rings": "Onion rings",
+        "pohovane masline": "Pohovane masline",
+        "pohovani kackavalj": "Pohovani kačkavalj"
+      },
+      "Krompirići": {
+        "kul pomfrit pomfrit gauda panceta": "KUL pomfrit"
+      },
+      "Krilca": {
+        "klasik": "Krilca klasik",
+        "senf med": "Krilca senf med",
+        "kul ljuta kricca": "KUL ljuta krilca"
+      },
+      "Tostevi": {
+        "tost sunka sunka kackavalj pavlaka": "Tost šunka",
+        "tost pecenica suva pecenica kackavalj pavlaka": "Tost pečenica",
+        "tost kulen kulen kackavalj pavlaka": "Tost kulen",
+        "tost nutela nutela": "Tost nutela",
+        "tost sira guada cedar parmezam zdenka": "Tost 4 sira"
+      },
+      "Burgeri": {
+        "kul burger junece meso": "KUL burger",
+        "goronzola burger": "Gorgonzola burger",
+        "kul daska meze suva pecenica panceta kulen kackavalj": "KUL daska meze"
+      },
+      "Paste": {
+        "arabiata": "Pasta arabiata",
+        "fungi": "Pasta fungi",
+        "pesto": "Pasta pesto",
+        "pesto piletina": "Pasta pesto i piletina",
+        "piletina pecurke": "Pasta piletina i pečurke",
+        "piletina gorgonzola": "Pasta piletina i gorgonzola",
+        "piletina tzatziki": "Pasta piletina i tzatziki",
+        "sira": "Pasta 4 sira",
+        "carbonara": "Pasta carbonara",
+        "bolonjeze": "Pasta bolonjeze",
+        "kulen": "Pasta kulen",
+        "tunjevina": "Pasta tunjevina",
+        "piletina u kari sosu": "Pasta piletina u kari sosu",
+        "crvrni fungi": "Pasta crveni fungi",
+        "pileci vrap": "Pileći vrap",
+        "klub sendvic": "Klub sendvič",
+        "wrap": "Wrap sa tunjevinom"
+      }
+    }
+  },
+  {
+    "slug": "new-city",
+    "name": "New City Restaurant",
+    "address": "Vožda Karađorđa 12",
+    "url": "https://www.niskimeni.rs/new-city-restaurant",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "one_line",
+    "sections": {
+      "lobby bar menu": "Lobi bar",
+      "predjela starters": "Predjela",
+      "supe soups": "Supe",
+      "obrok salata main salad dishes": "Obrok salate",
+      "pasta i rizoto pasta and risotto": "Pasta",
+      "glavna jela main dishes": "Glavna jela",
+      "dezert desert": "Dezert"
+    },
+    "ends_at": "kafe i topli napitci"
+  },
+  {
+    "slug": "etno-kuca",
+    "name": "Etno kuća",
+    "address": "Živorada Kostića Moravca 13",
+    "url": "https://www.niskimeni.rs/etno-kuca",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "dots_between",
+    "drinks_start_at": ["karta pica"],
+    "food_starts_at": ["jelovnik"],
+    "sections": {
+      "negazirani sokovi": "Negazirani sokovi",
+      "gazirani sokovi": "Gazirani sokovi",
+      "mineralne vode": "Mineralne vode",
+      "topli napici": "Topli napici",
+      "energetski napici": "Energetski napici",
+      "zestoka pica": "Žestoka pića",
+      "piva": "Piva",
+      "likeri": "Likeri",
+      "ostala pica": "Ostala pića",
+      "bela vina": "Bela vina",
+      "crvena vina": "Crvena vina",
+      "roze vina": "Roze vina",
+      "hladna predjela": "Hladna predjela",
+      "topla predjela": "Topla predjela",
+      "corbe": "Čorbe",
+      "gotova jela": "Gotova jela",
+      "specijaliteti etno kuce": "Specijaliteti Etno kuće",
+      "specijaliteti nasih gostiju": "Specijaliteti naših gostiju",
+      "italijanski specijaliteti": "Italijanski specijaliteti",
+      "specijaliteti sa rostilja": "Specijaliteti sa roštilja",
+      "riblji specijaliteti": "Riblji specijaliteti",
+      "salate": "Salate",
+      "peciva": "Peciva",
+      "dezert": "Dezert"
+    }
+  },
+  {
+    "slug": "pozornica",
+    "name": "Pozornica",
+    "address": "Tvrđava bb",
+    "url": "https://www.niskimeni.rs/pozornica",
+    "source": "niskimeni.rs",
+    "links": ["/storage/pricelists/"],
+    "links_host": "api.niskimeni.rs",
+    "dated": true,
+    "reader": "from_picture",
+    "script": "latin",
+    "areas": [
+      { "page": 37, "title": "Hladna predjela", "columns": [[23.5, 100]], "rows": [[30, 98]], "large": true },
+      { "page": 38, "title": "Daska po izboru", "columns": [[23.5, 100]], "rows": [[22, 98]], "large": true },
+      { "page": 39, "title": "Daska po izboru", "columns": [[23.5, 100]], "rows": [[2, 96]], "large": true },
+      { "page": 40, "title": "Topla predjela", "columns": [[23.5, 100]], "rows": [[15, 95]], "large": true },
+      { "page": 41, "title": "Topla predjela", "columns": [[23.5, 100]], "rows": [[0, 62]], "large": true },
+      { "page": 41, "title": "Salate", "columns": [[23.5, 100]], "rows": [[79, 97]], "large": true },
+      { "page": 42, "title": "Salate", "columns": [[23.5, 100]], "rows": [[0, 88]], "large": true },
+      { "page": 42, "title": "Salate", "columns": [[23.5, 100]], "rows": [[89, 109]], "large": true },
+      { "page": 43, "title": "Salate", "columns": [[23.5, 100]], "rows": [[10, 94]], "large": true },
+      { "page": 43, "title": "Salate", "columns": [[23.5, 100]], "rows": [[96, 120]], "large": true },
+      { "page": 44, "title": "Salate", "columns": [[23.5, 100]], "rows": [[21, 66]], "large": true },
+      { "page": 44, "title": "Fokača i hleb", "columns": [[23.5, 100]], "rows": [[96, 116]], "large": true },
+      { "page": 45, "title": "Fokača i hleb", "columns": [[23.5, 100]], "rows": [[18, 82]], "large": true },
+      { "page": 46, "title": "Doručak", "columns": [[23.5, 100]], "rows": [[3, 86]], "large": true },
+      { "page": 46, "title": "Doručak", "columns": [[23.5, 100]], "rows": [[87, 105]], "large": true },
+      { "page": 47, "title": "Doručak", "columns": [[23.5, 100]], "rows": [[8, 91]], "large": true },
+      { "page": 47, "title": "Doručak", "columns": [[23.5, 100]], "rows": [[94.5, 114]], "large": true },
+      { "page": 48, "title": "Pice", "columns": [[23.5, 100]], "rows": [[38, 98]], "large": true },
+      { "page": 49, "title": "Pice", "columns": [[23.5, 100]], "rows": [[2, 91]], "large": true },
+      { "page": 49, "title": "Pice", "columns": [[23.5, 100]], "rows": [[94, 112]], "large": true },
+      { "page": 50, "title": "Pice", "columns": [[23.5, 100]], "rows": [[17, 84]], "large": true },
+      { "page": 50, "title": "Pice", "columns": [[23.5, 100]], "rows": [[85, 104]], "large": true },
+      { "page": 51, "title": "Pice", "columns": [[23.5, 100]], "rows": [[7, 97]], "large": true },
+      { "page": 52, "title": "Pice", "columns": [[23.5, 100]], "rows": [[0, 68]], "large": true },
+      { "page": 52, "title": "Jela od mesa", "columns": [[23.5, 100]], "rows": [[82, 95]], "large": true },
+      { "page": 53, "title": "Jela od mesa", "columns": [[23.5, 100]], "rows": [[2, 98]], "large": true },
+      { "page": 54, "title": "Jela od mesa", "columns": [[23.5, 100]], "rows": [[2, 98]], "large": true },
+      { "page": 55, "title": "Jela od mesa", "columns": [[23.5, 100]], "rows": [[7, 45]], "large": true },
+      { "page": 55, "title": "Riba", "columns": [[23.5, 100]], "rows": [[61, 95]], "large": true },
+      { "page": 56, "title": "Riba", "columns": [[23.5, 100]], "rows": [[0, 32]], "large": true },
+      { "page": 56, "title": "Deserti", "columns": [[23.5, 100]], "rows": [[62, 95]], "large": true },
+      { "page": 57, "title": "Deserti", "columns": [[23.5, 100]], "rows": [[2, 18]], "large": true }
+    ],
+    "names": {
+      "Hladna predjela": {
+        "daska vine fine buket": "Daska Vine & Fine, buket malih zalogaja"
+      },
+      "Daska po izboru": {
+        "grana padana gorgonzola": "Grana padana, gorgonzola, pirotski mešanac ili ementaler",
+        "beli tvrdi ovci sir": "Beli tvrdi ili ovčji sir",
+        "dimljeni deo buta barena": "Dimljeni deo buta ili barena slanina",
+        "slovacki kulen panceta": "Slovački kulen ili pančeta"
+      },
+      "Topla predjela": {
+        "cekic kom": "Čekić, 7 kom",
+        "pecurke na zaru punjene": "Pečurke na žaru punjene mocarelom",
+        "grilovano povrce posno": "Grilovano povrće (posno)"
+      },
+      "Salate": {
+        "sezonska salata posno": "Sezonska salata (posno)",
+        "domaci pindjur posno": "Domaći pinđur (posno)",
+        "kupus salata posno": "Kupus salata (posno)",
+        "moravska salata posno": "Moravska salata (posno)",
+        "mix zelenih salata posno": "Mix zelenih salata (posno)",
+        "tuna salata posno": "Tuna salata (posno)"
+      },
+      "Fokača i hleb": {
+        "focaccia rosmarino": "Focaccia Rosmarino e Pomodorini"
+      },
+      "Doručak": {
+        "domaca pita sa pecurkama": "Domaća pita sa pečurkama i šargarepom (posno)",
+        "sukana pita sa sirom": "Sukana pita sa sirom i spanaćem",
+        "pita od sira na svajcarski": "Pita od sira na švajcarski način",
+        "italijanski sendvic": "Italijanski sendvič sa šunkom",
+        "domacinski sendvic": "Domaćinski sendvič sa slaninom",
+        "mornarski sendvic sa tunom": "Mornarski sendvič sa tunom (posno)",
+        "lepinja iz peci na drva": "Lepinja iz peći na drva sa kajmakom i šunkom"
+      },
+      "Pice": {
+        "standard pizza": ["Pizza Margherita", "Pizza Capricoza", "Pizza Napolitana", "Pizza Vegeteriana", "Pizza Trastavere"],
+        "famiglia pizza": ["Porodična pizza Margherita", "Porodična pizza Napolitana", "Porodična pizza Vegeteriana"],
+        "standard pizza quattro": ["Pizza Quattro Stagioni", "Pizza Quattro Formaggi"],
+        "famiglia pizza quattro": ["Porodična pizza Quattro Stagioni", "Porodična pizza Quattro Formaggi"],
+        "famiglia pizza capricoza": "Porodična pizza Capricoza",
+        "standard pizza diavolo": "Pizza Diavolo",
+        "famiglia pizza diavolo": "Porodična pizza Diavolo",
+        "standard pizza prosciutto": "Pizza Prosciutto e pomodoro",
+        "famiglia pizza prosciutto": "Porodična pizza Prosciutto e pomodoro",
+        "famiglia pizza trastavere": "Porodična pizza Trastavere"
+      },
+      "Jela od mesa": {
+        "dimljeno svinjsko meso": ["Dimljeno svinjsko meso sa grila", "Dimljeno svinjsko meso sa kajmakom"]
+      }
+    }
   }
 ]
