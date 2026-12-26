@@ -8,8 +8,8 @@ What runs by itself, and what a person has to do now and then.
 | --- | --- | --- |
 | `update` | Every Monday morning | Checks all menus, commits new prices to `master`, publishes the website and opens or closes issues |
 | `publish` | After every push to `master` | Builds the website and puts it on GitHub Pages |
-| `standards` | After every push | Runs the same checks as the pre-commit hook |
-| `reformat` | When Dependabot updates a formatter | Commits the new formatting to its pull request |
+| `standards` | After every push | Runs the same checks as the pre-commit hook, and `recorded-commits`: every commit listed in `.git-blame-ignore-revs` must still exist |
+| `reformat` | When Dependabot updates a formatter | Commits the new formatting to its pull request and lists that commit in `.git-blame-ignore-revs`, so that `git blame` skips it. After a rebase it corrects the list |
 | `playwright-image` | When Dependabot updates Playwright | Adds the matching Docker image to its pull request |
 
 `update` commits to `master`, so run `git pull` before working on the project.
@@ -24,6 +24,7 @@ What runs by itself, and what a person has to do now and then.
 | A place closed, or has no menu with prices any more | Remove it from `data/places.json`, delete its file in `data/menus/` and its rows in [older-copies.csv](older-copies.csv), and move it to "Left out" in [places.md](places.md#left-out) |
 | Dependabot opens a pull request | Wait for the checks and merge it, never with "squash" or "rebase" |
 | A Playwright pull request | Approve the waiting checks after `playwright-image` has added its commit, then merge |
+| `reformat` or `recorded-commits` says that a listed commit is lost | On a Dependabot pull request, comment `@dependabot recreate`. On `master`, correct the hash in `.git-blame-ignore-revs`, or remove it if that commit is gone |
 
 An issue about a menu closes by itself once the menu is saved again. On your own computer,
 `docker compose run --rm tools-py python -m skupo --trust check <place>` saves a held-back menu.
