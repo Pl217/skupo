@@ -134,7 +134,9 @@ out and somebody else took it. Delivery services are safer.
   browser and do not run its scripts. Do not follow a redirect to another site. The scraper works
   this way.
 - Read PDFs and pictures only inside the Docker container. Do not open them on the computer itself.
-- If a page shows nothing without its scripts, as on MisterD, stop and ask the project's owner.
+- If a page shows nothing without its scripts, as on MisterD, stop and ask the project's owner. The
+  menu can still be there as text, in the page's data or in its script files. With the owner's yes,
+  download those and read them without running them.
 - Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
 - Keep saved pages out of git, in `research/`: some have people's contact details.

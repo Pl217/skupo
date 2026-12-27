@@ -11,13 +11,16 @@ from urllib.parse import quote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator
     from http.client import HTTPMessage
     from typing import IO
 
 AGENT = "skupo-nis/0.1 (bot-contact@develope.rs)"
 _MAX_BYTES = 90_000_000
 _TIMEOUT = 45
+# Where sites made with Next.js keep their scripts. The names change with every update of a site.
+_SCRIPT = re.compile(r"static/chunks/[\w.~-]+\.js")
+_MOST_SCRIPTS = 80
 
 
 class FetchError(Exception):
@@ -65,7 +68,7 @@ def _get(url: str) -> bytes:
     return body
 
 
-def _allowed(url: str) -> bool:
+def _rules(url: str) -> RobotFileParser:
     parts = urlsplit(url)
     rules = RobotFileParser()
     try:
@@ -75,7 +78,13 @@ def _allowed(url: str) -> bool:
             raise
         text = ""  # no robots.txt: nothing is off limits
     rules.parse(text.splitlines())
-    return rules.can_fetch(AGENT, url)
+    return rules
+
+
+def _get_allowed(url: str, rules: RobotFileParser) -> bytes:
+    if not rules.can_fetch(AGENT, url):
+        raise FetchError(f"robots.txt does not allow {url}")
+    return _get(url)
 
 
 def _linked(page: bytes, url: str, link: str, host: str | None) -> str:
@@ -98,9 +107,7 @@ def fetch(url: str) -> bytes:
         FetchError: If the site refuses, fails, or leads somewhere else.
     """
     try:
-        if not _allowed(url):
-            raise FetchError(f"robots.txt does not allow {url}")
-        return _get(url)
+        return _get_allowed(url, _rules(url))
     except (OSError, HTTPException) as error:  # a cut-off reply is only the second
         raise FetchError(f"{url}: {error}") from error
 
@@ -116,3 +123,37 @@ def fetch_linked(url: str, links: Iterable[str], host: str | None = None) -> lis
     """
     page = fetch(url)
     return [fetch(_linked(page, url, link, host)) for link in links]
+
+
+def _scripts(url: str) -> Iterator[bytes]:
+    """Open the scripts that a page names, and then those that they name.
+
+    Yields:
+        The scripts, one by one.
+    """
+    rules = _rules(url)
+    names = dict.fromkeys(_SCRIPT.findall(_get_allowed(url, rules).decode("utf-8", "replace")))
+    opened = 0
+    while len(names) > opened and opened < _MOST_SCRIPTS:
+        script = _get_allowed(urljoin(url, f"/_next/{[*names][opened]}"), rules)
+        yield script
+        names |= dict.fromkeys(_SCRIPT.findall(script.decode("utf-8", "replace")))
+        opened += 1
+
+
+def fetch_script(url: str, part: str) -> bytes:
+    """Download the script that holds the menu of a page. It is only read, never run.
+
+    Returns:
+        The first script that contains `part`.
+
+    Raises:
+        FetchError: If none of them does, or if the site refuses or fails.
+    """
+    try:
+        found = next((script for script in _scripts(url) if part.encode() in script), None)
+    except (OSError, HTTPException) as error:
+        raise FetchError(f"{url}: {error}") from error
+    if found is None:
+        raise FetchError(f"no script of {url} contains {part!r}")
+    return found

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
-from skupo.fetch import FetchError, fetch, fetch_linked
+from skupo.fetch import FetchError, fetch, fetch_linked, fetch_script
 from skupo.history import (
     add_copy,
     connect,
@@ -30,7 +30,7 @@ from skupo.picture import picture_lines
 from skupo.readers import read_dishes
 from skupo.report import Report
 from skupo.store import load_menu, load_places, save_menu
-from skupo.text import edited_on, menu_lines
+from skupo.text import edited_on, menu_lines, script_lines
 from skupo.trial import Look, describe
 
 if TYPE_CHECKING:
@@ -46,6 +46,8 @@ _BAD_PAGE = (FetchError, subprocess.SubprocessError, zlib.error, LookupError, Ty
 def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
     if place.script:
         return picture_lines(pages, place.script, place.areas)
+    if place.script_part:
+        return [line for page in pages for line in script_lines(page, *place.script_part)]
     lines: list[Line] = []
     for title, page in zip(place.page_titles or [""] * len(pages), pages, strict=True):
         lines += [Line(text=title, heading=True)] if title else []
@@ -54,6 +56,8 @@ def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
 
 
 def _download(place: Place) -> list[bytes]:
+    if place.script_part:
+        return [fetch_script(place.url, place.script_part[0])]
     first = (
         fetch_linked(place.url, place.links, place.links_host)
         if place.links

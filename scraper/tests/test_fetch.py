@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 import pytest
 
 from skupo import fetch as module
-from skupo.fetch import AGENT, FetchError, fetch, fetch_linked
+from skupo.fetch import AGENT, FetchError, fetch, fetch_linked, fetch_script
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -183,3 +183,36 @@ def test_redirects_stay_on_the_same_site() -> None:
     assert moved.full_url == "https://www.a.rs/jelovnik"
     with pytest.raises(FetchError, match="now leads to another site"):
         _redirect("https://casino.example/")
+
+
+_CHUNKS = "https://a.rs/_next/static/chunks"
+
+
+def test_a_menu_in_a_script_is_found_through_the_other_scripts(serve: _Serve) -> None:
+    serve(
+        {
+            _ROBOTS: b"",
+            _MENU: b'<script src="/_next/static/chunks/1a.js"></script>',
+            f"{_CHUNKS}/1a.js": b'load(["static/chunks/1a.js","static/chunks/2-b.js"])',
+            f"{_CHUNKS}/2-b.js": b'[{id:"soup",price:350}]',
+        }
+    )
+
+    assert fetch_script(_MENU, '{id:"soup"') == b'[{id:"soup",price:350}]'
+    with pytest.raises(FetchError, match=r"no script of .* contains 'pizza'"):
+        fetch_script(_MENU, "pizza")
+
+
+@pytest.mark.parametrize(
+    ("robots", "message"),
+    [(b"User-agent: *\nDisallow: /_next/", r"robots\.txt does not allow"), (b"", "HTTP Error")],
+)
+def test_a_script_is_refused_or_fails_like_a_page(
+    serve: _Serve, robots: bytes, message: str
+) -> None:
+    script = f"{_CHUNKS}/1a.js"
+    page = f'<script src="{script}"></script>'.encode()
+    serve({_ROBOTS: robots, _MENU: page, script: HTTPStatus.NOT_FOUND})
+
+    with pytest.raises(FetchError, match=message):
+        fetch_script(_MENU, "soup")

@@ -29,6 +29,7 @@ def test_load_places(tmp_path: Path) -> None:
             "columns": [[0, 50], [50, 100]],
             "links": ["meni.pdf"],
             "links_host": "b.rs",
+            "script_part": ["id:1", "id:9"],
             "script": "latin",
             "areas": [
                 {"page": 1, "one_dish": True, "dotted": True, "odd_prices": True, "large": True},
@@ -65,6 +66,7 @@ def test_load_places(tmp_path: Path) -> None:
             columns=[(0, 50), (50, 100)],
             links=("meni.pdf",),
             links_host="b.rs",
+            script_part=("id:1", "id:9"),
             script="latin",
             areas=(
                 Area(page=1, one_dish=True, dotted=True, odd_prices=True, large=True),
@@ -154,4 +156,12 @@ def test_pages_of_a_picture_count_from_one(tmp_path: Path) -> None:
     (tmp_path / "places.json").write_text(json.dumps([{**_PLACE, "areas": [{"page": 0}]}]), "utf-8")
 
     with pytest.raises(ValueError, match="the first page is 1"):
+        load_places(tmp_path)
+
+
+def test_a_part_of_a_script_needs_its_start_and_its_end(tmp_path: Path) -> None:
+    rows = [{**_PLACE, "script_part": ["id:1"]}]
+    (tmp_path / "places.json").write_text(json.dumps(rows), "utf-8")
+
+    with pytest.raises(ValueError, match="script_part must be two texts"):
         load_places(tmp_path)

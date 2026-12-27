@@ -111,6 +111,7 @@ const Place = z.strictObject({
   shown_at: z.url({ protocol: /^https$/u }).optional(),
   links: z.array(z.string()).optional(),
   links_host: z.string().optional(),
+  script_part: z.tuple([z.string(), z.string()]).optional(),
   more_pages: z.array(z.url({ protocol: /^https$/u })).optional(),
   page_titles: z.array(z.string()).optional(),
   reader: z.string(),

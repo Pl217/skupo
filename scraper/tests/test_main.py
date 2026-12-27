@@ -365,3 +365,14 @@ def test_a_menu_with_fewer_dishes_of_one_name_is_held_back(
     assert _run(data, "check", "a") == 1
     assert "fokaca: stands for 2 dishes, but the menu has 1" in capsys.readouterr().err
     assert load_menu(data, "a") == before
+
+
+def test_a_menu_in_a_script_of_the_page_is_found_and_read(
+    data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    script = b'[{id:"soup",name:T("Supe"),emoji:"x"},{id:"beef",name:T("Goveda"),price:350}]END'
+    _change_place(data, script_part=['{id:"soup"', "END"], reader="price_below")
+    monkeypatch.setattr(program, "fetch_script", lambda *_arguments: script)
+
+    assert _run(data, "try", "a") == 0
+    assert "Supe (food)\n   350  Goveda" in capsys.readouterr().out

@@ -6,10 +6,12 @@ import re
 import subprocess
 import zlib
 from html.parser import HTMLParser
+from operator import itemgetter
 from typing import TYPE_CHECKING, override
 from zoneinfo import ZoneInfo
 
 from skupo.model import Line
+from skupo.names import key
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -27,6 +29,16 @@ _FOR_SEARCH = re.compile(r'<script[^>]* id="menu-structured-data">(.*?)</script>
 _NOT_FOR_GUESTS = re.compile(
     r"\b(?:glovo|wolt)\b|\s2[05]%$|\s- ?(?:group )?(?:kupon|flaj\w*|nagr\w*)$", re.IGNORECASE
 )
+# What a page made with Next.js brings along to build itself from, in pieces.
+_PIECE = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
+# The price for pickup in the web shop of Caribic. Its page also has one for delivery.
+_AT_PICKUP = "price_pokupisam"
+_DIAMETER = re.compile(r"(\d+)\s?cm")
+# A section or a dish in a script: `{id:"soup",name:T("Čorba","Soup"),price:350`.
+_TEXT = r'"(?:[^"\\]|\\.)*"'
+_ENTRY = re.compile(rf'\{{id:"[^"]*",name:[\w$]+\(({_TEXT})(?:,{_TEXT})*\),(emoji:)?')
+_ENTRY_PRICE = re.compile(r"\bprice:(\d+)")
+_ENTRY_SIZE = re.compile(r'\bsize:"([^"]*)"')
 _HIDDEN = frozenset({"script", "style", "noscript", "svg", "template"})
 _HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _BLOCKS = _HEADINGS | {"p", "div", "li", "tr", "br", "section", "td", "article"}
@@ -197,6 +209,92 @@ def _search_lines(page: str) -> Iterator[Line]:
                     yield Line(text=f"{price:.0f} RSD")
 
 
+def _products(data: object) -> list[dict[str, object]]:
+    """Find the products of a web shop, wherever its page keeps them.
+
+    Returns:
+        The first list of products; empty when there is none.
+    """
+    if isinstance(data, dict) and (rows := _rows(data, "products")):
+        return rows
+    parts = data.values() if isinstance(data, dict) else data if isinstance(data, list) else []
+    return next((rows for part in parts if (rows := _products(part))), [])
+
+
+def _sizes(product: dict[str, object]) -> Iterator[tuple[str, int]]:
+    """Find the sizes a product comes in, each with what it adds to the price.
+
+    Yields:
+        What to write after the name. Two kinds of dough with one diameter are the same size.
+    """
+    for choice in _rows(product["additions_categories"], "data"):
+        if key(str(choice["label"])) in {"odabir velicine", "velicine"}:
+            for size in _rows(choice["additions"], "data"):
+                label = str(size["label"])
+                width = _DIAMETER.search(label)
+                more = size[_AT_PICKUP]
+                yield (
+                    f" {width[1]} cm" if width else f", {label.lower()}",
+                    more if isinstance(more, int) else 0,
+                )
+
+
+def _shop_lines(page: str) -> Iterator[Line]:
+    """Show the web shop of Caribic with its prices for pickup, without the descriptions.
+
+    Yields:
+        The headings, and for each dish and size its name and its price.
+    """
+    if _AT_PICKUP not in page:
+        return
+    pieces = "".join(json.loads(piece) for piece in _PIECE.findall(page))
+    rows = [row for row in pieces.split("\n") if f'"{_AT_PICKUP}"' in row]
+    title = ""
+    for product in _products([json.loads(row.split(":", 1)[1]) for row in rows]):
+        category = product["category"]
+        name = str(category["name"]) if isinstance(category, dict) else ""
+        if name != title:
+            title = name
+            yield Line(text=title, heading=True)
+        price = product[_AT_PICKUP]
+        if isinstance(price, int):
+            sizes = dict(_sizes(product)) or {"": 0}
+            for size, more in sorted(sizes.items(), key=itemgetter(1)):
+                yield Line(text=f"{product['name']}{size}")
+                yield Line(text=f"{price + more} RSD")
+
+
+def script_lines(body: bytes, start: str, end: str) -> list[Line]:
+    """Read a menu that a page keeps in a script, from the text `start` up to the text `end`.
+
+    A dish without a price is left out, or it would get the price of the next one.
+
+    Returns:
+        The headings, and for each dish its name and its price with the portion.
+
+    Raises:
+        ValueError: If the script does not have both texts, or has an entry written in another way.
+    """
+    _, found, rest = body.decode("utf-8", "replace").partition(start)
+    menu, ended, _ = rest.partition(end)
+    if not found or not ended:
+        raise ValueError(f"the script has no part from {start!r} to {end!r}")
+    lines: list[Line] = []
+    entries = [*_ENTRY.finditer(found + menu)]
+    if len(entries) != (there := (found + menu).count('{id:"')):
+        raise ValueError(f"only {len(entries)} of the {there} entries in the script can be read")
+    ends = [*(entry.start() for entry in entries[1:]), None]
+    for entry, stop in zip(entries, ends, strict=True):
+        name = Line(text=json.loads(entry[1]), heading=entry[2] is not None)
+        about = (found + menu)[entry.end() : stop]
+        if name.heading:
+            lines.append(name)
+        elif price := _ENTRY_PRICE.search(about):
+            size = _ENTRY_SIZE.search(about)
+            lines += [name, Line(text=f"{price[1]} RSD {size[1] if size else ''}".strip())]
+    return lines
+
+
 def html_lines(body: bytes) -> list[Line]:
     """Read the visible lines of a web page.
 
@@ -206,7 +304,7 @@ def html_lines(body: bytes) -> list[Line]:
     text = _html(body)
     if data := _DATA.search(text):
         return list(_data_lines(json.loads(data[1])))
-    if lines := list(_search_lines(text)):
+    if lines := [*_search_lines(text), *_shop_lines(text)]:
         return lines
     page = _Page()
     page.feed(text)

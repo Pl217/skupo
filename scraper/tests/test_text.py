@@ -5,7 +5,7 @@ import subprocess
 import pytest
 
 from skupo.model import Line
-from skupo.text import edited_on, menu_lines
+from skupo.text import edited_on, menu_lines, script_lines
 
 _PAGE = """<html><head><style>p { color: red }</style></head><body>
 <h2>Roštilj</h2><p>Ćevapi
@@ -211,3 +211,82 @@ def test_a_list_of_restaurants_tells_the_day_it_was_edited() -> None:
 def test_a_pdf_tells_the_day_it_was_edited() -> None:
     assert edited_on(_pdf(b"", b"/Info <</ModDate (D:20251114125408+01'00')>>")) == "2025-11-14"
     assert edited_on(_pdf(b"")) is None
+
+
+def _choice(label: str, *sizes: tuple[str, int | None]) -> dict[str, object]:
+    additions = [{"label": size, "price_pokupisam": more} for size, more in sizes]
+    return {"label": label, "additions": {"data": additions}}
+
+
+def _product(name: str, price: int | None, *choices: dict[str, object]) -> dict[str, object]:
+    return {
+        "name": name,
+        "category": {"name": "Pizze"},
+        "price_pokupisam": price,
+        "additions_categories": {"data": [*choices]},
+    }
+
+
+def test_a_web_shop_shows_its_prices_for_pickup() -> None:
+    sizes = _choice(
+        "Odabir Veličine",
+        ("XL 42cm - Extra velika", 800),
+        ("XL 42cm - Italiana", 800),
+        ("M 27cm - Srednja", None),
+    )
+    products = [
+        _product("Mexico", 490, _choice("Izaberi Rub", ("Rub punjen sirom", 220)), sizes),
+        _product("Pomfrit", 190, _choice("Veličine", ("Mali", None), ("Veliki", 80))),
+        _product("Samo za dostavu", None),
+        {**_product("Jafoliza", 270), "category": {"name": "Sladoledi"}},
+    ]
+    shop = json.dumps(["$", "div", {"products": []}, {"children": [{"products": products}]}])
+    stream = f'1:["price"]\n14e:{shop}\n2:null'
+    page = "".join(
+        f"<script>self.__next_f.push([1,{json.dumps(piece)}])</script>"
+        for piece in (stream[:90], stream[90:])
+    )
+
+    assert menu_lines(f"<h1>Caribic</h1>{page}".encode()) == [
+        Line(text="Pizze", heading=True),
+        Line(text="Mexico 27 cm"),
+        Line(text="490 RSD"),
+        Line(text="Mexico 42 cm"),
+        Line(text="1290 RSD"),
+        Line(text="Pomfrit, mali"),
+        Line(text="190 RSD"),
+        Line(text="Pomfrit, veliki"),
+        Line(text="270 RSD"),
+        Line(text="Sladoledi", heading=True),
+        Line(text="Jafoliza"),
+        Line(text="270 RSD"),
+    ]
+
+
+def test_a_menu_in_a_script_is_read_from_one_text_to_another() -> None:
+    script = (
+        b'F=[{id:"wine",name:T("Vino"),emoji:"x",items:[{id:"red",name:T("Crno"),price:300}]}],'
+        b'G=[{id:"soup",name:T("\\u010corbe","Soups"),emoji:"x",items:['
+        b'{id:"fish",name:T("Riblja \\"ljuta\\"","Fish"),price:450,badge:T("P"),size:"300g"},'
+        b'{id:"vege",name:T("Povrtna (posna)","Vegetable (vegan)"),priceLabel:T("Uskoro","Soon")},'
+        b'{id:"day",name:T("Dana","Of the day (large)"),price:390}]},'
+        b'{id:"gin",name:T("Gin"),emoji:"x"}]'
+    )
+
+    assert script_lines(script, '{id:"soup"', '{id:"gin"') == [
+        Line(text="Čorbe", heading=True),
+        Line(text='Riblja "ljuta"'),
+        Line(text="450 RSD 300g"),
+        Line(text="Dana"),
+        Line(text="390 RSD"),
+    ]
+    for start, end in (('{id:"rum"', '{id:"gin"'), ('{id:"soup"', '{id:"rum"')):
+        with pytest.raises(ValueError, match="the script has no part from"):
+            script_lines(script, start, end)
+
+
+def test_an_entry_of_a_script_that_is_written_in_another_way_is_not_skipped() -> None:
+    script = b'[{id:"soup",name:T("Supa"),price:350},{id:"beef",name:"Goveda",price:390}]END'
+
+    with pytest.raises(ValueError, match="only 1 of the 2 entries"):
+        script_lines(script, '{id:"soup"', "END")

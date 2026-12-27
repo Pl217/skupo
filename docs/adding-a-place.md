@@ -57,6 +57,7 @@ right settings.
 | `page_titles` | Those pages do not say what they list | A title for each page, `url` first. It works like a heading above the page |
 | `links` | The addresses of the files change, such as a PDF with the year in its name | A list with a part of each address that stays the same. `url` is then the page that links to them |
 | `links_host` | Those files are on another site | The name of that site, such as `files.example` |
+| `script_part` | The page shows its dishes only with scripts, and one of its own scripts has them as text, such as `{id:"soup",name:T("Čorbe"),…`. Only for sites made with Next.js | The text that the menu starts with, and the one right after its end. The scraper opens the page's scripts until one has the first text, and reads that part. It never runs them. `links`, `more_pages` and `page_titles` do nothing together with it |
 | `shown_at` | `url` is a file that nobody would want to open | The page for visitors |
 
 ## Sections and drinks
@@ -103,13 +104,13 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_below` | `Lepinja` ↵ a line with the price. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
+| `price_below` | `Lepinja` ↵ a line with the price. Also for the web shop of Caribic, whose prices for pickup and sizes come from the data in the page, and for a menu found with `script_part`. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `price_columns` | A table with `Pizza Sastojci M L XL` above it: `Lepinja` ↵ what is in it ↵ `300 RSD` ↵ `490 RSD` ↵ `—`, or one price below `Cena`. When `Cena` and sizes stand together, only `Cena` is read |
 | `price_after_size` | `Lepinja 250g410 RSD`, or **Burger** ↵ `Double2×70 g710 RSD` for each size |
-| `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
 | `price_and_sale` | `Lepinja 320 RSD 290 RSD`, where the second price is for a sale and does not count, or `Kobasica 150gr / 300gr 420 RSD / 760 RSD`. A beer can be a heading: **Pivo** ↵ **360 rsd / 450 rsd** for a small and a large one, or **0.33l / 560 RSD** |
+| `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
 | `after_dash` | `Lepinja - 120 din.` |

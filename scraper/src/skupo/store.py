@@ -26,6 +26,8 @@ class Place:
     `shown_at` is the page for people, when `url` is only a file, such as one of many pictures.
     `links` are parts of the addresses of the menu's files, when `url` is only the page that links
     to them, and `links_host` is where they are when that is another site.
+    `script_part` is for a menu in a script of the page: the text it starts with, and the text
+    right after it.
     `script` tells how a menu that is a picture is written, "cyrillic" or "latin". Its `areas` are
     then read one by one, and `names` corrects what is misread, by section. For other menus,
     `names` completes names that only make sense below the title of their section.
@@ -45,6 +47,7 @@ class Place:
     links_host: str | None = None
     more_pages: Sequence[str] = ()
     page_titles: Sequence[str] = ()
+    script_part: tuple[str, str] | None = None
     dated: bool = False
     columns: Sequence[tuple[float, float]] = ()
     script: str | None = None
@@ -82,6 +85,16 @@ def _texts(row: dict[object, object], field: str) -> tuple[str, ...]:
     if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
         raise TypeError(f"{field} must be a list of texts in {row}")
     return tuple(str(value) for value in values)
+
+
+def _pair(row: dict[object, object], field: str) -> tuple[str, str] | None:
+    match _texts(row, field):
+        case ():
+            return None
+        case (start, end):
+            return start, end
+        case _:
+            raise ValueError(f"{field} must be two texts in {row}")
 
 
 def _whole(row: dict[object, object], field: str) -> int:
@@ -199,6 +212,7 @@ def load_places(data: Path) -> dict[str, Place]:
             links_host=_optional(row, "links_host"),
             more_pages=_texts(row, "more_pages"),
             page_titles=_texts(row, "page_titles"),
+            script_part=_pair(row, "script_part"),
             dated=row.get("dated") is True,
             columns=_spans(row, "columns") if "columns" in row else (),
             script=_optional(row, "script"),
