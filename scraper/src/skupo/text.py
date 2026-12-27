@@ -21,9 +21,16 @@ _CODE = re.compile(r"\[(vc_custom_heading|woodmart_menu_price)\s([^\]]*)\]")
 _CODE_VALUE = re.compile(r"(\w+)=[“”″\"]([^“”″\"]*)[“”″\"]")
 # A menu kept as data in a script, which builds the page from it.
 _DATA = re.compile(r"^const DATA=(\[.*\]);", re.MULTILINE)
-# The menu that app.emeni.rs describes for search engines, in the words of schema.org. Other sites
-# have such data too, but their pages show the same dishes, and more about them.
-_FOR_SEARCH = re.compile(r'<script[^>]* id="menu-structured-data">(.*?)</script>', re.DOTALL)
+# The menu that app.emeni.rs and KFC describe for search engines, in the words of schema.org. KFC
+# shows only nine dishes per section on the page itself. Other sites have such data too, but their
+# pages show the same dishes, and more about them.
+_FOR_SEARCH = re.compile(
+    r'<script[^>]*(?: id="menu-structured-data">|"application/ld\+json">'
+    r"(?=[^<]*/kfc-web-ordering/))(.*?)</script>",
+    re.DOTALL,
+)
+# Without the data, the page of KFC would seem to have lost the other dishes.
+_NEEDS_DATA = '<link rel="canonical" href="https://kfc.rs/'
 # What such a menu also has, but not for guests at a table: "Burrito Glovo 20%", "Tacos - FLAJER".
 # The names there end after 40 characters, so a word can be cut off.
 _NOT_FOR_GUESTS = re.compile(
@@ -203,8 +210,8 @@ def _search_lines(page: str) -> Iterator[Line]:
             for dish in _rows(section, "hasMenuItem"):
                 name = " ".join(str(dish["name"]).split())
                 offer = dish.get("offers")
-                price = offer.get("price") if isinstance(offer, dict) else None
-                if isinstance(price, float | int) and price and not _NOT_FOR_GUESTS.search(name):
+                price = float(offer.get("price") or 0) if isinstance(offer, dict) else 0
+                if price and not _NOT_FOR_GUESTS.search(name):
                     yield Line(text=name)
                     yield Line(text=f"{price:.0f} RSD")
 
@@ -300,12 +307,17 @@ def html_lines(body: bytes) -> list[Line]:
 
     Returns:
         The lines in page order, with headings marked.
+
+    Raises:
+        ValueError: If KFC's page no longer has its menu as data.
     """
     text = _html(body)
     if data := _DATA.search(text):
         return list(_data_lines(json.loads(data[1])))
     if lines := [*_search_lines(text), *_shop_lines(text)]:
         return lines
+    if _NEEDS_DATA in text:
+        raise ValueError("the page of KFC has no menu in its data")
     page = _Page()
     page.feed(text)
     page.close()

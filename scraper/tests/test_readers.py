@@ -715,6 +715,24 @@ def test_one_line_with_three_choices() -> None:
     ]
 
 
+def test_one_line_with_the_portion_after_a_slash() -> None:
+    lines = _lines(
+        "Junetina ispod sača3300 rsd/kg",
+        "(Juneći vrat)",
+        "Sač box550 rsd / 400g",
+        "150g svinjetine + somun",
+        "Porodični sač1500 rsd/1.1kg",
+        "Baklava250 rsd / kom. 150g",
+    )
+
+    assert read_dishes(lines, Layout("one_line")) == [
+        Dish(name="Junetina ispod sača", price=3300, size="1000 g"),
+        Dish(name="Sač box", price=550, size="400 g"),
+        Dish(name="Porodični sač", price=1500, size="1100 g"),
+        Dish(name="Baklava", price=250, size="150 g"),
+    ]
+
+
 def test_one_line_with_a_wide_gap_before_the_price() -> None:
     lines = _lines("Kajgana sa dimljenim lososom," + " " * 100 + "1300 rsd")
 

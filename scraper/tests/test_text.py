@@ -130,6 +130,28 @@ def test_a_menu_for_search_engines_is_read_without_the_dishes_that_have_no_price
     ]
 
 
+def test_the_menu_of_kfc_is_read_whole_from_its_data() -> None:
+    dishes = [{"name": "Zinger", "offers": {"price": "650.00"}}]
+    menu = {"hasMenuSection": [{"name": "BURGERI", "hasMenuItem": dishes}]}
+    data = {"image": "https://a.example/kfc-web-ordering/logo.jpg", "hasMenu": menu}
+    page = '<p>Prikaži više</p><script type="application/ld+json">'
+
+    assert menu_lines(f"{page}{json.dumps(data)}</script>".encode()) == [
+        Line(text="BURGERI", heading=True),
+        Line(text="Zinger"),
+        Line(text="650 RSD"),
+    ]
+    del data["image"]
+    assert menu_lines(f"{page}{json.dumps(data)}</script>".encode()) == [Line(text="Prikaži više")]
+
+
+def test_a_page_of_kfc_without_its_data_is_not_read_in_part() -> None:
+    page = b'<link rel="canonical" href="https://kfc.rs/meni/dinein"><p>Zinger</p><p>650 RSD</p>'
+
+    with pytest.raises(ValueError, match="KFC has no menu"):
+        menu_lines(page)
+
+
 @pytest.mark.parametrize("data", ["[]", "{}"])
 def test_data_for_search_engines_without_a_menu_leaves_the_page_as_it_is(data: str) -> None:
     page = f'<p>Omlet</p><script id="menu-structured-data">{data}</script>'

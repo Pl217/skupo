@@ -21,7 +21,9 @@ _PRICE_LINE = re.compile(
 )
 _NUMBERED = re.compile(r"\d+\.\s+\D")
 _ONE_LINE = re.compile(
-    rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*(\(.*\)|\|.*|/kg)?", re.IGNORECASE
+    rf"(\S.*?)[\s,]*{_NUMBER}\s*(?:rsd|din|дин)\b\.?\s*"
+    r"(\(.*\)|\|.*|/kg|/ ?(?:kom\. )?[\d.]+(?:k?g|ml))?",
+    re.IGNORECASE,
 )
 _CATEGORY_PRICE = re.compile(
     rf"\D(?:(?!рсд).)*? {_NUMBER},00 рсд(?: .*)?|{_NUMBER} din\. Dodaj u korpu"

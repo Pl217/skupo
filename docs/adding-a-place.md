@@ -104,7 +104,7 @@ starts a new line, and bold text is a heading.
 
 | `reader` | What the menu looks like |
 | --- | --- |
-| `price_below` | `Lepinja` ↵ a line with the price. Also for the web shop of Caribic, whose prices for pickup and sizes come from the data in the page, and for a menu found with `script_part`. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
+| `price_below` | `Lepinja` ↵ a line with the price. Also for the web shop of Caribic, whose prices for pickup and sizes come from the data in the page, and for a menu found with `script_part`. Also for app.emeni.rs, where the dishes come from the data in the page and those without a price, coupons, rewards, and offers for Glovo and Wolt are left out. And for KFC, whose page shows only nine dishes per section, but has all of them in its data. A name that ends in "20%" or "25%" is taken for an offer, so look for real dishes with such a name |
 | `price_on_its_own` | `Lepinja` ↵ `480 RSD` or `480din`, or only `480` above the dish |
 | `name_then_price` | `Lepinja` ↵ description ↵ `1.190`, or `260 / 5.800` for two sizes |
 | `price_columns` | A table with `Pizza Sastojci M L XL` above it: `Lepinja` ↵ what is in it ↵ `300 RSD` ↵ `490 RSD` ↵ `—`, or one price below `Cena`. When `Cena` and sizes stand together, only `Cena` is read |
@@ -115,7 +115,7 @@ starts a new line, and bold text is a heading.
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
 | `after_dash` | `Lepinja - 120 din.` |
 | `glued_at_end` | `LEPINJA / FLATBREAD 200g80,00` |
-| `one_line` | `Lepinja, 120 din`, or `Lepinja ... 500g /250g 200/120 din` for two portions, or `Preliv mali/srednji/veliki 50/60/70 din` |
+| `one_line` | `Lepinja, 120 din`, `Lepinja120 rsd / 200g`, `Lepinja120 rsd/kg`, or `Lepinja ... 500g /250g 200/120 din` for two portions, or `Preliv mali/srednji/veliki 50/60/70 din` |
 | `last_number` | `Lepinja 200g 120` |
 | `with_code` | `703 Riba 880 RSD` |
 | `letter_sizes` | Pizzas in M, L and XL |
