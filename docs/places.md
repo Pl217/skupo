@@ -149,6 +149,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Bruka | Delivery prices | kudanaklopu.com has older prices of Wolt |
 | Čardak | No prices | etnorestoran.co.rs is another Čardak, near Šabac |
 | Chester British Pub | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
+| Chicken Mafia | Delivery prices | Only PoštoPiće has other ones, see [sources.md](sources.md#the-helper-sites) |
 | Čiča Diča | No prices | |
 | Coda | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials" |
 | Da Mu Zhi | Site does not work | damuzhi.rs does not open. A copy on archive.org from December 2024 has only fifteen dishes. The list on kudanaklopu.com is older still: its prices are lower than in that copy |
@@ -186,7 +187,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Kafana M&J | No prices | |
 | Kafana Naša kuća | No prices | |
 | Kafana Ponoć Galerija | Not found | On app.emeni.rs/2243 with the address Vožda Karađorđa 22. Not the Ponoć that is on the site |
-| Kafeterija | Doubtful prices | Its café at Nikole Pašića 45 has food, those in Delta Planet and Stop Shop only drinks. The menu on kafeterija.com is for the large cafés in Belgrade and Novi Sad, and in 2024 the smaller ones had other prices. Wolt has the same prices in Niš as in Belgrade, 21 to 29% above that menu for food. One price seen in Niš would settle it |
+| Kafeterija | Doubtful prices | Its café at Nikole Pašića 45 has food, those in Delta Planet and Stop Shop only drinks. A picture on Google Maps, about a year old, has the sandwich with tuna and salmon for 625 dinars. That is its price on the chain's menu for small and medium cafés from September 2024, which is on archive.org with one from April 2024, so Niš seems to use that menu. The menu now on kafeterija.com has it for 775, and it is not known whether that one counts for Niš. Wolt has 995. One price seen in Niš today would settle it |
 | King Bo | Owner's choice | Hotel restaurant |
 | Klopa na dlanu | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Klub Ypsilon | Delivery prices | kudanaklopu.com has the prices of Wolt |
@@ -196,6 +197,8 @@ menu is read are in [data/places.json](../data/places.json).
 | Krilca i pivce | No prices | Its own site, krilcaipivce.rs, shows its dishes without prices. Copies on archive.org from October 2023 have the full menu with prices |
 | La casa del Burrito | Not allowed | Probably closed too |
 | Libra | Delivery prices | Its own site has no menu. kudanaklopu.com has the prices of MisterD, a delivery service |
+| Lipa | Not a place to eat | Cakes |
+| Ma Platz | No prices | Only kafanagalija.com has some, see [sources.md](sources.md#the-helper-sites) |
 | Majdan | No prices | |
 | Marger | No prices | School restaurant, Obrenovićeva 57 |
 | Maša Bistro Bar | Site does not work | masabistrobar.com refuses secure connections. A search engine shows that its menu has prices, about 100 dinars below those on Wolt |
@@ -211,19 +214,22 @@ menu is read are in [data/places.json](../data/places.json).
 | Ola Kala | No prices | Only PoštoPiće has its menu, see [sources.md](sources.md#the-helper-sites). vecerasunisu.com may link to one too, but it was not opened |
 | Orada fresh food | Not a place to eat | A shop for prepared food, without seats |
 | Pablo i Bady | Closed | |
+| Palačinkiss | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials" |
 | Pampour | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Pandora | No prices | On niskimeni.rs without a price list |
 | Papa Lui | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Pastara | Delivery prices | kudanaklopu.com has the prices of Wolt. Its own site, pastara.rs, does not open |
 | Pastini Pasta Fresca | Delivery prices | kudanaklopu.com has a copy from Wolt: most descriptions are the same, and so are the older prices |
 | Pause | Closed | Hush Cafe is there now |
-| Pelivan Marger | No prices | |
+| Pelivan Marger | Not a place to eat | Cakes |
 | Pica kod Čarapana | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Pizza Petica | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Pizzeria Uno | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Pomodoro | Doubtful prices | The PDF on niskimeni.rs from 2025-03-19 gives most 45 cm pizzas the price of the small ones, and one of 800 dinars stands among others of 1400 to 1600. Google Maps shows the place as open |
 | Porto Nuovo | No prices | Still open, but its own site is gone |
 | President Lux | Delivery prices | Takeaway only. kudanaklopu.com has a copy from Wolt |
+| Press Burger Bar | Delivery prices | Only PoštoPiće has other ones, see [sources.md](sources.md#the-helper-sites) |
+| Prima Donna Nuovo | Delivery prices | Pancakes. kudanaklopu.com has the prices of Wolt: the savoury Prima Donna is 650 dinars there, but was 550 in the shop in September 2026, as the project's owner saw |
 | Red Wings | No prices | A chain, whose page for Niš has no prices |
 | Restoran Nikolić | No prices | |
 | Retro Bar | Not a place to eat | Two bars, only drinks |
@@ -248,6 +254,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Švajcarija | No prices | Its own site is unsafe, see [sources.md](sources.md#addresses-to-leave-alone) |
 | Svrljižanka | No prices | Still open. Hotel, whose site has no menu |
 | Todor | Delivery prices | kudanaklopu.com has the prices of Glovo |
+| Tostojevski | Delivery prices | Only PoštoPiće has other ones, see [sources.md](sources.md#the-helper-sites) |
 | Tramvaj | Not a place to eat | Mostly sweets |
 | Tri cveta | Delivery prices | kudanaklopu.com has the prices of MisterD |
 | Tron | No prices | Its old address [must not be opened](sources.md#addresses-to-leave-alone) |
@@ -275,7 +282,6 @@ out whether the restaurant has a menu of its own.
 
 | Place | Kind | Menu date | Dishes |
 | --- | --- | --- | --- |
-| [Prima Donna Nuovo](https://kudanaklopu.com/nis/poslastice/prima-donna-nuovo/jelovnik) | Sweets | 2026-08-06 | 47 |
 | [Novopazarski ćevap deset ucelo](https://kudanaklopu.com/nis/brza-hrana/novopazarski-cevap-deset-ucelo/jelovnik) | Fast food | 2024-12-07 | 5 |
 | [Ognjište](https://kudanaklopu.com/nis/restorani/ognjiste/jelovnik) | Restaurant | 2024-07-15 | 38 |
 | [Pečenjara Šumadinci](https://kudanaklopu.com/nis/restorani/pecenjara-sumadinci/jelovnik) | Restaurant | 2024-07-15 | 21 |
