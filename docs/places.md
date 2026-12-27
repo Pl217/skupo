@@ -30,8 +30,10 @@ menu is read are in [data/places.json](../data/places.json).
 | [Bravado](https://pl217.github.io/skupo/?m=bravado) | niskimeni.rs | PDF | |
 | [Brka](https://pl217.github.io/skupo/?m=brka) | kudanaklopu.com | Web page | The only menu found. It is not on Wolt, nor among the places seen on Glovo, so it could not be compared. |
 | [Burrito Madre](https://pl217.github.io/skupo/?m=burrito-madre) | app.emeni.rs | Web page | In Delta Planet. Wolt is about 18% more expensive. Coupons, rewards and offers for Glovo and Wolt stand among the dishes and are left out. |
+| [Caribic Pizza](https://pl217.github.io/skupo/?m=caribic) | Own site | Web page | The restaurant on Trg kralja Milana, of a chain that has a page with prices for each. Its web shop has a price for pickup and a higher one for delivery: the one for pickup is taken as dine-in. The offers are left out. The older copy is a picture of the price list for all its restaurants from April 2022. Slices and a few other things on it are not in the web shop, so they are left out. Do not use kudanaklopu.com, which probably has older prices of Wolt. |
 | [Cezar](https://pl217.github.io/skupo/?m=cezar) | Own site | Picture | Fast food with five shops in Niš. The site shows one menu for all of them and no addresses: those come from kudanaklopu.com, the directory planplus.rs and the project's owner. The shop on Nikole Pašića 47a is not counted. Wolt charges 4 to 19% more for pizzas, about the same for pasta and sandwiches, and less for pancakes. The coffees and pizzas that the menu repeats are read once. The prices from 2013 to 2023 are those for Niš on its older pages. Old dishes continue as today's where the size is the same: the 33 cm pizzas as "standard", the 45 cm ones as "XXL", eggs "L" as today's three, and large pancakes. Large pizzas from before November 2018 stand apart, as their size is not known. Left out: extras for pizzas and sandwiches, and the Pepperoni pizza of 2023, whose size there looks wrong. |
 | [ChaIRSKI](https://pl217.github.io/skupo/?m=chairski) | Own site | Web page | Its web shop promises prices 15% lower than elsewhere: Wolt is typically 15% higher, so these are taken as dine-in. In the older copies of 2024, some sections come from up to a year and a half earlier, as archive.org has nothing closer. |
+| [Crna ovca](https://pl217.github.io/skupo/?m=crna-ovca) | Own site | Web page | Ice cream. The shop at Nikole Pašića 35. One price list for all its shops in Serbia, and only its copies since June 2026 name Niš. Chocolates and packed sweets are left out. |
 | [Čairska kafana](https://pl217.github.io/skupo/?m=cairska-kafana) | Own site | Picture | One older copy comes from niskimeni.rs. |
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
 | [Domaćin](https://pl217.github.io/skupo/?m=domacin) | niskimeni.rs | PDF | Domaćin 2 in Knjaževačka. It has five shops, and only this one has a price list. Do not use kudanaklopu.com, where the prices may be those of Glovo. |
@@ -72,6 +74,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Night & Day](https://pl217.github.io/skupo/?m=night-and-day) | Own site | Web page | Has a web shop, whose prices are taken as dine-in. Over half of the compared prices are the same on Glovo: ask the restaurant whether guests at the table pay them too. |
 | [Nišlijska mehana](https://pl217.github.io/skupo/?m=nislijska-mehana) | niskimeni.rs | Picture | Its own site shows every price as 0.00. One older copy comes from kudanaklopu.com. |
 | [Orač](https://pl217.github.io/skupo/?m=orac) | Own site | Web page | |
+| [Pečenjara Dejan](https://pl217.github.io/skupo/?m=pecenjara-dejan) | Own site | Web page | In Donji Matejevac. Roast meat by the kilo. The menu also has the price of roasting or frying what a guest brings. |
 | [Pizza Mario](https://pl217.github.io/skupo/?m=pizza-mario) | Own site | Picture | In Gornje Međurovo. The PDF has only shapes and no text. One pizza that is left out everywhere is skipped with `areas`, and the sweet pizza has a range of prices, so it is not read. A company register says that the business is suspended since November 2026, but it is open. |
 | [Pleasure](https://pl217.github.io/skupo/?m=pleasure) | Own site | Web page | Not to be confused with Pleasure Čair. |
 | [Pleasure Čair](https://pl217.github.io/skupo/?m=pleasure-cair) | Own site | Picture | Not to be confused with Pleasure in the center. |
@@ -87,6 +90,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Sale Amfora](https://pl217.github.io/skupo/?m=sale-amfora) | Own site | Web page | |
 | [Señorita](https://pl217.github.io/skupo/?m=senorita) | Own site | Web page | |
 | [Shanghai](https://pl217.github.io/skupo/?m=shanghai) | Own site | Web page | |
+| [Sklonište Pub](https://pl217.github.io/skupo/?m=skloniste) | Own site | Web page | Wolt is 14 to 27% more expensive. A few dishes also have a lower sale price: the regular one counts. No older copies: those on archive.org are empty. |
 | [Stambolijski](https://pl217.github.io/skupo/?m=stambolijski) | Own site | Web page | |
 | [Stari Amerikanac](https://pl217.github.io/skupo/?m=stari-amerikanac) | kudanaklopu.com | Web page | From September 2025. Of 36 dishes compared with Wolt none has the same price, and nearly all are 10 to 35% more expensive there. It could still be a copy of older prices on Glovo, which could not be read. |
 | [Thai by Thai](https://pl217.github.io/skupo/?m=thai-by-thai) | Own site | Web page | |
@@ -97,6 +101,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Usporavanje](https://pl217.github.io/skupo/?m=usporavanje) | niskimeni.rs | Picture | From December 2024. A pub with nine dishes to go with beer. |
 | [Verde Rosso](https://pl217.github.io/skupo/?m=verde-rosso) | Own site | Web page | |
 | [Verige](https://pl217.github.io/skupo/?m=verige) | niskimeni.rs | PDF | Its own site is gone. Wolt is typically 22% more expensive and MisterD 20%, and the newer, shorter menu on kudanaklopu.com has Wolt's prices. |
+| [Vespabar Mašinska](https://pl217.github.io/skupo/?m=vespabar-masinska) | Own site | Web page | The menu is in a script of the page, together with that of Vespabar on Trg Republike. Food only: the drinks of the two are mixed there. "Za uz čašu" is left out, because the page of Mašinska does not show it, and so are the offers. |
 | [Vidin Kapija](https://pl217.github.io/skupo/?m=vidin-kapija) | Own site | PDF | A menu and a wine card. Three bottles of Vinarija Delena are left out, because their names are only numbers: 70/30, 376 and 1903. |
 | [Vidovdan](https://pl217.github.io/skupo/?m=vidovdan) | Own site | Web page | The copy from 2021 is from vidovdan.rs, which is now an unrelated blog. |
 | [Vinarija Malča](https://pl217.github.io/skupo/?m=malca) | Own site | Web page | restoranmalca.rs is the same restaurant, but has only party menus. |
@@ -140,10 +145,10 @@ menu is read are in [data/places.json](../data/places.json).
 | Bosiljak | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Bruka | Delivery prices | kudanaklopu.com has older prices of Wolt |
 | Čardak | No prices | etnorestoran.co.rs is another Čardak, near Šabac |
-| Caribic Pizza | Delivery prices | kudanaklopu.com probably has older prices of Wolt: its Capricciosa costs what it once did there |
 | Chester British Pub | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Čiča Diča | No prices | |
 | Coda | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials" |
+| Da Mu Zhi | Site does not work | damuzhi.rs does not open. A copy on archive.org from December 2024 has only fifteen dishes. The list on kudanaklopu.com is older still: its prices are lower than in that copy |
 | Dagi Plus | Old prices | Its own site names dishes without prices. An archived copy from 2019 has them |
 | Dijalog | Old prices | A picture from November 2024. Not known whether it is still open |
 | Distrikt Kafe | Delivery prices | kudanaklopu.com has a copy from Wolt: most descriptions are the same word for word |
@@ -176,6 +181,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Kafana M&J | No prices | |
 | Kafana Naša kuća | No prices | |
 | Kafana Ponoć Galerija | Not found | On app.emeni.rs/2243 with the address Vožda Karađorđa 22. Not the Ponoć that is on the site |
+| Kafeterija | Doubtful prices | Its café at Nikole Pašića 45 has food, those in Delta Planet and Stop Shop only drinks. The menu on kafeterija.com is for the large cafés in Belgrade and Novi Sad, and in 2024 the smaller ones had other prices. Wolt has the same prices in Niš as in Belgrade, 21 to 29% above that menu for food. One price seen in Niš would settle it |
 | King Bo | Owner's choice | Hotel restaurant |
 | Klopa na dlanu | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Klub Ypsilon | Delivery prices | kudanaklopu.com has the prices of Wolt |
@@ -217,6 +223,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Restoran Nikolić | No prices | |
 | Retro Bar | Not a place to eat | Two bars, only drinks |
 | Richard Gyros | Old prices | The last prices on its own site are from December 2021 |
+| Robin Food | Delivery prices | kudanaklopu.com has a copy from Wolt: the same dishes, prices and descriptions |
 | Romansa | No prices | |
 | Royal Food | Delivery prices | kudanaklopu.com has the prices of MisterD |
 | Rubikon | Not a place to eat | A café. Its menu on app.emeni.rs/2074 has only five dishes |
@@ -224,6 +231,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Salad bar | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Saloon | Not a place to eat | Bar, only drinks on its menu |
 | Šandu | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
+| Shawarma Crew | Delivery prices | Its own site is gone, and only delivery services have its menu |
 | Smash House | No prices | Directories give it the old address of Tron |
 | SoulFood Boutique by Gaga | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Sphera | Not a place to eat | Same menu as Epic |
@@ -240,6 +248,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Trpeza | No prices | |
 | Tutto Passa | No prices | |
 | Vazdušna banja | No prices | Two addresses in old directories, neither confirmed |
+| Vespabar Trg | Not a place to eat | At Trg Republike 1. Only drinks and desserts |
 | Viale Tortilla i Pizza Bar | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Viljuškica Rajkova | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Wafull Alien | Not a place to eat | Sweets |
@@ -260,9 +269,7 @@ out whether the restaurant has a menu of its own.
 | Place | Kind | Menu date | Dishes |
 | --- | --- | --- | --- |
 | [Prima Donna Nuovo](https://kudanaklopu.com/nis/poslastice/prima-donna-nuovo/jelovnik) | Sweets | 2026-08-06 | 47 |
-| [Da Mu Zhi](https://kudanaklopu.com/nis/restorani/kineski-restoran-da-mu-zhi/jelovnik) | Restaurant | 2025-10-02 | 38 |
 | [Lotos Caffe Poslastičara](https://kudanaklopu.com/nis/poslastice/lotos-caffe-poslasticara/jelovnik) | Sweets | 2025-09-24 | 47 |
-| [Robin Food](https://kudanaklopu.com/nis/restorani/robin-food/jelovnik) | Restaurant | 2025-03-01 | 30 |
 | [Novopazarski ćevap deset ucelo](https://kudanaklopu.com/nis/brza-hrana/novopazarski-cevap-deset-ucelo/jelovnik) | Fast food | 2024-12-07 | 5 |
 | [Ognjište](https://kudanaklopu.com/nis/restorani/ognjiste/jelovnik) | Restaurant | 2024-07-15 | 38 |
 | [Pečenjara Šumadinci](https://kudanaklopu.com/nis/restorani/pecenjara-sumadinci/jelovnik) | Restaurant | 2024-07-15 | 21 |

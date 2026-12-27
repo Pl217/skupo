@@ -1,0 +1,17 @@
+{"copies": [{"date": "2026-06-14", "origin": "archive", "last_seen": "2026-12-27"}],
+"items": [
+{"id": "mala casa kornet jedan ukus", "name": "Mala čaša/kornet (jedan ukus)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 280, "size": "80 g"}]},
+{"id": "srednja casa kornet dva ukusa", "name": "Srednja čaša/kornet (dva ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 460, "size": "140 g"}]},
+{"id": "velika casa kornet tri ukusa", "name": "Velika čaša/kornet (tri ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 660, "size": "210 g"}]},
+{"id": "najveca casa cetiri ukusa", "name": "Najveća čaša (četiri ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 1080, "size": "350 g"}]},
+{"id": "cokoladni preliv mali", "name": "čokoladni preliv mali", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 50}]},
+{"id": "cokoladni preliv srednji", "name": "čokoladni preliv srednji", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 60}]},
+{"id": "cokoladni preliv veliki", "name": "čokoladni preliv veliki", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 70}]},
+{"id": "sladoled stapic mali", "name": "Sladoled štapić mali", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 140}]},
+{"id": "sladoled stapic mali sa cokoladom", "name": "Sladoled štapić mali sa čokoladom", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 200}]},
+{"id": "sladoled stapic veliki", "name": "Sladoled štapić veliki", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 280}]},
+{"id": "sladoled stapic veliki sa cokoladom", "name": "Sladoled štapić veliki sa čokoladom", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 350}]},
+{"id": "sladoled do tri ukusa 350 g", "name": "Sladoled (do tri ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 1150, "size": "350 g"}]},
+{"id": "sladoled do tri ukusa 500 g", "name": "Sladoled (do tri ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 1520, "size": "500 g"}]},
+{"id": "sladoled do cetiri ukusa", "name": "Sladoled (do četiri ukusa)", "kind": "food", "section": "Sladoled", "history": [{"date": "2026-06-14", "price": 2950, "size": "1000 g"}]}
+]}

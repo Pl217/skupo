@@ -6448,5 +6448,86 @@
     },
     "drinks_start_at": ["pice"],
     "food_starts_at": ["dezert"]
+  },
+  {
+    "slug": "skloniste",
+    "name": "Sklonište Pub",
+    "address": "Svetozara Markovića 20",
+    "url": "https://skloniste.pub/",
+    "reader": "price_and_sale",
+    "drinks_start_at": ["pivska karta toceno standard", "topli napici"],
+    "food_starts_at": ["dorucak do"],
+    "ends_at": "kontakt",
+    "lowest_price": 40,
+    "names": {
+      "Doručak": { "protein": "Protein" },
+      "Finger food": { "nachos za 2 osobe": ["Nachos za 2 osobe", "Nachos za 4 osobe"] },
+      "Burgeri": {
+        "double": ["Double Egg Burger", "Triple Egg Burger"],
+        "dodatak pomfrit": ["Dodatak pomfrit", "Dodatak crunchy", "Dodatak čips", "Dodatak batat"]
+      },
+      "Sendviči": {
+        "klub sendvic klasik": ["Klub sendvič klasik", "Klub sendvič pileći"],
+        "cepkanac klasik": "Cepkanac"
+      }
+    },
+    "sections": {
+      "pivska karta toceno standard": "Točeno pivo",
+      "pivska karta toceno rotirajuce": "Točeno pivo koje se menja",
+      "pivska karta flasirano": "Pivo u flaši",
+      "pivska karta limenke": "Pivo u limenci",
+      "dorucak do": "Doručak",
+      "finger food": "Finger food",
+      "daske": "Daske",
+      "burgeri": "Burgeri",
+      "tortilje": "Tortilje",
+      "sendvici": "Sendviči",
+      "dezert": "Dezert",
+      "topli napici": "Topli napici",
+      "bezalkoholna pica": "Bezalkoholna pića",
+      "kokteli": "Kokteli",
+      "cideri": "Cideri",
+      "alkoholna pica": "Alkoholna pića",
+      "gin": "Gin",
+      "whiskey": "Viski",
+      "vina": "Vina"
+    }
+  },
+  {
+    "slug": "crna-ovca",
+    "name": "Crna ovca",
+    "address": "Nikole Pašića 35",
+    "url": "https://www.crnaovca.rs/sr/cenovnik/",
+    "reader": "one_line",
+    "plain_titles": true,
+    "ends_at": "cokolade",
+    "sections": { "sladoled": "Sladoled" }
+  },
+  {
+    "slug": "pecenjara-dejan",
+    "name": "Pečenjara Dejan",
+    "address": "Kralja Aleksandra 94, Donji Matejevac",
+    "url": "https://pecenjaradejan.com/",
+    "reader": "price_above",
+    "sections": { "cenovnik": "Cenovnik" },
+    "ends_at": "kontakt"
+  },
+  {
+    "slug": "vespabar-masinska",
+    "name": "Vespabar Mašinska",
+    "address": "Šumadijska 1",
+    "url": "https://www.vespabar.com/masinska/menu",
+    "reader": "price_below",
+    "script_part": ["{id:\"breakfast\"", "{id:\"malt-whiskey\""],
+    "mistakes": { "Za uz čašu": "prices" }
+  },
+  {
+    "slug": "caribic",
+    "name": "Caribic Pizza",
+    "address": "Trg kralja Milana 4",
+    "url": "https://caribic.rs/restoran/nis-trg-kralja-milana?order_type=pickup",
+    "reader": "price_below",
+    "drinks_start_at": ["pice"],
+    "mistakes": { "Akcije": "prices" }
   }
 ]
