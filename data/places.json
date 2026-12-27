@@ -4814,7 +4814,9 @@
     "url": "https://www.rostiljko.rs/",
     "reader": "labelled_price",
     "sections": {
-      "meni": "Jela",
+      "cevapcici": "Roštilj",
+      "pastrmka na zaru": "Specijaliteti",
+      "vitaminska": "Salate",
       "nisko pivo": "Piće"
     },
     "drinks_start_at": [

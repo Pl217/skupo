@@ -70,7 +70,7 @@ translation after " / ". "HLEB / BREAD" is `hleb`.
 | `drinks_start_at` | The menu has drinks | The lines where it switches to drinks |
 | `food_starts_at` | Food comes after drinks | The lines where it switches to food. A menu starts with food, unless only this setting is given |
 | `ends_at` | The page repeats the menu, or has an old one, further down | The line where that starts |
-| `sections` | The headings alone do not show the sections | The lines that open one, and the name to show |
+| `sections` | The headings alone do not show the sections | The lines that open one, and the name to show. When the page lists the titles only above the whole menu, such as on tabs, use the first dish of each section |
 | `plain_titles` | The titles in `sections`, or the lines where drinks or food start, are ordinary lines, not headings | `true` |
 | `columns` | A PDF has columns side by side with their own sections | Where each starts and ends in percent of the page, such as `[[0, 50], [50, 100]]` |
 
