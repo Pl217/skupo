@@ -6529,5 +6529,45 @@
     "reader": "price_below",
     "drinks_start_at": ["pice"],
     "mistakes": { "Akcije": "prices" }
+  },
+  {
+    "slug": "pod-sac",
+    "name": "Pod sač",
+    "address": "Njegoševa 23",
+    "url": "https://kudanaklopu.com/nis/restorani/pod-sac/jelovnik",
+    "source": "kudanaklopu.com",
+    "dated": true,
+    "reader": "price_below",
+    "sections": { "sac": "Sač", "jela corbe": "Jela i čorbe", "ostalo": "Ostalo" },
+    "mistakes": { "Sač": "portions" }
+  },
+  {
+    "slug": "kfc",
+    "name": "KFC",
+    "address": "Bulevar Nemanjića 11b, Delta Planet",
+    "url": "https://kfc.rs/meni/dinein",
+    "reader": "price_below",
+    "plain_titles": true,
+    "drinks_start_at": [
+      "deluxe shakes bubble tea", "deluxe shakes", "pica", "topli napitci", "doom soda", "doom shake"
+    ],
+    "food_starts_at": [
+      "boxes", "meni", "kofice", "kofica meni", "originalni burgeri", "wrapperi",
+      "piletina", "sladoled", "prilozi", "smart deal", "bsmart", "deserti", "doom burger box", "doom cola sos"
+    ],
+    "names": {
+      "Kentucky Gold Fries": {
+        "kentucky gold grander box": "Kentucky Gold Grander Box sa Kentucky Gold Fries",
+        "kentucky gold tostada box": "Kentucky Gold Tostada Box sa Kentucky Gold Fries",
+        "kentucky gold wrapper box": "Kentucky Gold Wrapper Box sa Kentucky Gold Fries",
+        "kentucky gold zinger box": "Kentucky Gold Zinger Box sa Kentucky Gold Fries",
+        "kentucky gold twister box": "Kentucky Gold Twister Box sa Kentucky Gold Fries"
+      }
+    },
+    "mistakes": {
+      "Utorak Kofica": "prices",
+      "KFC 30% popust": "prices",
+      "50% na drugu koficu": "prices"
+    }
   }
 ]

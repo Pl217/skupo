@@ -53,6 +53,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Kabak](https://pl217.github.io/skupo/?m=kabak) | niskimeni.rs | Picture | The QR code on its printed menu leads to this page. The PDF also has hidden text with other prices, so the picture is read. Wolt is typically 9% more expensive, and MisterD has older, lower prices. |
 | [Kafana Galija](https://pl217.github.io/skupo/?m=galija) | Own site | Web page | |
 | [Kafana Meze](https://pl217.github.io/skupo/?m=meze) | Own site | Picture | |
+| [KFC](https://pl217.github.io/skupo/?m=kfc) | Own site | Web page | In Delta Planet. Its dine-in menu is one for all of Serbia, and whether Niš differs was not checked. Its delivery menu and Glovo are more expensive. Offers that take a share off the price are left out. The menu itself has two prices for the Double Zinger meal. |
 | [Kluzzo](https://pl217.github.io/skupo/?m=kluzzo) | Own site | Web page | |
 | [KNAPP!](https://pl217.github.io/skupo/?m=knapp) | niskimeni.rs | PDF | Wolt is typically 32% more expensive. kudanaklopu.com has Wolt's prices, and a menu from March 2025 on niskimeni.rs has higher ones too, so neither is used. |
 | [Kod Ujče](https://pl217.github.io/skupo/?m=kod-ujce) | kudanaklopu.com | Web page | A kiosk by the Fortress, without proper seating. On none of the delivery services, so it could not be compared. |
@@ -78,6 +79,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Pizza Mario](https://pl217.github.io/skupo/?m=pizza-mario) | Own site | Picture | In Gornje Međurovo. The PDF has only shapes and no text. One pizza that is left out everywhere is skipped with `areas`, and the sweet pizza has a range of prices, so it is not read. A company register says that the business is suspended since November 2026, but it is open. |
 | [Pleasure](https://pl217.github.io/skupo/?m=pleasure) | Own site | Web page | Not to be confused with Pleasure Čair. |
 | [Pleasure Čair](https://pl217.github.io/skupo/?m=pleasure-cair) | Own site | Picture | Not to be confused with Pleasure in the center. |
+| [Pod sač](https://pl217.github.io/skupo/?m=pod-sac) | kudanaklopu.com | Web page | Meat baked under the sač. The hosting of its own site, podsac.rs, is suspended. The older copies are of that site, and the last one has the same prices as today's menu, so they are those of the restaurant. Today's menu has no pork and beef by the kilo, and gives the meat in a box as its portion, so portions in that section are left out. |
 | [Ponoć](https://pl217.github.io/skupo/?m=ponoc) | niskimeni.rs | PDF | |
 | [Porta Crveni Pevac](https://pl217.github.io/skupo/?m=porta-crveni-pevac) | Own site | Web page | Listed elsewhere as Porta or as Crveni Pevac. |
 | [Portirnica](https://pl217.github.io/skupo/?m=portirnica) | Own site | Web page | The cheaper afternoon offers are left out. |
@@ -219,7 +221,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Pica kod Čarapana | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Pizza Petica | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Pizzeria Uno | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
-| Pod sač | Site does not work | The hosting of podsac.rs is suspended. A copy on archive.org from 2025-09-17 has the menu, with lower prices than on Wolt, such as 950 dinars for a box with lamb. kudanaklopu.com has older prices of Wolt |
 | Pomodoro | Doubtful prices | The PDF on niskimeni.rs from 2025-03-19 gives most 45 cm pizzas the price of the small ones, and one of 800 dinars stands among others of 1400 to 1600. Google Maps shows the place as open |
 | Porto Nuovo | No prices | Still open, but its own site is gone |
 | President Lux | Delivery prices | Takeaway only. kudanaklopu.com has a copy from Wolt |
