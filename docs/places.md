@@ -106,7 +106,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Vespabar Mašinska](https://pl217.github.io/skupo/?m=vespabar-masinska) | Own site | Web page | The menu is in a script of the page, together with that of Vespabar on Trg Republike. Food only: the drinks of the two are mixed there. "Za uz čašu" is left out, because the page of Mašinska does not show it, and so are the offers. |
 | [Vidin Kapija](https://pl217.github.io/skupo/?m=vidin-kapija) | Own site | PDF | A menu and a wine card. Three bottles of Vinarija Delena are left out, because their names are only numbers: 70/30, 376 and 1903. |
 | [Vidovdan](https://pl217.github.io/skupo/?m=vidovdan) | Own site | Web page | The copy from 2021 is from vidovdan.rs, which is now an unrelated blog. |
-| [Vinarija Malča](https://pl217.github.io/skupo/?m=malca) | Own site | Web page | restoranmalca.rs is the same restaurant, but has only party menus. |
+| [Vinarija Malča](https://pl217.github.io/skupo/?m=malca) | Own site | Web page | restoranmalca.rs is the same restaurant. Its menu is a PDF from December 2025, but 56 of the 62 dishes that could be compared have the prices that podrummalca.com had in early 2024. The menu on podrummalca.com is from October 2026, with 21 of them more expensive and 3 cheaper, so the PDF is not used. |
 | [Vinik](https://pl217.github.io/skupo/?m=vinik) | app.emeni.rs | Web page | The menu that guests open there with a QR code. Set menus for parties stand among the drinks. |
 | [Walter Delta Planet](https://pl217.github.io/skupo/?m=walter-delta) | Own site | PDF | Walter has a menu for each group of its restaurants. This is "Centralni", where its site lists Niš 1. In August 2026 it was in another group, so look at the list when prices jump. Two cocktails in a picture are not read. Its prices on app.emeni.rs/1737 are nearly the same. The PDFs on archive.org are cut off and have no prices, but Walter's old page, walter.rs/meni/, has them for March 2023, September 2023 and February 2024, in one list for all restaurants. |
 | [Walter Tempo Plus](https://pl217.github.io/skupo/?m=walter-tempo) | Own site | PDF | Also called Niš 2. Read from "Trgovački", Walter's menu for shopping malls, as the project's owner decided. Its menu on app.emeni.rs/2146 has lower prices: 10 ćevapi cost 925 dinars there and 965 here. Two cocktails in a picture are not read. |
@@ -253,6 +253,7 @@ menu is read are in [data/places.json](../data/places.json).
 | Stara Srbija | Closed | Since 2022 |
 | Švajcarija | No prices | Its own site is unsafe, see [sources.md](sources.md#addresses-to-leave-alone) |
 | Svrljižanka | No prices | Still open. Hotel, whose site has no menu |
+| Thema Cafe | Delivery prices | Its own site, themacafe.rs, has only photos and no menu. Glovo has its food: breakfast, sandwiches, salads, burgers and pasta |
 | Todor | Delivery prices | kudanaklopu.com has the prices of Glovo |
 | Tostojevski | Delivery prices | Only PoštoPiće has other ones, see [sources.md](sources.md#the-helper-sites) |
 | Tramvaj | Not a place to eat | Mostly sweets |
