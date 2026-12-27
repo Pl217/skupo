@@ -57,6 +57,7 @@ _WITH_CODE = re.compile(rf"[A-Z]?\d*\.?\s+(\S.*?)\s*{_NUMBER}\s?RSD(.*)")
 _NAME_WEIGHT = re.compile(r"(?:(\S.*?)\s{3,})?((?:\d+ / )?\d+\s?g)")
 _PRICE_RIGHT = re.compile(rf"(.*?)\s*(/ )?{_NUMBER} rsd")
 _GLUED_PRICE = re.compile(rf"(.*?){_NUMBER} RSD")
+_PRICE_ABOVE = re.compile(rf".*?{_NUMBER} (?:RSD|rsd (/ kg))")
 _COLUMNS = re.compile(rf"(\S.*?)(?:\s+(\d\S*\s?(?:l|k?g|kom\.)|kom\.|porcija))?\s+{_NUMBER}\s?rsd")
 _VARIANT_PRICE = re.compile(rf"{_NUMBER}(?:\.00| DIN)?")
 _MEASURE = re.compile(r"[\d,]+(?: GR)?")
@@ -135,6 +136,12 @@ _WEIGHTS_LINE = re.compile(r"(\d+ ?g)(?: / (\d+ ?g))?", re.IGNORECASE)
 _GLUED_RSD = re.compile(r"(\S.*?)([1-9]\d?\.\d{3}|[1-9]\d{1,2}) RSD\b.*")
 _PATTIES = re.compile(r"(\D+)\d×\d+ g")  # noqa: RUF001 - the sign as on the site
 _BADGE = re.compile(r"\s+(?:Bestseller|Signature|Novo)$")
+_PRICE_AND_SALE = re.compile(r"(\S.*?) \+?((?:\d{2,4} rsd / )*\d{2,4})(?: rsd.*)?", re.IGNORECASE)
+_SIZE_AND_PRICE = re.compile(r"(?:(\d\.\d+l) / )?(\d{2,4}) rsd", re.IGNORECASE)
+_SIZES_AT_END = re.compile(
+    r"\s(\d[\d.]*(?:gr|l)?(?: / \d[\d.]*(?:gr|l)?)+|0\.\d+|\d+gr)$"  # not the 5 of "Vinjak 5"
+)
+_THREE_CHOICES = re.compile(r"(\S.*) (\w+)/(\w+)/(\w+) (\d+)/(\d+)/(\d+) din")
 _CHOICE = re.compile(r"(.+) \((\S+?) ?/ ?(\S+)( kom)?\)")
 _DINAR_LINE = re.compile(r"(.*?)(\d{1,2},\d{3}|\d{2,3})\.00дин")
 _AMOUNT_LINE = re.compile(r"\d+ ?(?:g|ml)\.?")
@@ -241,7 +248,8 @@ def after_dash(lines: Sequence[Line]) -> Iterator[Dish]:
 def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "DISH, 650 din", with the amount in the name, after the price or on the next line.
 
-    A line can have two portions: "Daska ... 500g /250g  2200/1100 din".
+    A line can have two portions: "Daska ... 500g /250g  2200/1100 din", or three choices:
+    "Preliv mali/srednji/veliki 50/60/70 din".
     An older layout has a dish, "650 RSD", and the dish once more as a heading.
 
     Yields:
@@ -257,6 +265,10 @@ def one_line(lines: Sequence[Line]) -> Iterator[Dish]:
         if both := _TWO_PORTIONS.fullmatch(line.text):
             for size, cost in ((both[2], both[4]), (both[3], both[5])):
                 yield Dish(name=clean(both[1]), price=_number(cost), size=size_in(size))
+            continue
+        if three := _THREE_CHOICES.fullmatch(line.text):
+            for at in (2, 3, 4):
+                yield Dish(name=f"{clean(three[1])} {three[at]}", price=int(three[at + 3]))
             continue
         hit = _ONE_LINE.fullmatch(line.text)
         if hit is None or len(clean(hit[1])) > _LONGEST_NAME or _SENTENCE.search(line.text):
@@ -436,19 +448,22 @@ def weight_then_price(lines: Sequence[Line]) -> Iterator[Dish]:
 def price_above(lines: Sequence[Line]) -> Iterator[Dish]:
     """Read "1.680 RSD" with the dish in a heading below, maybe followed by "za 2" (for two).
 
+    The price can be for a kilo: "2000 rsd / kg".
+
     Yields:
         The dishes in menu order.
     """
-    price: int | None = None
+    price: re.Match[str] | None = None
     for line, following in zip_longest(lines, lines[1:]):
-        if line.heading and price is not None:
+        if line.heading and price:
             name = line.text
             if following and re.fullmatch(r"za \d+", following.text):
                 name = f"{name} ({following.text})"
-            yield Dish(name=clean(name), price=price)
+            size = size_in("1 kg") if price[2] else None
+            yield Dish(name=clean(name), price=_number(price[1]), size=size)
             price = None
-        elif not line.heading and (hit := _GLUED_PRICE.fullmatch(line.text)):
-            price = _number(hit[2])
+        elif not line.heading and (hit := _PRICE_ABOVE.fullmatch(line.text)):
+            price = hit
 
 
 def price_glued(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -821,6 +836,51 @@ def price_after_size(lines: Sequence[Line]) -> Iterator[Dish]:
                 price=_number(hit[2]),
                 size=None if patties else size_in(hit[1]),
             )
+
+
+def _sizes_at_end(name: str) -> tuple[str, list[str]]:
+    """Split "Kobasica 150gr / 300gr", "Pivo 0.3 / 0.5 / 1l" and "Rosa 0.75".
+
+    Returns:
+        The name and its sizes, each with a unit.
+    """
+    hit = _SIZES_AT_END.search(name)
+    if not hit:
+        return name, []
+    sizes = hit[1].split(" / ")
+    unit = sizes[-1].lstrip("0123456789.") or "l"
+    return name[: hit.start()], [f"{size.removesuffix(unit)}{unit}" for size in sizes]
+
+
+def price_and_sale(lines: Sequence[Line]) -> Iterator[Dish]:
+    """Read "Tost 320 RSD 290 RSDhleb, sir", where the second price is for a sale.
+
+    Several sizes have " / " between them, and so have their prices. A beer is a heading, with
+    "360 rsd / 450 rsd" for a small and a large one, or "0.33l / 560 RSD", in the next.
+
+    Yields:
+        One dish per price.
+    """
+    beer = ""
+    for line in lines:
+        found = _SIZE_AND_PRICE.findall(line.text)
+        if line.heading and found:
+            name, sizes = _sizes_at_end(beer)
+            sizes = sizes or [size for size, _ in found if size]
+            prices = [price for _, price in found]
+            small_and_large = len(prices) == 2 and not sizes
+            names = [f"{name} malo", f"{name} veliko"] if small_and_large else [name] * len(prices)
+        elif line.heading:
+            beer = line.text
+            continue
+        elif hit := _PRICE_AND_SALE.fullmatch(line.text):
+            name, sizes = _sizes_at_end(hit[1].removesuffix("Novo"))
+            prices = re.findall(r"\d+", hit[2])
+            names = [name] * len(prices)
+        else:
+            continue
+        for each, price, size in zip(names, prices, sizes or [""] * len(prices), strict=True):
+            yield Dish(name=clean(each), price=int(price), size=size_in(size))
 
 
 def prices_in_headings(lines: Sequence[Line]) -> Iterator[Dish]:
@@ -1334,6 +1394,7 @@ READERS: dict[str, Reader] = {
     "sizes_in_heading": sizes_in_heading,
     "price_columns": price_columns,
     "price_after_size": price_after_size,
+    "price_and_sale": price_and_sale,
     "prices_in_headings": prices_in_headings,
     "portion_headings": portion_headings,
     "named_sizes": named_sizes,

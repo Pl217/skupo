@@ -438,12 +438,15 @@ def test_price_above() -> None:
         "# Prilozi",
         "440 RSD",
         "# Pomfrit",
+        "2000 rsd / kg",
+        "# PRASETINA",
     )
 
     assert read_dishes(lines, Layout("price_above", sections={})) == [
         Dish(name="Plata (za 2)", price=4800),
         Dish(name="Urnebes", price=580),
         Dish(name="Pomfrit", price=440),
+        Dish(name="PRASETINA", price=2000, size="1000 g"),
     ]
 
 
@@ -698,6 +701,17 @@ def test_heading_or_line() -> None:
         Dish(name="ROSA", price=180, size="330 ml", section="Vode"),
         Dish(name="FANTA", price=270, size="250 ml", section="Vode"),
         Dish(name="NES", price=190, size="330 ml", section="Vode"),
+    ]
+
+
+def test_one_line_with_three_choices() -> None:
+    lines = _lines("Sladoled 80g (jedan ukus) 280 din", "Preliv mali/srednji/veliki 50/60/70 din")
+
+    assert read_dishes(lines, Layout("one_line")) == [
+        Dish(name="Sladoled (jedan ukus)", price=280, size="80 g"),
+        Dish(name="Preliv mali", price=50),
+        Dish(name="Preliv srednji", price=60),
+        Dish(name="Preliv veliki", price=70),
     ]
 
 
@@ -1459,6 +1473,58 @@ def test_price_after_size() -> None:
         Dish(name="Coca-Cola", price=120, size="250 ml", kind=Kind.DRINK, section="Piće"),
         Dish(name="Pistachio Mousse", price=550, section="Dezert"),
     ]
+
+
+def test_price_and_sale() -> None:
+    lines = _lines(
+        "# Pivo",
+        "# Matador",
+        "# 360 rsd / 450 rsd",
+        "Pikantno pivo sa 6 vrsta hmelja.",
+        "# Nefiltrirano 0.3 / 0.5 / 1l",
+        "# 290 rsd / 380 rsd / 710 rsd",
+        "# Sunshine",
+        "# 0.33l / 500 RSD | 0.5l / 550 RSD",
+        "# Doručak",
+        "Tost klasik 320 RSD 290 RSDhleb, 2 jaja",
+        "Protein +650 RSD180gr piletine",
+        "Nachos (za 2 osobe)Novo 740 RSD",
+        "Kobasica 150gr / 300gr 420 RSD / 760 RSD100% juneća",
+        "# Piće",
+        "Monster 0.5 400",
+        "Vinjak 5 330 RSD",
+    )
+    sections = {"pivo": "Pivo", "dorucak": "Doručak", "pice": "Piće"}
+    layout = Layout(
+        "price_and_sale",
+        sections=sections,
+        drinks_start_at=["pivo", "pice"],
+        food_starts_at=["dorucak"],
+    )
+
+    assert read_dishes(lines, layout) == [
+        Dish(name="Matador malo", price=360, kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Matador veliko", price=450, kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Nefiltrirano", price=290, size="300 ml", kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Nefiltrirano", price=380, size="500 ml", kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Nefiltrirano", price=710, size="1000 ml", kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Sunshine", price=500, size="330 ml", kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Sunshine", price=550, size="500 ml", kind=Kind.DRINK, section="Pivo"),
+        Dish(name="Tost klasik", price=320, section="Doručak"),
+        Dish(name="Protein", price=650, section="Doručak"),
+        Dish(name="Nachos (za 2 osobe)", price=740, section="Doručak"),
+        Dish(name="Kobasica", price=420, size="150 g", section="Doručak"),
+        Dish(name="Kobasica", price=760, size="300 g", section="Doručak"),
+        Dish(name="Monster", price=400, size="500 ml", kind=Kind.DRINK, section="Piće"),
+        Dish(name="Vinjak 5", price=330, kind=Kind.DRINK, section="Piće"),
+    ]
+
+
+def test_price_and_sale_needs_as_many_sizes_as_prices() -> None:
+    lines = _lines("# Pivo 0.3 / 0.5 / 1l", "# 290 rsd / 710 rsd")
+
+    with pytest.raises(ValueError, match="zip"):
+        read_dishes(lines, Layout("price_and_sale", sections={}))
 
 
 def test_prices_in_headings() -> None:

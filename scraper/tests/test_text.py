@@ -51,6 +51,12 @@ def test_codes_of_a_menu_plugin_that_is_off_are_read_as_its_lines() -> None:
     ]
 
 
+def test_a_price_does_not_run_into_the_number_before_it() -> None:
+    page = b'<p><span>Vinjak 5</span><span class="item-price new">330 RSD</span></p>'
+
+    assert menu_lines(page) == [Line(text="Vinjak 5 330 RSD")]
+
+
 def test_the_title_of_a_tab_can_be_on_a_button() -> None:
     page = """<button data-tab="pice"><span>05</span> Piće</button><button>Meni</button>
         <div id="panel-pice"><div>Rosa</div></div><div id="panel-x">Niš</div>"""

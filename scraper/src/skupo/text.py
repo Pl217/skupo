@@ -97,7 +97,10 @@ class _Page(HTMLParser):
             self.flush()
         if tag in _HEADINGS:
             self._heading = True
-        self._note_tab(tag, dict(attrs))
+        values = dict(attrs)
+        if "item-price" in (values.get("class") or "").split():
+            self._parts.append(" ")  # or "Vinjak 5" and "330 RSD" would be one number
+        self._note_tab(tag, values)
 
     def _note_tab(self, tag: str, attrs: dict[str, str | None]) -> None:
         """Show the title of a tab above what the tab holds, as a heading."""

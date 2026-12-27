@@ -109,11 +109,12 @@ starts a new line, and bold text is a heading.
 | `price_columns` | A table with `Pizza Sastojci M L XL` above it: `Lepinja` ↵ what is in it ↵ `300 RSD` ↵ `490 RSD` ↵ `—`, or one price below `Cena`. When `Cena` and sizes stand together, only `Cena` is read |
 | `price_after_size` | `Lepinja 250g410 RSD`, or **Burger** ↵ `Double2×70 g710 RSD` for each size |
 | `slash_sizes` | `Lepinja` ↵ `610`, or `610 / 910 / 1500` for three sizes |
+| `price_and_sale` | `Lepinja 320 RSD 290 RSD`, where the second price is for a sale and does not count, or `Kobasica 150gr / 300gr 420 RSD / 760 RSD`. A beer can be a heading: **Pivo** ↵ **360 rsd / 450 rsd** for a small and a large one, or **0.33l / 560 RSD** |
 | `price_between` | `Lepinja` ↵ `1.480` ↵ `250g` |
 | `price_glued` | `Lepinja` ↵ `500 g1.600 RSD` |
 | `after_dash` | `Lepinja - 120 din.` |
 | `glued_at_end` | `LEPINJA / FLATBREAD 200g80,00` |
-| `one_line` | `Lepinja, 120 din`, or `Lepinja ... 500g /250g 200/120 din` for two portions |
+| `one_line` | `Lepinja, 120 din`, or `Lepinja ... 500g /250g 200/120 din` for two portions, or `Preliv mali/srednji/veliki 50/60/70 din` |
 | `last_number` | `Lepinja 200g 120` |
 | `with_code` | `703 Riba 880 RSD` |
 | `letter_sizes` | Pizzas in M, L and XL |
@@ -124,7 +125,7 @@ starts a new line, and bold text is a heading.
 | `reader` | What the menu looks like |
 | --- | --- |
 | `under_heading` | **Pivo** ↵ `0,3l 340,00` |
-| `price_above` | `580 RSD` ↵ **Lepinja** |
+| `price_above` | `580 RSD`, or `580 rsd / kg` ↵ **Lepinja** |
 | `labelled_price` | **Lepinja** ↵ `200g` ↵ `Price1,000.00 RSD`, or `Cena: 180 RSD 100g` |
 | `by_diameter` | `1` ↵ **Kapričoza** ↵ `33` ↵ `cm` ↵ `840 din`, for each size |
 | `portion_headings` | **Lepinja** ↵ `400.00дин` ↵ **300g**, or **150g295.00дин** for each portion |
