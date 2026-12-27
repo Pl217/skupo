@@ -67,3 +67,4 @@ rules were applied to are in [places.md](places.md).
 | Vidovdan | Both variants of the bean dish are kept | They are two dishes with two prices |
 | Sale Amfora | Stays, although its prices have not changed since 2023 | The warning tells visitors |
 | Crna ovca | Its ice cream is on the site, although places with only sweets are left out | The project's owner wants it: a chain with a clear price list |
+| XO Pizza | The Grande sandwiches have the price in a photo of the menu in the restaurant, 440, not the 500 on its site at that time | It is what guests there paid |
