@@ -9,7 +9,7 @@ rules were applied to are in [places.md](places.md).
 | --- | --- |
 | As many places in Niš and around it as there is good data for | The more places, the more the site says about prices in the city |
 | Better no place than a wrong price | People compare prices here, and one wrong menu spoils the trust in all |
-| Only places that serve food; cake cafés and drink-only bars are out | The site is about eating out |
+| Only places that serve food; cake cafés, bakeries and drink-only bars are out | The site is about eating out |
 | Fast food counts too, also a kiosk with only a few bar tables or another spot to eat at | People eat there, and its prices rise like the others |
 | Of a hotel, only its restaurant | The rest is not food |
 | Two restaurants with one owner are two places | Their prices can differ, as with Izvor and Milin Izvor |
