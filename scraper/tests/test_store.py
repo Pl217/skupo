@@ -122,6 +122,7 @@ def test_a_menu_survives_saving_with_one_item_per_line(tmp_path: Path) -> None:
         ),
         items=(
             Item(id="gulas", name="Gulaš", kind=Kind.FOOD, section="Kuvana jela", history=(point,)),
+            Item(id="pita", name="Pita", kind=Kind.FOOD, photo="2025-01-01", history=(point,)),
             Item(
                 id="loza",
                 name="Loza",

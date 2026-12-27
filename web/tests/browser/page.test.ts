@@ -194,6 +194,22 @@ test('a dish that came later may have had its price before that copy', async () 
   expect(all(root, '.dish .about')).toEqual(['ista cena bar od januara 2024.']);
 });
 
+test('a dish from a photo says so, and claims nothing about the time after it', async () => {
+  const items = [
+    { ...izvor.items[1], photo: end, history: [{ date: end, price: 500 }] },
+    { ...izvor.items[2], photo: end },
+  ];
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? files[path] : { ...izvor, items }),
+  );
+
+  expect(all(root, '.dish .about')).toEqual([
+    'cena iz januara 2024., sa fotografije jelovnika',
+    '+100% od januara 2020. do januara 2024., sa fotografije jelovnika',
+  ]);
+});
+
 test('a menu can be sorted by the biggest rise', async () => {
   const root = await open('?m=izvor');
   const order = get(root, 'select', HTMLSelectElement);

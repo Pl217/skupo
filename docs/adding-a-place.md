@@ -199,6 +199,21 @@ Each of the `areas` has:
 | `large` | `true` when the letters are large, about 2% of the height of the page. They are read better when shown smaller |
 | `sizes` | `false` to ignore portions that are printed too small to read |
 
+## Prices from a photo
+
+A photo of a printed menu is not read by the scraper. A person takes the prices from it and enters
+them in the place's file in `data/menus/`:
+
+1. Compare every dish in the photo with the saved menu. For a dish that both have, the menu that the
+   weekly check reads counts; a portion that it does not mention can come from the photo.
+2. Add the day of the photo to `copies`, in the order of the dates, with the origin `photo`. If it falls
+   within the time of the copy before, that copy's `last_seen` moves to the new one.
+3. Add each dish that only the photo has, with that day as `photo` and as the date of its price.
+
+The weekly check does not mark such a dish as gone. When the menu it reads gets the dish, `photo` goes
+away and the dish is followed like any other. Keep the photo itself out of git: it can show people and
+where it was taken.
+
 ## Older copies
 
 1. Look for copies of the menu's address on archive.org and save them in `research/`, which git
@@ -225,3 +240,4 @@ A deleted file is read again from its copies, so all of them must still be there
 | Older copies with `yes` in [older-copies.csv](older-copies.csv) | Yes, if you add all of them again |
 | Older copies with `no` | No: today's settings do not read them |
 | Changes that the weekly check found (several copies with the origin `site`) | No: those menus were not kept |
+| Dishes with `photo` | No: they were entered by hand |

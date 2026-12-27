@@ -27,6 +27,7 @@ class Origin(StrEnum):
 
     SITE = "site"
     ARCHIVE = "archive"
+    PHOTO = "photo"  # of a menu, entered by hand
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -112,7 +113,11 @@ class PricePoint:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Item:
-    """A menu item over time. `gone` is the first copy that no longer had it."""
+    """A menu item over time.
+
+    `gone` is the first copy that no longer had it. `photo` is the day of the photo that shows it,
+    for an item that is not on the menu that the weekly check reads.
+    """
 
     id: str
     name: str
@@ -120,6 +125,7 @@ class Item:
     history: tuple[PricePoint, ...]
     section: str | None = None
     gone: str | None = None
+    photo: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

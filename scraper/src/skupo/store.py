@@ -258,6 +258,7 @@ def load_menu(data: Path, slug: str) -> Menu:
                 kind=Kind(_text(row, "kind")),
                 section=_optional(row, "section"),
                 gone=_optional(row, "gone"),
+                photo=_optional(row, "photo"),
                 history=tuple(
                     PricePoint(
                         date=_text(point, "date"),
@@ -286,6 +287,7 @@ def _point(point: PricePoint) -> dict[str, object]:
 def _item(item: Item) -> dict[str, object]:
     section = {} if item.section is None else {"section": item.section}
     gone = {} if item.gone is None else {"gone": item.gone}
+    photo = {} if item.photo is None else {"photo": item.photo}
     history = [_point(point) for point in item.history]
     return {
         "id": item.id,
@@ -293,6 +295,7 @@ def _item(item: Item) -> dict[str, object]:
         "kind": item.kind,
         **section,
         **gone,
+        **photo,
         "history": history,
     }
 

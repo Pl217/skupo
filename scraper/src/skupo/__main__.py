@@ -195,7 +195,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     saved.add_argument("slug")
     saved.add_argument("date", type=lambda text: datetime.date.fromisoformat(text).isoformat())
     saved.add_argument("file", type=Path, nargs="+", help="every page of the menu")
-    saved.add_argument("--origin", type=Origin, choices=list(Origin), default=Origin.ARCHIVE)
+    saved.add_argument(
+        "--origin", type=Origin, choices=[Origin.SITE, Origin.ARCHIVE], default=Origin.ARCHIVE
+    )
     trial = commands.add_parser("try", help="show how a menu is read, without saving it")
     trial.add_argument("slug")
     trial.add_argument("file", type=Path, nargs="*", help="saved pages; downloaded when left out")

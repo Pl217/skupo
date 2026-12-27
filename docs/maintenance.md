@@ -31,13 +31,14 @@ An issue about a menu closes by itself once the menu is saved again. On your own
 
 ## Menu files
 
-`data/menus/<place>.json` is written by the scraper. Do not edit it by hand.
+`data/menus/<place>.json` is written by the scraper. Do not edit it by hand, except to add
+[prices from a photo](adding-a-place.md#prices-from-a-photo).
 
 | Field | Meaning |
 | --- | --- |
 | `copies` | The copies of the menu that showed a change, oldest first |
 | `copies[].date` | The day of that copy |
-| `copies[].origin` | `site`: read by the weekly check. `archive`: an older copy, listed in [older-copies.csv](older-copies.csv) |
+| `copies[].origin` | `site`: read by the weekly check. `archive`: an older copy, listed in [older-copies.csv](older-copies.csv). `photo`: a photo of the menu, [entered by hand](adding-a-place.md#prices-from-a-photo) |
 | `copies[].edited` | The day the menu says it was changed, if that can be trusted |
 | `copies[].last_seen` | The last day the same version was still found. The next change happened after it |
 | `items` | The dishes and drinks |
@@ -45,6 +46,7 @@ An issue about a menu closes by itself once the menu is saved again. On your own
 | `items[].name`, `section`, `kind` | What visitors see, and `food` or `drink` |
 | `items[].history` | Each `price` in dinars, with its portion (`size`) and the `date` it applies from |
 | `items[].gone` | The first copy that no longer had it |
+| `items[].photo` | The day of the photo that shows it, when the menu that the weekly check reads does not have it |
 
 ## Updating Playwright by hand
 

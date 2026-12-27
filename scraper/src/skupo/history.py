@@ -178,14 +178,15 @@ def problems(menu: Menu, found: dict[str, Dish]) -> list[str]:
     """
     if not found:
         return ["no prices found"]
-    known = {item.id: item.history[-1] for item in menu.items if item.gone is None}
+    on_menu = [item for item in menu.items if item.gone is None and item.photo is None]
+    known = {item.id: item.history[-1] for item in on_menu}
     if not known:
         return []
     ratios = {id_: found[id_].price / known[id_].price for id_ in known.keys() & found.keys()}
     result: list[str] = []
     if len(ratios) < _FEWEST_LEFT * len(known):
         result.append(f"only {len(ratios)} of {len(known)} known dishes found")
-    sections = {item.section for item in menu.items if item.gone is None and item.section}
+    sections = {item.section for item in on_menu if item.section}
     left = sections & {dish.section for dish in found.values()}
     if len(left) < _FEWEST_SECTIONS_LEFT * len(sections):
         result.append(f"only {len(left)} of {len(sections)} known sections found")
@@ -210,7 +211,7 @@ def swapped(menu: Menu, found: dict[str, Dish]) -> list[str]:
     return [
         f"{name} {price} may be {item.name}"
         for item in menu.items
-        if item.gone is None and item.id not in found
+        if item.gone is None and item.photo is None and item.id not in found
         for price in [item.history[-1].price]
         if (name := new.get((item.section, price)))
     ]
@@ -245,7 +246,9 @@ def mixed_up(menu: Menu, dishes: Sequence[Dish], names: Names) -> list[str]:
 
 
 def _seen(item: Item, dish: Dish, date: str) -> Item:
-    item = replace(item, name=dish.name, kind=dish.kind, section=dish.section, gone=None)
+    item = replace(
+        item, name=dish.name, kind=dish.kind, section=dish.section, gone=None, photo=None
+    )
     earlier = tuple(point for point in item.history if point.date < date)
     last = earlier[-1] if earlier else None
     lowest, highest = _SAME_DISH
@@ -275,7 +278,7 @@ def connect(menu: Menu, renamed: Mapping[str, str]) -> Menu:
             continue
         if after is None:
             items[new] = replace(before, id=new)
-        elif before.gone and before.gone <= after.history[0].date:
+        elif (last := before.gone or before.photo) and last <= after.history[0].date:
             joined = replace(before, id=new)
             for point in after.history:
                 dish = Dish(
@@ -286,7 +289,7 @@ def connect(menu: Menu, renamed: Mapping[str, str]) -> Menu:
                     section=after.section,
                 )
                 joined = _seen(joined, dish, point.date)
-            items[new] = replace(joined, gone=after.gone)
+            items[new] = replace(joined, gone=after.gone, photo=after.photo)
         else:
             continue
         del items[old]
@@ -336,8 +339,9 @@ def add_copy(
     of the changes in this copy, so after the copy before and not in the future.
 
     Returns:
-        The menu with new prices noted, new dishes added and missing ones marked as gone. When
-        nothing of that happened, only the last known copy's `last_seen` moves on.
+        The menu with new prices noted, new dishes added and missing ones marked as gone, unless
+        they come from a photo. When nothing of that happened, only the last known copy's
+        `last_seen` moves on.
 
     Raises:
         ValueError: If the copy is older than one that was already added.
@@ -358,7 +362,7 @@ def add_copy(
         for id_, dish in found.items()
     ]
     items += [
-        item if item.gone else replace(item, gone=date)
+        item if item.gone or item.photo else replace(item, gone=date)
         for id_, item in known.items()
         if id_ not in found
     ]

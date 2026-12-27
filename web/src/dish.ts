@@ -13,7 +13,7 @@ export const itemChange = (item: Item): number => change(item.history[0], latest
 const whenText = ({ date, after }: PricePoint): string =>
   after === undefined ? dateText(date) : `između ${dateText(after)} i ${dateText(date)}`;
 
-/** How long a price has held, or how much it rose; up to `until` when the menu is old. */
+/** How long a price has held, or how much it rose; up to `until` when nothing newer is known. */
 const sinceText = (item: Item, until?: string): string => {
   const now = latest(item.history);
   if (item.gone === undefined && now.date === until && item.history.length === 1) {
@@ -27,7 +27,7 @@ const sinceText = (item: Item, until?: string): string => {
 
 /**
  * One line of a menu; a price that has changed opens to its history. `until` is the day of an
- * old menu, after which its prices are not known.
+ * old menu, after which its prices are not known. For a dish from a photo that is the photo's.
  */
 export const dishRow = (
   item: Item,
@@ -43,11 +43,12 @@ export const dishRow = (
   );
   const changed = item.history.length > 1;
   const gone = item.gone === undefined ? '' : `, skinuto do ${monthText(item.gone)}`;
+  const photo = item.photo === undefined ? '' : ', sa fotografije jelovnika';
   const about = el(
     'div',
     { class: 'about' },
     el('span', {}, note),
-    el('span', {}, sinceText(item, until) + gone),
+    el('span', {}, sinceText(item, item.photo ?? until) + gone + photo),
   );
   if (!changed) {
     return el('li', { class: 'dish' }, line, about);

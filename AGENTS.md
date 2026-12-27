@@ -25,7 +25,7 @@ has only what an agent has to know on top of it.
 | Save no prices from delivery services. Use them only [to compare with](docs/sources.md#comparing-with-a-delivery-service), always for a menu from a helper site | They are higher than in the restaurant, and helper sites copy them |
 | Put no AI into the scraper | See [docs/decisions.md](docs/decisions.md#reading-menus) |
 | Never commit saved pages or people's contact details. Keep them in `research/` | The repository is public |
-| Do not edit `data/menus/` by hand | The scraper writes it, and a hand edit cannot be repeated |
+| Do not edit `data/menus/` by hand, except for [dishes from a photo](docs/adding-a-place.md#prices-from-a-photo) that the owner gives you | The scraper writes it, and a hand edit cannot be repeated |
 | Do not edit `standards.toml`, `standards/`, `web/standards/` or `.githooks/pre-commit` | They are generated |
 | Run Python, Node and all tools in Docker, never on the computer itself | See the commands in [README.md](README.md#running-it) |
 | Ask before adding, removing or updating a dependency | The owner decides |

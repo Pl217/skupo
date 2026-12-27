@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from skupo.history import (
@@ -451,3 +453,65 @@ def test_dishes_with_the_same_name_can_be_named_in_the_order_of_the_menu() -> No
     # With another number of them, nobody knows which is which.
     assert name_in_full(rosa[:1], names) == rosa[:1]
     assert spell([*rosa, *rosa], Menu(), names) == ([*rosa, *rosa], [])
+
+
+def test_dishes_from_a_photo_stay_until_the_menu_itself_has_them() -> None:
+    menu = _menu(gulas=500, baklava=280, tulumba=200, krempita=250)
+    photo = "2024-03-03"
+    menu = replace(
+        menu,
+        items=(menu.items[0], *(replace(item, photo=photo) for item in menu.items[1:])),
+    )
+    found = {"gulas": Dish(name="Gulaš", price=500), "supa": Dish(name="Supa", price=280)}
+
+    assert problems(menu, found) == [], "only one dish is expected"
+    assert swapped(menu, found) == []
+    later = add_copy(menu, found, date="2024-04-01", origin=Origin.SITE)
+    assert {item.id: (item.gone, item.photo) for item in later.items} == {
+        "gulas": (None, None),
+        "supa": (None, None),
+        "baklava": (None, photo),
+        "tulumba": (None, photo),
+        "krempita": (None, photo),
+    }
+
+    found["baklava"] = Dish(name="Baklava", price=300)
+    later = add_copy(later, found, date="2024-05-01", origin=Origin.SITE)
+    baklava = next(item for item in later.items if item.id == "baklava")
+    assert (baklava.photo, [point.price for point in baklava.history]) == (None, [280, 300])
+    del found["baklava"]
+    later = add_copy(later, found, date="2024-06-01", origin=Origin.SITE)
+    assert {item.id: item.gone for item in later.items}["baklava"] == "2024-06-01"
+
+
+def test_connect_keeps_that_a_renamed_dish_comes_from_a_photo() -> None:
+    old = Item(
+        id="a",
+        name="A",
+        kind=Kind.FOOD,
+        gone="2024-02-01",
+        history=(PricePoint(date="2024-01-01", price=100),),
+    )
+    new = Item(
+        id="b",
+        name="B",
+        kind=Kind.FOOD,
+        photo="2024-02-01",
+        history=(PricePoint(date="2024-02-01", price=110),),
+    )
+
+    (item,) = connect(Menu(items=(old, new)), {"a": "b"}).items
+    assert (item.gone, item.photo, len(item.history)) == (None, "2024-02-01", 2)
+
+
+def test_connect_joins_a_dish_from_a_photo_with_its_name_on_the_menu() -> None:
+    old, new = (
+        Item(id=id_, name=id_, kind=Kind.FOOD, photo=photo, history=(point,))
+        for id_, photo, point in (
+            ("a", "2024-01-01", PricePoint(date="2024-01-01", price=100)),
+            ("b", None, PricePoint(date="2024-02-01", price=110)),
+        )
+    )
+
+    (item,) = connect(Menu(items=(old, new)), {"a": "b"}).items
+    assert (item.id, item.gone, item.photo, len(item.history)) == ("b", None, None, 2)

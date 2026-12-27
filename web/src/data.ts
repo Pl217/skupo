@@ -35,13 +35,14 @@ const SavedItem = z.strictObject({
   kind: z.enum(['food', 'drink']),
   section: z.string().transform(latin).optional(),
   gone: z.iso.date().optional(),
+  photo: z.iso.date().optional(),
   history: z.tuple([SavedPoint], SavedPoint),
 });
 export type Item = Omit<z.infer<typeof SavedItem>, 'history'> & { history: History };
 
 const SavedCopy = z.strictObject({
   date: z.iso.date(),
-  origin: z.enum(['site', 'archive']),
+  origin: z.enum(['site', 'archive', 'photo']),
   edited: z.iso.date().optional(),
   last_seen: z.iso.date().optional(),
 });
