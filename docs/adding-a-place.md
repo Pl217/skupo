@@ -205,10 +205,14 @@ A photo of a printed menu is not read by the scraper. A person takes the prices 
 them in the place's file in `data/menus/`:
 
 1. Compare every dish in the photo with the saved menu. For a dish that both have, the menu that the
-   weekly check reads counts; a portion that it does not mention can come from the photo.
+   weekly check reads counts; a portion that it does not mention can come from the photo. When a price
+   is different and the photo is not simply older or newer, ask the project's owner which one counts.
 2. Add the day of the photo to `copies`, in the order of the dates, with the origin `photo`. If it falls
    within the time of the copy before, that copy's `last_seen` moves to the new one.
-3. Add each dish that only the photo has, with that day as `photo` and as the date of its price.
+3. Add each dish that only the photo has, with that day as `photo` and as the date of its price. If a
+   newer copy shows that the restaurant dropped it since, it also gets the day of that copy as `gone`.
+4. When the photo is older than the first saved price of a dish, add its price to the start of the
+   dish's `history`. Such a dish gets no `photo`.
 
 The weekly check does not mark such a dish as gone. When the menu it reads gets the dish, `photo` goes
 away and the dish is followed like any other. Keep the photo itself out of git: it can show people and
@@ -240,4 +244,4 @@ A deleted file is read again from its copies, so all of them must still be there
 | Older copies with `yes` in [older-copies.csv](older-copies.csv) | Yes, if you add all of them again |
 | Older copies with `no` | No: today's settings do not read them |
 | Changes that the weekly check found (several copies with the origin `site`) | No: those menus were not kept |
-| Dishes with `photo` | No: they were entered by hand |
+| A copy with the origin `photo` | No: its prices were entered by hand |
