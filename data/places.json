@@ -6605,5 +6605,12 @@
     "address": "Đerdapska 58",
     "photos": true,
     "receipt": true
+  },
+  {
+    "slug": "lion-md",
+    "name": "Hotel Lion MD",
+    "address": "Knjaževačka 28a",
+    "photos": true,
+    "partial": true
   }
 ]

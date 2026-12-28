@@ -50,6 +50,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. The beers have a Johnnie Walker Black because the menu does. |
 | [Gyros Heroes](https://pl217.github.io/skupo/?m=gyros-heroes) | niskimeni.rs | Picture | From December 2024. The same menu is there for both of its restaurants, on Nikole Pašića and in Park Svetog Save. Only the 13 main dishes: the program cannot read the extras and drinks, which have white prices on blue. Glovo is about 39% more expensive, but two years newer. Its own site, gyrosheroes.rs, has no prices. |
 | [Helm](https://pl217.github.io/skupo/?m=helm) | Own site | Web page | |
+| [Hotel Lion MD](https://pl217.github.io/skupo/?m=lion-md) | Photo | Picture | The restaurant of the hotel in Donja Vrežina. Only one page of the menu, with the specialties, from October 2026. Its page on kudanaklopu.com has no menu. On Facebook it is now called Lion Reborn. Not to be confused with Lion Plus. |
 | [Insomnia](https://pl217.github.io/skupo/?m=insomnia) | Own site | Web page | From May 2024, and not changed since. The restaurant may charge more by now: it has newer dishes on Wolt. kudanaklopu.com has the prices of Wolt. |
 | [Irish Pub Crazy Horse](https://pl217.github.io/skupo/?m=crazy-horse) | Own site | Web page | Glovo is typically 7% more expensive than today's menu. Copies from 2017 to 2020 come from its web shop, whose prices are taken as dine-in. |
 | [Izvor](https://pl217.github.io/skupo/?m=izvor) | Own site | PDF | Not to be confused with Milin Izvor, which has the same owner. |
@@ -290,4 +291,4 @@ menu is read are in [data/places.json](../data/places.json).
 ## Not looked at yet
 
 These have a page on kudanaklopu.com, but without prices. Whether they are still open and have a menu of
-their own is not known: Beer Garden, Bistro kuće od oraha, Casablanca 3, Hotel Lion MD, Hotel Niški cvet, Kašika Kuvana Jela, Kod Aranđela, Lion Plus, MD City Garden, Mala Iskra, Novopazarski ćevap deset upola, Pink Panter, Rižoto Bar, Roštilj Vazdušna Banja, Skadarlija.
+their own is not known: Beer Garden, Bistro kuće od oraha, Casablanca 3, Hotel Niški cvet, Kašika Kuvana Jela, Kod Aranđela, Lion Plus, MD City Garden, Mala Iskra, Novopazarski ćevap deset upola, Pink Panter, Rižoto Bar, Roštilj Vazdušna Banja, Skadarlija.

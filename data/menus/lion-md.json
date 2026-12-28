@@ -1,0 +1,9 @@
+{"copies": [{"date": "2026-10-07", "origin": "photo"}],
+"items": [
+{"id": "teletina u testu", "name": "Teletina u testu", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 5500, "size": "1000 g"}]},
+{"id": "oreovacki opanak", "name": "Oreovački opanak", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 2650, "size": "1000 g"}]},
+{"id": "meraklijska pljeskavica u testu", "name": "Meraklijska pljeskavica u testu", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 5200}]},
+{"id": "corbadzijska mandza", "name": "Čorbadžijska mandža", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 3600}]},
+{"id": "jasenovacki djevrek", "name": "Jasenovački đevrek", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 1600}]},
+{"id": "paprika sa sirom u slanini", "name": "Paprika sa sirom u slanini", "kind": "food", "section": "Specijaliteti restorana", "history": [{"date": "2026-10-07", "price": 1600}]}
+]}
