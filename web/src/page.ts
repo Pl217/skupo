@@ -335,6 +335,7 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
     ...('receipt' in place
       ? [el('p', { class: 'muted' }, 'Ovo nije ceo jelovnik, već samo jela sa računa.')]
       : []),
+    ...('partial' in place ? [el('p', { class: 'muted' }, 'Ovo je samo deo jelovnika.')] : []),
     // The linked menu shows other prices, so say why.
     ...(!('url' in place) || place.pickup_discount === undefined
       ? []

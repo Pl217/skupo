@@ -415,6 +415,21 @@ test('a place known only from a receipt says so, and that this is not the whole 
   ]);
 });
 
+test('a menu that was photographed only in part says so', async () => {
+  const places = [
+    { slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true, partial: true },
+  ];
+
+  const root = await open('?m=izvor', (path) =>
+    Promise.resolve(path === 'places.json' ? places : izvor),
+  );
+
+  expect(all(root, 'main > .muted')).toEqual([
+    'Ulica 1 · sa fotografije jelovnika od 1. januara 2024.',
+    'Ovo je samo deo jelovnika.',
+  ]);
+});
+
 test('a newer photo with the same prices proves them again', async () => {
   const places = [{ slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true }];
   const openWith = (copy: object): Promise<HTMLElement> => {

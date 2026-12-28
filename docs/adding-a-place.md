@@ -47,8 +47,9 @@ right settings.
 | `name`, `address` | Always | What visitors see |
 | `url` | Unless it has `photos` | The menu's https address |
 | `reader` | Unless it has `photos` | The [layout](#readers) of the menu |
-| `photos` | Today's menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name`, `address` and `receipt` goes with it, see [below](#a-place-known-only-from-photos) |
+| `photos` | Today's menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name`, `address`, `receipt` and `partial` goes with it, see [below](#a-place-known-only-from-photos) |
 | `receipt` | The photos show receipts, not a menu | `true`, together with `photos`. Visitors see that this is not the whole menu |
+| `partial` | The photos show only some pages of the menu | `true`, together with `photos`. Visitors see that this is only a part |
 | `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
 
 ## Finding the menu
