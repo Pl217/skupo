@@ -6580,5 +6580,11 @@
     "name": "Pizza Big G",
     "address": "Knjaževačka 72",
     "photos": true
+  },
+  {
+    "slug": "frida-gyros",
+    "name": "Frida Gyros",
+    "address": "Vožda Karađorđa 70",
+    "photos": true
   }
 ]

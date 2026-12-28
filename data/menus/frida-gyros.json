@@ -1,0 +1,11 @@
+{"copies": [{"date": "2026-04-26", "origin": "photo"}],
+"items": [
+{"id": "giros standard", "name": "Giros standard", "kind": "food", "section": "Giros", "history": [{"date": "2026-04-26", "price": 530}]},
+{"id": "giros premium", "name": "Giros premium", "kind": "food", "section": "Giros", "history": [{"date": "2026-04-26", "price": 630}]},
+{"id": "giros obrok", "name": "Giros obrok", "kind": "food", "section": "Giros", "history": [{"date": "2026-04-26", "price": 920}]},
+{"id": "giros klub za dvoje", "name": "Giros klub za dvoje", "kind": "food", "section": "Giros", "history": [{"date": "2026-04-26", "price": 1120}]},
+{"id": "giros vegetarijano", "name": "Giros vegetarijano", "kind": "food", "section": "Giros", "history": [{"date": "2026-04-26", "price": 390}]},
+{"id": "grcki hot dog", "name": "Grčki hot dog", "kind": "food", "section": "Hot dog", "history": [{"date": "2026-04-26", "price": 390}]},
+{"id": "grcki hot dog premium", "name": "Grčki hot dog premium", "kind": "food", "section": "Hot dog", "history": [{"date": "2026-04-26", "price": 490}]},
+{"id": "pomfrit porcija", "name": "Pomfrit porcija", "kind": "food", "section": "Pomfrit", "history": [{"date": "2026-04-26", "price": 350, "size": "250 g"}]}
+]}

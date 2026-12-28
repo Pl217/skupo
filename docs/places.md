@@ -41,6 +41,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
 | [Etno kuća](https://pl217.github.io/skupo/?m=etno-kuca) | niskimeni.rs | PDF | The menu is from May 2025. Eight dishes and two beers have no price on it. On none of the delivery services, so it could not be compared. Left out for having two prices without a difference: Kabernet Sovinjon Bovin. Some small bottles of wine cost more than large ones because the menu says so. |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
+| [Frida Gyros](https://pl217.github.io/skupo/?m=frida-gyros) | Photo | Picture | A photo of the menu at the restaurant from April 2026. The address comes from Wolt. Do not use kudanaklopu.com, which has a copy from Wolt, with higher prices. |
 | [Goldy’s Gyros](https://pl217.github.io/skupo/?m=goldys-gyros) | Own site | Web page | Wolt is about 45% more expensive for a pork gyros, and kudanaklopu.com has Wolt's prices. The site misspells the pork one as "Svisnjski Gyros", and we show it corrected. |
 | [Gurmanova Tajna](https://pl217.github.io/skupo/?m=gurmanova-tajna) | Own site | Picture | |
 | [Gusar](https://pl217.github.io/skupo/?m=gusar) | niskimeni.rs | PDF | The menu on its own site is broken. kudanaklopu.com has a newer menu, but with the descriptions of Wolt, typing errors included, so it is not used. Left out for having two prices without a difference: Punjena vešalica, Temjanika. The beers have a Johnnie Walker Black because the menu does. |
@@ -170,7 +171,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Fast Food Buy and Bye | Delivery prices | kudanaklopu.com has a copy from Wolt: the same descriptions word for word |
 | Flert kod Sremca | No prices | Its own site looks hacked, see [sources.md](sources.md#addresses-to-leave-alone) |
 | Food Box | Closed | |
-| Frida Gyros | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials". In the restaurant the prices are lower, as the project's owner confirmed |
 | Garavi sokak | No prices | |
 | Geppetto | Delivery only | Its own site says that the prices are from a delivery service |
 | Gostionica na basamaci | No prices | On niskimeni.rs without a price list |
