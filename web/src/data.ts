@@ -109,8 +109,15 @@ const About = {
   address: z.string(),
 };
 
-/** A place whose menu today is known only from photos: there is nothing to link to or to check. */
-const PhotoPlace = z.strictObject({ ...About, photos: z.literal(true) });
+/**
+ * A place whose menu today is known only from photos: there is nothing to link to or to check.
+ * With `receipt`, they show receipts, so only what somebody ordered.
+ */
+const PhotoPlace = z.strictObject({
+  ...About,
+  photos: z.literal(true),
+  receipt: z.literal(true).optional(),
+});
 
 const ReadPlace = z.strictObject({
   ...About,

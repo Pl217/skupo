@@ -53,7 +53,9 @@ const ageWarning = (known: Known, today: string): Node[] => {
   }
   const day = dateText(provenOn(known));
   const [is, since] =
-    'url' in known.place ? ['', `nije menjan od ${day}`] : ['je ', `sa fotografije od ${day}`];
+    'url' in known.place
+      ? ['', `nije menjan od ${day}`]
+      : ['je ', `sa ${known.place.receipt ? 'računa' : 'fotografije'} od ${day}`];
   return howOld === 'aging'
     ? [el('p', { class: 'aging' }, `Jelovnik ${is}${since} Cene su možda veće.`)]
     : [
@@ -183,7 +185,7 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
       'p',
       { class: 'lead' },
       'Cene iz jelovnika restorana, sada i ranije: sa njihovih sajtova, a gde ih nema, ',
-      'sa niskimeni.rs, kudanaklopu.com ili fotografija jelovnika. ',
+      'sa niskimeni.rs, kudanaklopu.com ili fotografija jelovnika i računa. ',
       'Procenat je tipična promena cene jela koja su sve vreme na jelovniku.',
     ),
     el(
@@ -285,7 +287,7 @@ const menuSource = ({ place, menu }: Known): (Node | string)[] =>
           : '',
         ` · provereno ${dateText(menu.checked)}`,
       ]
-    : [`sa fotografije jelovnika od ${dateText(menu.checked)}`];
+    : [`sa ${place.receipt ? 'računa' : 'fotografije jelovnika'} od ${dateText(menu.checked)}`];
 
 const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   const menu = await loadMenu(site.read, place.slug);
@@ -330,6 +332,9 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
     el('p', {}, el('a', { href: './' }, '← Sva mesta')),
     el('h1', {}, place.name),
     el('p', { class: 'muted' }, `${place.address} · `, ...menuSource(known)),
+    ...('receipt' in place
+      ? [el('p', { class: 'muted' }, 'Ovo nije ceo jelovnik, već samo jela sa računa.')]
+      : []),
     // The linked menu shows other prices, so say why.
     ...(!('url' in place) || place.pickup_discount === undefined
       ? []

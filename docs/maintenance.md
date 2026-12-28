@@ -38,7 +38,7 @@ An issue about a menu closes by itself once the menu is saved again. On your own
 | --- | --- |
 | `copies` | The copies of the menu that showed a change, oldest first |
 | `copies[].date` | The day of that copy |
-| `copies[].origin` | `site`: read by the weekly check. `archive`: an older copy, listed in [older-copies.csv](older-copies.csv). `photo`: a photo of the menu, [entered by hand](adding-a-place.md#prices-from-a-photo) |
+| `copies[].origin` | `site`: read by the weekly check. `archive`: an older copy, listed in [older-copies.csv](older-copies.csv). `photo`: a photo of the menu or of a receipt, [entered by hand](adding-a-place.md#prices-from-a-photo) |
 | `copies[].edited` | The day the menu says it was changed, if that can be trusted |
 | `copies[].last_seen` | The last day the same version was still found. The next change happened after it |
 | `items` | The dishes and drinks |

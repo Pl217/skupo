@@ -47,7 +47,8 @@ right settings.
 | `name`, `address` | Always | What visitors see |
 | `url` | Unless it has `photos` | The menu's https address |
 | `reader` | Unless it has `photos` | The [layout](#readers) of the menu |
-| `photos` | Today's menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name` and `address` goes with it, see [below](#a-place-known-only-from-photos) |
+| `photos` | Today's menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name`, `address` and `receipt` goes with it, see [below](#a-place-known-only-from-photos) |
+| `receipt` | The photos show receipts, not a menu | `true`, together with `photos`. Visitors see that this is not the whole menu |
 | `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
 
 ## Finding the menu
@@ -236,6 +237,10 @@ weight, so 350 for 100 g and 5900 for 1 kg can follow each other. The copies get
 With a newer photo, add its day to `copies`, and to `history` where a price changed. A dish that it
 no longer shows gets that day as `gone`, but only when the photo shows the whole menu. If nothing
 changed, only `last_seen` of the last copy moves to that day.
+
+A receipt works the same way, with `receipt` in `data/places.json`. It shows only what somebody
+ordered, so a dish that a newer one does not have is not `gone`. Enter the price of one piece, write
+out what the receipt shortens, and leave out sections. Never record the receipt's numbers or its code.
 
 ## Older copies
 

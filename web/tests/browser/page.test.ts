@@ -397,6 +397,24 @@ test('a place known only from photos says so, and claims nothing about the time 
   ]);
 });
 
+test('a place known only from a receipt says so, and that this is not the whole menu', async () => {
+  const places = [
+    { slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true, receipt: true },
+  ];
+  const readReceipt: ReadJson = (path) => Promise.resolve(path === 'places.json' ? places : izvor);
+
+  const fresh = await open('?m=izvor', readReceipt);
+  expect(all(fresh, 'main > .muted')).toEqual([
+    'Ulica 1 · sa računa od 1. januara 2024.',
+    'Ovo nije ceo jelovnik, već samo jela sa računa.',
+  ]);
+
+  const aging = await open('?m=izvor', readReceipt, '2024-08-01');
+  expect(all(aging, '.aging')).toEqual([
+    'Jelovnik je sa računa od 1. januara 2024. Cene su možda veće.',
+  ]);
+});
+
 test('a newer photo with the same prices proves them again', async () => {
   const places = [{ slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true }];
   const openWith = (copy: object): Promise<HTMLElement> => {
