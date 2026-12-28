@@ -35,6 +35,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [ChaIRSKI](https://pl217.github.io/skupo/?m=chairski) | Own site | Web page | Its web shop promises prices 15% lower than elsewhere: Wolt is typically 15% higher, so these are taken as dine-in. In the older copies of 2024, some sections come from up to a year and a half earlier, as archive.org has nothing closer. |
 | [Crna ovca](https://pl217.github.io/skupo/?m=crna-ovca) | Own site | Web page | Ice cream. The shop at Nikole Pašića 35. One price list for all its shops in Serbia, and only its copies since June 2026 name Niš. Chocolates and packed sweets are left out. |
 | [Čairska kafana](https://pl217.github.io/skupo/?m=cairska-kafana) | Own site | Picture | One older copy comes from niskimeni.rs. |
+| [Dagi Plus](https://pl217.github.io/skupo/?m=dagi-plus) | Photo | Picture | The restaurant, not its grill in Knjaževačka. Its site, dagiplus.rs, has no prices now. The prices of 2019 to 2022 are from copies of its old menu page, which says from March 2023 on that they are not valid. Many were for 100 g or half a kilo, and are now for a kilo. In 2019 it gave no weight for each salad, only that most portions are 200 g, so that was taken where nothing newer said otherwise. What that page called Dimljeno meso and Sarmica vinov list continues as today's Dimljena vešalica and Sarma u vinovom listu. Left out of the old page: flatbread, cornbread and pie, whose prices there look wrong, and the breaded pepper, whose portion is not clear. Left out of the photo: Rolovana prasetina, whose price is half covered. Drinks were not photographed. |
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
 | [Devetka](https://pl217.github.io/skupo/?m=devetka) | Photo | Picture | Fast food. A photo of the menu at the restaurant from June 2026. Eight dishes have a price in flatbread and one as a meal, so these are on the site twice. |
 | [Domaćin](https://pl217.github.io/skupo/?m=domacin) | niskimeni.rs | PDF | Domaćin 2 in Knjaževačka. It has five shops, and only this one has a price list. Do not use kudanaklopu.com, where the prices may be those of Glovo. |
@@ -157,7 +158,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Čiča Diča | No prices | |
 | Coda | Delivery prices | kudanaklopu.com has a copy from Wolt, with a section "Wolt Specials" |
 | Da Mu Zhi | Site does not work | damuzhi.rs does not open. A copy on archive.org from December 2024 has only fifteen dishes. The list on kudanaklopu.com is older still: its prices are lower than in that copy |
-| Dagi Plus | Old prices | Its own site names dishes without prices. An archived copy from 2019 has them |
 | Dijalog | Old prices | A picture from November 2024. Not known whether it is still open |
 | Distrikt Kafe | Delivery prices | kudanaklopu.com has a copy from Wolt: most descriptions are the same word for word |
 | Dominus | Delivery prices | kudanaklopu.com has the prices of Wolt |

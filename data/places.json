@@ -6592,5 +6592,11 @@
     "name": "Devetka",
     "address": "Knjaževačka 62",
     "photos": true
+  },
+  {
+    "slug": "dagi-plus",
+    "name": "Dagi Plus",
+    "address": "Radmile Kovačević 3",
+    "photos": true
   }
 ]

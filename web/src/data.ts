@@ -109,7 +109,7 @@ const About = {
   address: z.string(),
 };
 
-/** A place whose menu was only photographed, so there is nothing to link to or to check. */
+/** A place whose menu today is known only from photos: there is nothing to link to or to check. */
 const PhotoPlace = z.strictObject({ ...About, photos: z.literal(true) });
 
 const ReadPlace = z.strictObject({

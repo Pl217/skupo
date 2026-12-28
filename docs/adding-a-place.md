@@ -47,7 +47,7 @@ right settings.
 | `name`, `address` | Always | What visitors see |
 | `url` | Unless it has `photos` | The menu's https address |
 | `reader` | Unless it has `photos` | The [layout](#readers) of the menu |
-| `photos` | The menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name` and `address` goes with it, see [below](#a-place-known-only-from-photos) |
+| `photos` | Today's menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name` and `address` goes with it, see [below](#a-place-known-only-from-photos) |
 | `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
 
 ## Finding the menu
@@ -222,11 +222,16 @@ where it was taken.
 ### A place known only from photos
 
 1. Add its `slug`, `name`, `address` and `photos` to `data/places.json`.
-2. Create its file in `data/menus/`, with the day of the photo as the only copy, and every dish from
+2. Create its file in `data/menus/`, with the day of the photo as the last copy, and every dish from
    it. The dishes get no `photo`: the page already says that all of them come from one. Pizzas of
    several sizes are separate dishes, such as `Kapričoza 32 cm`.
 3. Compare every price with the photo, and add a row to [places.md](places.md) with `Photo` as the
    source.
+
+When archive.org has older menus of the place with prices, enter those by hand too, as copies with the
+origin `archive` from before the photo. Always enter the portion: the site compares prices by
+weight, so 350 for 100 g and 5900 for 1 kg can follow each other. The copies get rows in
+[older-copies.csv](older-copies.csv), with `no` in the last column.
 
 With a newer photo, add its day to `copies`, and to `history` where a price changed. A dish that it
 no longer shows gets that day as `gone`, but only when the photo shows the whole menu. If nothing
