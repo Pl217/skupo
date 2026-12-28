@@ -48,9 +48,19 @@ def test_every_place_on_the_site_has_a_row() -> None:
     listed = {row[0]: row[1] for row in rows}
     assert len(listed) == len(rows)
     assert listed == {
-        f"[{place['name']}]({_SITE}{place['slug']})": place.get("source", "Own site")
+        f"[{place['name']}]({_SITE}{place['slug']})": "Photo"
+        if place.get("photos")
+        else place.get("source", "Own site")
         for place in _PLACES
     }
+
+
+def test_a_place_with_photos_has_no_other_copies() -> None:
+    photographed = [place["slug"] for place in _PLACES if place.get("photos")]
+    assert photographed
+    for slug in photographed:
+        menu = json.loads((_ROOT / f"data/menus/{slug}.json").read_text("utf-8"))
+        assert {copy["origin"] for copy in menu["copies"]} == {"photo"}
 
 
 def test_a_place_is_in_one_list_only() -> None:

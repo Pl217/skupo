@@ -6,7 +6,7 @@ they are is in [decisions.md](decisions.md), and what to know about each source 
 
 | List | What it means |
 | --- | --- |
-| [On the site](#on-the-site) | The menu is checked every week |
+| [On the site](#on-the-site) | The menu is checked every week, unless it is known only from a photo |
 | [Left out](#left-out) | Looked at, and there is a reason not to add it, or not to add it yet |
 | [Not looked at yet](#not-looked-at-yet) | Only the name is known, and nobody has searched for a menu |
 
@@ -77,6 +77,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Orač](https://pl217.github.io/skupo/?m=orac) | Own site | Web page | |
 | [Pečenjara Dejan](https://pl217.github.io/skupo/?m=pecenjara-dejan) | Own site | Web page | In Donji Matejevac. Roast meat by the kilo. The menu also has the price of roasting or frying what a guest brings. |
 | [Pizza Mario](https://pl217.github.io/skupo/?m=pizza-mario) | Own site | Picture | In Gornje Međurovo. The PDF has only shapes and no text. One pizza that is left out everywhere is skipped with `areas`, and the sweet pizza has a range of prices, so it is not read. A company register says that the business is suspended since November 2026, but it is open. |
+| [Pizza Big G](https://pl217.github.io/skupo/?m=big-g) | Photo | Picture | On Wolt too, where its address comes from. Its own site was taken over, see [sources.md](sources.md#addresses-to-leave-alone). The photo of the menu at the restaurant is from April 2026. The pizzas by the metre came with a free 2 l Pepsi. The photo is cut below the sandwiches, so more of the menu may be missing. |
 | [Pleasure](https://pl217.github.io/skupo/?m=pleasure) | Own site | Web page | Not to be confused with Pleasure Čair. |
 | [Pleasure Čair](https://pl217.github.io/skupo/?m=pleasure-cair) | Own site | Picture | Not to be confused with Pleasure in the center. |
 | [Pod sač](https://pl217.github.io/skupo/?m=pod-sac) | kudanaklopu.com | Web page | Meat baked under the sač. The hosting of its own site, podsac.rs, is suspended. The older copies are of that site, and the last one has the same prices as today's menu, so they are those of the restaurant. Today's menu has no pork and beef by the kilo, and gives the meat in a box as its portion, so portions in that section are left out. |
@@ -142,7 +143,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Beermingham | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Beli bagrem | Old prices | kudanaklopu.com has those of April 2024. belibagrem.rs is an unrelated blog |
 | Berta | No prices | On niskimeni.rs without a price list |
-| Big G Pizza | No prices | Its own address was taken over, see [sources.md](sources.md#addresses-to-leave-alone). It is on Wolt |
 | Big Mama | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Biser | No prices | Two places with this name on kudanaklopu.com, both without prices |
 | Boem 018 | No prices | Only PoštoPiće has its menu, see [sources.md](sources.md#the-helper-sites) |

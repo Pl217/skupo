@@ -6574,5 +6574,11 @@
       "KFC 30% popust": "prices",
       "50% na drugu koficu": "prices"
     }
+  },
+  {
+    "slug": "big-g",
+    "name": "Pizza Big G",
+    "address": "Knjaževačka 72",
+    "photos": true
   }
 ]
