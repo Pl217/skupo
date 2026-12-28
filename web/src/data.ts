@@ -103,10 +103,17 @@ const Menu = z
   });
 export type Menu = z.infer<typeof Menu>;
 
-const Place = z.strictObject({
+const About = {
   slug: z.string().regex(/^[a-z0-9-]+$/u),
   name: z.string(),
   address: z.string(),
+};
+
+/** A place whose menu was only photographed, so there is nothing to link to or to check. */
+const PhotoPlace = z.strictObject({ ...About, photos: z.literal(true) });
+
+const ReadPlace = z.strictObject({
+  ...About,
   url: z.url({ protocol: /^https$/u }),
   source: z.string().optional(),
   shown_at: z.url({ protocol: /^https$/u }).optional(),
@@ -150,6 +157,7 @@ const Place = z.strictObject({
   lowest_price: z.int().positive().optional(),
   pickup_discount: z.int().positive().max(99).optional(),
 });
+const Place = z.union([ReadPlace, PhotoPlace]);
 export type Place = z.infer<typeof Place>;
 
 /** Reads a JSON file of the site, given its path from the site's root. */

@@ -15,6 +15,7 @@ _PLACE = {"slug": "a", "name": "A", "address": "Ulica 1", "url": "https://a.rs",
 def test_load_places(tmp_path: Path) -> None:
     rows = [
         _PLACE,
+        {"slug": "c", "name": "C", "address": "Ulica 1", "photos": True},  # nothing to download
         {
             **_PLACE,
             "slug": "b",

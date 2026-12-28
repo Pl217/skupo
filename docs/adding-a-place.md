@@ -45,8 +45,9 @@ right settings.
 | --- | --- | --- |
 | `slug` | Always | The name in links and file names |
 | `name`, `address` | Always | What visitors see |
-| `url` | Always | The menu's https address |
-| `reader` | Always | The [layout](#readers) of the menu |
+| `url` | Unless it has `photos` | The menu's https address |
+| `reader` | Unless it has `photos` | The [layout](#readers) of the menu |
+| `photos` | The menu is known only from photos | `true`. The weekly check leaves the place out, and visitors see the date of the photo. No setting but `slug`, `name` and `address` goes with it, see [below](#a-place-known-only-from-photos) |
 | `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
 
 ## Finding the menu
@@ -217,6 +218,19 @@ them in the place's file in `data/menus/`:
 The weekly check does not mark such a dish as gone. When the menu it reads gets the dish, `photo` goes
 away and the dish is followed like any other. Keep the photo itself out of git: it can show people and
 where it was taken.
+
+### A place known only from photos
+
+1. Add its `slug`, `name`, `address` and `photos` to `data/places.json`.
+2. Create its file in `data/menus/`, with the day of the photo as the only copy, and every dish from
+   it. The dishes get no `photo`: the page already says that all of them come from one. Pizzas of
+   several sizes are separate dishes, such as `Kapričoza 32 cm`.
+3. Compare every price with the photo, and add a row to [places.md](places.md) with `Photo` as the
+   source.
+
+With a newer photo, add its day to `copies`, and to `history` where a price changed. A dish that it
+no longer shows gets that day as `gone`, but only when the photo shows the whole menu. If nothing
+changed, only `last_seen` of the last copy moves to that day.
 
 ## Older copies
 

@@ -368,6 +368,62 @@ test('a menu older than six months has a warning, louder after a year', async ()
   ]);
 });
 
+test('a place known only from photos says so, and claims nothing about the time after them', async () => {
+  const places = [{ slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true }];
+  const readPhotos: ReadJson = (path) =>
+    Promise.resolve(path === 'places.json' ? places : { ...izvor, items: [izvor.items[2]] });
+
+  const fresh = await open('?m=izvor', readPhotos, '2024-02-01');
+  expect(all(fresh, 'main > .muted')).toEqual([
+    'Ulica 1 · sa fotografije jelovnika od 1. januara 2024.',
+  ]);
+  expect(all(fresh, '.dish .about')).toEqual(['+100% od januara 2020. do januara 2024.']);
+  expect(all(fresh, '.aging, .outdated')).toEqual([]);
+
+  const aging = await open('?m=izvor', readPhotos, '2024-08-01');
+  expect(all(aging, '.aging')).toEqual([
+    'Jelovnik je sa fotografije od 1. januara 2024. Cene su možda veće.',
+  ]);
+
+  const outdated = await open('?m=izvor', readPhotos, '2025-08-01');
+  expect(all(outdated, '.outdated')).toEqual([
+    'Zastareo jelovnik: sa fotografije od 1. januara 2024. Cene su verovatno veće.',
+  ]);
+
+  const found = await open('', readPhotos, '2024-02-01');
+  search(found, 'cevapi');
+  expect(all(found, '.dish .about')).toEqual([
+    'Izvor, jelovnik iz januara 2024.+100% od januara 2020. do januara 2024.',
+  ]);
+});
+
+test('a newer photo with the same prices proves them again', async () => {
+  const places = [{ slug: 'izvor', name: 'Izvor', address: 'Ulica 1', photos: true }];
+  const openWith = (copy: object): Promise<HTMLElement> => {
+    const menu = {
+      copies: [{ date: end, origin: 'photo', ...copy }],
+      items: [{ ...izvor.items[1], history: [{ date: end, price: 500 }] }],
+    };
+    return open(
+      '?m=izvor',
+      (path) => Promise.resolve(path === 'places.json' ? places : menu),
+      '2025-02-01',
+    );
+  };
+
+  const once = await openWith({});
+  expect(all(once, '.change')).toEqual(['Prve cene su od 1. januara 2024.']);
+  expect(all(once, '.outdated')).toHaveLength(1);
+
+  const root = await openWith({ last_seen: '2025-01-01' });
+
+  expect(all(root, 'main > .muted')).toEqual([
+    'Ulica 1 · sa fotografije jelovnika od 1. januara 2025.',
+  ]);
+  expect(all(root, '.aging, .outdated')).toEqual([]);
+  expect(all(root, '.dish .about')).toEqual(['ista cena od januara 2024. do januara 2025.']);
+});
+
 test('the list and the search say which menus are old', async () => {
   const aging = await open('', read, '2024-08-01');
   expect(all(aging, '.card .aging')).toHaveLength(2);

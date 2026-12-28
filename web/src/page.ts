@@ -1,4 +1,4 @@
-import { ageOf } from './age.ts';
+import { type Age, ageOf } from './age.ts';
 import { trendChart } from './chart.ts';
 import { type Item, loadMenu, loadPlaces, type Menu, type Place, type ReadJson } from './data.ts';
 import { dishRow, itemChange } from './dish.ts';
@@ -30,25 +30,38 @@ const drinksSwitch = (storage: Storage | null, onChange: () => void) => {
   return { box, label: el('label', { class: 'switch' }, box, 'Sakrij pića') };
 };
 
-/** The day an old menu's prices are from; they say nothing about the time after it. */
-const oldSince = (menu: Menu, today: string): string | undefined =>
-  ageOf(menu, today) === 'fresh' ? undefined : menu.changed;
+/**
+ * The last day the prices surely applied. A photo proves its prices, but a site can go on showing
+ * an old menu, so there only the last change counts.
+ */
+const provenOn = ({ place, menu }: Known): string => ('url' in place ? menu.changed : menu.checked);
+
+const age = (known: Known, today: string): Age => ageOf({ changed: provenOn(known) }, today);
+
+/**
+ * The day the prices are from, when they say nothing about the time after it: those of an old menu,
+ * and of a place known only from photos, which nobody checks every week.
+ */
+const oldSince = (known: Known, today: string): string | undefined =>
+  'url' in known.place && age(known, today) === 'fresh' ? undefined : provenOn(known);
 
 /** Warns that a menu has not changed for over six months, and louder when for over a year. */
-const ageWarning = (menu: Menu, today: string): Node[] => {
-  const age = ageOf(menu, today);
-  if (age === 'fresh') {
+const ageWarning = (known: Known, today: string): Node[] => {
+  const howOld = age(known, today);
+  if (howOld === 'fresh') {
     return [];
   }
-  const unchanged = `nije menjan od ${dateText(menu.changed)}`;
-  return age === 'aging'
-    ? [el('p', { class: 'aging' }, `Jelovnik ${unchanged} Cene su možda veće.`)]
+  const day = dateText(provenOn(known));
+  const [is, since] =
+    'url' in known.place ? ['', `nije menjan od ${day}`] : ['je ', `sa fotografije od ${day}`];
+  return howOld === 'aging'
+    ? [el('p', { class: 'aging' }, `Jelovnik ${is}${since} Cene su možda veće.`)]
     : [
         el(
           'p',
           { class: 'outdated' },
           el('strong', {}, 'Zastareo jelovnik: '),
-          `${unchanged} Cene su verovatno veće.`,
+          `${since} Cene su verovatno veće.`,
         ),
       ];
 };
@@ -57,29 +70,33 @@ const ageWarning = (menu: Menu, today: string): Node[] => {
  * The days to show in a trend: each change, and the last check, when the prices still applied.
  * An old menu is still there at the last check, but maybe not its prices.
  */
-const trendDays = (menu: Menu, today: string): Menu['copies'] =>
-  oldSince(menu, today) !== undefined || menu.copies.some(({ date }) => date === menu.checked)
-    ? menu.copies
-    : [...menu.copies, { date: menu.checked }];
+const trendDays = (known: Known, today: string): Menu['copies'] => {
+  const { copies, checked } = known.menu;
+  const until = oldSince(known, today) ?? checked;
+  return until !== checked || copies.some(({ date }) => date === checked)
+    ? copies
+    : [...copies, { date: checked }];
+};
 
-const trendOf = (menu: Menu, kind: Item['kind'], today: string): TrendPoint[] =>
+const trendOf = (known: Known, kind: Item['kind'], today: string): TrendPoint[] =>
   trend(
-    trendDays(menu, today),
-    menu.items.filter((item) => item.kind === kind),
+    trendDays(known, today),
+    known.menu.items.filter((item) => item.kind === kind),
   );
 
 /** "+106% od juna 2018., prosečno +9% godišnje" for food, and a smaller line for drinks. */
-const summary = (menu: Menu, hideDrinks: boolean, today: string): Node[] => {
-  const start = menu.copies[0].date;
-  const food = trendOf(menu, 'food', today).at(-1);
+const summary = (known: Known, hideDrinks: boolean, today: string): Node[] => {
+  const start = known.menu.copies[0].date;
+  const food = trendOf(known, 'food', today).at(-1);
   const short = food === undefined || yearOf(food.date) - yearOf(start) < SHORTEST_TREND;
   if (food === undefined || (short && food.change === 0)) {
-    return [el('p', { class: 'change' }, `Cene se prate od ${dateText(start)}`)];
+    const words = 'url' in known.place ? 'Cene se prate od' : 'Prve cene su od';
+    return [el('p', { class: 'change' }, `${words} ${dateText(start)}`)];
   }
   const rate = short
     ? ''
     : `, prosečno ${percentText(perYear(food.change, start, food.date))} godišnje`;
-  const end = oldSince(menu, today) === undefined ? '' : ` do ${monthText(food.date)}`;
+  const end = oldSince(known, today) === undefined ? '' : ` do ${monthText(food.date)}`;
   const main = el(
     'p',
     { class: 'change' },
@@ -87,27 +104,29 @@ const summary = (menu: Menu, hideDrinks: boolean, today: string): Node[] => {
     el('b', {}, percentText(food.change)),
     ` od ${monthText(start)}${end}${rate}`,
   );
-  const drinks = trendOf(menu, 'drink', today).at(-1);
+  const drinks = trendOf(known, 'drink', today).at(-1);
   return hideDrinks || drinks === undefined
     ? [main]
     : [main, el('p', { class: 'muted' }, `Pića ${percentText(drinks.change)}`)];
 };
 
-const card = ({ place, menu }: Known, hideDrinks: boolean, today: string): HTMLLIElement =>
+const card = (known: Known, hideDrinks: boolean, today: string): HTMLLIElement =>
   el(
     'li',
     { class: 'card' },
-    el('h2', {}, el('a', { href: `?m=${place.slug}` }, place.name)),
-    el('p', { class: 'muted' }, place.address),
-    ...summary(menu, hideDrinks, today),
-    ...ageWarning(menu, today),
+    el('h2', {}, el('a', { href: `?m=${known.place.slug}` }, known.place.name)),
+    el('p', { class: 'muted' }, known.place.address),
+    ...summary(known, hideDrinks, today),
+    ...ageWarning(known, today),
   );
 
 /** Where a dish found by a search is served, and how old that menu is when that matters. */
-const foundAt = ({ place, menu }: Known, today: string): string =>
-  ageOf(menu, today) === 'fresh'
-    ? place.name
-    : `${place.name}, jelovnik iz ${monthText(menu.changed)}`;
+const foundAt = (known: Known, today: string): string => {
+  const day = oldSince(known, today);
+  return day === undefined
+    ? known.place.name
+    : `${known.place.name}, jelovnik iz ${monthText(day)}`;
+};
 
 const results = (
   known: readonly Known[],
@@ -130,7 +149,7 @@ const results = (
   const rows = found
     .slice(0, MOST_RESULTS)
     .map(({ item, ...one }) =>
-      dishRow(item, { note: foundAt(one, today), until: oldSince(one.menu, today) }),
+      dishRow(item, { note: foundAt(one, today), until: oldSince(one, today) }),
     );
   return [el('p', { class: 'muted' }, count), el('ul', { class: 'dishes' }, ...rows)];
 };
@@ -164,7 +183,7 @@ const homePage = async (places: readonly Place[], site: Site): Promise<Node[]> =
       'p',
       { class: 'lead' },
       'Cene iz jelovnika restorana, sada i ranije: sa njihovih sajtova, a gde ih nema, ',
-      'sa niskimeni.rs i kudanaklopu.com. ',
+      'sa niskimeni.rs, kudanaklopu.com ili fotografija jelovnika. ',
       'Procenat je tipična promena cene jela koja su sve vreme na jelovniku.',
     ),
     el(
@@ -214,9 +233,9 @@ const contents = (sections: readonly Section[]): Node[] => {
   return [el('nav', { 'aria-label': 'Delovi jelovnika' }, el('ul', {}, ...links))];
 };
 
-const trendSection = (menu: Menu, today: string): Node[] => {
-  const points = trendOf(menu, 'food', today);
-  const changes = points.filter(({ date }) => menu.copies.some((copy) => copy.date === date));
+const trendSection = (known: Known, today: string): Node[] => {
+  const points = trendOf(known, 'food', today);
+  const changes = points.filter(({ date }) => known.menu.copies.some((copy) => copy.date === date));
   if (changes.length < 2) {
     return [];
   }
@@ -251,9 +270,27 @@ const trendSection = (menu: Menu, today: string): Node[] => {
   ];
 };
 
+/** Where the menu is from, and when it was last looked at. */
+const menuSource = ({ place, menu }: Known): (Node | string)[] =>
+  'url' in place
+    ? [
+        el(
+          'a',
+          { href: place.shown_at ?? place.url, rel: 'noreferrer' },
+          `jelovnik na sajtu ${place.source ?? 'restorana'}`,
+        ),
+        // Another site may still have an old menu, so say how old it is.
+        place.source !== undefined && menu.edited !== undefined
+          ? ` od ${dateText(menu.edited)}`
+          : '',
+        ` · provereno ${dateText(menu.checked)}`,
+      ]
+    : [`sa fotografije jelovnika od ${dateText(menu.checked)}`];
+
 const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   const menu = await loadMenu(site.read, place.slug);
-  const until = oldSince(menu, site.today);
+  const known = { place, menu };
+  const until = oldSince(known, site.today);
   const list = el('div');
   const order = el(
     'select',
@@ -274,8 +311,8 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
         : [...sectionsOf(current, 'food'), ...sectionsOf(current, 'drink')];
     const gone = items.filter((item) => item.gone !== undefined);
     list.replaceChildren(
-      ...summary(menu, drinks.box.checked, site.today),
-      ...trendSection(menu, site.today),
+      ...summary(known, drinks.box.checked, site.today),
+      ...trendSection(known, site.today),
       ...contents(sections),
       ...sectionList(sections, menu.copies, until),
       ...(gone.length === 0
@@ -292,21 +329,9 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
   return [
     el('p', {}, el('a', { href: './' }, '← Sva mesta')),
     el('h1', {}, place.name),
-    el(
-      'p',
-      { class: 'muted' },
-      `${place.address} · `,
-      el(
-        'a',
-        { href: place.shown_at ?? place.url, rel: 'noreferrer' },
-        `jelovnik na sajtu ${place.source ?? 'restorana'}`,
-      ),
-      // Another site may still have an old menu, so say how old it is.
-      place.source !== undefined && menu.edited !== undefined ? ` od ${dateText(menu.edited)}` : '',
-      ` · provereno ${dateText(menu.checked)}`,
-    ),
+    el('p', { class: 'muted' }, `${place.address} · `, ...menuSource(known)),
     // The linked menu shows other prices, so say why.
-    ...(place.pickup_discount === undefined
+    ...(!('url' in place) || place.pickup_discount === undefined
       ? []
       : [
           el(
@@ -315,7 +340,7 @@ const placePage = async (place: Place, site: Site): Promise<Node[]> => {
             `Mesto nema stolove, pa su ovo cene za lično preuzimanje: ${String(place.pickup_discount)}% niže nego na jelovniku.`,
           ),
         ]),
-    ...ageWarning(menu, site.today),
+    ...ageWarning(known, site.today),
     el('div', { class: 'controls' }, el('label', {}, 'Redosled ', order), drinks.label),
     list,
   ];

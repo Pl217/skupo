@@ -81,6 +81,16 @@ def test_check_only_the_named_place(data: Path, web: dict[str, bytes]) -> None:
     assert _run(data, "check", "a") == 0
 
 
+def test_a_place_without_a_menu_to_download_is_refused(
+    data: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for arguments in (["check", "a", "photographed"], ["try", "photographed"]):
+        with pytest.raises(SystemExit):
+            _run(data, *arguments)
+
+        assert "no menu to download for photographed" in capsys.readouterr().err
+
+
 def test_a_suspicious_copy_is_saved_only_when_trusted(
     data: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

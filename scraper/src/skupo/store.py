@@ -183,10 +183,10 @@ def _names_by_section(row: dict[object, object]) -> Names:
 
 
 def load_places(data: Path) -> dict[str, Place]:
-    """Read the list of restaurants.
+    """Read the list of restaurants whose menus can be downloaded.
 
     Returns:
-        The places by slug.
+        The places by slug, without those with `photos`: their prices are entered by hand.
     """
     rows = _rows(json.loads((data / "places.json").read_text("utf-8")))
     places = [
@@ -223,6 +223,7 @@ def load_places(data: Path) -> dict[str, Place]:
             renamed=_names(row, "renamed") or {},
         )
         for row in rows
+        if row.get("photos") is not True
     ]
     return {place.slug: place for place in places}
 

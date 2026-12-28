@@ -204,6 +204,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     options = parser.parse_args(arguments)
 
     places = load_places(options.data)
+    asked = options.slug if options.command == "check" else [options.slug]
+    if unknown := sorted(set(asked) - places.keys()):
+        parser.error(f"no menu to download for {', '.join(unknown)}")
     report = Report()
     if options.command == "check":
         chosen = [places[slug] for slug in options.slug or places]

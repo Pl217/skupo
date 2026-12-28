@@ -14,7 +14,8 @@ and shows how much each dish and the typical dish went up.
    can look.
 3. The website is built again and published.
 
-Older prices come from copies of the same menus on archive.org.
+Older prices come from copies of the same menus on archive.org. Some come from photos of printed
+menus and are entered by hand.
 
 ## What is where
 

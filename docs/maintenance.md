@@ -46,7 +46,7 @@ An issue about a menu closes by itself once the menu is saved again. On your own
 | `items[].name`, `section`, `kind` | What visitors see, and `food` or `drink` |
 | `items[].history` | Each `price` in dinars, with its portion (`size`) and the `date` it applies from |
 | `items[].gone` | The first copy that no longer had it |
-| `items[].photo` | The day of the photo that shows it, when the menu that the weekly check reads does not have it |
+| `items[].photo` | The day of the photo that shows it, when the menu that the weekly check reads does not have it. Not used for [a place known only from photos](adding-a-place.md#a-place-known-only-from-photos) |
 
 ## Updating Playwright by hand
 

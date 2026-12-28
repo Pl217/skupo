@@ -47,6 +47,7 @@ test('reads a menu with its sizes', async () => {
 test.each([
   ['an unknown field', { ...place, adress: 'Ulica 1' }],
   ['a link that is not https', { ...place, url: 'javascript:alert(1)' }],
+  ['photos and a link', { ...place, photos: true }],
   ['a slug that is a path', { ...place, slug: '../secret' }],
 ])('rejects a place with %s', async (_, wrong) => {
   await expect(loadPlaces(files({ 'places.json': [wrong] }))).rejects.toThrow();

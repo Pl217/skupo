@@ -34,6 +34,7 @@ rules were applied to are in [places.md](places.md).
 | No AI in the scraper: only rules and text recognition (Tesseract) | The same menu must always give the same prices, and every rule can be tested |
 | A menu that looks wrong is not saved; it opens a GitHub issue | A person has to look, and the other menus go on |
 | Prices from photos of a menu are entered by hand, and only photos that the project's owner gives, with their date | Every photo is different, so the scraper would need new settings for each. The weekly check leaves these dishes alone, and visitors see that they come from a photo |
+| A place whose menu is found nowhere online may be known only from such a photo | It is what guests pay, and visitors see the date of the photo instead of a link |
 | Drinks are read too | It is easier than leaving them out, and visitors can hide them |
 | What the project's owner does not want on the site is left out everywhere, by a fingerprint of its name in [names.py](../scraper/src/skupo/names.py) | Otherwise the next check would add it again. The fingerprint does not show what it is |
 | Prices under 50 dinars are ignored, unless somebody checked them (`lowest_price`) | Mostly a digit is missing, but some sauces and slices of bread do cost 30 or 40 |
