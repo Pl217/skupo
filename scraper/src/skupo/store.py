@@ -35,6 +35,7 @@ class Place:
     `lowest_price` is the lowest one that is not taken for a misread one.
     `pickup_discount` is what the menu of a place without dine-in takes off for pickup, in percent.
     `dated` tells that the menu says truthfully when it was last edited.
+    `refuses_github` tells that the site does not show its menu to GitHub's servers.
     """
 
     slug: str
@@ -49,6 +50,7 @@ class Place:
     page_titles: Sequence[str] = ()
     script_part: tuple[str, str] | None = None
     dated: bool = False
+    refuses_github: bool = False
     columns: Sequence[tuple[float, float]] = ()
     script: str | None = None
     areas: Sequence[Area] = ()
@@ -214,6 +216,7 @@ def load_places(data: Path) -> dict[str, Place]:
             page_titles=_texts(row, "page_titles"),
             script_part=_pair(row, "script_part"),
             dated=row.get("dated") is True,
+            refuses_github=row.get("refuses_github") is True,
             columns=_spans(row, "columns") if "columns" in row else (),
             script=_optional(row, "script"),
             areas=tuple(area for part in _list(row, "areas") for area in _areas(part)),

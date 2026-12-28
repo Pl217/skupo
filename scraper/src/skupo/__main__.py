@@ -189,7 +189,14 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument("--trust", action="store_true", help="save even if the menu looks wrong")
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="download menus and note new prices")
-    check.add_argument("slug", nargs="*", help="places to check; all when left out")
+    check.add_argument(
+        "slug", nargs="*", help="places to check; when left out, all that do not refuse GitHub"
+    )
+    check.add_argument(
+        "--refusing",
+        action="store_true",
+        help="when no places are named, check only those that refuse GitHub",
+    )
     check.add_argument("--report", type=Path, help="write the GitHub issues to open to this file")
     saved = commands.add_parser("import", help="add a saved copy; oldest copies first")
     saved.add_argument("slug")
@@ -209,7 +216,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
         parser.error(f"no menu to download for {', '.join(unknown)}")
     report = Report()
     if options.command == "check":
-        chosen = [places[slug] for slug in options.slug or places]
+        chosen = [places[slug] for slug in options.slug] or [
+            place for place in places.values() if place.refuses_github == options.refusing
+        ]
         result = _check(options.data, chosen, trust=options.trust, report=report)
         if options.report:
             report.write(options.report)

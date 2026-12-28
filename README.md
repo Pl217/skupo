@@ -7,8 +7,9 @@ and shows how much each dish and the typical dish went up.
 
 ## How it works
 
-1. Every Monday a program downloads all menus and reads the prices. It uses fixed rules and text
-   recognition, no AI.
+1. Every Monday a program downloads the menus and reads the prices. It uses fixed rules and text
+   recognition, no AI. Menus of [sites that refuse GitHub](docs/maintenance.md#sites-that-refuse-github)
+   are checked by hand.
 2. A menu with changes is saved. One that looks wrong, for example with half of its dishes missing,
    is held back and gets a [GitHub issue](https://github.com/Pl217/skupo/issues), so that a person
    can look.
@@ -47,7 +48,8 @@ git config core.hooksPath .githooks
 | Task | Command |
 | --- | --- |
 | See the website at <http://localhost:5173/> | `docker compose run --rm -p 127.0.0.1:5173:5173 tools-ts pnpm run dev` |
-| Check all menus for new prices | `docker compose run --rm tools-py python -m skupo check` |
+| Check the menus for new prices | `docker compose run --rm tools-py python -m skupo check` |
+| Check the menus of [sites that refuse GitHub](docs/maintenance.md#sites-that-refuse-github) | `docker compose run --rm tools-py python -m skupo check --refusing` |
 | Check one menu | `docker compose run --rm tools-py python -m skupo check izvor` |
 | See how a menu is read, without saving it | `docker compose run --rm tools-py python -m skupo try izvor` |
 | Test the scraper | `docker compose run --rm tools-py sh ../standards/python/check.sh` |

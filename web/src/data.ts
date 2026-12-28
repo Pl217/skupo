@@ -124,6 +124,7 @@ const PhotoPlace = z.strictObject({
 const ReadPlace = z.strictObject({
   ...About,
   url: z.url({ protocol: /^https$/u }),
+  refuses_github: z.literal(true).optional(),
   source: z.string().optional(),
   shown_at: z.url({ protocol: /^https$/u }).optional(),
   links: z.array(z.string()).optional(),

@@ -6,7 +6,7 @@ What runs by itself, and what a person has to do now and then.
 
 | Workflow on GitHub | When | What it does |
 | --- | --- | --- |
-| `update` | Every Monday morning | Checks all menus, commits new prices to `master`, publishes the website and opens or closes issues |
+| `update` | Every Monday morning | Checks all menus but those of [sites that refuse GitHub](#sites-that-refuse-github), commits new prices to `master`, publishes the website and opens or closes issues |
 | `publish` | After every push to `master` | Builds the website and puts it on GitHub Pages |
 | `standards` | After every push | Runs the same checks as the pre-commit hook, and `recorded-commits`: every commit listed in `.git-blame-ignore-revs` must still exist |
 | `reformat` | When Dependabot updates a formatter | Commits the new formatting to its pull request and lists that commit in `.git-blame-ignore-revs`, so that `git blame` skips it. After a rebase it corrects the list |
@@ -20,6 +20,7 @@ What runs by itself, and what a person has to do now and then.
 | --- | --- |
 | An issue says that a menu looks wrong | Open the menu and compare it with what [`try`](adding-a-place.md#what-try-warns-about) reads. If the new prices are right, run `update` by hand (Actions, "Run workflow") with the place and "trust". If they are not, correct the place's settings or its reader |
 | An issue says that a dish may only have a new name | If it is the same dish, add it to [`renamed`](adding-a-place.md#other-settings). The next check joins the two histories. Then close the issue |
+| An issue says "no prices found", 403 or a timeout, and the menu reads fine on your computer | The site probably refuses GitHub, see [below](#sites-that-refuse-github) |
 | A menu's address is gone | Look for the new one |
 | A place closed, or has no menu with prices any more | Remove it from `data/places.json`, delete its file in `data/menus/` and its rows in [older-copies.csv](older-copies.csv), and move it to "Left out" in [places.md](places.md#left-out) |
 | Dependabot opens a pull request | Wait for the checks and merge it, never with "squash" or "rebase" |
@@ -28,6 +29,19 @@ What runs by itself, and what a person has to do now and then.
 
 An issue about a menu closes by itself once the menu is saved again. On your own computer,
 `docker compose run --rm tools-py python -m skupo --trust check <place>` saves a held-back menu.
+
+## Sites that refuse GitHub
+
+Some sites show a bot check or an error to GitHub's servers and their menu to everybody else. These
+places have [`refuses_github`](adding-a-place.md#basic-settings), and `update` leaves them out.
+Check them on your own computer now and then, and commit what changed in `data/menus/`:
+
+```bash
+docker compose run --rm tools-py python -m skupo check --refusing
+```
+
+This opens no issues and closes none. If a site shows a bot check there too, leave it. To see whether
+one lets GitHub in again, run `update` by hand with the place. If it works, remove the setting.
 
 ## Menu files
 

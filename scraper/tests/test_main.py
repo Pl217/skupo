@@ -81,6 +81,19 @@ def test_check_only_the_named_place(data: Path, web: dict[str, bytes]) -> None:
     assert _run(data, "check", "a") == 0
 
 
+def test_places_that_refuse_github_are_checked_apart(
+    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str]
+) -> None:
+    _change_place(data, refuses_github=True)
+    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
+    web["https://b.rs/"] = b"<p>Pasulj</p><p>450 rsd</p>"
+
+    for arguments, checked in ([], "b"), (["--refusing"], "a"), (["a", "b"], "ab"):
+        assert _run(data, "check", *arguments) == 0
+        printed = capsys.readouterr().out.splitlines()
+        assert "".join(line.partition(":")[0] for line in printed) == checked
+
+
 def test_a_place_without_a_menu_to_download_is_refused(
     data: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

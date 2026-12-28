@@ -1,6 +1,7 @@
-# Checks the menus for new prices every Monday, saves them and publishes the website. Menus
-# that look wrong are not saved: each gets an issue. The job that reads other websites cannot
-# write to the repo; the one that can only takes its menu files and the text of the issues.
+# Checks the menus for new prices every Monday, saves them and publishes the website. Sites that
+# refuse GitHub are left out. Menus that look wrong are not saved: each gets an issue. The job that
+# reads other websites cannot write to the repo; the one that can only takes its menu files and the
+# text of the issues.
 name: update
 run-name: Check ${{ inputs.place || 'all menus' }}
 
