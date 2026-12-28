@@ -6612,5 +6612,12 @@
     "address": "Knjaževačka 28a",
     "photos": true,
     "partial": true
+  },
+  {
+    "slug": "masa",
+    "name": "Maša Bistro Bar",
+    "address": "Kej Kola srpskih sestara 1a",
+    "photos": true,
+    "partial": true
   }
 ]

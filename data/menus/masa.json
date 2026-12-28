@@ -1,0 +1,13 @@
+{"copies": [{"date": "2025-12-27", "origin": "photo"}],
+"items": [
+{"id": "burrito", "name": "Burrito", "kind": "food", "section": "Urban street food", "history": [{"date": "2025-12-27", "price": 960, "size": "510 g"}]},
+{"id": "smash burger", "name": "Smash Burger", "kind": "food", "section": "Urban street food", "history": [{"date": "2025-12-27", "price": 1260, "size": "460 g"}]},
+{"id": "bao buns katsu chicken", "name": "Bao Buns Katsu Chicken", "kind": "food", "section": "Urban street food", "history": [{"date": "2025-12-27", "price": 980, "size": "410 g"}]},
+{"id": "bao buns pork belly", "name": "Bao Buns Pork Belly", "kind": "food", "section": "Urban street food", "history": [{"date": "2025-12-27", "price": 920, "size": "410 g"}]},
+{"id": "truffle burger", "name": "Truffle Burger", "kind": "food", "section": "Urban street food", "history": [{"date": "2025-12-27", "price": 1330, "size": "460 g"}]},
+{"id": "teleci rep confit", "name": "Teleći rep confit", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2025-12-27", "price": 1690, "size": "480 g"}]},
+{"id": "pork belly", "name": "Pork Belly", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2025-12-27", "price": 1090, "size": "460 g"}]},
+{"id": "butkica gratin vert", "name": "Butkica Gratin Vert", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2025-12-27", "price": 1190, "size": "490 g"}]},
+{"id": "ravioli sa telecim repovima", "name": "Ravioli sa telećim repovima", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2025-12-27", "price": 1790, "size": "460 g"}]},
+{"id": "butkica u sosu od rena", "name": "Butkica u sosu od rena", "kind": "food", "section": "Specijaliteti", "history": [{"date": "2025-12-27", "price": 1390, "size": "530 g"}]}
+]}

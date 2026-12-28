@@ -71,6 +71,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Lion Reborn](https://pl217.github.io/skupo/?m=lion-reborn) | Photo | Picture | The restaurant of a hotel in Donja Vrežina, called Hotel Lion MD before and still in many listings. Only one page of the menu, with the specialties, from October 2026. Its page on kudanaklopu.com has no menu. Not to be confused with Lion Plus. |
 | [Lotos](https://pl217.github.io/skupo/?m=lotos) | Own site | Web page | Hotel restaurant with a web shop, whose prices are taken as dine-in. On kudanaklopu.com it is Lotos Caffe Poslastičara. |
 | [Mali podrum](https://pl217.github.io/skupo/?m=mali-podrum) | Own site | Web page | |
+| [Maša Bistro Bar](https://pl217.github.io/skupo/?m=masa) | Photo | Picture | Only two pages of the menu, Urban street food and Specijaliteti, from December 2025. Its own site, masabistrobar.com, has a menu with prices, but refuses secure connections: try it again later. The address comes from Wolt, which was 10 to 11% more expensive in December 2026 for the three of these dishes that were compared. |
 | [Ministarstvo](https://pl217.github.io/skupo/?m=ministarstvo) | Own site | Web page | |
 | [Mrak](https://pl217.github.io/skupo/?m=mrak) | kudanaklopu.com | Web page | Its own site lists the same dishes without prices. It is not on Wolt, nor among the places seen on Glovo, so it could not be compared. |
 | [Na ćošku](https://pl217.github.io/skupo/?m=na-cosku) | niskimeni.rs | Picture | The older copy is a PDF with text. |
@@ -208,7 +209,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Ma Platz | No prices | Only kafanagalija.com has some, see [sources.md](sources.md#the-helper-sites) |
 | Majdan | No prices | |
 | Marger | No prices | School restaurant, Obrenovićeva 57 |
-| Maša Bistro Bar | Site does not work | masabistrobar.com refuses secure connections. A search engine shows that its menu has prices, about 100 dinars below those on Wolt |
 | Mig Mig | Delivery only | A delivery service, not a restaurant |
 | Mikele | No prices | |
 | Milin Izvor | No prices | Same owner as Izvor. Their site has one menu and does not say that it is for both |
