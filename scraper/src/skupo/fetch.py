@@ -3,15 +3,17 @@
 import html
 import re
 import urllib.request
+from email.message import Message
+from functools import partial
 from http import HTTPStatus
 from http.client import HTTPException
 from typing import TYPE_CHECKING, override
 from urllib.error import HTTPError
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator
     from http.client import HTTPMessage
     from typing import IO
 
@@ -21,6 +23,10 @@ _TIMEOUT = 45
 # Where sites made with Next.js keep their scripts. The names change with every update of a site.
 _SCRIPT = re.compile(r"static/chunks/[\w.~-]+\.js")
 _MOST_SCRIPTS = 80
+# Opens a site from an address in Serbia. For the few sites that refuse GitHub although their owner
+# allowed us to read them.
+_SCRAPE_DO = "https://api.scrape.do/"
+_SCRAPE_DO_TIMEOUT = 90  # it gives up after 60
 
 
 class FetchError(Exception):
@@ -52,27 +58,73 @@ class _SameSite(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def _get(url: str) -> bytes:
-    _host(url)
-    request = urllib.request.Request(url, headers={"User-Agent": AGENT})  # noqa: S310 - https only, checked above
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows nothing: the answer is then an error with the status of the redirect."""
+
+    @override
+    def redirect_request(self, *_: object, **__: object) -> None:
+        return None
+
+
+def _open(
+    request: urllib.request.Request, redirects: type[urllib.request.BaseHandler], timeout: int
+) -> bytes:
     try:
-        with urllib.request.build_opener(_SameSite).open(request, timeout=_TIMEOUT) as reply:
+        with urllib.request.build_opener(redirects).open(request, timeout=timeout) as reply:
             body = reply.read(_MAX_BYTES + 1)
     except HTTPError as error:
         error.close()  # it holds the connection
         raise
     if not isinstance(body, bytes):
-        raise TypeError(f"{url} sent no bytes")
+        raise TypeError("the site sent no bytes")
+    return body
+
+
+def _small(url: str, body: bytes) -> bytes:
     if len(body) > _MAX_BYTES:
         raise FetchError(f"{url} is too large")
     return body
 
 
-def _rules(url: str) -> RobotFileParser:
+def _get(url: str) -> bytes:
+    _host(url)
+    request = urllib.request.Request(url, headers={"User-Agent": AGENT})  # noqa: S310 - https only, checked above
+    return _small(url, _open(request, _SameSite, _TIMEOUT))
+
+
+def _get_through_scrape_do(url: str, key: str) -> bytes:
+    # The key is part of the address, and our messages end up in public issues. So no error of
+    # this request may get out: each is replaced by one that names only the menu.
+    _host(url)
+    options = {
+        "token": key,
+        "url": url,
+        "super": "true",  # from a home, not from a data center
+        "geoCode": "rs",
+        "customHeaders": "true",  # the site sees our own name
+        "disableRedirection": "true",
+    }
+    request = urllib.request.Request(  # noqa: S310 - https only, see above
+        f"{_SCRAPE_DO}?{urlencode(options)}", headers={"User-Agent": AGENT}
+    )
+    try:
+        return _small(url, _open(request, _NoRedirect, _SCRAPE_DO_TIMEOUT))
+    except HTTPError as error:
+        status = error.code
+    except (OSError, HTTPException) as error:
+        raise FetchError(f"{url}: no answer from Scrape.do ({type(error).__name__})") from None
+    if status == HTTPStatus.NOT_FOUND:
+        gone = HTTPError(url, status, "Not Found", Message(), None)
+        gone.close()  # like those of `_open`
+        raise gone
+    raise FetchError(f"{url}: Scrape.do answered with status {status}")
+
+
+def _rules(url: str, get: Callable[[str], bytes] = _get) -> RobotFileParser:
     parts = urlsplit(url)
     rules = RobotFileParser()
     try:
-        text = _get(f"https://{parts.netloc}/robots.txt").decode("utf-8", "replace")
+        text = get(f"https://{parts.netloc}/robots.txt").decode("utf-8", "replace")
     except HTTPError as error:
         if error.code >= HTTPStatus.INTERNAL_SERVER_ERROR:
             raise
@@ -81,10 +133,10 @@ def _rules(url: str) -> RobotFileParser:
     return rules
 
 
-def _get_allowed(url: str, rules: RobotFileParser) -> bytes:
+def _get_allowed(url: str, rules: RobotFileParser, get: Callable[[str], bytes] = _get) -> bytes:
     if not rules.can_fetch(AGENT, url):
         raise FetchError(f"robots.txt does not allow {url}")
-    return _get(url)
+    return get(url)
 
 
 def _linked(page: bytes, url: str, link: str, host: str | None) -> str:
@@ -97,8 +149,10 @@ def _linked(page: bytes, url: str, link: str, host: str | None) -> str:
     raise FetchError(f"{url} has no link with {link!r}")
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, scrape_do_key: str = "") -> bytes:
     """Download one page or file, if the site's robots.txt allows it.
+
+    With `scrape_do_key`, the site is opened through Scrape.do. Only for a place whose owner agreed.
 
     Returns:
         The body as it was sent.
@@ -106,8 +160,9 @@ def fetch(url: str) -> bytes:
     Raises:
         FetchError: If the site refuses, fails, or leads somewhere else.
     """
+    get = partial(_get_through_scrape_do, key=scrape_do_key) if scrape_do_key else _get
     try:
-        return _get_allowed(url, _rules(url))
+        return _get_allowed(url, _rules(url, get), get)
     except (OSError, HTTPException) as error:  # a cut-off reply is only the second
         raise FetchError(f"{url}: {error}") from error
 

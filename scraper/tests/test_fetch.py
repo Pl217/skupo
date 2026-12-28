@@ -1,10 +1,12 @@
 import io
+import traceback
 import urllib.request
 from email.message import Message
 from http import HTTPStatus
-from http.client import HTTPMessage, IncompleteRead
+from http.client import HTTPMessage, IncompleteRead, InvalidURL
 from typing import TYPE_CHECKING
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
+from urllib.parse import parse_qsl
 
 import pytest
 
@@ -216,3 +218,99 @@ def test_a_script_is_refused_or_fails_like_a_page(
 
     with pytest.raises(FetchError, match=message):
         fetch_script(_MENU, "soup")
+
+
+_KEY = "secret&key"
+
+
+class _ScrapeDo:
+    """Stands in for Scrape.do: a body, or an error, by the address of the menu."""
+
+    def __init__(self, pages: dict[str, bytes | Exception | HTTPStatus]) -> None:
+        self.pages = pages
+        self.asked: list[dict[str, str]] = []
+
+    def open(self, request: urllib.request.Request, *, timeout: int) -> io.BytesIO:
+        assert timeout > 0
+        address, _, query = request.full_url.partition("?")
+        assert address == "https://api.scrape.do/"
+        assert request.get_header("User-agent") == AGENT
+        self.asked.append(dict(parse_qsl(query)))
+        page = self.pages[self.asked[-1]["url"]]
+        if isinstance(page, HTTPStatus):
+            raise HTTPError(request.full_url, page, request.full_url, Message(), None)
+        if isinstance(page, Exception):
+            page.args = (request.full_url,)
+            raise page
+        return io.BytesIO(page)
+
+
+def test_with_a_key_everything_goes_through_scrape_do(monkeypatch: pytest.MonkeyPatch) -> None:
+    web = _ScrapeDo({_ROBOTS: HTTPStatus.NOT_FOUND, _MENU: b"menu"})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    assert fetch(_MENU, _KEY) == b"menu"
+
+    assert [asked["url"] for asked in web.asked] == [_ROBOTS, _MENU]
+    assert {asked["token"] for asked in web.asked} == {_KEY}
+    assert {asked["disableRedirection"] for asked in web.asked} == {"true"}
+
+
+def test_robots_txt_is_obeyed_through_scrape_do_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    web = _ScrapeDo({_ROBOTS: b"User-agent: *\nDisallow: /", _MENU: b"menu"})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    with pytest.raises(FetchError, match=r"robots\.txt does not allow"):
+        fetch(_MENU, _KEY)
+    assert len(web.asked) == 1
+
+
+@pytest.mark.parametrize("failing", [_ROBOTS, _MENU])
+@pytest.mark.parametrize(
+    ("answer", "message"),
+    [
+        (HTTPStatus.UNAUTHORIZED, "Scrape.do answered with status 401"),
+        (HTTPStatus.TOO_MANY_REQUESTS, "Scrape.do answered with status 429"),
+        (HTTPStatus.FOUND, "Scrape.do answered with status 302"),
+        (HTTPStatus.BAD_GATEWAY, "Scrape.do answered with status 502"),
+        (URLError("x"), "no answer from Scrape.do (URLError)"),
+        (TimeoutError(), "no answer from Scrape.do (TimeoutError)"),
+        (InvalidURL(), "no answer from Scrape.do (InvalidURL)"),
+    ],
+)
+def test_no_error_shows_the_key(
+    monkeypatch: pytest.MonkeyPatch, failing: str, answer: Exception | HTTPStatus, message: str
+) -> None:
+    web = _ScrapeDo({_ROBOTS: b"", _MENU: b"menu", failing: answer})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    with pytest.raises(FetchError) as caught:
+        fetch(_MENU, _KEY)
+
+    assert str(caught.value) == f"{failing}: {message}"
+    printed = "".join(traceback.format_exception(caught.value))
+    assert "secret" not in printed
+
+
+def test_a_menu_that_is_gone_does_not_show_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    web = _ScrapeDo({_ROBOTS: b"", _MENU: HTTPStatus.NOT_FOUND})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    with pytest.raises(
+        FetchError, match=r"^https://a\.rs/meni: HTTP Error 404: Not Found$"
+    ) as gone:
+        fetch(_MENU, _KEY)
+
+    assert "secret" not in "".join(traceback.format_exception(gone.value))
+
+
+def test_scrape_do_cannot_send_the_key_elsewhere() -> None:
+    request = urllib.request.Request("https://api.scrape.do/?token=x")
+    handler = module._NoRedirect()
+
+    assert (
+        handler.redirect_request(
+            request, io.BytesIO(), HTTPStatus.FOUND, "Found", HTTPMessage(), _MENU
+        )
+        is None
+    )

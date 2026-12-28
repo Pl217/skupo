@@ -94,6 +94,67 @@ def test_places_that_refuse_github_are_checked_apart(
         assert "".join(line.partition(":")[0] for line in printed) == checked
 
 
+def _agreed(
+    data: Path, monkeypatch: pytest.MonkeyPatch, page: bytes | None
+) -> list[tuple[str, str]]:
+    _change_place(data, refuses_github=True, owner_agreed=True)
+    monkeypatch.setenv("SCRAPE_DO_API_KEY", " secret\n")
+    asked: list[tuple[str, str]] = []
+
+    def fake_fetch(url: str, scrape_do_key: str = "") -> bytes:
+        asked.append((url, scrape_do_key))
+        if page is None:
+            raise FetchError(f"{url}: gone")
+        return page
+
+    monkeypatch.setattr(program, "fetch", fake_fetch)
+    return asked
+
+
+@pytest.mark.parametrize("slugs", [[], ["a"]])
+def test_only_places_whose_owner_agreed_are_read_with_the_key(
+    data: Path, monkeypatch: pytest.MonkeyPatch, slugs: list[str]
+) -> None:
+    asked = _agreed(data, monkeypatch, "<p>Gulaš</p><p>650 rsd</p>".encode())
+
+    assert _run(data, "check", "--agreed", *slugs) == 0
+    assert asked == [("https://a.rs/", "secret")]
+    assert _run(data, "check", "--refusing") == 0
+    assert len(asked) == 1
+    assert _run(data, "check") == 0
+    assert asked[1:] == [("https://b.rs/", "")]
+
+
+def test_the_key_is_not_used_for_other_places(
+    data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    asked = _agreed(data, monkeypatch, b"")
+
+    with pytest.raises(SystemExit):
+        _run(data, "check", "--agreed", "a", "b")
+    monkeypatch.setenv("SCRAPE_DO_API_KEY", "")
+    with pytest.raises(SystemExit):
+        _run(data, "check", "--agreed")
+
+    assert not asked
+    said = capsys.readouterr().err
+    assert "only for places whose owner agreed" in said
+    assert "needs a key in SCRAPE_DO_API_KEY" in said
+
+
+def test_an_issue_names_the_workflow_that_can_read_the_place(
+    data: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    _agreed(data, monkeypatch, None)
+    report = tmp_path / "report.json"
+
+    assert _run(data, "check", "--agreed", "--report", str(report)) == 1
+
+    body = json.loads(report.read_text("utf-8"))["open"][0]["body"]
+    assert 'choose "update-agreed"' in body
+    assert "secret" not in body
+
+
 def test_a_place_without_a_menu_to_download_is_refused(
     data: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

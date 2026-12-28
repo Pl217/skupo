@@ -4715,6 +4715,7 @@
     "address": "Bulevar Nemanjića 5",
     "url": "https://azzurri.rs/",
     "refuses_github": true,
+    "owner_agreed": true,
     "reader": "by_diameter",
     "sections": {
       "pizza": "Pice",
@@ -4848,6 +4849,7 @@
     "address": "Milorada Veljkovića Špaje 1",
     "url": "https://kolektivbrewery.rs/",
     "refuses_github": true,
+    "owner_agreed": true,
     "reader": "glued_at_end",
     "drinks_start_at": [
       "topli napici"

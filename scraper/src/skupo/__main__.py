@@ -2,6 +2,7 @@
 
 import argparse
 import datetime
+import os
 import re
 import subprocess
 import sys
@@ -41,6 +42,8 @@ if TYPE_CHECKING:
 
 # What a page can cause that is broken, or built differently than last time.
 _BAD_PAGE = (FetchError, subprocess.SubprocessError, zlib.error, LookupError, TypeError, ValueError)
+# The environment variable with the key for Scrape.do. Never print what is in it.
+_KEY = "SCRAPE_DO_API_KEY"
 
 
 def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
@@ -55,7 +58,9 @@ def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
     return lines
 
 
-def _download(place: Place) -> list[bytes]:
+def _download(place: Place, scrape_do_key: str = "") -> list[bytes]:
+    if scrape_do_key:
+        return [fetch(place.url, scrape_do_key)]
     if place.script_part:
         return [fetch_script(place.url, place.script_part[0])]
     first = (
@@ -148,12 +153,14 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     return []
 
 
-def _check(data: Path, places: Sequence[Place], *, trust: bool, report: Report) -> int:
+def _check(
+    data: Path, places: Sequence[Place], *, trust: bool, report: Report, scrape_do_key: str = ""
+) -> int:
     date = datetime.datetime.now(ZoneInfo("Europe/Belgrade")).date().isoformat()
     held = 0
     for place in places:
         try:
-            pages = _download(place)
+            pages = _download(place, scrape_do_key)
             wrong = _add(
                 data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
             )
@@ -192,10 +199,18 @@ def main(arguments: Sequence[str] | None = None) -> int:
     check.add_argument(
         "slug", nargs="*", help="places to check; when left out, all that do not refuse GitHub"
     )
-    check.add_argument(
+    group = check.add_mutually_exclusive_group()
+    group.add_argument(
         "--refusing",
         action="store_true",
-        help="when no places are named, check only those that refuse GitHub",
+        help="when no places are named, check only those that refuse GitHub, unless their owner "
+        "agreed",
+    )
+    group.add_argument(
+        "--agreed",
+        action="store_true",
+        help="check places that refuse GitHub although their owner agreed, through Scrape.do; "
+        f"its key must be in {_KEY}",
     )
     check.add_argument("--report", type=Path, help="write the GitHub issues to open to this file")
     saved = commands.add_parser("import", help="add a saved copy; oldest copies first")
@@ -216,10 +231,21 @@ def main(arguments: Sequence[str] | None = None) -> int:
         parser.error(f"no menu to download for {', '.join(unknown)}")
     report = Report()
     if options.command == "check":
-        chosen = [places[slug] for slug in options.slug] or [
-            place for place in places.values() if place.refuses_github == options.refusing
+        named = [places[slug] for slug in options.slug]
+        scrape_do_key = os.environ.get(_KEY, "").strip() if options.agreed else ""
+        if options.agreed and not scrape_do_key:
+            parser.error(f"--agreed needs a key in {_KEY}")
+        if options.agreed and not all(place.owner_agreed for place in named):
+            parser.error("--agreed is only for places whose owner agreed")
+        chosen = named or [
+            place
+            for place in places.values()
+            if (place.refuses_github, place.owner_agreed)
+            == (options.refusing or options.agreed, options.agreed)
         ]
-        result = _check(options.data, chosen, trust=options.trust, report=report)
+        result = _check(
+            options.data, chosen, trust=options.trust, report=report, scrape_do_key=scrape_do_key
+        )
         if options.report:
             report.write(options.report)
         return result

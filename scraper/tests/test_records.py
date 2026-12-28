@@ -120,3 +120,10 @@ def test_links_between_pages_lead_somewhere(page: Path) -> None:
         target = page.parent / name if name else page
         assert target.exists(), link
         assert not anchor or anchor in _anchors(target), link
+
+
+def test_a_place_read_through_scrape_do_has_one_plain_page() -> None:
+    more = {"links", "more_pages", "script_part"}  # not supported there
+    agreed = [place for place in _PLACES if place.get("owner_agreed")]
+    assert agreed
+    assert all(place["refuses_github"] and not more & place.keys() for place in agreed)

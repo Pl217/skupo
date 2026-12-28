@@ -52,6 +52,7 @@ right settings.
 | `partial` | The photos show only some pages of the menu | `true`, together with `photos`. Visitors see that this is only a part |
 | `source` | Not on the restaurant's own site | The name of the site that has the menu, such as `niskimeni.rs`. Visitors see it with the date of the menu |
 | `refuses_github` | The site shows its menu on your computer, but not to GitHub | `true`. The weekly check leaves the place out, see [maintenance.md](maintenance.md#sites-that-refuse-github) |
+| `owner_agreed` | The owner of such a site allowed the scraper in writing | `true`, together with `refuses_github`. The workflow `update-agreed` then reads the menu through Scrape.do. Only for a menu on a single page: `links`, `more_pages` and `script_part` do not work there |
 
 ## Finding the menu
 

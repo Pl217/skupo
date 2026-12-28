@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commits the menus that the check job of update.yml changed, and pushes them.
+# Commits the menus that the check job of update.yml or update-agreed.yml changed, and pushes them.
 # PATCH is that job's `git diff`, packed with xz and base64. The job read pages from other
 # websites, so the patch is not trusted: it may only add or change menu files.
 set -euo pipefail

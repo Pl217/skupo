@@ -1,5 +1,5 @@
 # Builds the website and puts it on GitHub Pages: after every push to master, and after
-# update.yml saved new prices (a workflow's own push does not start this one).
+# update.yml or update-agreed.yml saved new prices (a workflow's own push does not start this one).
 name: publish
 
 on:

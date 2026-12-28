@@ -1,0 +1,124 @@
+# Checks the menus of sites that refuse GitHub although their owner agreed (`owner_agreed` in
+# data/places.json), through Scrape.do. Otherwise it works like update.yml. Only one step gets the
+# key, and only from the environment `scrape-do`, which other branches than master cannot use.
+name: update-agreed
+run-name: Check ${{ inputs.place || 'the menus of owners who agreed' }}
+
+on:
+  schedule:
+    - cron: "47 5 * * 1" # in UTC: 6:47 in Niš, 7:47 in summer; after update.yml
+  workflow_dispatch:
+    inputs:
+      place:
+        description: "One place, by its slug in data/places.json (empty: all of them)"
+        type: string
+        default: ""
+      trust:
+        description: "Save the menu even if it looks wrong"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: update # both push to master, so never at the same time
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    environment: scrape-do
+    permissions:
+      contents: read
+    outputs:
+      patch: ${{ steps.check.outputs.patch }}
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Check the menus
+        id: check
+        env:
+          PLACE: ${{ inputs.place }}
+          TRUST: ${{ inputs.trust }}
+          SCRAPE_DO_API_KEY: ${{ secrets.SCRAPE_DO_API_KEY }}
+        run: |
+          options=()
+          if [ "$TRUST" = true ]; then
+            if [ -z "$PLACE" ]; then
+              echo "::error::Trust needs a place: menus are trusted one at a time."
+              exit 1
+            fi
+            options+=(--trust)
+          fi
+          options+=(check --agreed --report /report/report.json)
+          if [ -n "$PLACE" ]; then options+=(-- "$PLACE"); fi
+          mkdir "$RUNNER_TEMP/report"
+          docker compose build tools-py
+          # Exit code 1 also means that some menus were held back. Then there is a report.
+          docker compose run --rm -T -e SCRAPE_DO_API_KEY -v "$RUNNER_TEMP/report:/report" tools-py \
+            python -m skupo "${options[@]}" || [ -s "$RUNNER_TEMP/report/report.json" ]
+          git add data/menus
+          patch=$(git diff --cached --binary | xz -9e | base64 -w 0)
+          if git diff --cached --quiet; then patch=; fi
+          if [ "${#patch}" -gt 120000 ]; then
+            echo "::error::The changes are too big to hand on. Run the check on your computer."
+            exit 1
+          fi
+          report=$(jq -c . "$RUNNER_TEMP/report/report.json")
+          {
+            echo "patch=$patch"
+            echo "report=$report"
+          } >>"$GITHUB_OUTPUT"
+
+  save:
+    needs: check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # pushes the new prices
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Save the menus
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATCH: ${{ needs.check.outputs.patch }}
+        run: |
+          gh auth setup-git
+          .github/scripts/save-menus.sh
+
+  issues:
+    needs: check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write # opens and closes issues about menus
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Open and close issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.check.outputs.report }}
+        run: .github/scripts/issues.sh
+
+  publish:
+    needs: save
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: $/.github/workflows/publish.yml

@@ -9,7 +9,7 @@ and shows how much each dish and the typical dish went up.
 
 1. Every Monday a program downloads the menus and reads the prices. It uses fixed rules and text
    recognition, no AI. Menus of [sites that refuse GitHub](docs/maintenance.md#sites-that-refuse-github)
-   are checked by hand.
+   are checked by hand, or through Scrape.do once their owner agreed.
 2. A menu with changes is saved. One that looks wrong, for example with half of its dishes missing,
    is held back and gets a [GitHub issue](https://github.com/Pl217/skupo/issues), so that a person
    can look.

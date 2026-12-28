@@ -25,6 +25,7 @@ class Report:
 
     def held(self, place: Place, problems: Iterable[str]) -> None:
         """Note a menu that was not saved."""
+        workflow = "update-agreed" if place.owner_agreed else "update"
         body = f"""\
 The menu of {place.name} was not saved. The website keeps showing the last good prices.
 
@@ -34,7 +35,7 @@ What looks wrong:
 
 {_quoted(problems)}
 
-If the menu really changed like this, open Actions, choose "update" and run it with the place
+If the menu really changed like this, open Actions, choose "{workflow}" and run it with the place
 `{place.slug}` and "trust" ticked. If it was read wrongly, its entry in `data/places.json` or its
 reading rule needs a change.
 

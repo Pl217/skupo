@@ -138,5 +138,7 @@ out and somebody else took it. Delivery services are safer.
   menu can still be there as text, in the page's data or in its script files. With the owner's yes,
   download those and read them without running them.
 - Load a handful of pages at a time and respect robots.txt.
-- Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it.
+- Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it. A
+  site whose owner agreed in writing to be read can be opened [through
+  Scrape.do](maintenance.md#when-the-owner-agreed).
 - Keep saved pages out of git, in `research/`: some have people's contact details.
