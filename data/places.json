@@ -6586,5 +6586,11 @@
     "name": "Frida Gyros",
     "address": "Vožda Karađorđa 70",
     "photos": true
+  },
+  {
+    "slug": "devetka",
+    "name": "Devetka",
+    "address": "Knjaževačka 62",
+    "photos": true
   }
 ]

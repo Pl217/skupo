@@ -36,6 +36,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Crna ovca](https://pl217.github.io/skupo/?m=crna-ovca) | Own site | Web page | Ice cream. The shop at Nikole Pašića 35. One price list for all its shops in Serbia, and only its copies since June 2026 name Niš. Chocolates and packed sweets are left out. |
 | [Čairska kafana](https://pl217.github.io/skupo/?m=cairska-kafana) | Own site | Picture | One older copy comes from niskimeni.rs. |
 | [Devet Jugovića](https://pl217.github.io/skupo/?m=devet-jugovica) | Own site | Web page | |
+| [Devetka](https://pl217.github.io/skupo/?m=devetka) | Photo | Picture | Fast food. A photo of the menu at the restaurant from June 2026. Eight dishes have a price in flatbread and one as a meal, so these are on the site twice. |
 | [Domaćin](https://pl217.github.io/skupo/?m=domacin) | niskimeni.rs | PDF | Domaćin 2 in Knjaževačka. It has five shops, and only this one has a price list. Do not use kudanaklopu.com, where the prices may be those of Glovo. |
 | [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive and MisterD 23%, and kudanaklopu.com has Wolt's prices. |
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
