@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-09-13"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-09-13", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "kacamak sa kajmakom", "name": "Качамак са кајмаком", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-25", "price": 490, "size": "500 g"}]},
 {"id": "kacamak sa sirom", "name": "Качамак са сиром", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-25", "price": 490, "size": "500 g"}]},

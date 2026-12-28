@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-12-13"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-12-13", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "classic hero", "name": "Classic Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 480, "size": "120 g"}]},
 {"id": "veliki hero", "name": "Veliki Hero", "kind": "food", "section": "Giros", "history": [{"date": "2026-12-26", "price": 530, "size": "150 g"}]},

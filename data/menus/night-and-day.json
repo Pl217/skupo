@@ -1,4 +1,4 @@
-{"copies": [{"date": "2018-07-21", "origin": "archive"}, {"date": "2019-08-19", "origin": "archive"}, {"date": "2020-08-09", "origin": "archive"}, {"date": "2021-08-01", "origin": "archive"}, {"date": "2022-05-21", "origin": "archive"}, {"date": "2023-04-05", "origin": "archive"}, {"date": "2024-09-16", "origin": "archive"}, {"date": "2026-07-21", "origin": "archive"}, {"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2018-07-21", "origin": "archive"}, {"date": "2019-08-19", "origin": "archive"}, {"date": "2020-08-09", "origin": "archive"}, {"date": "2021-08-01", "origin": "archive"}, {"date": "2022-05-21", "origin": "archive"}, {"date": "2023-04-05", "origin": "archive"}, {"date": "2024-09-16", "origin": "archive"}, {"date": "2026-07-21", "origin": "archive"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "burger", "name": "BURGER", "kind": "food", "section": "Burgeri", "history": [{"date": "2026-12-24", "price": 719}]},
 {"id": "chicken burger", "name": "CHICKEN BURGER", "kind": "food", "section": "Burgeri", "history": [{"date": "2026-12-24", "price": 739}]},

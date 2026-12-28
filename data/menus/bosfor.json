@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-12-10"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-12-10", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "domaca kafa grand", "name": "Domaća kafa (Grand)", "kind": "drink", "section": "Kafe i čajevi", "history": [{"date": "2026-12-25", "price": 100}]},
 {"id": "espresso", "name": "Espresso", "kind": "drink", "section": "Kafe i čajevi", "history": [{"date": "2026-12-25", "price": 150}]},

@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-27", "origin": "site"}],
+{"copies": [{"date": "2026-12-27", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "shakshuka", "name": "Shakshuka", "kind": "food", "section": "Doručak · do 12h", "history": [{"date": "2026-12-27", "price": 790}]},
 {"id": "avokado drive", "name": "Avokado Drive", "kind": "food", "section": "Doručak · do 12h", "history": [{"date": "2026-12-27", "price": 690}]},

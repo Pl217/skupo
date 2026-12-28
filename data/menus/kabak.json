@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-02-15"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-02-15", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "omlet sa slaninom", "name": "Омлет са сланином", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-25", "price": 440}]},
 {"id": "omlet sa kobasicom", "name": "Омлет са кобасицом", "kind": "food", "section": "Doručak", "history": [{"date": "2026-12-25", "price": 440}]},

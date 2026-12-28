@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-05-12", "origin": "archive"}, {"date": "2026-05-10", "origin": "archive"}, {"date": "2026-12-26", "origin": "site"}],
+{"copies": [{"date": "2025-05-12", "origin": "archive"}, {"date": "2026-05-10", "origin": "archive"}, {"date": "2026-12-26", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "srpski dorucak", "name": "Srpski doručak", "kind": "food", "section": "Doručak", "history": [{"date": "2025-05-12", "price": 760}, {"date": "2026-05-10", "price": 780}, {"date": "2026-12-26", "price": 820}]},
 {"id": "la vie dorucak", "name": "La Vie doručak", "kind": "food", "section": "Doručak", "history": [{"date": "2025-05-12", "price": 760}, {"date": "2026-05-10", "price": 780}, {"date": "2026-12-26", "price": 820}]},

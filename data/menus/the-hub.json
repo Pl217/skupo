@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-09-24", "origin": "archive", "edited": "2024-09-05"}, {"date": "2025-07-09", "origin": "archive", "edited": "2025-06-20"}, {"date": "2026-12-23", "origin": "site", "edited": "2025-12-22", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2024-09-24", "origin": "archive", "edited": "2024-09-05"}, {"date": "2025-07-09", "origin": "archive", "edited": "2025-06-20"}, {"date": "2026-12-23", "origin": "site", "edited": "2025-12-22", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "sirevi", "name": "Sirevi", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2024-09-24", "price": 1300, "size": "250 g"}, {"date": "2025-07-09", "price": 1500, "size": "250 g"}]},
 {"id": "daska the hub", "name": "Daska The Hub", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2024-09-24", "price": 2900, "size": "560 g"}, {"date": "2025-07-09", "price": 3100, "size": "560 g"}]},

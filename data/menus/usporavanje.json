@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-12-15"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-12-15", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "kalzberg", "name": "Kalzberg", "kind": "drink", "section": "Pivo", "history": [{"date": "2026-12-26", "price": 220, "size": "400 ml"}]},
 {"id": "tuborg", "name": "Tuborg", "kind": "drink", "section": "Pivo", "history": [{"date": "2026-12-26", "price": 220, "size": "500 ml"}]},

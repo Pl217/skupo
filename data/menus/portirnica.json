@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-24"}, {"date": "2026-12-28", "origin": "site"}],
 "items": [
 {"id": "lagani portir portirnica lager 300 ml", "name": "ЛАГАНИ ПОРТИР Портирница Лагер", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 340, "size": "300 ml"}]},
 {"id": "lagani portir portirnica lager 500 ml", "name": "ЛАГАНИ ПОРТИР Портирница Лагер", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 400, "size": "500 ml"}]},
@@ -16,6 +16,8 @@
 {"id": "teska industrija crna ovca lager 500 ml", "name": "ТЕШКА ИНДУСТРИЈА Црна Овца Лагер", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 420, "size": "500 ml"}]},
 {"id": "crvena ipa vertigo crvena ipa 300 ml", "name": "ЦРВЕНА ИПА Вертиго Црвена ИПА", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 390, "size": "300 ml"}]},
 {"id": "crvena ipa vertigo crvena ipa 500 ml", "name": "ЦРВЕНА ИПА Вертиго Црвена ИПА", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 470, "size": "500 ml"}]},
+{"id": "biramisu vrana kafa staut 300 ml", "name": "БИРАМИСУ Врана Кафа Стаут", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-28", "price": 390, "size": "300 ml"}]},
+{"id": "biramisu vrana kafa staut 500 ml", "name": "БИРАМИСУ Врана Кафа Стаут", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-28", "price": 470, "size": "500 ml"}]},
 {"id": "el capa komitet pale ale 300 ml", "name": "ЕЛ ЧАПА Комитет Пале Але", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 380, "size": "300 ml"}]},
 {"id": "el capa komitet pale ale 500 ml", "name": "ЕЛ ЧАПА Комитет Пале Але", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 440, "size": "500 ml"}]},
 {"id": "zimski ale komitet meksicki lager 300 ml", "name": "ЗИМСКИ АЛЕ Комитет Мексички лагер", "kind": "drink", "section": "Точена пива", "history": [{"date": "2026-12-23", "price": 380, "size": "300 ml"}]},

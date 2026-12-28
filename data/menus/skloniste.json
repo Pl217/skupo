@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-27", "origin": "site"}],
+{"copies": [{"date": "2026-12-27", "origin": "site"}, {"date": "2026-12-28", "origin": "site"}],
 "items": [
 {"id": "tron matador malo", "name": "tron matador malo", "kind": "drink", "section": "Točeno pivo", "history": [{"date": "2026-12-27", "price": 360}]},
 {"id": "tron matador veliko", "name": "tron matador veliko", "kind": "drink", "section": "Točeno pivo", "history": [{"date": "2026-12-27", "price": 450}]},
@@ -21,10 +21,10 @@
 {"id": "paulaner oktober fest veliko", "name": "Paulaner Oktober Fest veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 430}]},
 {"id": "salto stout malo", "name": "SALTO STOUT malo", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 360}]},
 {"id": "salto stout veliko", "name": "SALTO STOUT veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 450}]},
+{"id": "salto pale ale malo", "name": "SALTO PALE ALE malo", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-28", "price": 350}]},
+{"id": "salto pale ale veliko", "name": "SALTO PALE ALE veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-28", "price": 430}]},
 {"id": "kabinet brrkaaa malo", "name": "kabinet brrkaaa malo", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 350}]},
 {"id": "kabinet brrkaaa veliko", "name": "kabinet brrkaaa veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 430}]},
-{"id": "vertigo pale ale malo", "name": "Vertigo Pale Ale malo", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 310}]},
-{"id": "vertigo pale ale veliko", "name": "Vertigo Pale Ale veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "history": [{"date": "2026-12-27", "price": 390}]},
 {"id": "crow moby dick", "name": "Crow Moby Dick", "kind": "drink", "section": "Pivo u flaši", "history": [{"date": "2026-12-27", "price": 560, "size": "330 ml"}]},
 {"id": "salto lager", "name": "Salto Lager", "kind": "drink", "section": "Pivo u flaši", "history": [{"date": "2026-12-27", "price": 390, "size": "330 ml"}]},
 {"id": "crow sunshine 330 ml", "name": "Crow Sunshine", "kind": "drink", "section": "Pivo u flaši", "history": [{"date": "2026-12-27", "price": 500, "size": "330 ml"}]},
@@ -189,5 +189,7 @@
 {"id": "sangria", "name": "Sangria", "kind": "drink", "section": "Vina", "history": [{"date": "2026-12-27", "price": 440, "size": "187 ml"}]},
 {"id": "aleksic zuti cvet belo 750 ml", "name": "Aleksić - Žuti Cvet (Belo)", "kind": "drink", "section": "Vina", "history": [{"date": "2026-12-27", "price": 1800, "size": "750 ml"}]},
 {"id": "aleksic nostalgija crveno 750 ml", "name": "Aleksić - Nostalgija (Crveno)", "kind": "drink", "section": "Vina", "history": [{"date": "2026-12-27", "price": 1800, "size": "750 ml"}]},
-{"id": "martini prosecco", "name": "Martini Prosecco", "kind": "drink", "section": "Vina", "history": [{"date": "2026-12-27", "price": 3300, "size": "750 ml"}]}
+{"id": "martini prosecco", "name": "Martini Prosecco", "kind": "drink", "section": "Vina", "history": [{"date": "2026-12-27", "price": 3300, "size": "750 ml"}]},
+{"id": "vertigo pale ale malo", "name": "Vertigo Pale Ale malo", "kind": "drink", "section": "Točeno pivo koje se menja", "gone": "2026-12-28", "history": [{"date": "2026-12-27", "price": 310}]},
+{"id": "vertigo pale ale veliko", "name": "Vertigo Pale Ale veliko", "kind": "drink", "section": "Točeno pivo koje se menja", "gone": "2026-12-28", "history": [{"date": "2026-12-27", "price": 390}]}
 ]}

@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "achiote piletina burrito", "name": "Achiote Piletina Burrito", "kind": "food", "section": "Burrito", "history": [{"date": "2026-12-26", "price": 740}]},
 {"id": "pikantna piletina burrito", "name": "Pikantna Piletina Burrito", "kind": "food", "section": "Burrito", "history": [{"date": "2026-12-26", "price": 770}]},

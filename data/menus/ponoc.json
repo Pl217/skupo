@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-08-12"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-08-12", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "flasirana voda 500 ml", "name": "FLAŠIRANA VODA", "kind": "drink", "section": "Bezalkoholna pića", "history": [{"date": "2026-12-25", "price": 120, "size": "500 ml"}]},
 {"id": "flasirana voda 1000 ml", "name": "FLAŠIRANA VODA", "kind": "drink", "section": "Bezalkoholna pića", "history": [{"date": "2026-12-25", "price": 210, "size": "1000 ml"}]},

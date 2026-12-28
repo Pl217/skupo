@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2025-07-16"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2025-07-16", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "pljeskavica 100 g", "name": "Пљескавица", "kind": "food", "section": "Roštilj", "history": [{"date": "2026-12-26", "price": 150, "size": "100 g"}]},
 {"id": "pljeskavica 150 g", "name": "Пљескавица", "kind": "food", "section": "Roštilj", "history": [{"date": "2026-12-26", "price": 200, "size": "150 g"}]},

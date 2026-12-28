@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-09-27", "origin": "archive"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-07-20"}],
+{"copies": [{"date": "2025-09-27", "origin": "archive"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-07-20", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "vinjak 30 ml", "name": "Вињак", "kind": "drink", "section": "Žestoka pića", "history": [{"date": "2026-12-25", "price": 170, "size": "30 ml"}]},
 {"id": "vinjak 50 ml", "name": "Вињак", "kind": "drink", "section": "Žestoka pića", "history": [{"date": "2026-12-25", "price": 200, "size": "50 ml"}]},

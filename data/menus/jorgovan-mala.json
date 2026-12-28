@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-11-27"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2024-11-27", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "espresso", "name": "Espresso", "kind": "drink", "section": "Kafe i topli napici", "history": [{"date": "2026-12-26", "price": 160}]},
 {"id": "espresso sa mlekom", "name": "Espresso sa mlekom", "kind": "drink", "section": "Kafe i topli napici", "history": [{"date": "2026-12-26", "price": 170}]},

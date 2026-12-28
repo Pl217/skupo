@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2025-10-23"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2025-10-23", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "riblja pasteta", "name": "Riblja pašteta", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-25", "price": 400, "size": "100 g"}]},
 {"id": "beli sir", "name": "Beli sir", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-25", "price": 500, "size": "250 g"}]},

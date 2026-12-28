@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2025-07-29"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2025-07-29", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "sljiva", "name": "Šljiva", "kind": "drink", "section": "Rakije", "history": [{"date": "2026-12-25", "price": 330, "size": "30 ml"}]},
 {"id": "viljamovka", "name": "Viljamovka", "kind": "drink", "section": "Rakije", "history": [{"date": "2026-12-25", "price": 330, "size": "30 ml"}]},

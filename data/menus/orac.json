@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-07-16", "origin": "archive", "last_seen": "2026-12-24"}],
+{"copies": [{"date": "2024-07-16", "origin": "archive", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "prsuta", "name": "Pršuta", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2024-07-16", "price": 1480, "size": "250 g"}]},
 {"id": "kajmak", "name": "Kajmak", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2024-07-16", "price": 780, "size": "300 g"}]},

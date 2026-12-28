@@ -1,4 +1,4 @@
-{"copies": [{"date": "2022-07-09", "origin": "archive"}, {"date": "2026-12-27", "origin": "site"}],
+{"copies": [{"date": "2022-07-09", "origin": "archive"}, {"date": "2026-12-27", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "mexico 27 cm", "name": "Mexico 27 cm", "kind": "food", "section": "Pizze", "history": [{"date": "2022-07-09", "price": 390}, {"date": "2026-12-27", "price": 630}]},
 {"id": "mexico 32 cm", "name": "Mexico 32 cm", "kind": "food", "section": "Pizze", "history": [{"date": "2022-07-09", "price": 870}, {"date": "2026-12-27", "price": 1270}]},

@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-07-08", "origin": "archive", "edited": "2025-07-08"}, {"date": "2025-09-25", "origin": "archive", "edited": "2025-09-25"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-09-29"}],
+{"copies": [{"date": "2025-07-08", "origin": "archive", "edited": "2025-07-08"}, {"date": "2025-09-25", "origin": "archive", "edited": "2025-09-25"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-09-29", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "banjalucki cevap", "name": "BANJALUČKI ĆEVAP", "kind": "food", "section": "Novo", "history": [{"date": "2025-09-25", "price": 450}, {"date": "2026-12-25", "price": 480}]},
 {"id": "knapp domestik double burger", "name": "KNAPP! DOMESTIK DOUBLE BURGER", "kind": "food", "section": "Novo", "history": [{"date": "2025-07-08", "price": 550}, {"date": "2026-12-25", "price": 600}]},

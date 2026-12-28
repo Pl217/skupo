@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-03-17", "origin": "archive", "last_seen": "2026-07-17"}, {"date": "2026-12-25", "origin": "site"}],
+{"copies": [{"date": "2026-03-17", "origin": "archive", "last_seen": "2026-07-17"}, {"date": "2026-12-25", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "tuna 350 g", "name": "Tuna", "kind": "food", "section": "Salate", "history": [{"date": "2026-03-17", "price": 670, "size": "350 g"}, {"date": "2026-12-25", "price": 690, "size": "350 g"}]},
 {"id": "tuna 550 g", "name": "Tuna", "kind": "food", "section": "Salate", "history": [{"date": "2026-03-17", "price": 760, "size": "550 g"}, {"date": "2026-12-25", "price": 840, "size": "550 g"}]},

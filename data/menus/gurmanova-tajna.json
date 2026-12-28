@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "hladna daska", "name": "Хладна даска", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-24", "price": 1800}]},
 {"id": "prsuta", "name": "Пршута", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-24", "price": 1200, "size": "100 g"}]},

@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-06-01"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-06-01", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "sir", "name": "SIR", "kind": "food", "section": "Domaće sukane pite", "history": [{"date": "2026-12-25", "price": 680}]},
 {"id": "sir komad", "name": "SIR (komad)", "kind": "food", "section": "Domaće sukane pite", "history": [{"date": "2026-12-25", "price": 136}]},

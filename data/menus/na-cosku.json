@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-05-16", "origin": "archive", "edited": "2025-05-16"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-11-30", "last_seen": "2026-12-26"}],
+{"copies": [{"date": "2025-05-16", "origin": "archive", "edited": "2025-05-16"}, {"date": "2026-12-25", "origin": "site", "edited": "2026-11-30", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "espresso", "name": "Espresso", "kind": "drink", "section": "Topli i hladni napici", "history": [{"date": "2025-05-16", "price": 180, "size": "15 ml"}, {"date": "2026-12-25", "price": 230, "size": "15 ml"}]},
 {"id": "espresso sa mlekom", "name": "Espresso sa mlekom", "kind": "drink", "section": "Topli i hladni napici", "history": [{"date": "2025-05-16", "price": 195, "size": "100 ml"}, {"date": "2026-12-25", "price": 250, "size": "100 ml"}]},

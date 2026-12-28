@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2026-02-18"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2026-02-18", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "espresso cockta", "name": "Espresso + Cockta", "kind": "drink", "section": "Kafa u kompletu", "history": [{"date": "2026-12-26", "price": 340}]},
 {"id": "espresso cedevita", "name": "Espresso + Cedevita", "kind": "drink", "section": "Kafa u kompletu", "history": [{"date": "2026-12-26", "price": 320}]},

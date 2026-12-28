@@ -1,4 +1,4 @@
-{"copies": [{"date": "2022-07-05", "origin": "archive"}, {"date": "2023-03-29", "origin": "archive"}, {"date": "2024-05-21", "origin": "archive"}, {"date": "2024-12-15", "origin": "archive"}, {"date": "2026-06-18", "origin": "archive"}, {"date": "2026-12-26", "origin": "site"}],
+{"copies": [{"date": "2022-07-05", "origin": "archive"}, {"date": "2023-03-29", "origin": "archive"}, {"date": "2024-05-21", "origin": "archive"}, {"date": "2024-12-15", "origin": "archive"}, {"date": "2026-06-18", "origin": "archive"}, {"date": "2026-12-26", "origin": "site", "last_seen": "2026-12-28"}],
 "items": [
 {"id": "omlet sa pusenim mesom", "name": "Omlet sa pušenim mesom", "kind": "food", "section": "Sve do jaja", "history": [{"date": "2023-03-29", "price": 410}, {"date": "2024-05-21", "price": 470}, {"date": "2026-06-18", "price": 570}]},
 {"id": "omlet sa povrcem", "name": "Omlet sa povrćem", "kind": "food", "section": "Sve do jaja", "history": [{"date": "2022-07-05", "price": 360}, {"date": "2023-03-29", "price": 390}, {"date": "2024-05-21", "price": 440}, {"date": "2026-06-18", "price": 540}]},
