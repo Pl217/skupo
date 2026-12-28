@@ -40,6 +40,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Devetka](https://pl217.github.io/skupo/?m=devetka) | Photo | Picture | Fast food. A photo of the menu at the restaurant from June 2026. Eight dishes have a price in flatbread and one as a meal, so these are on the site twice. |
 | [Domaćin](https://pl217.github.io/skupo/?m=domacin) | niskimeni.rs | PDF | Domaćin 2 in Knjaževačka. It has five shops, and only this one has a price list. Do not use kudanaklopu.com, where the prices may be those of Glovo. |
 | [Dušanov konak](https://pl217.github.io/skupo/?m=dusanov-konak) | niskimeni.rs | PDF | Its own site refuses secure connections. Wolt is typically 27% more expensive and MisterD 23%, and kudanaklopu.com has Wolt's prices. |
+| [Dva jarana](https://pl217.github.io/skupo/?m=dva-jarana) | Photo | Receipt | No dine-in since August 2026, so the prices are for pickup. Only the eight dishes on a receipt from November 2026. Do not use kudanaklopu.com, which has the prices of a delivery service. |
 | [Enigma](https://pl217.github.io/skupo/?m=enigma) | Own site | PDF | |
 | [Etno kuća](https://pl217.github.io/skupo/?m=etno-kuca) | niskimeni.rs | PDF | The menu is from May 2025. Eight dishes and two beers have no price on it. On none of the delivery services, so it could not be compared. Left out for having two prices without a difference: Kabernet Sovinjon Bovin. Some small bottles of wine cost more than large ones because the menu says so. |
 | [Forno Amore](https://pl217.github.io/skupo/?m=forno-amore) | niskimeni.rs | PDF | No dine-in, so the prices are for pickup, 20% below those on the menu. Glovo is 100 dinars more expensive than the menu. The text of the PDF has some rows twice, with the prices one sees. |
@@ -163,7 +164,6 @@ menu is read are in [data/places.json](../data/places.json).
 | Dominus | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Dr. Food | Delivery prices | kudanaklopu.com has the prices of Wolt |
 | Dumpling Club | Old prices | kudanaklopu.com has those of July 2024, typically 7% below today's on Wolt |
-| Dva jarana | Delivery only | No dine-in since August 2026, and its list on kudanaklopu.com has the prices of a delivery service. Pickup prices would do, if they turn up |
 | Dva puta dva | No prices | Its own site has a broken certificate |
 | Ečka Fish Market | Old prices | Its own site has no prices, kudanaklopu.com has those of July 2024 |
 | Ekspres Mali vikend | Delivery prices | kudanaklopu.com has the prices of Wolt, where it is called Mali Vikend Kod Stevanovića |

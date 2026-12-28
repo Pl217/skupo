@@ -6598,5 +6598,12 @@
     "name": "Dagi Plus",
     "address": "Radmile Kovačević 3",
     "photos": true
+  },
+  {
+    "slug": "dva-jarana",
+    "name": "Dva jarana",
+    "address": "Đerdapska 58",
+    "photos": true,
+    "receipt": true
   }
 ]
