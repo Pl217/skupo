@@ -247,13 +247,20 @@ class _ScrapeDo:
 
 def test_with_a_key_everything_goes_through_scrape_do(monkeypatch: pytest.MonkeyPatch) -> None:
     web = _ScrapeDo({_ROBOTS: HTTPStatus.NOT_FOUND, _MENU: b"menu"})
-    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+    handlers: list[object] = []
+
+    def build(*given: object) -> _ScrapeDo:
+        handlers.extend(given)
+        return web
+
+    monkeypatch.setattr(urllib.request, "build_opener", build)
 
     assert fetch(_MENU, _KEY) == b"menu"
 
     assert [asked["url"] for asked in web.asked] == [_ROBOTS, _MENU]
     assert {asked["token"] for asked in web.asked} == {_KEY}
     assert {asked["disableRedirection"] for asked in web.asked} == {"true"}
+    assert set(handlers) == {module._NoRedirect}  # a redirect would take the key along
 
 
 def test_robots_txt_is_obeyed_through_scrape_do_too(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -314,3 +321,12 @@ def test_scrape_do_cannot_send_the_key_elsewhere() -> None:
         )
         is None
     )
+
+
+@pytest.mark.parametrize("told", ["secret&key", "secret%26key"])
+def test_a_page_that_repeats_the_key_is_refused(monkeypatch: pytest.MonkeyPatch, told: str) -> None:
+    web = _ScrapeDo({_ROBOTS: b"", _MENU: f"<p>{told}</p><p>650 rsd</p>".encode()})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    with pytest.raises(FetchError, match=r"^https://a\.rs/meni: Scrape\.do sent the key back$"):
+        fetch(_MENU, _KEY)

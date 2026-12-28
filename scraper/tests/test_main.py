@@ -1,4 +1,5 @@
 import json
+import os
 import runpy
 import sys
 from pathlib import Path
@@ -118,6 +119,7 @@ def test_only_places_whose_owner_agreed_are_read_with_the_key(
     asked = _agreed(data, monkeypatch, "<p>Gulaš</p><p>650 rsd</p>".encode())
 
     assert _run(data, "check", "--agreed", *slugs) == 0
+    assert "SCRAPE_DO_API_KEY" not in os.environ  # other programs would get it
     assert asked == [("https://a.rs/", "secret")]
     assert _run(data, "check", "--refusing") == 0
     assert len(asked) == 1

@@ -232,7 +232,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
     report = Report()
     if options.command == "check":
         named = [places[slug] for slug in options.slug]
-        scrape_do_key = os.environ.get(_KEY, "").strip() if options.agreed else ""
+        # Taken out, so that the programs that read PDFs and pictures do not get it.
+        scrape_do_key = os.environ.pop(_KEY, "").strip() if options.agreed else ""
         if options.agreed and not scrape_do_key:
             parser.error(f"--agreed needs a key in {_KEY}")
         if options.agreed and not all(place.owner_agreed for place in named):

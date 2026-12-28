@@ -9,7 +9,7 @@ from http import HTTPStatus
 from http.client import HTTPException
 from typing import TYPE_CHECKING, override
 from urllib.error import HTTPError
-from urllib.parse import quote, urlencode, urljoin, urlsplit
+from urllib.parse import quote, quote_plus, urlencode, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 if TYPE_CHECKING:
@@ -108,11 +108,15 @@ def _get_through_scrape_do(url: str, key: str) -> bytes:
         f"{_SCRAPE_DO}?{urlencode(options)}", headers={"User-Agent": AGENT}
     )
     try:
-        return _small(url, _open(request, _NoRedirect, _SCRAPE_DO_TIMEOUT))
+        body = _small(url, _open(request, _NoRedirect, _SCRAPE_DO_TIMEOUT))
     except HTTPError as error:
         status = error.code
     except (OSError, HTTPException) as error:
         raise FetchError(f"{url}: no answer from Scrape.do ({type(error).__name__})") from None
+    else:
+        if any(text.encode() in body for text in (key, quote_plus(key))):
+            raise FetchError(f"{url}: Scrape.do sent the key back")  # it could end up in a menu
+        return body
     if status == HTTPStatus.NOT_FOUND:
         gone = HTTPError(url, status, "Not Found", Message(), None)
         gone.close()  # like those of `_open`
