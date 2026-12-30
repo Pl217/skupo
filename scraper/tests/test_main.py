@@ -3,14 +3,18 @@ import os
 import runpy
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from skupo import __main__ as program
 from skupo import names
-from skupo.fetch import FetchError
+from skupo.fetch import FetchError, ScrapeDo
 from skupo.model import Area, Line, Origin
 from skupo.store import load_menu
+
+if TYPE_CHECKING:
+    from skupo.fetch import Get
 
 _ROW = {"address": "Ulica 1", "reader": "price_below"}
 
@@ -29,7 +33,7 @@ def data(tmp_path: Path) -> Path:
 def web(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
     pages: dict[str, bytes] = {}
 
-    def fake_fetch(url: str) -> bytes:
+    def fake_fetch(url: str, _get: Get) -> bytes:
         if url not in pages:
             raise FetchError(f"{url}: gone")
         return pages[url]
@@ -82,29 +86,29 @@ def test_check_only_the_named_place(data: Path, web: dict[str, bytes]) -> None:
     assert _run(data, "check", "a") == 0
 
 
-def test_places_that_refuse_github_are_checked_apart(
-    data: Path, web: dict[str, bytes], capsys: pytest.CaptureFixture[str]
-) -> None:
-    _change_place(data, refuses_github=True)
-    web["https://a.rs/"] = "<p>Gulaš</p><p>650 rsd</p>".encode()
-    web["https://b.rs/"] = b"<p>Pasulj</p><p>450 rsd</p>"
-
-    for arguments, checked in ([], "b"), (["--refusing"], "a"), (["a", "b"], "ab"):
-        assert _run(data, "check", *arguments) == 0
-        printed = capsys.readouterr().out.splitlines()
-        assert "".join(line.partition(":")[0] for line in printed) == checked
-
-
 def _agreed(
-    data: Path, monkeypatch: pytest.MonkeyPatch, page: bytes | None
-) -> list[tuple[str, str]]:
-    _change_place(data, refuses_github=True, owner_agreed=True)
-    monkeypatch.setenv("SCRAPE_DO_API_KEY", " secret\n")
-    asked: list[tuple[str, str]] = []
+    data: Path, monkeypatch: pytest.MonkeyPatch, *pages: bytes | None
+) -> list[tuple[str, bool | None]]:
+    """Let the owner of the first place agree, and answer with one page after the other.
 
-    def fake_fetch(url: str, scrape_do_key: str = "") -> bytes:
-        asked.append((url, scrape_do_key))
-        if page is None:
+    Without one, nothing is there.
+
+    Returns:
+        What gets opened, and if that is from a home.
+    """
+    _change_place(data, owner_agreed=True)
+    monkeypatch.setenv("SCRAPE_DO_API_KEY", " secret\n")
+    asked: list[tuple[str, bool | None]] = []
+    answers = iter(pages)
+
+    def fake_fetch(url: str, get: Get) -> bytes:
+        from_home = None
+        if isinstance(get, ScrapeDo):
+            assert get._key == "secret"
+            get.credits += 1
+            from_home = get._from_home
+        asked.append((url, from_home))
+        if (page := next(answers, None)) is None:
             raise FetchError(f"{url}: gone")
         return page
 
@@ -112,25 +116,47 @@ def _agreed(
     return asked
 
 
+_GOULASH = "<p>Gulaš</p><p>650 rsd</p>".encode()
+
+
 @pytest.mark.parametrize("slugs", [[], ["a"]])
 def test_only_places_whose_owner_agreed_are_read_with_the_key(
     data: Path, monkeypatch: pytest.MonkeyPatch, slugs: list[str]
 ) -> None:
-    asked = _agreed(data, monkeypatch, "<p>Gulaš</p><p>650 rsd</p>".encode())
+    asked = _agreed(data, monkeypatch, *[_GOULASH] * 3)
 
     assert _run(data, "check", "--agreed", *slugs) == 0
     assert "SCRAPE_DO_API_KEY" not in os.environ  # other programs would get it
-    assert asked == [("https://a.rs/", "secret")]
-    assert _run(data, "check", "--refusing") == 0
-    assert len(asked) == 1
+    assert asked == [("https://a.rs/", False)]
     assert _run(data, "check") == 0
-    assert asked[1:] == [("https://b.rs/", "")]
+    assert _run(data, "check", "a") == 0  # on your own computer
+    assert asked[1:] == [("https://b.rs/", None), ("https://a.rs/", None)]
+
+
+@pytest.mark.parametrize("first", [None, b"<p>One moment, please</p>"])
+def test_a_menu_that_a_data_center_does_not_get_is_opened_from_a_home(
+    data: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    first: bytes | None,
+) -> None:
+    asked = _agreed(data, monkeypatch, first, _GOULASH)
+    report = tmp_path / "report.json"
+
+    assert _run(data, "check", "--agreed", "--report", str(report)) == 0
+
+    assert [from_home for _, from_home in asked] == [False, True]
+    assert not json.loads(report.read_text("utf-8"))["open"]
+    printed = capsys.readouterr()
+    assert "Scrape.do: about 2 credits used" in printed.out
+    assert not printed.err
 
 
 def test_the_key_is_not_used_for_other_places(
     data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    asked = _agreed(data, monkeypatch, b"")
+    asked = _agreed(data, monkeypatch)
 
     with pytest.raises(SystemExit):
         _run(data, "check", "--agreed", "a", "b")
@@ -147,14 +173,30 @@ def test_the_key_is_not_used_for_other_places(
 def test_an_issue_names_the_workflow_that_can_read_the_place(
     data: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    _agreed(data, monkeypatch, None)
+    _agreed(data, monkeypatch)
     report = tmp_path / "report.json"
 
     assert _run(data, "check", "--agreed", "--report", str(report)) == 1
 
-    body = json.loads(report.read_text("utf-8"))["open"][0]["body"]
+    (issue,) = json.loads(report.read_text("utf-8"))["open"]  # not one for each try
+    body = issue["body"]
     assert 'choose "update-agreed"' in body
     assert "secret" not in body
+
+
+def test_an_issue_has_the_reasons_of_both_tries_once(
+    data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    empty = b"<p>One moment, please</p>"
+    for pages, reasons in (
+        ([empty, None], "no prices found; https://a.rs/: gone"),
+        ([empty, empty], "no prices found"),
+    ):
+        _agreed(data, monkeypatch, *pages)
+
+        assert _run(data, "check", "--agreed") == 1
+
+        assert capsys.readouterr().err == f"a: NOT SAVED, please look: {reasons}\n"
 
 
 def test_a_place_without_a_menu_to_download_is_refused(

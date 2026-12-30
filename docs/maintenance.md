@@ -7,7 +7,7 @@ What runs by itself, and what a person has to do now and then.
 | Workflow on GitHub | When | What it does |
 | --- | --- | --- |
 | `update` | Every Monday morning | Checks all menus but those of [sites that refuse GitHub](#sites-that-refuse-github), commits new prices to `master`, publishes the website and opens or closes issues |
-| `update-agreed` | Every Monday morning, after `update` | The same for sites that refuse GitHub although their [owner agreed](#when-the-owner-agreed) |
+| `update-agreed` | Every Monday morning, after `update` | The same for those sites, whose owners agreed to it |
 | `publish` | After every push to `master` | Builds the website and puts it on GitHub Pages |
 | `standards` | After every push | Runs the same checks as the pre-commit hook, and `recorded-commits`: every commit listed in `.git-blame-ignore-revs` must still exist |
 | `reformat` | When Dependabot updates a formatter | Commits the new formatting to its pull request and lists that commit in `.git-blame-ignore-revs`, so that `git blame` skips it. After a rebase it corrects the list |
@@ -19,7 +19,7 @@ What runs by itself, and what a person has to do now and then.
 
 | What happened | What to do |
 | --- | --- |
-| An issue says that a menu looks wrong | Open the menu and compare it with what [`try`](adding-a-place.md#what-try-warns-about) reads. If the new prices are right, run `update` by hand (Actions, "Run workflow") with the place and "trust" (`update-agreed` for a place whose [owner agreed](#when-the-owner-agreed)). If they are not, correct the place's settings or its reader |
+| An issue says that a menu looks wrong | Open the menu and compare it with what [`try`](adding-a-place.md#what-try-warns-about) reads. If the new prices are right, run `update` by hand (Actions, "Run workflow") with the place and "trust" (`update-agreed` for a place with [`owner_agreed`](#sites-that-refuse-github)). If they are not, correct the place's settings or its reader |
 | An issue says that a dish may only have a new name | If it is the same dish, add it to [`renamed`](adding-a-place.md#other-settings). The next check joins the two histories. Then close the issue |
 | An issue says "no prices found", 403 or a timeout, and the menu reads fine on your computer | The site probably refuses GitHub, see [below](#sites-that-refuse-github) |
 | A menu's address is gone | Look for the new one |
@@ -33,31 +33,26 @@ An issue about a menu closes by itself once the menu is saved again. On your own
 
 ## Sites that refuse GitHub
 
-Some sites show a bot check or an error to GitHub's servers and their menu to everybody else. These
-places have [`refuses_github`](adding-a-place.md#basic-settings), and `update` leaves them out.
-Until their owner agrees to be read from GitHub, check them on your own computer now and then, and
-commit what changed in `data/menus/`:
+Some sites show a bot check or an error to GitHub's servers and their menu to everybody else. Such a
+site is read from GitHub only with a written yes from its owner. The place then has
+[`owner_agreed`](adding-a-place.md#basic-settings): `update` leaves it out, and `update-agreed` reads
+its menu through [Scrape.do](https://scrape.do/), which opens the site from an address in Serbia and
+under the scraper's own name.
 
-```bash
-docker compose run --rm tools-py python -m skupo check --refusing
-```
-
-This opens no issues and closes none. If a site shows a bot check there too, leave it. To see whether
-one lets GitHub in again, run `update` by hand with the place. If it works, remove the setting.
-
-### When the owner agreed
-
-With a written yes from the owner, the place also gets
-[`owner_agreed`](adding-a-place.md#basic-settings). `update-agreed` then reads its menu through
-[Scrape.do](https://scrape.do/), which opens the site from an address in Serbia and under the scraper's
-own name. Never set it without such a yes, keep the letter outside of this repository, and remove the
-setting when the owner changes their mind.
+Never set it without such a yes, keep the letter outside of this repository, and remove the setting
+when the owner changes their mind. Until an owner agrees, `update` keeps trying the site every week and its
+issue stays open. Check the place on your own computer now and then with
+`docker compose run --rm tools-py python -m skupo check <place>`, and commit what changed in
+`data/menus/`. If the site shows a bot check there too, leave it.
 
 - The key is `SCRAPE_DO_API_KEY` in the environment `scrape-do` (Settings, Environments), which only
   `master` can use. Scrape.do wants it in the address of each request, so the scraper never shows
   such an address in a message.
-- A place needs two downloads, `robots.txt` and the menu, of 10 credits each. The free 1,000 credits
-  a month are enough for about ten places, checked weekly.
+- Each menu is first opened from a data center, for 1 credit per download. Only if that does not give
+  a good menu is it opened from a home, for 10. `robots.txt` counts as a download, and a PDF is
+  fetched in parts of 1.9 MB, because Scrape.do cuts off large files.
+- The free plan has 1,000 credits a month. The 22 places need about 70 a week, plus 20 or more for
+  each that has to be opened from a home. The log of the run ends with what it used.
 - An issue with "Scrape.do answered with status 401" means that the credits are used up or the key
   does not work. 502 means that the site could not be opened; run the workflow again later.
 

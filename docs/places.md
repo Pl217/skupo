@@ -23,7 +23,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [3M Food Bulevar](https://pl217.github.io/skupo/?m=3m-food) | niskimeni.rs | PDF | The shop on Trg Svetog Save. Wolt is typically 19% more expensive, and kudanaklopu.com has Wolt's prices. In the older copy, a photo, six drinks and two dishes could not be read. |
 | [Aleksića tvrđava](https://pl217.github.io/skupo/?m=aleksica-tvrdjava) | Own site | Web page | |
 | [Atar](https://pl217.github.io/skupo/?m=atar) | Own site | Web page | In the place of Nacionalna klasa, which closed. |
-| [Azzurri](https://pl217.github.io/skupo/?m=azzurri) | Own site | Web page | A pizzeria. Wolt is 15 to 35% more expensive. The site at times shows a page that checks the visitor, and then the copies on archive.org are empty. The owner agreed to the weekly check. |
+| [Azzurri](https://pl217.github.io/skupo/?m=azzurri) | Own site | Web page | A pizzeria. Wolt is 15 to 35% more expensive. The site at times shows a page that checks the visitor, and then the copies on archive.org are empty. |
 | [Bocconcino](https://pl217.github.io/skupo/?m=bocconcino) | Own site | Web page | Food only: drinks are on other pages. |
 | [Bosfor](https://pl217.github.io/skupo/?m=bosfor) | niskimeni.rs | PDF | |
 | [Boutique](https://pl217.github.io/skupo/?m=boutique) | Own site | Web page | |
@@ -61,7 +61,7 @@ menu is read are in [data/places.json](../data/places.json).
 | [Kluzzo](https://pl217.github.io/skupo/?m=kluzzo) | Own site | Web page | |
 | [KNAPP!](https://pl217.github.io/skupo/?m=knapp) | niskimeni.rs | PDF | Wolt is typically 32% more expensive. kudanaklopu.com has Wolt's prices, and a menu from March 2025 on niskimeni.rs has higher ones too, so neither is used. |
 | [Kod Ujče](https://pl217.github.io/skupo/?m=kod-ujce) | kudanaklopu.com | Web page | A kiosk by the Fortress, without proper seating. On none of the delivery services, so it could not be compared. |
-| [Kolektiv Brewery](https://pl217.github.io/skupo/?m=kolektiv) | Own site | Web page | A beer bar with sausages, ribs and fries. No older copies. The owner agreed to the weekly check. |
+| [Kolektiv Brewery](https://pl217.github.io/skupo/?m=kolektiv) | Own site | Web page | A beer bar with sausages, ribs and fries. No older copies. |
 | [Komitet Taproom](https://pl217.github.io/skupo/?m=komitet) | Own site | Web page | |
 | [Komuna gastro bar](https://pl217.github.io/skupo/?m=komuna) | Own site | Picture | The PDF has a hidden page with other prices, so the pictures are read. |
 | [KUL BAR 2 MK](https://pl217.github.io/skupo/?m=kul-bar) | niskimeni.rs | PDF | Glovo is typically 16% more expensive. Left out for having two prices without a difference: Smirnoff. |

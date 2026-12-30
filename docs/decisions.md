@@ -31,7 +31,7 @@ rules were applied to are in [places.md](places.md).
 
 | Decision | Why |
 | --- | --- |
-| A site that refuses GitHub is read from there only with its owner's written yes; until then its menu is checked by hand | The refusal is respected, and the owner can lift it |
+| A site that refuses GitHub is read from there only with its owner's written yes; until then its menu is checked by hand. For a menu on a helper site, the owner of that site decides | The refusal is respected, and the owner can lift it |
 | No AI in the scraper: only rules and text recognition (Tesseract) | The same menu must always give the same prices, and every rule can be tested |
 | A menu that looks wrong is not saved; it opens a GitHub issue | A person has to look, and the other menus go on |
 | Prices from photos of a menu are entered by hand, and only photos that the project's owner gives, with their date | Every photo is different, so the scraper would need new settings for each. The weekly check leaves these dishes alone, and visitors see that they come from a photo |

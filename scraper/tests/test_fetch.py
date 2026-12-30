@@ -11,7 +11,7 @@ from urllib.parse import parse_qsl
 import pytest
 
 from skupo import fetch as module
-from skupo.fetch import AGENT, FetchError, fetch, fetch_linked, fetch_script
+from skupo.fetch import AGENT, FetchError, ScrapeDo, directly, fetch, fetch_linked, fetch_script
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -168,7 +168,7 @@ def test_a_reply_that_is_not_bytes_is_an_error(monkeypatch: pytest.MonkeyPatch) 
 
 def test_only_https_is_opened() -> None:
     with pytest.raises(FetchError, match="not an https address"):
-        module._get("file:///etc/passwd")
+        directly("file:///etc/passwd")
 
 
 def _redirect(target: str) -> urllib.request.Request | None:
@@ -223,12 +223,17 @@ def test_a_script_is_refused_or_fails_like_a_page(
 _KEY = "secret&key"
 
 
+def _through(*, from_home: bool = False) -> ScrapeDo:
+    return ScrapeDo(_KEY, from_home=from_home)
+
+
 class _ScrapeDo:
     """Stands in for Scrape.do: a body, or an error, by the address of the menu."""
 
     def __init__(self, pages: dict[str, bytes | Exception | HTTPStatus]) -> None:
         self.pages = pages
         self.asked: list[dict[str, str]] = []
+        self.ranges = True
 
     def open(self, request: urllib.request.Request, *, timeout: int) -> io.BytesIO:
         assert timeout > 0
@@ -242,6 +247,10 @@ class _ScrapeDo:
         if isinstance(page, Exception):
             page.args = (request.full_url,)
             raise page
+        wanted = request.get_header("Range")
+        if wanted and self.ranges:
+            first, last = map(int, wanted.removeprefix("bytes=").split("-"))
+            page = page[first : last + 1]
         return io.BytesIO(page)
 
 
@@ -255,7 +264,7 @@ def test_with_a_key_everything_goes_through_scrape_do(monkeypatch: pytest.Monkey
 
     monkeypatch.setattr(urllib.request, "build_opener", build)
 
-    assert fetch(_MENU, _KEY) == b"menu"
+    assert fetch(_MENU, _through()) == b"menu"
 
     assert [asked["url"] for asked in web.asked] == [_ROBOTS, _MENU]
     assert {asked["token"] for asked in web.asked} == {_KEY}
@@ -268,7 +277,7 @@ def test_robots_txt_is_obeyed_through_scrape_do_too(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
 
     with pytest.raises(FetchError, match=r"robots\.txt does not allow"):
-        fetch(_MENU, _KEY)
+        fetch(_MENU, _through())
     assert len(web.asked) == 1
 
 
@@ -292,7 +301,7 @@ def test_no_error_shows_the_key(
     monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
 
     with pytest.raises(FetchError) as caught:
-        fetch(_MENU, _KEY)
+        fetch(_MENU, _through())
 
     assert str(caught.value) == f"{failing}: {message}"
     printed = "".join(traceback.format_exception(caught.value))
@@ -306,7 +315,7 @@ def test_a_menu_that_is_gone_does_not_show_the_key(monkeypatch: pytest.MonkeyPat
     with pytest.raises(
         FetchError, match=r"^https://a\.rs/meni: HTTP Error 404: Not Found$"
     ) as gone:
-        fetch(_MENU, _KEY)
+        fetch(_MENU, _through())
 
     assert "secret" not in "".join(traceback.format_exception(gone.value))
 
@@ -329,4 +338,67 @@ def test_a_page_that_repeats_the_key_is_refused(monkeypatch: pytest.MonkeyPatch,
     monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
 
     with pytest.raises(FetchError, match=r"^https://a\.rs/meni: Scrape\.do sent the key back$"):
-        fetch(_MENU, _KEY)
+        fetch(_MENU, _through())
+
+
+@pytest.mark.parametrize(("from_home", "price"), [(False, 1), (True, 10)])
+def test_each_address_is_opened_and_paid_once(
+    monkeypatch: pytest.MonkeyPatch, *, from_home: bool, price: int
+) -> None:
+    other = "https://a.rs/pice"
+    web = _ScrapeDo({_ROBOTS: HTTPStatus.NOT_FOUND, _MENU: b"menu", other: HTTPStatus.BAD_GATEWAY})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+    through = _through(from_home=from_home)
+
+    assert [fetch(_MENU, through), fetch(_MENU, through)] == [b"menu", b"menu"]
+    with pytest.raises(FetchError):
+        fetch(other, through)  # a failure costs nothing
+
+    assert [asked["url"] for asked in web.asked] == [_ROBOTS, _MENU, other]
+    assert {asked["super"] for asked in web.asked} == {str(from_home).lower()}
+    assert through.credits == 2 * price
+
+
+_PDF = "https://a.rs/Meni.PDF"
+
+
+@pytest.mark.parametrize(("ranges", "downloads"), [(True, 3), (False, 1)])
+def test_a_large_file_comes_in_parts(
+    monkeypatch: pytest.MonkeyPatch, *, ranges: bool, downloads: int
+) -> None:
+    monkeypatch.setattr(module, "_PART", 4)
+    page = b'<a href="/Meni.PDF">'
+    web = _ScrapeDo({_ROBOTS: b"", _MENU: page, _PDF: b"0123456789"})
+    web.ranges = ranges
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    assert fetch_linked(_MENU, ["Meni"], None, _through()) == [b"0123456789"]
+
+    assert [asked["url"] for asked in web.asked].count(_PDF) == downloads
+
+
+def test_a_large_file_can_be_gone_or_endless_or_hold_the_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(module, "_PART", 7)  # so that the key is spread over two parts
+    monkeypatch.setattr(module, "_MAX_BYTES", 30)
+    web = _ScrapeDo({_ROBOTS: b"", _PDF: HTTPStatus.NOT_FOUND})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    for body, message in (
+        (HTTPStatus.NOT_FOUND, "404"),
+        (b"x" * 70, "too large"),
+        (b"123" + _KEY.encode(), "sent the key back"),
+    ):
+        web.pages[_PDF] = body
+        with pytest.raises(FetchError, match=message):
+            fetch(_PDF, _through())
+
+
+def test_a_menu_in_a_script_is_found_through_scrape_do(monkeypatch: pytest.MonkeyPatch) -> None:
+    script = f"{_CHUNKS}/1a.js"
+    page = f'<script src="{script}"></script>'.encode()
+    web = _ScrapeDo({_ROBOTS: b"", _MENU: page, script: b"soup"})
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: web)
+
+    assert fetch_script(_MENU, "soup", _through()) == b"soup"

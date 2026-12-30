@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
 
-from skupo.fetch import FetchError, fetch, fetch_linked, fetch_script
+from skupo.fetch import FetchError, ScrapeDo, directly, fetch, fetch_linked, fetch_script
 from skupo.history import (
     add_copy,
     connect,
@@ -37,6 +37,7 @@ from skupo.trial import Look, describe
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from skupo.fetch import Get
     from skupo.model import Dish, Menu
     from skupo.store import Place
 
@@ -58,17 +59,15 @@ def _read(place: Place, pages: Sequence[bytes]) -> list[Line]:
     return lines
 
 
-def _download(place: Place, scrape_do_key: str = "") -> list[bytes]:
-    if scrape_do_key:
-        return [fetch(place.url, scrape_do_key)]
+def _download(place: Place, get: Get = directly) -> list[bytes]:
     if place.script_part:
-        return [fetch_script(place.url, place.script_part[0])]
+        return [fetch_script(place.url, place.script_part[0], get)]
     first = (
-        fetch_linked(place.url, place.links, place.links_host)
+        fetch_linked(place.url, place.links, place.links_host, get)
         if place.links
-        else [fetch(place.url)]
+        else [fetch(place.url, get)]
     )
-    return [*first, *map(fetch, place.more_pages)]
+    return [*first, *(fetch(url, get) for url in place.more_pages)]
 
 
 def _at_pickup(dishes: Sequence[Dish], discount: int) -> list[Dish]:
@@ -141,7 +140,6 @@ def _add(  # noqa: PLR0913 - all but the first three are named
     menu = _known(data, place)
     look = _look(place, menu, pages)
     if look.wrong and not (trust and look.found):
-        report.held(place, look.wrong)
         return list(look.wrong)
     menu = add_copy(menu, look.found, date=date, origin=origin, edited=look.edited)
     save_menu(data, place.slug, menu)
@@ -154,23 +152,42 @@ def _add(  # noqa: PLR0913 - all but the first three are named
 
 
 def _check(
-    data: Path, places: Sequence[Place], *, trust: bool, report: Report, scrape_do_key: str = ""
+    data: Path, places: Sequence[Place], ways: Sequence[Get], *, trust: bool, report: Report
 ) -> int:
+    """Check places. When a menu cannot be read one way, the next of `ways` is tried.
+
+    Returns:
+        1 when at least one menu was not saved.
+    """
     date = datetime.datetime.now(ZoneInfo("Europe/Belgrade")).date().isoformat()
     held = 0
     for place in places:
-        try:
-            pages = _download(place, scrape_do_key)
-            wrong = _add(
-                data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
-            )
-        except _BAD_PAGE as error:  # the other menus must still be checked
-            wrong = [str(error) if isinstance(error, FetchError) else repr(error)]
-            report.held(place, wrong)
-        if wrong:
+        reasons: list[str] = []
+        for get in ways:
+            try:
+                pages = _download(place, get)
+                wrong = _add(
+                    data, place, pages, date=date, origin=Origin.SITE, trust=trust, report=report
+                )
+            except _BAD_PAGE as error:  # the other menus must still be checked
+                wrong = [str(error) if isinstance(error, FetchError) else repr(error)]
+            if not wrong:
+                break
+            reasons += [reason for reason in wrong if reason not in reasons]
+        else:
             held += 1
-            print(f"{place.slug}: NOT SAVED, please look: " + "; ".join(wrong), file=sys.stderr)
+            report.held(place, reasons)
+            print(f"{place.slug}: NOT SAVED, please look: " + "; ".join(reasons), file=sys.stderr)
     return 1 if held else 0
+
+
+def _check_through_scrape_do(
+    data: Path, places: Sequence[Place], key: str, *, trust: bool, report: Report
+) -> int:
+    ways = [ScrapeDo(key, from_home=False), ScrapeDo(key, from_home=True)]  # the cheap one first
+    result = _check(data, places, ways, trust=trust, report=report)
+    print(f"Scrape.do: about {sum(way.credits for way in ways)} credits used")
+    return result
 
 
 def _try(data: Path, place: Place, files: Sequence[Path]) -> int:
@@ -197,16 +214,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="download menus and note new prices")
     check.add_argument(
-        "slug", nargs="*", help="places to check; when left out, all that do not refuse GitHub"
+        "slug", nargs="*", help="places to check; when left out, all but those for --agreed"
     )
-    group = check.add_mutually_exclusive_group()
-    group.add_argument(
-        "--refusing",
-        action="store_true",
-        help="when no places are named, check only those that refuse GitHub, unless their owner "
-        "agreed",
-    )
-    group.add_argument(
+    check.add_argument(
         "--agreed",
         action="store_true",
         help="check places that refuse GitHub although their owner agreed, through Scrape.do; "
@@ -239,13 +249,14 @@ def main(arguments: Sequence[str] | None = None) -> int:
         if options.agreed and not all(place.owner_agreed for place in named):
             parser.error("--agreed is only for places whose owner agreed")
         chosen = named or [
-            place
-            for place in places.values()
-            if (place.refuses_github, place.owner_agreed)
-            == (options.refusing or options.agreed, options.agreed)
+            place for place in places.values() if place.owner_agreed == options.agreed
         ]
-        result = _check(
-            options.data, chosen, trust=options.trust, report=report, scrape_do_key=scrape_do_key
+        result = (
+            _check_through_scrape_do(
+                options.data, chosen, scrape_do_key, trust=options.trust, report=report
+            )
+            if options.agreed
+            else _check(options.data, chosen, [directly], trust=options.trust, report=report)
         )
         if options.report:
             report.write(options.report)

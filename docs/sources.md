@@ -140,5 +140,5 @@ out and somebody else took it. Delivery services are safer.
 - Load a handful of pages at a time and respect robots.txt.
 - Stop at a bot check, a sign-in or a certificate warning. Do not look for a way around it. A
   site whose owner agreed in writing to be read can be opened [through
-  Scrape.do](maintenance.md#when-the-owner-agreed).
+  Scrape.do](maintenance.md#sites-that-refuse-github).
 - Keep saved pages out of git, in `research/`: some have people's contact details.
