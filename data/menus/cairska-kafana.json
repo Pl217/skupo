@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-11-26", "origin": "archive"}, {"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2024-11-26", "origin": "archive"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "omlet po zelji", "name": "ОМЛЕТ ПО ЖЕЉИ", "kind": "food", "section": "Doručak", "history": [{"date": "2024-11-26", "price": 400}, {"date": "2026-12-24", "price": 450}]},
 {"id": "bakin dorucak", "name": "БАКИН ДОРУЧАК", "kind": "food", "section": "Doručak", "history": [{"date": "2024-11-26", "price": 520}, {"date": "2026-12-24", "price": 550}]},

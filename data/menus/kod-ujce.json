@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2026-07-09"}],
+{"copies": [{"date": "2026-12-26", "origin": "site", "edited": "2026-07-09", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "ustipci", "name": "Uštipci", "kind": "food", "section": "Jela sa roštilja", "history": [{"date": "2026-12-26", "price": 1700, "size": "1000 g"}]},
 {"id": "cevapi", "name": "Ćevapi", "kind": "food", "section": "Jela sa roštilja", "history": [{"date": "2026-12-26", "price": 1400, "size": "1000 g"}]},

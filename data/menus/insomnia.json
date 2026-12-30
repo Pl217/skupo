@@ -1,4 +1,4 @@
-{"copies": [{"date": "2023-04-03", "origin": "archive", "edited": "2022-12-30"}, {"date": "2024-11-13", "origin": "archive", "edited": "2024-05-25", "last_seen": "2026-12-26"}],
+{"copies": [{"date": "2023-04-03", "origin": "archive", "edited": "2022-12-30"}, {"date": "2024-11-13", "origin": "archive", "edited": "2024-05-25", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "srpski dorucak", "name": "Srpski doručak", "kind": "food", "section": "Doručak", "history": [{"date": "2023-04-03", "price": 490}, {"date": "2024-11-13", "price": 650}]},
 {"id": "piroska sa sirom", "name": "Piroška sa sirom", "kind": "food", "section": "Doručak", "history": [{"date": "2024-11-13", "price": 490}]},

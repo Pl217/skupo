@@ -1,4 +1,4 @@
-{"copies": [{"date": "2023-08-20", "origin": "archive", "last_seen": "2023-10-31"}, {"date": "2024-11-22", "origin": "archive"}, {"date": "2026-12-26", "origin": "site", "last_seen": "2026-12-28"}],
+{"copies": [{"date": "2023-08-20", "origin": "archive", "last_seen": "2023-10-31"}, {"date": "2024-11-22", "origin": "archive"}, {"date": "2026-12-26", "origin": "site", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "totti capricciosa 25 cm", "name": "Totti (Capricciosa) 25 cm", "kind": "food", "section": "Pice", "history": [{"date": "2023-08-20", "price": 450}, {"date": "2024-11-22", "price": 490}, {"date": "2026-12-26", "price": 520}]},
 {"id": "totti capricciosa 33 cm", "name": "Totti (Capricciosa) 33 cm", "kind": "food", "section": "Pice", "history": [{"date": "2023-08-20", "price": 720}, {"date": "2024-11-22", "price": 790}, {"date": "2026-12-26", "price": 840}]},

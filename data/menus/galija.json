@@ -1,4 +1,4 @@
-{"copies": [{"date": "2022-07-05", "origin": "archive"}, {"date": "2023-12-02", "origin": "archive"}, {"date": "2024-09-07", "origin": "archive", "last_seen": "2024-10-09"}, {"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2022-07-05", "origin": "archive"}, {"date": "2023-12-02", "origin": "archive"}, {"date": "2024-09-07", "origin": "archive", "last_seen": "2024-10-09"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "daska galija", "name": "Daska Galija", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2022-07-05", "price": 1600}, {"date": "2023-12-02", "price": 2000}, {"date": "2026-12-24", "price": 2400}]},
 {"id": "pihtije", "name": "Pihtije", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2022-07-05", "price": 280}, {"date": "2023-12-02", "price": 500}, {"date": "2026-12-24", "price": 560}]},

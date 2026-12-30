@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-07-29", "origin": "archive", "last_seen": "2026-12-26"}],
+{"copies": [{"date": "2026-07-29", "origin": "archive", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "butter chicken", "name": "Butter Chicken", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 860}]},
 {"id": "chicken curry", "name": "Chicken Curry", "kind": "food", "section": "Hrana", "history": [{"date": "2026-07-29", "price": 700}]},

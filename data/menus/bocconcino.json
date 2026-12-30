@@ -1,4 +1,4 @@
-{"copies": [{"date": "2025-02-16", "origin": "archive"}, {"date": "2025-05-24", "origin": "archive"}, {"date": "2025-09-15", "origin": "archive", "last_seen": "2026-01-15"}, {"date": "2026-04-17", "origin": "archive"}, {"date": "2026-08-19", "origin": "archive"}, {"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-26"}],
+{"copies": [{"date": "2025-02-16", "origin": "archive"}, {"date": "2025-05-24", "origin": "archive"}, {"date": "2025-09-15", "origin": "archive", "last_seen": "2026-01-15"}, {"date": "2026-04-17", "origin": "archive"}, {"date": "2026-08-19", "origin": "archive"}, {"date": "2026-12-23", "origin": "site", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "mortadella", "name": "Mortadella", "kind": "food", "section": "Panini", "history": [{"date": "2025-02-16", "price": 750}]},
 {"id": "prosciutto cruddo", "name": "Prosciutto cruddo", "kind": "food", "section": "Panini", "history": [{"date": "2025-02-16", "price": 750}]},

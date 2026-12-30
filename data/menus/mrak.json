@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-07-10"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-07-10", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "omlet sa suvim vratom", "name": "Omlet sa suvim vratom", "kind": "food", "section": "Dorucak", "history": [{"date": "2026-12-25", "price": 400}]},
 {"id": "omlet sa suvim vratom i sirom", "name": "Omlet sa suvim vratom i sirom", "kind": "food", "section": "Dorucak", "history": [{"date": "2026-12-25", "price": 500}]},

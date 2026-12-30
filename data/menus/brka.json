@@ -1,4 +1,4 @@
-{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-07-07"}],
+{"copies": [{"date": "2026-12-25", "origin": "site", "edited": "2026-07-07", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "ovci sir", "name": "Ovči sir", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-25", "price": 2700, "size": "1000 g"}]},
 {"id": "kravlji sir", "name": "Kravlji sir", "kind": "food", "section": "Hladna predjela", "history": [{"date": "2026-12-25", "price": 2000, "size": "1000 g"}]},

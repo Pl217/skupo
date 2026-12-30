@@ -1,4 +1,4 @@
-{"copies": [{"date": "2022-01-21", "origin": "archive"}, {"date": "2025-04-30", "origin": "archive"}, {"date": "2025-08-12", "origin": "archive"}, {"date": "2025-10-06", "origin": "archive", "last_seen": "2026-03-10"}, {"date": "2026-12-24", "origin": "site"}],
+{"copies": [{"date": "2022-01-21", "origin": "archive"}, {"date": "2025-04-30", "origin": "archive"}, {"date": "2025-08-12", "origin": "archive"}, {"date": "2025-10-06", "origin": "archive", "last_seen": "2026-03-10"}, {"date": "2026-12-24", "origin": "site", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "vodka vuk", "name": "Vodka Vuk", "kind": "drink", "section": "Žestoka pića", "history": [{"date": "2026-12-24", "price": 250, "size": "30 ml"}]},
 {"id": "vinjak rubin 30 ml", "name": "Vinjak Rubin", "kind": "drink", "section": "Žestoka pića", "history": [{"date": "2022-01-21", "price": 110, "size": "50 ml"}, {"date": "2025-08-12", "price": 150, "size": "30 ml"}, {"date": "2025-10-06", "price": 180, "size": "30 ml"}, {"date": "2026-12-24", "price": 200, "size": "30 ml"}]},

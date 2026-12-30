@@ -1,4 +1,4 @@
-{"copies": [{"date": "2024-04-02", "origin": "archive"}, {"date": "2024-12-06", "origin": "archive"}, {"date": "2025-09-17", "origin": "archive"}, {"date": "2026-12-27", "origin": "site", "edited": "2026-08-10"}],
+{"copies": [{"date": "2024-04-02", "origin": "archive"}, {"date": "2024-12-06", "origin": "archive"}, {"date": "2025-09-17", "origin": "archive"}, {"date": "2026-12-27", "origin": "site", "edited": "2026-08-10", "last_seen": "2026-12-30"}],
 "items": [
 {"id": "staroplaninska jagnjetina ispod saca", "name": "Staroplaninska jagnjetina ispod sača", "kind": "food", "section": "Sač", "history": [{"date": "2024-04-02", "price": 4300, "size": "1000 g"}, {"date": "2024-12-06", "price": 4500, "size": "1000 g"}, {"date": "2025-09-17", "price": 5500, "size": "1000 g"}]},
 {"id": "dimljena svinjska butkica", "name": "Dimljena svinjska butkica", "kind": "food", "section": "Sač", "history": [{"date": "2024-04-02", "price": 2500, "size": "1000 g"}, {"date": "2024-12-06", "price": 2700, "size": "1000 g"}, {"date": "2025-09-17", "price": 3000, "size": "1000 g"}]},
