@@ -172,6 +172,7 @@
     "name": "Devet Jugovića",
     "address": "Sinđelićeva 10, Niška Banja",
     "url": "https://restorandevetjugovica.rs/menu",
+    "owner_agreed": true,
     "reader": "one_line",
     "dated": true,
     "renamed": {
@@ -818,6 +819,7 @@
     "name": "Bocconcino",
     "address": "Blagoja Parovića 1",
     "url": "https://bocconcino.rs/jelovnik/",
+    "owner_agreed": true,
     "reader": "under_heading",
     "sections": {
       "panini": "Panini",
@@ -939,6 +941,7 @@
     "name": "Enigma",
     "address": "Radoja Domanovića 36",
     "url": "https://enigmarestoran.rs/",
+    "owner_agreed": true,
     "links": ["restoran-meni"],
     "reader": "columns",
     "plain_titles": true,
@@ -1058,6 +1061,7 @@
     "name": "Vidovdan",
     "address": "Zetska 6a",
     "url": "https://restoranvidovdan.rs/hrana.html",
+    "owner_agreed": true,
     "reader": "portions_below",
     "ends_at": "rezervacija stola",
     "sections": {
@@ -1149,6 +1153,7 @@
     "name": "Zvrk",
     "address": "Generala Milojka Lešjanina 70",
     "url": "https://kafanazvrk.rs/meni",
+    "owner_agreed": true,
     "reader": "price_below",
     "drinks_start_at": ["pica"]
   },
@@ -1229,6 +1234,7 @@
     "name": "Kafana Galija",
     "address": "Nikole Pašića 35",
     "url": "https://kafanagalija.rs/menu/",
+    "owner_agreed": true,
     "reader": "price_in_heading",
     "plain_titles": true,
     "sections": {
@@ -1255,6 +1261,7 @@
     "name": "Mali podrum",
     "address": "Stevana Nemanje 14",
     "url": "https://malipodrum.rs/jelovnik.html",
+    "owner_agreed": true,
     "reader": "price_on_its_own",
     "drinks_start_at": [
       "aperitivi",
@@ -1376,6 +1383,7 @@
     "name": "Señorita",
     "address": "Knjaževačka 155",
     "url": "https://www.senjorita.rs/",
+    "owner_agreed": true,
     "reader": "standard_and_family",
     "sections": {
       "pite sa sukanim korama": "Pite",
@@ -1513,6 +1521,7 @@
     "name": "Čairska kafana",
     "address": "9. brigade 19",
     "url": "https://www.cairskakafana.rs/?page_id=976",
+    "owner_agreed": true,
     "links": [
       "/dorucak.png",
       "/hladna-predjela.png",
@@ -3034,6 +3043,7 @@
     "name": "Mrak",
     "address": "Bulevar 12. februar bb",
     "url": "https://kudanaklopu.com/nis/kafane/kafana-mrak/jelovnik",
+    "owner_agreed": true,
     "source": "kudanaklopu.com",
     "dated": true,
     "reader": "price_below",
@@ -3336,6 +3346,7 @@
     "name": "Brka",
     "address": "Srpskih prosvetitelja bb, Jelašnica",
     "url": "https://kudanaklopu.com/nis/kafane/brka/jelovnik",
+    "owner_agreed": true,
     "source": "kudanaklopu.com",
     "dated": true,
     "reader": "price_below"
@@ -4530,6 +4541,7 @@
     "name": "Walter Delta Planet",
     "address": "Bulevar Nemanjića 11b",
     "url": "https://walter.rs/menu-2-2/",
+    "owner_agreed": true,
     "links": [
       "CENTRALNI_Srpski"
     ],
@@ -4588,6 +4600,7 @@
     "name": "Walter Tempo Plus",
     "address": "Bulevar 12. februara 80",
     "url": "https://walter.rs/menu-2-2/",
+    "owner_agreed": true,
     "links": [
       "TRGOVACKI_Srpski"
     ],
@@ -4816,6 +4829,7 @@
     "name": "Roštiljko",
     "address": "Uroša Predića 15",
     "url": "https://www.rostiljko.rs/",
+    "owner_agreed": true,
     "reader": "labelled_price",
     "sections": {
       "cevapcici": "Roštilj",
@@ -4858,6 +4872,7 @@
     "name": "New Delhi",
     "address": "Milentijeva 2",
     "url": "https://newdelhi.rs/jelovnik/hrana/",
+    "owner_agreed": true,
     "more_pages": [
       "https://newdelhi.rs/jelovnik/pice/"
     ],
@@ -5534,6 +5549,7 @@
     "name": "Insomnia",
     "address": "Ktitor 41",
     "url": "https://insomnia58.rs/our-menus/",
+    "owner_agreed": true,
     "reader": "portion_headings",
     "sections": {
       "dorucak": "Doručak",
@@ -5636,6 +5652,7 @@
     "name": "Stari Amerikanac",
     "address": "Kovanlučka 10",
     "url": "https://kudanaklopu.com/nis/restorani/stari-amerikanac/jelovnik",
+    "owner_agreed": true,
     "source": "kudanaklopu.com",
     "reader": "price_below",
     "dated": true,
@@ -6434,6 +6451,7 @@
     "name": "Kod Ujče",
     "address": "Đuke Dinić bb",
     "url": "https://kudanaklopu.com/nis/brza-hrana/kod-ujce/jelovnik",
+    "owner_agreed": true,
     "source": "kudanaklopu.com",
     "reader": "price_below",
     "dated": true
@@ -6515,6 +6533,7 @@
     "name": "Pečenjara Dejan",
     "address": "Kralja Aleksandra 94, Donji Matejevac",
     "url": "https://pecenjaradejan.com/",
+    "owner_agreed": true,
     "reader": "price_above",
     "sections": { "cenovnik": "Cenovnik" },
     "ends_at": "kontakt"
@@ -6542,6 +6561,7 @@
     "name": "Pod sač",
     "address": "Njegoševa 23",
     "url": "https://kudanaklopu.com/nis/restorani/pod-sac/jelovnik",
+    "owner_agreed": true,
     "source": "kudanaklopu.com",
     "dated": true,
     "reader": "price_below",
