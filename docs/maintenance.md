@@ -54,7 +54,9 @@ issue stays open. Check the place on your own computer now and then with
 - The free plan has 1,000 credits a month. The 22 places need about 70 a week, plus 20 or more for
   each that has to be opened from a home. The log of the run ends with what it used.
 - An issue with "Scrape.do answered with status 401" means that the credits are used up or the key
-  does not work. 502 means that the site could not be opened; run the workflow again later.
+  does not work. 301 or 302 means that the page moved: Scrape.do follows no redirects, so correct the
+  `url`, if it is still the same site. 502 means that the site could not be opened; run the workflow
+  again later.
 
 ## Menu files
 
