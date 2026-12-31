@@ -9,7 +9,7 @@ services:
     volumes:
       - .:/app
   hadolint:
-    image: hadolint/hadolint:v2.17.0-alpine@sha256:4bddb3dfc0f5183dfd32ddd0d63b4371a472b1845dd967aef63bc2cd7a89a480
+    image: hadolint/hadolint:v2.18.0-alpine@sha256:5c874aeac6e98d5b796a2b77e79252f78cad4fbc4ade7a2a1cb4244f2291e6eb
     entrypoint: []
     profiles:
       - checks
